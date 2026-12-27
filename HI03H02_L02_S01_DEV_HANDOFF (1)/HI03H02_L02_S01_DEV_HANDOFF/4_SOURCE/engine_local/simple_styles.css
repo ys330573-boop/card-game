@@ -1,0 +1,139 @@
+/* ============================================================== SIMPLE COPY (2026-12-14) — no theme at all.
+   Plain light background, white cards. One card = one meaning: picture + word on top, empty place(s) below.
+   Word cards on the left, dragged right (or tapped). Same DOM + logic as the cable look; this file only
+   strips the scenery and draws plain cards. Appended last. */
+
+/* plain background, no scenery */
+.look-cable .stage, .look-cable .stage.tut, .look-cable .end-screen{ background:#F6F9FD !important; }
+.cb-line, .cb-tower, .cb-awn, .cb-station::after, .lt-line, .cl-line{ display:none !important; }
+
+/* the meaning card (was the cabin) */
+.cb-car > .cb-hanger, .cb-board > .cb-hanger{ display:none; }
+.cb-car, .cb-board{ padding-top:34px; filter:none; }
+.cb-car, .cb-car.cb-teal, .cb-car.cb-purple, .cb-car.cb-blue, .cb-car.cb-orange{ --dark:#DCE6F2; }
+.cb-body{ border:3px solid #DCE6F2; border-radius:28px; padding:14px; background:#FFFFFF;
+  box-shadow:0 10px 24px rgba(30,60,110,.10); }
+.cb-body::before, .cb-body::after, .cb-door, .cb-trim{ display:none; }
+.cb-win{ background:transparent; border:0; box-shadow:none; padding:0; gap:12px; border-radius:0; }
+.cb-row{ gap:12px; }
+.cb-glass{ border:2px solid #E3EBF5; border-radius:18px; background:#F3F7FC; box-shadow:none; }
+.cb-glass::before{ display:none; }
+.cb-top{ background:#EEF4FB; }
+.cb-w{ color:#1F3B63; }
+.cb-seat.is-empty, .cb-seat.cb-seat-seq-hidden, .cb-seat.is-pending{ background:#FFFFFF; border:3px dashed #A9BEDB; box-shadow:none; }
+.cb-seat.is-empty .cb-socket, .cb-seat.cb-seat-seq-hidden .cb-socket, .cb-seat.is-pending .cb-socket{
+  border:0; background:none; width:auto; height:auto; font-size:44px; color:#A9BEDB; }
+.cb-glass.is-good{ background:#EAF8EA; border:2px solid #8CCB8C; box-shadow:none; }
+.cb-glass.is-good .cb-w{ color:#1E7A3C; }
+.cb-glass.is-bad{ background:#FFF4E2; border:2px solid #F0C27A; }
+.cb-glass.is-reading{ background:#FFF6D6; border-color:#F5C451; box-shadow:none; }
+.cb-seat.is-nudge{ animation:smGlow 1.1s ease-in-out infinite; }
+@keyframes smGlow{ 50%{ border-color:#F5B731; background:#FFF8E1; } }
+.cb-piconly .cb-top{ padding:6px; background:#FFFFFF; }
+.cb-scene .cb-car.dd-zone.hover .cb-body, .cb-scene .cb-board.dd-zone.hover .cb-bd{ box-shadow:0 0 0 6px #FCD36A; }
+
+/* the sentence card */
+.cb-bd{ background:#FFFFFF; border:3px solid #DCE6F2; border-radius:28px; padding:14px; box-shadow:0 10px 24px rgba(30,60,110,.10); }
+.cb-cap{ border:0; background:#FFFFFF; box-shadow:none; }
+.cb-sent{ color:#1F3B63; }
+
+/* the word cards on the left (no booth) */
+.cb-opts{ background:none; border:0; box-shadow:none; padding:8px 0; gap:16px; }
+.cb-opt{ width:150px; height:66px; padding:0; border:3px solid #CFDDF0; border-radius:16px !important; background:#FFFFFF;
+  box-shadow:0 4px 0 #CFDDF0; }
+.cb-opt-in{ border:0; border-radius:13px; background:#FFFFFF; box-shadow:none; padding:6px 10px 0; }
+.cb-ow{ color:#1F3B63; font-size:32px; }
+.cb-opt:active{ box-shadow:0 1px 0 #CFDDF0; }
+.cb-opt.is-boarded{ opacity:.45; }
+.look-cable .cb-scene .rp-fly{ border:3px solid #8CCB8C; background:#EAF8EA; color:#1E7A3C; border-radius:14px; }
+
+/* motion: a plain fade */
+.cb-cars.cb-arrive{ animation:smIn .35s ease-out both; }
+@keyframes smIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+.cb-departing .cb-cars{ animation:smOut .35s ease-in forwards; }
+@keyframes smOut{ to{ opacity:0; } }
+.cb-departing .cb-car, .cb-departing .cb-board{ animation:none; }
+
+/* title: two plain cards inside the house title card */
+.lt-float .cb-car{ animation:none; }
+.lt-car{ padding-top:14px; }
+.lt-car .cb-body{ padding:10px; border-radius:22px; }
+.lt-car .cb-win, .lt-car .cb-row{ gap:8px; }
+
+/* finish: three plain picture cards */
+.look-cable .cl-car img.cl-shell{ display:none; }
+.cl-car{ width:290px; height:200px; transform:none; animation:none; filter:none; }
+.cl-cabins{ transform:none; top:240px; }
+.cl-car::before{ content:""; position:absolute; inset:0; border-radius:26px; background:#FFFFFF; border:3px solid #DCE6F2; box-shadow:0 10px 24px rgba(30,60,110,.10); }
+.look-cable .cl-car img.cl-hw{ top:12%; height:76%; width:40%; mix-blend-mode:normal; border-radius:18px; background:#EAF8EA; padding:10px; box-sizing:border-box; }
+.look-cable .cl-car img.cl-l{ left:7%; } .look-cable .cl-car img.cl-r{ left:53%; }
+.cl-car:nth-child(2) .cl-shell, .cl-car:nth-child(3) .cl-shell{ filter:none; }
+.ce-title{ -webkit-text-stroke:0; text-shadow:none; color:#1F3B63; }
+.ce-msg{ color:#1F3B63; }
+/* sit the cards in the middle of the free space */
+.cb-cars{ top:196px; }
+.cb-station{ top:236px; }
+.cb-fb{ top:588px; }
+
+/* ============================================================== v4 TEACHING (2026-12-14, the user's ruling)
+   The engine's own grid box (.tut-card) with स्विफ्टी standing bottom-left, as in «नाम वाले शब्द».
+   A big picture glows in the middle; each tap pops a word-bubble OUT of it — the first to the left,
+   the same-meaning words to the right. No theme. */
+.look-cable .stage.tut{ background:#FFFFFF !important; }
+.look-cable .stage.tut .tut-card{ display:flex !important; }
+.look-cable .stage.tut .header-row, .look-cable .stage.tut .mascot-wrap{ display:none !important; }
+.look-cable .stage.tut .slide-host{ pointer-events:auto; }
+.look-cable .stage.tut .tut-prompt{ display:none; }
+.look-cable .stage.tut .nav-btn{ bottom:128px; }
+.rv-stage{ position:relative; width:100%; height:400px; }
+.rv-pic{ position:absolute; left:50%; top:50%; width:250px; height:250px; margin:-125px 0 0 -125px; border-radius:36px; background:#fff;
+  box-shadow:0 10px 24px rgba(30,60,110,.14), inset 0 0 0 4px #E3EBF5; display:flex; align-items:center; justify-content:center;
+  cursor:pointer; z-index:2; -webkit-tap-highlight-color:transparent; }
+.rv-img{ max-width:80%; max-height:80%; object-fit:contain; pointer-events:none; }
+.rv-emoji{ font-size:140px; }
+.rv-ring{ position:absolute; inset:-12px; border-radius:46px; border:7px solid #FFC93C; opacity:0; pointer-events:none; }
+.rv-pic.rv-in{ animation:rvIn .7s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes rvIn{ from{ transform:scale(.3); opacity:0; } }
+.rv-pic.can-tap{ animation:rvBreath 1.3s ease-in-out infinite; box-shadow:0 0 0 6px #FFE58A, 0 0 34px #FFD54A, 0 10px 24px rgba(30,60,110,.14); }
+.rv-pic.can-tap .rv-ring{ animation:rvRing 1.3s ease-out infinite; }
+@keyframes rvBreath{ 50%{ transform:scale(1.05); } }
+@keyframes rvRing{ 0%{ opacity:.95; transform:scale(.96); } 100%{ opacity:0; transform:scale(1.2); } }
+.rv-pic.rv-squash{ animation:rvSquash .35s ease; }
+@keyframes rvSquash{ 40%{ transform:scale(.9, 1.08); } }
+.rv-hand{ position:absolute; right:-34px; bottom:-56px; width:86px; pointer-events:none; z-index:3; animation:rvTap 1s ease-in-out infinite; }
+@keyframes rvTap{ 50%{ transform:translate(-8px,-10px) scale(.92); } }
+.rv-bub{ position:absolute; top:50%; width:290px; height:132px; margin-top:-66px; box-sizing:border-box; border-radius:34px; background:#fff;
+  border:6px solid #50AAF2; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 22px rgba(30,60,110,.14); z-index:1; }
+.rv-bub b{ font-family:var(--font-hi); font-size:76px; font-weight:800; color:#1F3B63; line-height:1.3; padding-top:10px; white-space:nowrap; }
+.rv-n3 .rv-bub b{ font-size:70px; }
+.rv-bub::after{ content:""; position:absolute; top:50%; margin-top:-15px; width:0; height:0; border-top:15px solid transparent; border-bottom:15px solid transparent; }
+.rv-l{ left:calc(50% - 485px); --fx:355px; }
+.rv-l::after{ right:-26px; border-left:22px solid #50AAF2; }
+.rv-r{ left:calc(50% + 195px); --fx:-355px; border-color:#F5A623; }
+.rv-r::after{ left:-26px; border-right:22px solid #F5A623; }
+.rv-up{ top:calc(50% - 92px); --fy:92px; } .rv-down{ top:calc(50% + 92px); --fy:-92px; }
+.rv-up::after{ top:72%; } .rv-down::after{ top:28%; }
+.rv-seq-hidden{ visibility:hidden; }
+.rv-bub.rv-on{ animation:rvOut .65s cubic-bezier(.3,1.45,.5,1) both; }
+@keyframes rvOut{ from{ transform:translate(var(--fx), var(--fy, 0px)) scale(.15); opacity:0; } 35%{ opacity:1; } }
+.rv-bub.is-reading{ box-shadow:0 0 0 8px #FFE58A, 0 10px 22px rgba(30,60,110,.14); }
+.rv-stage.is-good .rv-bub{ border-color:#3DBE62; }
+.rv-stage.is-good .rv-l::after{ border-left-color:#3DBE62; } .rv-stage.is-good .rv-r::after{ border-right-color:#3DBE62; }
+.rv-stage.is-good .rv-bub b{ color:#1E7A3C; }
+.rv-chip{ position:absolute; left:50%; bottom:-14px; transform:translateX(-50%); display:flex; gap:10px; align-items:center; white-space:nowrap;
+  font-family:var(--font-hi); font-size:26px; font-weight:700; color:#155c38; }
+.rv-chip.rv-on{ animation:rvChip .5s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes rvChip{ from{ opacity:0; transform:translateX(-50%) scale(.6); } }
+@media (prefers-reduced-motion:reduce){ .rv-pic, .rv-bub, .rv-hand, .rv-ring{ animation:none !important; } }
+/* D1: the ghost demo keeps the words still until the hand has shown the move */
+.is-frozen-demo{ pointer-events:none; }
+/* v4: bigger (the user: «बड़ा चीज़ें»). `scale` (not transform) so the entrance animation can't undo it. */
+.cb-station{ left:44px; width:224px; }
+.cb-opts{ gap:22px; }
+.cb-opt{ width:206px; height:92px; }
+.cb-ow{ font-size:44px; }
+.cb-cars{ left:280px; right:30px; }
+.cb-pick .cb-cars, .cb-pairs.cb-n1 .cb-cars{ top:140px; scale:1.22; transform-origin:50% 0; }
+.cb-pairs.cb-n3 .cb-cars{ scale:1; transform-origin:50% 0; }
+.cb-swap .cb-cars{ scale:1.1; transform-origin:50% 0; }
+

@@ -1,0 +1,68 @@
+/* ============================================================== [v9-df] pages 4-15 (D1 ... G9): drag & drop feel (2026-12-26)
+   The user: the demo should use «मेरी फाइल में हैंड» (assets/UI/nudge_hand_new.svg) and carry the card to its place
+   like a cursor; the card must not go behind; no lines while dragging; a wrong drop wiggles and goes back home.
+   dragfx_v9.js swaps the demo's small drawn hand for the user's hand and handles a dropped card's way back.
+   Everything is scoped to the notebook pages (body.v9-pastel, not the look-lab). */
+
+/* ---- the card glides: home again with a little spring; with the hand in the demo, slowly and smoothly.
+   (The notebook tile rule set its own transition list without transform, which made the demo card JUMP to the slot.) */
+body.v9-pastel:not(.lk) .cb-scene.pz .cb-opt.pz-opt{
+  transition:transform .5s cubic-bezier(.3,1.4,.5,1), rotate .25s ease, background-color .25s, border-color .25s, box-shadow .25s,
+    scale .22s cubic-bezier(.3,1.6,.5,1) !important; }
+/* held by the child: follows the finger exactly, lifted (tilt + deep shadow), above everything */
+body.v9-pastel:not(.lk) .cb-scene.pz .cb-opt.pz-opt.dragging{ z-index:60; cursor:grabbing; rotate:-3deg;
+  transition:rotate .18s ease, box-shadow .18s, scale .18s !important;
+  box-shadow:inset 0 -7px 0 rgba(205,175,245,.45), 0 0 0 1.5px #C597EC, 0 5px 0 #AC66D2, 0 24px 34px rgba(90,50,150,.34) !important; }
+/* carried by the demo hand */
+body.v9-pastel:not(.lk) .cb-scene.pz .cb-opt.pz-opt.is-dragging{ z-index:60; rotate:-3deg;
+  transition:transform 1.35s cubic-bezier(.55,.05,.35,1), rotate .3s ease, box-shadow .3s !important;
+  box-shadow:inset 0 -7px 0 rgba(205,175,245,.45), 0 0 0 1.5px #C597EC, 0 5px 0 #AC66D2, 0 24px 34px rgba(90,50,150,.34) !important; }
+/* the answers' row rises above the board while a card is out, so the card is never under a board card */
+body.v9-pastel:not(.lk) .cb-scene.pz .cb-station:has(.dragging, .is-dragging, .is-ghost){ z-index:35 !important; }
+
+/* ---- no lines while dragging: the engine rings the whole drop zone (a blue box-shadow round the board row);
+   only the card the word goes into lights up, gold, like the read-aloud glow */
+body.v9-pastel:not(.lk) .cb-scene.pz .dd-zone.hover:not(.pz-piece),
+body.v9-pastel:not(.lk) .cb-scene.pz .dd-zone.hover :is(.cb-body, .cb-bd){ box-shadow:none !important; background:none !important;
+  border-color:transparent !important; outline:0 !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz .dd-zone.hover .pz-slot.is-empty,
+body.v9-pastel:not(.lk) .cb-scene.pz .pz-piece.dd-zone.hover,
+body.v9-pastel:not(.lk) .cb-scene.pz .pz-slot.is-nudge.is-empty{ border-color:#F5B800 !important; scale:1.03;
+  box-shadow:0 0 0 6px rgba(255,200,40,.38), 0 0 20px rgba(255,200,40,.5), 0 5px 0 #D9A200 !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz .cb-slot.is-hover{ box-shadow:0 0 0 5px rgba(255,200,40,.6) !important; }
+
+/* ---- the demo hand (the user's nudge hand, finger up): its fingertip rests on the card under the word, it taps
+   twice while the card waits, presses as the card lifts, and rides with the card into the slot */
+body.v9-pastel:not(.lk) .cb-scene.pz .cb-opt img.df-hand{ position:absolute; left:50%; top:calc(77% - 7px); right:auto; bottom:auto;
+  width:96px; height:auto; margin-left:-42px; z-index:8; pointer-events:none; transform-origin:44% 8%;
+  filter:drop-shadow(0 7px 8px rgba(40,20,80,.30));
+  animation:dfHandIn .55s cubic-bezier(.3,1.3,.5,1) both, dfHandTap .8s .55s ease-in-out infinite !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz .cb-opt.is-dragging img.df-hand{ animation:dfHandPress .25s ease-out forwards !important; }
+@keyframes dfHandIn{ from{ opacity:0; transform:translate(46px,70px) rotate(14deg); } to{ opacity:1; transform:none; } }
+@keyframes dfHandTap{ 0%,100%{ transform:none; } 45%{ transform:translateY(-10px) rotate(-3deg); } }
+@keyframes dfHandPress{ from{ transform:translateY(-6px); } to{ transform:scale(.92) translateY(3px); } }
+
+/* ---- the flying word (a right answer) looks like the card it came from (it was a small green chip) */
+body.v9-pastel:not(.lk) .cb-scene.pz .rp-fly{ z-index:50 !important; box-sizing:border-box; padding:20px 44px !important;
+  border-radius:26px !important; border:5px solid #DFB1FC !important; background:linear-gradient(180deg, #FCFAFF, #F8F4FE) !important;
+  color:#1F3F6B !important; line-height:1.3; white-space:nowrap;
+  box-shadow:0 5px 0 #AC66D2, 0 18px 26px rgba(90,50,150,.28) !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz .rp-fly.df-card{ display:grid; place-items:center; padding:0 12px !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz .rp-fly .ink-glyph{ position:relative; top:-.12em; }
+
+/* ---- a wrong answer (2nd round): only the card wiggles, in its place. The engine's wrong-answer show is hidden:
+   no flying copy, no card hidden, no shaking board or muddled picture, no pop on the slot, no 2nd (late) shake. */
+body.v9-pastel:not(.lk) .cb-scene.pz .rp-fly.df-hide{ display:none !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz .cb-opt.df-stay.cb-out{ visibility:visible !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz .df-calm{ animation:none !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz .cb-opt.df-nowig.cb-shake{ animation:none !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz .cb-car:is(.cb-no, .is-muddled){ animation:none !important; }
+/* the right card: hidden while its copy flies into the slot */
+body.v9-pastel:not(.lk) .cb-scene.pz .cb-opt.df-held{ opacity:0 !important; transition:none !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz .cb-opt.pz-opt.df-wig{ animation:dfWig .6s ease-in-out !important; }
+@keyframes dfWig{ 0%,100%{ rotate:0deg; translate:0 0; } 15%{ rotate:-8deg; translate:-6px 0; } 35%{ rotate:7deg; translate:6px 0; }
+  55%{ rotate:-5deg; translate:-4px 0; } 75%{ rotate:3deg; translate:2px 0; } }
+@media (prefers-reduced-motion:reduce){
+  body.v9-pastel:not(.lk) .cb-scene.pz .cb-opt img.df-hand{ animation:none !important; }
+  body.v9-pastel:not(.lk) .cb-scene.pz .cb-opt.pz-opt.df-wig{ animation:none !important; }
+}

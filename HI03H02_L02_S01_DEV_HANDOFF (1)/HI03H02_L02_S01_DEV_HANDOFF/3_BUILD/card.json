@@ -1,0 +1,1277 @@
+{
+  "version": "0.2",
+  "skill_code": "HI03H02_L02_S01",
+  "lo_code": "HI03H02_L02",
+  "grade": "03",
+  "attribute": "H02",
+  "skill_type": "CORE",
+  "medium": "hi",
+  "title": {
+    "hi": "समान अर्थ वाले शब्द",
+    "en": "Words with the same meaning (synonyms)"
+  },
+  "subtitle_hi": "",
+  "theme": "cable",
+  "look": "cable",
+  "skill_description_hi": "चित्र/वाक्य की सहायता से समान अर्थ (पर्यायवाची) वाले शब्द पहचानता है।",
+  "landing_audio": "vo_landing",
+  "landing_hero": {
+    "kind": "cable",
+    "cells": [
+      {
+        "img": "obj_suraj",
+        "emoji": "☀️",
+        "words": [
+          "सूरज",
+          "सूर्य"
+        ]
+      },
+      {
+        "img": "obj_ghar",
+        "emoji": "🏠",
+        "words": [
+          "घर",
+          "मकान"
+        ]
+      }
+    ],
+    "end_cells": [
+      {
+        "img": "obj_suraj",
+        "emoji": "☀️",
+        "words": [
+          "सूरज",
+          "सूर्य"
+        ]
+      },
+      {
+        "img": "obj_paani",
+        "emoji": "💧",
+        "words": [
+          "पानी",
+          "जल"
+        ]
+      },
+      {
+        "img": "obj_phool",
+        "emoji": "🌻",
+        "words": [
+          "फूल",
+          "पुष्प"
+        ]
+      }
+    ],
+    "end_title": "वाह!",
+    "end_msg": "आपने समान अर्थ वाले शब्द पहचानना सीख लिया!"
+  },
+  "phase_transition_audio": {
+    "tutorial": "vo_pt_tutorial",
+    "guided": "vo_pt_guided"
+  },
+  "phase_transition_title": {
+    "tutorial": "चलिए, शुरू करें!",
+    "guided": "चलिए, साथ में करें!",
+    "practice": "अब आपकी बारी!",
+    "independent": "अब आपकी बारी!"
+  },
+  "phase_distribution": {
+    "tutorial": 3,
+    "guided": 12,
+    "practice": 1,
+    "independent": 1
+  },
+  "scaffold_rules": {
+    "nudge_timeout_ms": {
+      "guided": 13000,
+      "practice": 13000
+    },
+    "idle_vo_replay_ms": 13000,
+    "idle_hint_ms": 0,
+    "max_attempts": 3,
+    "hint_levels": 3,
+    "hand_on_attempt": 3,
+    "hand_on_hint3": true,
+    "lock_after_hint3": true,
+    "reveal_on_attempt": 3,
+    "silent_after_reveal": true
+  },
+  "signals_expected": [
+    "slide_entered",
+    "slide_completed",
+    "setu_swap",
+    "setu_pick",
+    "setu_pair_item",
+    "setu_pair_complete",
+    "answer_wrong",
+    "hint_shown",
+    "idle_cue",
+    "phase_transition",
+    "lesson_completed"
+  ],
+  "_emoji_fallback": {
+    "obj_aag": "🔥",
+    "obj_maa": "👩‍👦",
+    "obj_dharti": "🌍",
+    "obj_parvat": "⛰️",
+    "obj_khaana": "🍛",
+    "obj_subah": "🌅",
+    "obj_samudra": "🌊",
+    "obj_bachcha": "👦",
+    "obj_chidiya": "🐦",
+    "obj_gaanv": "🛖",
+    "obj_kapda": "👕",
+    "obj_darwaza": "🚪",
+    "obj_suraj": "☀️",
+    "obj_ghar": "🏠",
+    "obj_paani": "💧",
+    "obj_ped": "🌳",
+    "obj_dost": "🧑‍🤝‍🧑",
+    "scn_jangal": "🌲",
+    "obj_aankh": "👁️",
+    "obj_chaand": "🌙",
+    "obj_hawa": "🌬️",
+    "obj_baadal": "☁️",
+    "obj_phool": "🌻",
+    "obj_kitab": "📘",
+    "scn_rasta": "🛤️",
+    "scn_bagicha": "🌷",
+    "scn_patang_aasman": "🪁",
+    "scn_sonu_khush": "😄",
+    "scn_chooha_dar": "🐭",
+    "scn_sher_gussa": "🦁"
+  },
+  "assets": {
+    "audio": {
+      "vo_cel_prompt": "assets/Audio/vo_cel_prompt.ogg",
+      "vo_d1_ghost": "assets/Audio/vo_d1_ghost.ogg",
+      "vo_d1_prompt": "assets/Audio/vo_d1_prompt.ogg",
+      "vo_d1_summary": "assets/Audio/vo_d1_summary.ogg",
+      "vo_g1_correct": "assets/Audio/vo_g1_correct.ogg",
+      "vo_g1_hint1": "assets/Audio/vo_g1_hint1.ogg",
+      "vo_g1_hint2": "assets/Audio/vo_g1_hint2.ogg",
+      "vo_g1_hint3": "assets/Audio/vo_g1_hint3.ogg",
+      "vo_g1_prompt": "assets/Audio/vo_g1_prompt.ogg",
+      "vo_g2_correct": "assets/Audio/vo_g2_correct.ogg",
+      "vo_g2_hint1": "assets/Audio/vo_g2_hint1.ogg",
+      "vo_g2_hint2": "assets/Audio/vo_g2_hint2.ogg",
+      "vo_g2_hint3": "assets/Audio/vo_g2_hint3.ogg",
+      "vo_g2_prompt": "assets/Audio/vo_g2_prompt.ogg",
+      "vo_g3_hint1": "assets/Audio/vo_g3_hint1.ogg",
+      "vo_g3_hint2": "assets/Audio/vo_g3_hint2.ogg",
+      "vo_g3_prompt": "assets/Audio/vo_g3_prompt.ogg",
+      "vo_g4_correct": "assets/Audio/vo_g4_correct.ogg",
+      "vo_g4_hint1": "assets/Audio/vo_g4_hint1.ogg",
+      "vo_g4_hint2": "assets/Audio/vo_g4_hint2.ogg",
+      "vo_g4_hint3": "assets/Audio/vo_g4_hint3.ogg",
+      "vo_g4_prompt": "assets/Audio/vo_g4_prompt.ogg",
+      "vo_g5_correct": "assets/Audio/vo_g5_correct.ogg",
+      "vo_g5_hint1": "assets/Audio/vo_g5_hint1.ogg",
+      "vo_g5_hint2": "assets/Audio/vo_g5_hint2.ogg",
+      "vo_g5_hint3": "assets/Audio/vo_g5_hint3.ogg",
+      "vo_g5_prompt": "assets/Audio/vo_g5_prompt.ogg",
+      "vo_g6_hint1": "assets/Audio/vo_g6_hint1.ogg",
+      "vo_g6_hint2": "assets/Audio/vo_g6_hint2.ogg",
+      "vo_g6_prompt": "assets/Audio/vo_g6_prompt.ogg",
+      "vo_g7_correct": "assets/Audio/vo_g7_correct.ogg",
+      "vo_g7_hint1": "assets/Audio/vo_g7_hint1.ogg",
+      "vo_g7_hint2": "assets/Audio/vo_g7_hint2.ogg",
+      "vo_g7_hint3": "assets/Audio/vo_g7_hint3.ogg",
+      "vo_g7_prompt": "assets/Audio/vo_g7_prompt.ogg",
+      "vo_g8_hint1": "assets/Audio/vo_g8_hint1.ogg",
+      "vo_g8_hint2": "assets/Audio/vo_g8_hint2.ogg",
+      "vo_g8_prompt": "assets/Audio/vo_g8_prompt.ogg",
+      "vo_g9_correct": "assets/Audio/vo_g9_correct.ogg",
+      "vo_g9_hint1": "assets/Audio/vo_g9_hint1.ogg",
+      "vo_g9_hint2": "assets/Audio/vo_g9_hint2.ogg",
+      "vo_g9_hint3": "assets/Audio/vo_g9_hint3.ogg",
+      "vo_g9_prompt": "assets/Audio/vo_g9_prompt.ogg",
+      "vo_gm_demo_hit": "assets/Audio/vo_gm_demo_hit.ogg",
+      "vo_gm_demo_miss": "assets/Audio/vo_gm_demo_miss.ogg",
+      "vo_gm_final": "assets/Audio/vo_gm_final.ogg",
+      "vo_gm_find": "assets/Audio/vo_gm_find.ogg",
+      "vo_gm_guided": "assets/Audio/vo_gm_guided.ogg",
+      "vo_gm_hint": "assets/Audio/vo_gm_hint.ogg",
+      "vo_gm_howto": "assets/Audio/vo_gm_howto.ogg",
+      "vo_gm_miss": "assets/Audio/vo_gm_miss.ogg",
+      "vo_gm_ok_bachcha": "assets/Audio/vo_gm_ok_bachcha.ogg",
+      "vo_gm_ok_chidiya": "assets/Audio/vo_gm_ok_chidiya.ogg",
+      "vo_gm_ok_darwaza": "assets/Audio/vo_gm_ok_darwaza.ogg",
+      "vo_gm_ok_gaanv": "assets/Audio/vo_gm_ok_gaanv.ogg",
+      "vo_gm_ok_kapda": "assets/Audio/vo_gm_ok_kapda.ogg",
+      "vo_gm_ok_khaana": "assets/Audio/vo_gm_ok_khaana.ogg",
+      "vo_gm_ok_pahaad": "assets/Audio/vo_gm_ok_pahaad.ogg",
+      "vo_gm_ok_samudra": "assets/Audio/vo_gm_ok_samudra.ogg",
+      "vo_gm_ok_subah": "assets/Audio/vo_gm_ok_subah.ogg",
+      "vo_gm_rv_khaana": "assets/Audio/vo_gm_rv_khaana.ogg",
+      "vo_gm_rv_pahaad": "assets/Audio/vo_gm_rv_pahaad.ogg",
+      "vo_gm_stage1": "assets/Audio/vo_gm_stage1.ogg",
+      "vo_gm_stage2": "assets/Audio/vo_gm_stage2.ogg",
+      "vo_keep_g6_chashma": "assets/Audio/vo_keep_g6_chashma.ogg",
+      "vo_landing": "assets/Audio/vo_landing.ogg",
+      "vo_ok_g3_chandrama": "assets/Audio/vo_ok_g3_chandrama.ogg",
+      "vo_ok_g3_megh": "assets/Audio/vo_ok_g3_megh.ogg",
+      "vo_ok_g3_pawan": "assets/Audio/vo_ok_g3_pawan.ogg",
+      "vo_ok_g6_nayan": "assets/Audio/vo_ok_g6_nayan.ogg",
+      "vo_ok_g6_netra": "assets/Audio/vo_ok_g6_netra.ogg",
+      "vo_ok_g8_maarg": "assets/Audio/vo_ok_g8_maarg.ogg",
+      "vo_ok_g8_pushp": "assets/Audio/vo_ok_g8_pushp.ogg",
+      "vo_ok_g8_pustak": "assets/Audio/vo_ok_g8_pustak.ogg",
+      "vo_pt_guided": "assets/Audio/vo_pt_guided.ogg",
+      "vo_pt_tutorial": "assets/Audio/vo_pt_tutorial.ogg",
+      "vo_rev_g3_chandrama": "assets/Audio/vo_rev_g3_chandrama.ogg",
+      "vo_rev_g3_megh": "assets/Audio/vo_rev_g3_megh.ogg",
+      "vo_rev_g3_pawan": "assets/Audio/vo_rev_g3_pawan.ogg",
+      "vo_rev_g6_nayan": "assets/Audio/vo_rev_g6_nayan.ogg",
+      "vo_rev_g6_netra": "assets/Audio/vo_rev_g6_netra.ogg",
+      "vo_rev_g8_maarg": "assets/Audio/vo_rev_g8_maarg.ogg",
+      "vo_rev_g8_pushp": "assets/Audio/vo_rev_g8_pushp.ogg",
+      "vo_rev_g8_pustak": "assets/Audio/vo_rev_g8_pustak.ogg",
+      "vo_t1_a": "assets/Audio/vo_t1_a.ogg",
+      "vo_t1_b1": "assets/Audio/vo_t1_b1.ogg",
+      "vo_t1_line": "assets/Audio/vo_t1_line.ogg",
+      "vo_t1_prompt": "assets/Audio/vo_t1_prompt.ogg",
+      "vo_t1_rule": "assets/Audio/vo_t1_rule.ogg",
+      "vo_t2_a": "assets/Audio/vo_t2_a.ogg",
+      "vo_t2_b1": "assets/Audio/vo_t2_b1.ogg",
+      "vo_t2_line": "assets/Audio/vo_t2_line.ogg",
+      "vo_t2_prompt": "assets/Audio/vo_t2_prompt.ogg",
+      "vo_t3_d1": "assets/Audio/vo_t3_d1.ogg",
+      "vo_t3_ghost": "assets/Audio/vo_t3_ghost.ogg",
+      "vo_t3_prompt": "assets/Audio/vo_t3_prompt.ogg",
+      "vo_t3_summary": "assets/Audio/vo_t3_summary.ogg",
+      "vo_t4_a": "assets/Audio/vo_t4_a.ogg",
+      "vo_t4_b1": "assets/Audio/vo_t4_b1.ogg",
+      "vo_t4_b2": "assets/Audio/vo_t4_b2.ogg",
+      "vo_t4_line": "assets/Audio/vo_t4_line.ogg",
+      "vo_t4_prompt": "assets/Audio/vo_t4_prompt.ogg",
+      "vo_t5_correct": "assets/Audio/vo_t5_correct.ogg",
+      "vo_t5_hint1": "assets/Audio/vo_t5_hint1.ogg",
+      "vo_t5_hint2": "assets/Audio/vo_t5_hint2.ogg",
+      "vo_t5_hint3": "assets/Audio/vo_t5_hint3.ogg",
+      "vo_t5_prompt": "assets/Audio/vo_t5_prompt.ogg",
+      "vo_tap_again": "assets/Audio/vo_tap_again.ogg",
+      "vo_try_again": "assets/Audio/vo_try_again.ogg",
+      "vo_w_aag": "assets/Audio/vo_w_aag.ogg",
+      "vo_w_aakash": "assets/Audio/vo_w_aakash.ogg",
+      "vo_w_aankh": "assets/Audio/vo_w_aankh.ogg",
+      "vo_w_agni": "assets/Audio/vo_w_agni.ogg",
+      "vo_w_baadal": "assets/Audio/vo_w_baadal.ogg",
+      "vo_w_baalak": "assets/Audio/vo_w_baalak.ogg",
+      "vo_w_bachcha": "assets/Audio/vo_w_bachcha.ogg",
+      "vo_w_bas": "assets/Audio/vo_w_bas.ogg",
+      "vo_w_bhay": "assets/Audio/vo_w_bhay.ogg",
+      "vo_w_bhojan": "assets/Audio/vo_w_bhojan.ogg",
+      "vo_w_billi": "assets/Audio/vo_w_billi.ogg",
+      "vo_w_chaand": "assets/Audio/vo_w_chaand.ogg",
+      "vo_w_chammach": "assets/Audio/vo_w_chammach.ogg",
+      "vo_w_chandrama": "assets/Audio/vo_w_chandrama.ogg",
+      "vo_w_chashma": "assets/Audio/vo_w_chashma.ogg",
+      "vo_w_chidiya": "assets/Audio/vo_w_chidiya.ogg",
+      "vo_w_dahaad": "assets/Audio/vo_w_dahaad.ogg",
+      "vo_w_darwaza": "assets/Audio/vo_w_darwaza.ogg",
+      "vo_w_dharti": "assets/Audio/vo_w_dharti.ogg",
+      "vo_w_doodh": "assets/Audio/vo_w_doodh.ogg",
+      "vo_w_dost": "assets/Audio/vo_w_dost.ogg",
+      "vo_w_dwaar": "assets/Audio/vo_w_dwaar.ogg",
+      "vo_w_gaanv": "assets/Audio/vo_w_gaanv.ogg",
+      "vo_w_ghadi": "assets/Audio/vo_w_ghadi.ogg",
+      "vo_w_graam": "assets/Audio/vo_w_graam.ogg",
+      "vo_w_haathi": "assets/Audio/vo_w_haathi.ogg",
+      "vo_w_hawa": "assets/Audio/vo_w_hawa.ogg",
+      "vo_w_jangal": "assets/Audio/vo_w_jangal.ogg",
+      "vo_w_kapda": "assets/Audio/vo_w_kapda.ogg",
+      "vo_w_katori": "assets/Audio/vo_w_katori.ogg",
+      "vo_w_khaana": "assets/Audio/vo_w_khaana.ogg",
+      "vo_w_khel": "assets/Audio/vo_w_khel.ogg",
+      "vo_w_khoobsurat": "assets/Audio/vo_w_khoobsurat.ogg",
+      "vo_w_kitaab": "assets/Audio/vo_w_kitaab.ogg",
+      "vo_w_krodh": "assets/Audio/vo_w_krodh.ogg",
+      "vo_w_kursi": "assets/Audio/vo_w_kursi.ogg",
+      "vo_w_lakdi": "assets/Audio/vo_w_lakdi.ogg",
+      "vo_w_maa": "assets/Audio/vo_w_maa.ogg",
+      "vo_w_maarg": "assets/Audio/vo_w_maarg.ogg",
+      "vo_w_maata": "assets/Audio/vo_w_maata.ogg",
+      "vo_w_megh": "assets/Audio/vo_w_megh.ogg",
+      "vo_w_mitra": "assets/Audio/vo_w_mitra.ogg",
+      "vo_w_nayan": "assets/Audio/vo_w_nayan.ogg",
+      "vo_w_netra": "assets/Audio/vo_w_netra.ogg",
+      "vo_w_pahaad": "assets/Audio/vo_w_pahaad.ogg",
+      "vo_w_pakshi": "assets/Audio/vo_w_pakshi.ogg",
+      "vo_w_parvat": "assets/Audio/vo_w_parvat.ogg",
+      "vo_w_patta": "assets/Audio/vo_w_patta.ogg",
+      "vo_w_pawan": "assets/Audio/vo_w_pawan.ogg",
+      "vo_w_ped": "assets/Audio/vo_w_ped.ogg",
+      "vo_w_pencil": "assets/Audio/vo_w_pencil.ogg",
+      "vo_w_phool": "assets/Audio/vo_w_phool.ogg",
+      "vo_w_prasann": "assets/Audio/vo_w_prasann.ogg",
+      "vo_w_prithvi": "assets/Audio/vo_w_prithvi.ogg",
+      "vo_w_pushp": "assets/Audio/vo_w_pushp.ogg",
+      "vo_w_pustak": "assets/Audio/vo_w_pustak.ogg",
+      "vo_w_raasta": "assets/Audio/vo_w_raasta.ogg",
+      "vo_w_saagar": "assets/Audio/vo_w_saagar.ogg",
+      "vo_w_samudra": "assets/Audio/vo_w_samudra.ogg",
+      "vo_w_savera": "assets/Audio/vo_w_savera.ogg",
+      "vo_w_subah": "assets/Audio/vo_w_subah.ogg",
+      "vo_w_taare": "assets/Audio/vo_w_taare.ogg",
+      "vo_w_tohfa": "assets/Audio/vo_w_tohfa.ogg",
+      "vo_w_topi": "assets/Audio/vo_w_topi.ogg",
+      "vo_w_van": "assets/Audio/vo_w_van.ogg",
+      "vo_w_vastra": "assets/Audio/vo_w_vastra.ogg",
+      "vo_w_vriksh": "assets/Audio/vo_w_vriksh.ogg",
+      "vo_why_g1_patta": "assets/Audio/vo_why_g1_patta.ogg",
+      "vo_why_g1_topi": "assets/Audio/vo_why_g1_topi.ogg",
+      "vo_why_g2_bas": "assets/Audio/vo_why_g2_bas.ogg",
+      "vo_why_g2_khel": "assets/Audio/vo_why_g2_khel.ogg",
+      "vo_why_g4_billi": "assets/Audio/vo_why_g4_billi.ogg",
+      "vo_why_g4_doodh": "assets/Audio/vo_why_g4_doodh.ogg",
+      "vo_why_g5_pencil": "assets/Audio/vo_why_g5_pencil.ogg",
+      "vo_why_g5_tohfa": "assets/Audio/vo_why_g5_tohfa.ogg",
+      "vo_why_g7_ghadi": "assets/Audio/vo_why_g7_ghadi.ogg",
+      "vo_why_g7_haathi": "assets/Audio/vo_why_g7_haathi.ogg",
+      "vo_why_g9_dahaad": "assets/Audio/vo_why_g9_dahaad.ogg",
+      "vo_why_g9_katori": "assets/Audio/vo_why_g9_katori.ogg",
+      "vo_why_t5_chammach": "assets/Audio/vo_why_t5_chammach.ogg",
+      "vo_why_t5_taare": "assets/Audio/vo_why_t5_taare.ogg",
+      "sfx_celebrate": "assets/Audio/sfx_celebrate.ogg",
+      "sfx_correct": "assets/Audio/sfx_correct.ogg",
+      "sfx_wrong": "assets/Audio/sfx_wrong.ogg",
+      "sfx_tap": "assets/Audio/sfx_tap.ogg",
+      "sfx_pop": "assets/Audio/sfx_pop.ogg",
+      "vo_pt_practice": "assets/Audio/vo_pt_practice.ogg"
+    },
+    "audio_text": {
+      "vo_d1_prompt": "पहले देखिए, यह कैसे करते हैं।",
+      "vo_d1_ghost": "आग का समान अर्थ वाला शब्द खींचकर आग के साथ ऐसे जोड़ते हैं।",
+      "vo_d1_summary": "आग और अग्नि का मतलब एक ही है। अब आपकी बारी!",
+      "vo_w_aag": "आग",
+      "vo_w_lakdi": "लकड़ी",
+      "vo_w_agni": "अग्नि",
+      "vo_w_kursi": "कुर्सी",
+      "vo_gm_howto": "देखिए, यह जोड़ी वाला खेल है। एक कार्ड खोलिए, फिर उसका समान अर्थ वाला कार्ड ढूँढिए।",
+      "vo_gm_demo_miss": "माँ और धरती का मतलब एक नहीं है। इसलिए कार्ड फिर से बंद हो गए।",
+      "vo_gm_demo_hit": "माँ और माता का मतलब एक ही है। जोड़ी बन गई!",
+      "vo_gm_guided": "चलिए, साथ में खेलें! किसी एक कार्ड पर टैप कीजिए।",
+      "vo_gm_find": "अब इसका समान अर्थ वाला कार्ड ढूँढिए।",
+      "vo_gm_miss": "इन दोनों का मतलब एक नहीं है। फिर से कोशिश कीजिए।",
+      "vo_gm_hint": "चमकता हुआ कार्ड खोलकर देखिए।",
+      "vo_gm_stage1": "पहला पड़ाव! इन कार्डों में तीन जोड़ियाँ छिपी हैं। सारी जोड़ियाँ ढूँढिए।",
+      "vo_gm_stage2": "शाबाश! अब दूसरा पड़ाव। इस बार चार जोड़ियाँ ढूँढिए।",
+      "vo_gm_final": "वाह! आपने सारी जोड़ियाँ ढूँढ लीं।",
+      "vo_gm_ok_pahaad": "शाबाश! पहाड़ और पर्वत का मतलब एक ही है।",
+      "vo_w_pahaad": "पहाड़",
+      "vo_w_parvat": "पर्वत",
+      "vo_gm_ok_khaana": "शाबाश! खाना और भोजन का मतलब एक ही है।",
+      "vo_w_khaana": "खाना",
+      "vo_w_bhojan": "भोजन",
+      "vo_gm_ok_subah": "शाबाश! सुबह और सवेरा का मतलब एक ही है।",
+      "vo_w_subah": "सुबह",
+      "vo_w_savera": "सवेरा",
+      "vo_gm_ok_samudra": "शाबाश! समुद्र और सागर का मतलब एक ही है।",
+      "vo_w_samudra": "समुद्र",
+      "vo_w_saagar": "सागर",
+      "vo_gm_ok_bachcha": "शाबाश! बच्चा और बालक का मतलब एक ही है।",
+      "vo_w_bachcha": "बच्चा",
+      "vo_w_baalak": "बालक",
+      "vo_gm_ok_chidiya": "शाबाश! चिड़िया और पक्षी का मतलब एक ही है।",
+      "vo_w_chidiya": "चिड़िया",
+      "vo_w_pakshi": "पक्षी",
+      "vo_gm_ok_gaanv": "शाबाश! गाँव और ग्राम का मतलब एक ही है।",
+      "vo_w_gaanv": "गाँव",
+      "vo_w_graam": "ग्राम",
+      "vo_gm_ok_kapda": "शाबाश! कपड़ा और वस्त्र का मतलब एक ही है।",
+      "vo_w_kapda": "कपड़ा",
+      "vo_w_vastra": "वस्त्र",
+      "vo_gm_ok_darwaza": "शाबाश! दरवाज़ा और द्वार का मतलब एक ही है।",
+      "vo_w_darwaza": "दरवाज़ा",
+      "vo_w_dwaar": "द्वार",
+      "vo_gm_rv_pahaad": "पहाड़ और पर्वत का मतलब एक ही है।",
+      "vo_gm_rv_khaana": "खाना और भोजन का मतलब एक ही है।",
+      "vo_w_maa": "माँ",
+      "vo_w_maata": "माता",
+      "vo_w_dharti": "धरती",
+      "vo_w_prithvi": "पृथ्वी",
+      "vo_t1_prompt": "देखिए, यह क्या है? चित्र पर टैप कीजिए।",
+      "vo_t1_rule": "जिन शब्दों का मतलब एक जैसा होता है, उन्हें समान अर्थ वाले शब्द कहते हैं।",
+      "vo_t1_a": "यह सूरज है।",
+      "vo_t1_b1": "सूरज को सूर्य भी कहते हैं।",
+      "vo_t1_line": "सूरज और सूर्य, दोनों का मतलब एक ही है।",
+      "vo_t2_prompt": "अब इस चित्र पर टैप कीजिए।",
+      "vo_t2_a": "यह घर है।",
+      "vo_t2_b1": "घर को मकान भी कहते हैं।",
+      "vo_t2_line": "घर और मकान का मतलब एक ही है।",
+      "vo_t4_prompt": "एक शब्द के एक से ज़्यादा समान अर्थ वाले शब्द भी हो सकते हैं। चित्र पर टैप कीजिए।",
+      "vo_t4_a": "यह पानी है।",
+      "vo_t4_b1": "पानी को जल भी कहते हैं।",
+      "vo_t4_b2": "और पानी को नीर भी कहते हैं।",
+      "vo_t4_line": "पानी, जल और नीर, तीनों का मतलब एक ही है।",
+      "vo_g1_prompt": "पेड़ का समान अर्थ वाला शब्द चुनिए।",
+      "vo_g1_hint1": "फिर से सोचिए। वह शब्द चुनिए जिसका मतलब पेड़ जैसा ही हो।",
+      "vo_g1_hint2": "इस शब्द की शुरुआत वृ से होती है।",
+      "vo_g1_hint3": "यह देखिए, वृक्ष। पेड़ और वृक्ष का मतलब एक ही है। वृक्ष पर टैप कीजिए।",
+      "vo_g1_correct": "शाबाश! पेड़ और वृक्ष का मतलब एक ही है।",
+      "vo_w_ped": "पेड़",
+      "vo_w_patta": "पत्ता",
+      "vo_why_g1_patta": "पत्ता पेड़ पर लगता है, पर पत्ता का मतलब पेड़ नहीं है।",
+      "vo_w_vriksh": "वृक्ष",
+      "vo_w_topi": "टोपी",
+      "vo_why_g1_topi": "टोपी का मतलब पेड़ नहीं है।",
+      "vo_g2_prompt": "अब दोस्त का समान अर्थ वाला शब्द चुनिए।",
+      "vo_g2_hint1": "फिर से सोचिए। वह शब्द चुनिए जिसका मतलब दोस्त जैसा ही हो।",
+      "vo_g2_hint2": "इस शब्द की शुरुआत मि से होती है।",
+      "vo_g2_hint3": "यह देखिए, मित्र। दोस्त और मित्र का मतलब एक ही है। मित्र पर टैप कीजिए।",
+      "vo_g2_correct": "शाबाश! दोस्त और मित्र का मतलब एक ही है।",
+      "vo_w_dost": "दोस्त",
+      "vo_w_mitra": "मित्र",
+      "vo_w_khel": "खेल",
+      "vo_why_g2_khel": "दोस्त के साथ खेलते हैं, पर खेल का मतलब दोस्त नहीं है।",
+      "vo_w_bas": "बस",
+      "vo_why_g2_bas": "बस का मतलब दोस्त नहीं है।",
+      "vo_g7_prompt": "जंगल का समान अर्थ वाला शब्द चुनिए।",
+      "vo_g7_hint1": "फिर से सोचिए। वह शब्द चुनिए जिसका मतलब जंगल जैसा ही हो।",
+      "vo_g7_hint2": "इस शब्द की शुरुआत व से होती है।",
+      "vo_g7_hint3": "यह देखिए, वन। जंगल और वन का मतलब एक ही है। वन पर टैप कीजिए।",
+      "vo_g7_correct": "शाबाश! जंगल और वन का मतलब एक ही है।",
+      "vo_w_jangal": "जंगल",
+      "vo_w_haathi": "हाथी",
+      "vo_why_g7_haathi": "हाथी जंगल में रहता है, पर हाथी का मतलब जंगल नहीं है।",
+      "vo_w_ghadi": "घड़ी",
+      "vo_why_g7_ghadi": "घड़ी का मतलब जंगल नहीं है।",
+      "vo_w_van": "वन",
+      "vo_w_aankh": "आँख",
+      "vo_w_netra": "नेत्र",
+      "vo_ok_g6_netra": "आँख और नेत्र, मतलब एक ही!",
+      "vo_rev_g6_netra": "नेत्र का मतलब है आँख। नेत्र को आँख के साथ रखिए।",
+      "vo_w_chashma": "चश्मा",
+      "vo_keep_g6_chashma": "चश्मा आँखों पर लगाते हैं, पर चश्मा का मतलब आँख नहीं है। इसे किसी के साथ मत रखिए।",
+      "vo_w_nayan": "नयन",
+      "vo_ok_g6_nayan": "आँख और नयन, मतलब एक ही!",
+      "vo_rev_g6_nayan": "नयन का मतलब भी है आँख। नयन को आँख के साथ रखिए।",
+      "vo_g6_prompt": "आँख के दो समान अर्थ वाले शब्द हैं। दोनों को खींचकर आँख के साथ रखिए।",
+      "vo_g6_hint1": "फिर से देखिए। शब्द को उस शब्द के साथ रखिए जिसका मतलब वही हो।",
+      "vo_g6_hint2": "अब सोचिए, किस शब्द का मतलब यही है।",
+      "vo_w_chaand": "चाँद",
+      "vo_w_hawa": "हवा",
+      "vo_w_baadal": "बादल",
+      "vo_w_megh": "मेघ",
+      "vo_ok_g3_megh": "बादल और मेघ, मतलब एक ही!",
+      "vo_rev_g3_megh": "मेघ का मतलब है बादल। मेघ को बादल के साथ रखिए।",
+      "vo_w_chandrama": "चंद्रमा",
+      "vo_ok_g3_chandrama": "चाँद और चंद्रमा, मतलब एक ही!",
+      "vo_rev_g3_chandrama": "चंद्रमा का मतलब है चाँद। चंद्रमा को चाँद के साथ रखिए।",
+      "vo_w_pawan": "पवन",
+      "vo_ok_g3_pawan": "हवा और पवन, मतलब एक ही!",
+      "vo_rev_g3_pawan": "पवन का मतलब है हवा। पवन को हवा के साथ रखिए।",
+      "vo_g3_prompt": "हर शब्द को खींचकर उसी मतलब वाले शब्द के साथ रखिए।",
+      "vo_g3_hint1": "फिर से देखिए। शब्द को उस शब्द के साथ रखिए जिसका मतलब वही हो।",
+      "vo_g3_hint2": "अब सोचिए, किस शब्द का मतलब यही है।",
+      "vo_w_phool": "फूल",
+      "vo_w_kitaab": "किताब",
+      "vo_w_raasta": "रास्ता",
+      "vo_w_pustak": "पुस्तक",
+      "vo_ok_g8_pustak": "किताब और पुस्तक, मतलब एक ही!",
+      "vo_rev_g8_pustak": "पुस्तक का मतलब है किताब। पुस्तक को किताब के साथ रखिए।",
+      "vo_w_maarg": "मार्ग",
+      "vo_ok_g8_maarg": "रास्ता और मार्ग, मतलब एक ही!",
+      "vo_rev_g8_maarg": "मार्ग का मतलब है रास्ता। मार्ग को रास्ता के साथ रखिए।",
+      "vo_w_pushp": "पुष्प",
+      "vo_ok_g8_pushp": "फूल और पुष्प, मतलब एक ही!",
+      "vo_rev_g8_pushp": "पुष्प का मतलब है फूल। पुष्प को फूल के साथ रखिए।",
+      "vo_g8_prompt": "इन तीनों शब्दों के समान अर्थ वाले शब्द खींचकर सही शब्द के साथ रखिए।",
+      "vo_g8_hint1": "फिर से देखिए। शब्द को उस शब्द के साथ रखिए जिसका मतलब वही हो।",
+      "vo_g8_hint2": "अब सोचिए, किस शब्द का मतलब यही है।",
+      "vo_w_khoobsurat": "खूबसूरत",
+      "vo_t3_prompt": "यह वाक्य सुनिए: बगीचा बहुत सुंदर है। आइए, सुंदर की जगह दूसरा शब्द रखकर देखें।",
+      "vo_t3_summary": "शब्द को वाक्य में रखकर देखिए। मतलब वही रहे, तो वह समान अर्थ वाला शब्द है।",
+      "vo_t3_d1": "बगीचा बहुत खूबसूरत है। मतलब वही रहा! सुंदर और खूबसूरत का मतलब एक ही है।",
+      "vo_t3_ghost": "देखिए, शब्द को खींचकर वाक्य में ऐसे रखते हैं।",
+      "vo_t5_prompt": "यह वाक्य सुनिए: आसमान में पतंग उड़ रही है। आसमान की जगह कौन-सा शब्द रखें, कि मतलब न बदले?",
+      "vo_t5_hint1": "मतलब बदल गया। फिर से सोचिए।",
+      "vo_t5_hint2": "वह शब्द चुनिए जिसका मतलब आसमान जैसा ही हो।",
+      "vo_t5_hint3": "यह देखिए, आकाश। आसमान और आकाश का मतलब एक ही है। आकाश पर टैप कीजिए।",
+      "vo_t5_correct": "शाबाश! आकाश में पतंग उड़ रही है। मतलब वही रहा।",
+      "vo_w_taare": "तारे",
+      "vo_why_t5_taare": "आसमान में तारे होते हैं, पर तारे का मतलब आसमान नहीं है।",
+      "vo_w_aakash": "आकाश",
+      "vo_w_chammach": "चम्मच",
+      "vo_why_t5_chammach": "चम्मच का मतलब आसमान नहीं है।",
+      "vo_g5_prompt": "यह वाक्य सुनिए: आज सोनू बहुत खुश है। खुश की जगह कौन-सा शब्द रखें, कि मतलब न बदले?",
+      "vo_g5_hint1": "मतलब बदल गया। फिर से सोचिए।",
+      "vo_g5_hint2": "वह शब्द चुनिए जो खुश जैसा ही मन बताए।",
+      "vo_g5_hint3": "यह देखिए, प्रसन्न। खुश और प्रसन्न का मतलब एक ही है। प्रसन्न पर टैप कीजिए।",
+      "vo_g5_correct": "शाबाश! आज सोनू बहुत प्रसन्न है। मतलब वही रहा।",
+      "vo_w_prasann": "प्रसन्न",
+      "vo_w_tohfa": "तोहफ़ा",
+      "vo_why_g5_tohfa": "तोहफ़ा पाकर सोनू खुश है, पर तोहफ़ा का मतलब खुश नहीं है।",
+      "vo_w_pencil": "पेंसिल",
+      "vo_why_g5_pencil": "पेंसिल का मतलब खुश नहीं है।",
+      "vo_g4_prompt": "यह वाक्य सुनिए: बिल्ली को देखकर चूहे को डर लगा। डर की जगह कौन-सा शब्द रखें, कि मतलब न बदले?",
+      "vo_g4_hint1": "मतलब बदल गया। फिर से सोचिए।",
+      "vo_g4_hint2": "वह शब्द चुनिए जो डर जैसा ही एहसास बताए।",
+      "vo_g4_hint3": "यह देखिए, भय। डर और भय का मतलब एक ही है। भय पर टैप कीजिए।",
+      "vo_g4_correct": "शाबाश! बिल्ली को देखकर चूहे को भय लगा। मतलब वही रहा।",
+      "vo_w_billi": "बिल्ली",
+      "vo_why_g4_billi": "बिल्ली से चूहा डरता है, पर बिल्ली का मतलब डर नहीं है।",
+      "vo_w_doodh": "दूध",
+      "vo_why_g4_doodh": "दूध का मतलब डर नहीं है।",
+      "vo_w_bhay": "भय",
+      "vo_g9_prompt": "यह वाक्य सुनिए: शेर को बहुत गुस्सा आया। गुस्सा की जगह कौन-सा शब्द रखें, कि मतलब न बदले?",
+      "vo_g9_hint1": "मतलब बदल गया। फिर से सोचिए।",
+      "vo_g9_hint2": "वह शब्द चुनिए जो गुस्से जैसा ही मन बताए।",
+      "vo_g9_hint3": "यह देखिए, क्रोध। गुस्सा और क्रोध का मतलब एक ही है। क्रोध पर टैप कीजिए।",
+      "vo_g9_correct": "शाबाश! शेर को बहुत क्रोध आया। मतलब वही रहा।",
+      "vo_w_dahaad": "दहाड़",
+      "vo_why_g9_dahaad": "गुस्से में शेर दहाड़ता है, पर दहाड़ का मतलब गुस्सा नहीं है।",
+      "vo_w_krodh": "क्रोध",
+      "vo_w_katori": "कटोरी",
+      "vo_why_g9_katori": "कटोरी का मतलब गुस्सा नहीं है।",
+      "vo_cel_prompt": "वाह! आपने समान अर्थ वाले शब्द पहचानना सीख लिया!",
+      "vo_tap_again": "फिर से टैप कीजिए।",
+      "vo_landing": "नमस्ते दोस्त, मैं हूँ स्विफ्टी! आज हम ऐसे शब्द सीखेंगे, जिनका मतलब एक ही होता है।",
+      "vo_try_again": "एक बार फिर सुनिए।",
+      "vo_pt_tutorial": "चलिए, शुरू करें!",
+      "vo_pt_guided": "चलिए, साथ में करें!"
+    },
+    "image": {
+      "obj_aag": "assets/Images/obj_aag.png",
+      "obj_aankh": "assets/Images/obj_aankh.png",
+      "obj_baadal": "assets/Images/obj_baadal.png",
+      "obj_bachcha": "assets/Images/obj_bachcha.png",
+      "obj_chaand": "assets/Images/obj_chaand.png",
+      "obj_chidiya": "assets/Images/obj_chidiya.png",
+      "obj_darwaza": "assets/Images/obj_darwaza.png",
+      "obj_dharti": "assets/Images/obj_dharti.png",
+      "obj_dost": "assets/Images/obj_dost.png",
+      "obj_gaanv": "assets/Images/obj_gaanv.png",
+      "obj_ghar": "assets/Images/obj_ghar.png",
+      "obj_hawa": "assets/Images/obj_hawa.png",
+      "obj_kapda": "assets/Images/obj_kapda.png",
+      "obj_khaana": "assets/Images/obj_khaana.png",
+      "obj_kitab": "assets/Images/obj_kitab.png",
+      "obj_maa": "assets/Images/obj_maa.png",
+      "obj_paani": "assets/Images/obj_paani.png",
+      "obj_parvat": "assets/Images/obj_parvat.png",
+      "obj_ped": "assets/Images/obj_ped.png",
+      "obj_phool": "assets/Images/obj_phool.png",
+      "obj_samudra": "assets/Images/obj_samudra.png",
+      "obj_subah": "assets/Images/obj_subah.png",
+      "obj_suraj": "assets/Images/obj_suraj.png",
+      "scn_bagicha": "assets/Images/scn_bagicha.png",
+      "scn_chooha_dar": "assets/Images/scn_chooha_dar.png",
+      "scn_jangal": "assets/Images/scn_jangal.png",
+      "scn_patang_aasman": "assets/Images/scn_patang_aasman.png",
+      "scn_rasta": "assets/Images/scn_rasta.png",
+      "scn_sher_gussa": "assets/Images/scn_sher_gussa.png",
+      "scn_sonu_khush": "assets/Images/scn_sonu_khush.png"
+    },
+    "audio_ext": "ogg",
+    "img_ext": "png",
+    "theme_files": [
+      "assets/Images/bg_cable_valley.svg",
+      "assets/Images/cable_cabin.svg",
+      "assets/Images/cable_swiftee.webp"
+    ],
+    "scene_svg": "assets/Images/bg_cable_valley.svg"
+  },
+  "slides": [
+    {
+      "id": "T1",
+      "phase": "tutorial",
+      "eis": "iconic",
+      "type": "SETU_MEET",
+      "prompt_hi": "सूरज और सूर्य",
+      "audio": {
+        "prompt": "vo_t1_prompt",
+        "rule": "vo_t1_rule"
+      },
+      "data": {
+        "a": "सूरज",
+        "b": [
+          "सूर्य"
+        ],
+        "img": "obj_suraj",
+        "emoji": "☀️",
+        "audio_a": "vo_t1_a",
+        "audio_b": [
+          "vo_t1_b1"
+        ],
+        "line": "vo_t1_line",
+        "no_heading": true,
+        "tap_again": "vo_tap_again"
+      }
+    },
+    {
+      "id": "T2",
+      "phase": "tutorial",
+      "eis": "iconic",
+      "type": "SETU_MEET",
+      "prompt_hi": "घर और मकान",
+      "audio": {
+        "prompt": "vo_t2_prompt"
+      },
+      "data": {
+        "a": "घर",
+        "b": [
+          "मकान"
+        ],
+        "img": "obj_ghar",
+        "emoji": "🏠",
+        "audio_a": "vo_t2_a",
+        "audio_b": [
+          "vo_t2_b1"
+        ],
+        "line": "vo_t2_line",
+        "no_heading": true,
+        "tap_again": "vo_tap_again"
+      }
+    },
+    {
+      "id": "T4",
+      "phase": "tutorial",
+      "eis": "iconic",
+      "type": "SETU_MEET",
+      "prompt_hi": "एक शब्द, कई साथी",
+      "audio": {
+        "prompt": "vo_t4_prompt"
+      },
+      "data": {
+        "a": "पानी",
+        "b": [
+          "जल",
+          "नीर"
+        ],
+        "img": "obj_paani",
+        "emoji": "💧",
+        "audio_a": "vo_t4_a",
+        "audio_b": [
+          "vo_t4_b1",
+          "vo_t4_b2"
+        ],
+        "line": "vo_t4_line",
+        "no_heading": true,
+        "tap_again": "vo_tap_again"
+      }
+    },
+    {
+      "id": "D1",
+      "phase": "guided",
+      "eis": "iconic",
+      "type": "PLANK_PICK",
+      "prompt_hi": "पहले देखिए, यह कैसे करते हैं।",
+      "audio": {
+        "prompt": "vo_d1_prompt",
+        "ghost": "vo_d1_ghost",
+        "summary": "vo_d1_summary"
+      },
+      "data": {
+        "mode": "demo",
+        "word": "आग",
+        "img": "obj_aag",
+        "emoji": "🔥",
+        "audio_word": "vo_w_aag",
+        "no_heading": false,
+        "options": [
+          {
+            "w": "लकड़ी",
+            "ok": false,
+            "audio": "vo_w_lakdi"
+          },
+          {
+            "w": "अग्नि",
+            "ok": true,
+            "audio": "vo_w_agni"
+          },
+          {
+            "w": "कुर्सी",
+            "ok": false,
+            "audio": "vo_w_kursi"
+          }
+        ]
+      },
+      "_banner": true,
+      "_unguarded": true
+    },
+    {
+      "id": "G1",
+      "phase": "guided",
+      "eis": "symbolic",
+      "type": "PLANK_PICK",
+      "prompt_hi": "पेड़ का समान अर्थ वाला शब्द चुनिए।",
+      "audio": {
+        "prompt": "vo_g1_prompt",
+        "hint1": "vo_g1_hint1",
+        "hint2": "vo_g1_hint2",
+        "hint3": "vo_g1_hint3",
+        "correct": "vo_g1_correct"
+      },
+      "data": {
+        "word": "पेड़",
+        "img": "obj_ped",
+        "emoji": "🌳",
+        "audio_word": "vo_w_ped",
+        "no_heading": false,
+        "hint3_hand": true,
+        "options": [
+          {
+            "w": "पत्ता",
+            "ok": false,
+            "audio": "vo_w_patta",
+            "why": "vo_why_g1_patta"
+          },
+          {
+            "w": "वृक्ष",
+            "ok": true,
+            "audio": "vo_w_vriksh"
+          },
+          {
+            "w": "टोपी",
+            "ok": false,
+            "audio": "vo_w_topi",
+            "why": "vo_why_g1_topi"
+          }
+        ]
+      },
+      "_banner": true
+    },
+    {
+      "id": "G2",
+      "phase": "guided",
+      "eis": "symbolic",
+      "type": "PLANK_PICK",
+      "prompt_hi": "दोस्त का समान अर्थ वाला शब्द चुनिए।",
+      "audio": {
+        "prompt": "vo_g2_prompt",
+        "hint1": "vo_g2_hint1",
+        "hint2": "vo_g2_hint2",
+        "hint3": "vo_g2_hint3",
+        "correct": "vo_g2_correct"
+      },
+      "data": {
+        "word": "दोस्त",
+        "img": "obj_dost",
+        "emoji": "🧑‍🤝‍🧑",
+        "audio_word": "vo_w_dost",
+        "no_heading": false,
+        "hint3_hand": true,
+        "options": [
+          {
+            "w": "मित्र",
+            "ok": true,
+            "audio": "vo_w_mitra"
+          },
+          {
+            "w": "खेल",
+            "ok": false,
+            "audio": "vo_w_khel",
+            "why": "vo_why_g2_khel"
+          },
+          {
+            "w": "बस",
+            "ok": false,
+            "audio": "vo_w_bas",
+            "why": "vo_why_g2_bas"
+          }
+        ]
+      },
+      "_banner": true
+    },
+    {
+      "id": "G7",
+      "phase": "guided",
+      "eis": "symbolic",
+      "type": "PLANK_PICK",
+      "prompt_hi": "जंगल का समान अर्थ वाला शब्द चुनिए।",
+      "audio": {
+        "prompt": "vo_g7_prompt",
+        "hint1": "vo_g7_hint1",
+        "hint2": "vo_g7_hint2",
+        "hint3": "vo_g7_hint3",
+        "correct": "vo_g7_correct"
+      },
+      "data": {
+        "word": "जंगल",
+        "img": "scn_jangal",
+        "emoji": "🌲",
+        "audio_word": "vo_w_jangal",
+        "no_heading": false,
+        "hint3_hand": true,
+        "options": [
+          {
+            "w": "हाथी",
+            "ok": false,
+            "audio": "vo_w_haathi",
+            "why": "vo_why_g7_haathi"
+          },
+          {
+            "w": "घड़ी",
+            "ok": false,
+            "audio": "vo_w_ghadi",
+            "why": "vo_why_g7_ghadi"
+          },
+          {
+            "w": "वन",
+            "ok": true,
+            "audio": "vo_w_van"
+          }
+        ]
+      },
+      "_banner": true
+    },
+    {
+      "id": "G6",
+      "phase": "guided",
+      "eis": "enactive",
+      "type": "PAIR_BRIDGE",
+      "prompt_hi": "दोनों को खींचकर आँख के साथ रखिए।",
+      "audio": {
+        "prompt": "vo_g6_prompt",
+        "hint1": "vo_g6_hint1",
+        "hint2": "vo_g6_hint2"
+      },
+      "data": {
+        "rows": [
+          {
+            "key": "aankh",
+            "word": "आँख",
+            "img": "obj_aankh",
+            "emoji": "👁️",
+            "audio": "vo_w_aankh",
+            "cap": 2
+          }
+        ],
+        "planks": [
+          {
+            "w": "नेत्र",
+            "bin": "aankh",
+            "audio": "vo_w_netra",
+            "correct": "vo_ok_g6_netra",
+            "reveal": "vo_rev_g6_netra"
+          },
+          {
+            "w": "चश्मा",
+            "bin": null,
+            "audio": "vo_w_chashma",
+            "keep": "vo_keep_g6_chashma",
+            "why": "vo_keep_g6_chashma"
+          },
+          {
+            "w": "नयन",
+            "bin": "aankh",
+            "audio": "vo_w_nayan",
+            "correct": "vo_ok_g6_nayan",
+            "reveal": "vo_rev_g6_nayan"
+          }
+        ],
+        "no_heading": false,
+        "hint3_hand": true
+      },
+      "_banner": true
+    },
+    {
+      "id": "G3",
+      "phase": "guided",
+      "eis": "enactive",
+      "type": "PAIR_BRIDGE",
+      "prompt_hi": "हर शब्द को खींचकर उसी मतलब वाले शब्द के साथ रखिए।",
+      "audio": {
+        "prompt": "vo_g3_prompt",
+        "hint1": "vo_g3_hint1",
+        "hint2": "vo_g3_hint2"
+      },
+      "data": {
+        "rows": [
+          {
+            "key": "chaand",
+            "word": "चाँद",
+            "img": "obj_chaand",
+            "emoji": "🌙",
+            "audio": "vo_w_chaand",
+            "cap": 1
+          },
+          {
+            "key": "hawa",
+            "word": "हवा",
+            "img": "obj_hawa",
+            "emoji": "🌬️",
+            "audio": "vo_w_hawa",
+            "cap": 1
+          },
+          {
+            "key": "baadal",
+            "word": "बादल",
+            "img": "obj_baadal",
+            "emoji": "☁️",
+            "audio": "vo_w_baadal",
+            "cap": 1
+          }
+        ],
+        "planks": [
+          {
+            "w": "मेघ",
+            "bin": "baadal",
+            "audio": "vo_w_megh",
+            "correct": "vo_ok_g3_megh",
+            "reveal": "vo_rev_g3_megh"
+          },
+          {
+            "w": "चंद्रमा",
+            "bin": "chaand",
+            "audio": "vo_w_chandrama",
+            "correct": "vo_ok_g3_chandrama",
+            "reveal": "vo_rev_g3_chandrama"
+          },
+          {
+            "w": "पवन",
+            "bin": "hawa",
+            "audio": "vo_w_pawan",
+            "correct": "vo_ok_g3_pawan",
+            "reveal": "vo_rev_g3_pawan"
+          }
+        ],
+        "no_heading": false,
+        "hint3_hand": true
+      },
+      "_banner": true
+    },
+    {
+      "id": "G8",
+      "phase": "guided",
+      "eis": "enactive",
+      "type": "PAIR_BRIDGE",
+      "prompt_hi": "इन तीनों शब्दों के समान अर्थ वाले शब्द खींचकर सही शब्द के साथ रखिए।",
+      "audio": {
+        "prompt": "vo_g8_prompt",
+        "hint1": "vo_g8_hint1",
+        "hint2": "vo_g8_hint2"
+      },
+      "data": {
+        "rows": [
+          {
+            "key": "phool",
+            "word": "फूल",
+            "img": "obj_phool",
+            "emoji": "🌻",
+            "audio": "vo_w_phool",
+            "cap": 1
+          },
+          {
+            "key": "kitaab",
+            "word": "किताब",
+            "img": "obj_kitab",
+            "emoji": "📘",
+            "audio": "vo_w_kitaab",
+            "cap": 1
+          },
+          {
+            "key": "raasta",
+            "word": "रास्ता",
+            "img": "scn_rasta",
+            "emoji": "🛤️",
+            "audio": "vo_w_raasta",
+            "cap": 1
+          }
+        ],
+        "planks": [
+          {
+            "w": "पुस्तक",
+            "bin": "kitaab",
+            "audio": "vo_w_pustak",
+            "correct": "vo_ok_g8_pustak",
+            "reveal": "vo_rev_g8_pustak"
+          },
+          {
+            "w": "मार्ग",
+            "bin": "raasta",
+            "audio": "vo_w_maarg",
+            "correct": "vo_ok_g8_maarg",
+            "reveal": "vo_rev_g8_maarg"
+          },
+          {
+            "w": "पुष्प",
+            "bin": "phool",
+            "audio": "vo_w_pushp",
+            "correct": "vo_ok_g8_pushp",
+            "reveal": "vo_rev_g8_pushp"
+          }
+        ],
+        "no_heading": false,
+        "hint3_hand": true
+      },
+      "_banner": true
+    },
+    {
+      "id": "T3",
+      "phase": "guided",
+      "eis": "iconic",
+      "type": "SWAP",
+      "prompt_hi": "आइए, सुंदर की जगह दूसरा शब्द रखकर देखें।",
+      "audio": {
+        "prompt": "vo_t3_prompt",
+        "summary": "vo_t3_summary"
+      },
+      "data": {
+        "mode": "demo",
+        "pre": "बगीचा बहुत",
+        "word": "सुंदर",
+        "post": "है।",
+        "img": "scn_bagicha",
+        "emoji": "🌷",
+        "options": [
+          {
+            "w": "खूबसूरत",
+            "ok": true,
+            "audio": "vo_w_khoobsurat"
+          }
+        ],
+        "no_heading": false,
+        "demo": [
+          {
+            "o": 0,
+            "line": "vo_t3_d1"
+          }
+        ],
+        "ghost": "vo_t3_ghost",
+        "feedback": "मतलब वही रहे, तो वह समान अर्थ वाला शब्द है।"
+      },
+      "_banner": true
+    },
+    {
+      "id": "T5",
+      "phase": "guided",
+      "eis": "symbolic",
+      "type": "SWAP",
+      "prompt_hi": "आसमान की जगह कौन-सा शब्द रखें, कि मतलब न बदले?",
+      "audio": {
+        "prompt": "vo_t5_prompt",
+        "hint1": "vo_t5_hint1",
+        "hint2": "vo_t5_hint2",
+        "hint3": "vo_t5_hint3",
+        "correct": "vo_t5_correct"
+      },
+      "data": {
+        "mode": "test",
+        "pre": "",
+        "word": "आसमान",
+        "post": "में पतंग उड़ रही है।",
+        "img": "scn_patang_aasman",
+        "emoji": "🪁",
+        "no_heading": false,
+        "hint3_hand": true,
+        "options": [
+          {
+            "w": "तारे",
+            "ok": false,
+            "audio": "vo_w_taare",
+            "why": "vo_why_t5_taare"
+          },
+          {
+            "w": "आकाश",
+            "ok": true,
+            "audio": "vo_w_aakash"
+          },
+          {
+            "w": "चम्मच",
+            "ok": false,
+            "audio": "vo_w_chammach",
+            "why": "vo_why_t5_chammach"
+          }
+        ]
+      },
+      "_banner": true
+    },
+    {
+      "id": "G5",
+      "phase": "guided",
+      "eis": "symbolic",
+      "type": "SWAP",
+      "prompt_hi": "खुश की जगह कौन-सा शब्द रखें, कि मतलब न बदले?",
+      "audio": {
+        "prompt": "vo_g5_prompt",
+        "hint1": "vo_g5_hint1",
+        "hint2": "vo_g5_hint2",
+        "hint3": "vo_g5_hint3",
+        "correct": "vo_g5_correct"
+      },
+      "data": {
+        "mode": "test",
+        "pre": "आज सोनू बहुत",
+        "word": "खुश",
+        "post": "है।",
+        "img": "scn_sonu_khush",
+        "emoji": "😄",
+        "no_heading": false,
+        "hint3_hand": true,
+        "options": [
+          {
+            "w": "प्रसन्न",
+            "ok": true,
+            "audio": "vo_w_prasann"
+          },
+          {
+            "w": "तोहफ़ा",
+            "ok": false,
+            "audio": "vo_w_tohfa",
+            "why": "vo_why_g5_tohfa"
+          },
+          {
+            "w": "पेंसिल",
+            "ok": false,
+            "audio": "vo_w_pencil",
+            "why": "vo_why_g5_pencil"
+          }
+        ]
+      },
+      "_banner": true
+    },
+    {
+      "id": "G4",
+      "phase": "guided",
+      "eis": "symbolic",
+      "type": "SWAP",
+      "prompt_hi": "डर की जगह कौन-सा शब्द रखें, कि मतलब न बदले?",
+      "audio": {
+        "prompt": "vo_g4_prompt",
+        "hint1": "vo_g4_hint1",
+        "hint2": "vo_g4_hint2",
+        "hint3": "vo_g4_hint3",
+        "correct": "vo_g4_correct"
+      },
+      "data": {
+        "mode": "test",
+        "pre": "बिल्ली को देखकर चूहे को",
+        "word": "डर",
+        "post": "लगा।",
+        "img": "scn_chooha_dar",
+        "emoji": "🐭",
+        "no_heading": false,
+        "hint3_hand": true,
+        "options": [
+          {
+            "w": "बिल्ली",
+            "ok": false,
+            "audio": "vo_w_billi",
+            "why": "vo_why_g4_billi"
+          },
+          {
+            "w": "दूध",
+            "ok": false,
+            "audio": "vo_w_doodh",
+            "why": "vo_why_g4_doodh"
+          },
+          {
+            "w": "भय",
+            "ok": true,
+            "audio": "vo_w_bhay"
+          }
+        ]
+      },
+      "_banner": true
+    },
+    {
+      "id": "G9",
+      "phase": "guided",
+      "eis": "symbolic",
+      "type": "SWAP",
+      "prompt_hi": "गुस्सा की जगह कौन-सा शब्द रखें, कि मतलब न बदले?",
+      "audio": {
+        "prompt": "vo_g9_prompt",
+        "hint1": "vo_g9_hint1",
+        "hint2": "vo_g9_hint2",
+        "hint3": "vo_g9_hint3",
+        "correct": "vo_g9_correct"
+      },
+      "data": {
+        "mode": "test",
+        "pre": "शेर को बहुत",
+        "word": "गुस्सा",
+        "post": "आया।",
+        "img": "scn_sher_gussa",
+        "emoji": "🦁",
+        "no_heading": false,
+        "hint3_hand": true,
+        "options": [
+          {
+            "w": "दहाड़",
+            "ok": false,
+            "audio": "vo_w_dahaad",
+            "why": "vo_why_g9_dahaad"
+          },
+          {
+            "w": "क्रोध",
+            "ok": true,
+            "audio": "vo_w_krodh"
+          },
+          {
+            "w": "कटोरी",
+            "ok": false,
+            "audio": "vo_w_katori",
+            "why": "vo_why_g9_katori"
+          }
+        ]
+      },
+      "_banner": true
+    },
+    {
+      "id": "GM",
+      "phase": "practice",
+      "eis": "enactive",
+      "type": "IFRAME_GAME",
+      "prompt_hi": "खेल: समान अर्थ वाली जोड़ी मिलाइए।",
+      "audio": {
+        "prompt": "vo_gm_howto"
+      },
+      "data": {
+        "src": "game_jodi.html",
+        "game": "jodi",
+        "no_heading": true,
+        "pics": [
+          "obj_maa",
+          "obj_dharti",
+          "obj_parvat",
+          "obj_khaana",
+          "obj_subah",
+          "obj_samudra",
+          "obj_bachcha",
+          "obj_chidiya",
+          "obj_gaanv",
+          "obj_kapda",
+          "obj_darwaza"
+        ],
+        "vo": {
+          "howto": "assets/Audio/vo_gm_howto.ogg",
+          "demo_miss": "assets/Audio/vo_gm_demo_miss.ogg",
+          "demo_hit": "assets/Audio/vo_gm_demo_hit.ogg",
+          "guided": "assets/Audio/vo_gm_guided.ogg",
+          "find": "assets/Audio/vo_gm_find.ogg",
+          "miss": "assets/Audio/vo_gm_miss.ogg",
+          "hint": "assets/Audio/vo_gm_hint.ogg",
+          "stage1": "assets/Audio/vo_gm_stage1.ogg",
+          "stage2": "assets/Audio/vo_gm_stage2.ogg",
+          "final": "assets/Audio/vo_gm_final.ogg",
+          "ok_pahaad": "assets/Audio/vo_gm_ok_pahaad.ogg",
+          "ok_khaana": "assets/Audio/vo_gm_ok_khaana.ogg",
+          "ok_subah": "assets/Audio/vo_gm_ok_subah.ogg",
+          "ok_samudra": "assets/Audio/vo_gm_ok_samudra.ogg",
+          "ok_bachcha": "assets/Audio/vo_gm_ok_bachcha.ogg",
+          "ok_chidiya": "assets/Audio/vo_gm_ok_chidiya.ogg",
+          "ok_gaanv": "assets/Audio/vo_gm_ok_gaanv.ogg",
+          "ok_kapda": "assets/Audio/vo_gm_ok_kapda.ogg",
+          "ok_darwaza": "assets/Audio/vo_gm_ok_darwaza.ogg",
+          "rv_pahaad": "assets/Audio/vo_gm_rv_pahaad.ogg",
+          "rv_khaana": "assets/Audio/vo_gm_rv_khaana.ogg"
+        }
+      },
+      "_unguarded": true
+    },
+    {
+      "id": "CEL",
+      "phase": "independent",
+      "eis": "iconic",
+      "type": "CELEBRATION",
+      "prompt_hi": "वाह! आपने समान अर्थ वाले शब्द पहचानना सीख लिया!",
+      "audio": {
+        "prompt": "vo_cel_prompt"
+      },
+      "data": {}
+    }
+  ]
+}

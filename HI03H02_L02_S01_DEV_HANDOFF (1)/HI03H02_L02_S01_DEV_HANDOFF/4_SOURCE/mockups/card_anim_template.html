@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>स्लाइड 16 — कार्ड एनिमेशन के 5 मॉकअप</title>
+<meta name="claude:search" content="Five animation mock-ups for a children's Hindi memory card game: cards are dealt onto a peach table in five different ways and flip in five different ways when clicked. Pick a style with the tabs, deal again, switch between 4 and 8 cards or slow it down. A card-dealing and card-flip animation comparison, like a matching pairs game.">
+<!--
+  Five mock-ups of the deal (cards coming onto the table) and the flip (a card opening on a click) for page 16,
+  the card game (game_jodi.html). The cards are the game's own (the v9 card style, its font, its pictures).
+  Built by build_card_anim.py from card_anim_template.html; nothing in the game is changed.
+-->
+<style>
+/*FONT_CSS*/
+</style>
+<style>
+:root{ --ink:#1F3B63; --font:'Baloo 2', system-ui, sans-serif; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; height:100%; overflow:hidden; font-family:var(--font); -webkit-user-select:none; user-select:none;
+  background:#FEDABD url("/*BG*/") center / cover no-repeat fixed; }
+body{ display:flex; flex-direction:column; }
+
+/* ---- the controls (outside the 16:9 stage) */
+#bar{ flex:none; display:flex; align-items:center; gap:10px; padding:10px 16px 8px; background:rgba(255,255,255,.82); box-shadow:0 2px 10px rgba(120,70,30,.15); z-index:50; flex-wrap:wrap; }
+#bar .tabs{ display:flex; gap:8px; flex-wrap:wrap; }
+#bar button{ font-family:var(--font); font-weight:700; font-size:17px; border:0; border-radius:999px; padding:7px 16px 3px; cursor:pointer;
+  background:#F1E6FF; color:#5B3796; box-shadow:0 3px 0 #D3BDF2; }
+#bar button.on{ background:#7A4FD1; color:#fff; box-shadow:0 3px 0 #4E2E99; }
+#bar button.act{ background:#FFD54A; color:#5A3B00; box-shadow:0 3px 0 #D9A615; }
+#bar .sep{ width:1px; height:30px; background:#E4D3C2; margin:0 4px; }
+#bar label{ font-size:16px; font-weight:700; color:#6B4A2E; display:flex; align-items:center; gap:6px; cursor:pointer; }
+#note{ flex:none; padding:6px 22px 4px; font-size:18px; font-weight:700; color:#5B3A1E; background:rgba(255,248,240,.9); line-height:1.35; z-index:49; }
+#note b{ color:#7A4FD1; }
+#wrap{ flex:1 1 auto; position:relative; overflow:hidden; }
+#stage{ position:absolute; left:50%; top:50%; width:1333px; height:750px; transform-origin:center; overflow:hidden; }
+
+/* ---- the board: the game's own grid */
+#board{ position:absolute; left:0; right:0; top:24px; bottom:24px; display:grid; justify-content:center; align-content:center; gap:30px 40px; }
+#board.c4{ grid-template-columns:repeat(4, 280px); grid-auto-rows:420px; }
+#board.c8{ grid-template-columns:repeat(4, 300px); grid-auto-rows:322px; gap:26px 30px; }
+#board.lock .card{ pointer-events:none; }
+
+/* ---- a card: .card (its place) > .sh (its shadow on the table when lifted) + .mv (moves) > .in (turns) > 2 faces */
+.card{ position:relative; perspective:1100px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.card .mv{ position:absolute; inset:0; transform-style:preserve-3d; }
+.card .in{ position:absolute; inset:0; transform-style:preserve-3d; }
+.card .sh{ position:absolute; left:6%; right:6%; top:10%; bottom:-2%; border-radius:30px; background:rgba(110,60,20,.38); filter:blur(16px); opacity:0; }
+.card.done, .card.open{ pointer-events:none; }
+.face{ position:absolute; inset:0; border-radius:26px; backface-visibility:hidden; -webkit-backface-visibility:hidden; display:flex; align-items:center; justify-content:center; }
+.back::before{ content:"?"; font-size:130px; font-weight:800; color:#fff; opacity:.95; line-height:1; padding-top:14px; text-shadow:0 4px 0 rgba(0,0,0,.12); }
+.back::after{ content:""; position:absolute; inset:12px; border-radius:18px; }
+.front{ transform:rotateY(180deg); flex-direction:column; gap:6px; padding:22px 14px 14px; }
+.front .pic{ flex:1 1 auto; min-height:0; width:100%; object-fit:contain; pointer-events:none; }
+.front b{ flex:none; font-size:74px; font-weight:800; color:var(--ink); line-height:1; padding-top:14px; white-space:nowrap; }
+/* mock-up 3 turns the card top over bottom: its front face lies turned on the other axis */
+#board.fx3 .front{ transform:rotateX(180deg); }
+
+/* the game's v9 card style (game_cards_v9.css), as it is in the game */
+/*CARD_CSS*/
+
+/* ---- the deck (mock-up 1) and the sparkles (mock-up 4) */
+.deck{ position:absolute; width:150px; height:210px; z-index:1; }
+.deck .face{ border-radius:16px !important; }
+.deck .back::before{ font-size:70px; padding-top:8px; }
+.deck .back::after{ inset:9px !important; border-radius:34px 8px 34px 8px !important; }
+.spk{ position:absolute; width:22px; height:22px; z-index:40; pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z' fill='%23FFC531'/%3E%3C/svg%3E") center/contain no-repeat; }
+
+/* ---- start overlay (a first tap so the sounds can play) */
+#go{ position:absolute; inset:0; z-index:60; display:flex; align-items:center; justify-content:center; background:rgba(254,218,189,.55); }
+#go button{ font-family:var(--font); font-weight:800; font-size:40px; color:#4A2F00; border:0; border-radius:50px; padding:18px 56px 8px; cursor:pointer;
+  background:linear-gradient(180deg,#FFE27A,#F5B731); box-shadow:0 7px 0 #C98E10, 0 12px 22px rgba(120,80,0,.25); }
+</style>
+</head>
+<body>
+<div id="bar">
+  <div class="tabs" id="tabs"></div>
+  <div class="sep"></div>
+  <button class="act" id="redeal">▶ फिर से बाँटो</button>
+  <button id="n4" class="on">4 कार्ड</button>
+  <button id="n8">8 कार्ड</button>
+  <div class="sep"></div>
+  <label><input type="checkbox" id="slow"> धीमा (3×)</label>
+</div>
+<div id="note"></div>
+<div id="wrap"><div id="stage"><div id="board" class="c4"></div></div><div id="go"><button>▶ शुरू करें</button></div></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const PICS = { maa:"/*PIC_maa*/", dharti:"/*PIC_dharti*/", parvat:"/*PIC_parvat*/", khaana:"/*PIC_khaana*/" };
+const W = { maa:"माँ", maata:"माता", dharti:"धरती", prithvi:"पृथ्वी", pahaad:"पहाड़", parvat:"पर्वत", khaana:"खाना", bhojan:"भोजन" };
+const PAIR = { maa:"maata", dharti:"prithvi", pahaad:"parvat", khaana:"bhojan" };
+Object.keys(PAIR).forEach(k => { PAIR[PAIR[k]] = k; });
+const IMG = { maa:"maa", maata:"maa", dharti:"dharti", prithvi:"dharti", pahaad:"parvat", parvat:"parvat", khaana:"khaana", bhojan:"khaana" };
+const SETS = { 4:["maa", "dharti", "maata", "prithvi"], 8:["maa", "pahaad", "dharti", "bhojan", "parvat", "maata", "khaana", "prithvi"] };
+
+const stage = $("#stage"), board = $("#board");
+let N = 4, STYLE = 1, SLOW = 1, busy = false, opened = [], dealId = 0;
+const wait = ms => new Promise(r => setTimeout(r, ms * SLOW));
+function fit(){ const w = $("#wrap"), z = Math.min(w.clientWidth / 1333, w.clientHeight / 750); stage.style.transform = `translate(-50%,-50%) scale(${z})`; }
+addEventListener("resize", fit);
+
+/* ---------------- sounds (the game's flip tone + a soft swish and a tap) */
+let AC = null;
+function ac(){ try{ if(!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if(AC.state === "suspended") AC.resume(); }catch(e){} return AC; }
+function tone(f0, f1, type, dur, vol, delay = 0){
+  const a = ac(); if(!a) return;
+  const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain(); o.type = type;
+  o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .05);
+}
+function swish(vol = .05){
+  const a = ac(); if(!a) return;
+  const len = .22, b = a.createBuffer(1, a.sampleRate * len, a.sampleRate), d = b.getChannelData(0);
+  for(let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / d.length);
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = "bandpass"; f.Q.value = 1.4;
+  f.frequency.setValueAtTime(900, a.currentTime); f.frequency.exponentialRampToValueAtTime(3200, a.currentTime + len);
+  g.gain.value = vol; s.connect(f).connect(g).connect(a.destination); s.start();
+}
+const sfx = { flip(){ tone(500, 760, "sine", .12, .08); }, tap(){ tone(220, 150, "sine", .09, .07); },
+  ok(){ tone(880, 880, "triangle", .16, .12); tone(1320, 1320, "triangle", .28, .1, .12); }, miss(){ tone(300, 220, "sine", .25, .07); } };
+const later = (ms, f) => setTimeout(f, ms * SLOW);
+
+/* ---------------- animation helpers */
+/* play keyframes on an element; when they end, their last frame stays as the element's own style */
+function play(el, frames, o){
+  const a = el.animate(frames, { fill:"both", easing:o.easing || "linear", duration:o.duration * SLOW, delay:(o.delay || 0) * SLOW });
+  return a.finished.then(() => {
+    const last = frames[frames.length - 1];
+    if(last.transform !== undefined) el.style.transform = last.transform;
+    if(last.opacity !== undefined) el.style.opacity = last.opacity;
+    a.cancel();
+  }, () => {});
+}
+const rev = fr => fr.slice().reverse().map(f => { const g = Object.assign({}, f); if(g.offset != null) g.offset = 1 - g.offset; return g; });
+/* a card's centre on the stage (layout px, not scaled) */
+const geo = c => ({ x:board.offsetLeft + c.offsetLeft + c.offsetWidth / 2, y:board.offsetTop + c.offsetTop + c.offsetHeight / 2, w:c.offsetWidth, h:c.offsetHeight });
+/* points on a quadratic curve */
+const bez = (p0, p1, p2, n) => Array.from({ length:n + 1 }, (_, k) => { const t = k / n, u = 1 - t;
+  return [u*u*p0[0] + 2*u*t*p1[0] + t*t*p2[0], u*u*p0[1] + 2*u*t*p1[1] + t*t*p2[1]]; });
+const f1 = v => (+v).toFixed(1);
+/* the shadow under a lifted card */
+function lift(c, D, k = 1){ return play(c.querySelector(".sh"), [{ opacity:0, transform:"translateY(0px) scale(1)" },
+  { opacity:.55 * k, transform:`translateY(${f1(26*k)}px) scale(${1 + .06*k})`, offset:.45 }, { opacity:0, transform:"translateY(0px) scale(1)" }], { duration:D, easing:"ease-in-out" }); }
+function sparkle(c){
+  const g = geo(c);
+  for(let i = 0; i < 12; i++){
+    const s = document.createElement("i"); s.className = "spk"; s.style.left = (g.x - 11) + "px"; s.style.top = (g.y - 11) + "px"; stage.appendChild(s);
+    const a = i / 12 * Math.PI * 2, r = 150 + Math.random() * 70, sc = .7 + Math.random() * .8;
+    play(s, [{ transform:"translate(0px,0px) scale(.2) rotate(0deg)", opacity:1 },
+             { transform:`translate(${f1(Math.cos(a)*r)}px,${f1(Math.sin(a)*r*1.1)}px) scale(${sc}) rotate(160deg)`, opacity:0 }],
+         { duration:700, easing:"cubic-bezier(.2,.8,.3,1)" }).then(() => s.remove());
+  }
+}
+
+/* ---------------- the five mock-ups: how the cards come in (deal) and how a card turns (flip) */
+const STYLES = {
+  1:{ name:"1 · डीलर डील",
+      note:"<b>बाँटना:</b> नीचे रखी गड्डी से कार्ड एक-एक करके घूमते हुए कर्व में उड़कर अपनी जगह पहुँचते हैं, जैसे कोई ताश बाँट रहा हो। <b>क्लिक:</b> कार्ड थोड़ा ऊपर उठता है, हल्का झुककर पलटता है और वापस टेबल पर बैठ जाता है।",
+      deal(cards){
+        const dx = 666, dy = N === 4 ? 680 : 790, deck = document.createElement("div"); deck.className = "deck";
+        deck.style.left = (dx - 75) + "px"; deck.style.top = (dy - 105) + "px";
+        deck.innerHTML = [0,1,2].map(k => `<div class="face back" style="transform:translate(${k*3}px,${-k*4}px) rotate(${(k-1)*3}deg)"></div>`).join("");
+        stage.appendChild(deck);
+        play(deck, [{ transform:"translateY(240px)" }, { transform:"translateY(0px)" }], { duration:420, easing:"cubic-bezier(.3,1.4,.5,1)" });
+        const T = 720, gap = 170, t0 = 380;
+        const all = cards.map((c, i) => {
+          const g = geo(c), sx = dx - g.x, sy = dy - g.y, pts = bez([sx, sy], [sx * .45, Math.min(sy, 0) * .4 - 230], [0, 0], 10);
+          const fr = pts.map((p, k) => { const t = k / pts.length;
+            return { offset:t * .9, opacity:k ? 1 : 0, transform:`translate(${f1(p[0])}px,${f1(p[1])}px) rotate(${f1(-220 * (1 - k / 10))}deg) scale(${(.55 + .45 * k / 10).toFixed(3)})` }; });
+          fr.push({ offset:.96, opacity:1, transform:"translate(0px,0px) rotate(0deg) scale(1.05)" }, { offset:1, opacity:1, transform:"translate(0px,0px) rotate(0deg) scale(1)" });
+          later(t0 + i * gap, () => swish()); later(t0 + i * gap + T * .9, () => sfx.tap());
+          return play(c.querySelector(".mv"), fr, { duration:T, delay:t0 + i * gap, easing:"cubic-bezier(.3,.55,.35,1)" });
+        });
+        return Promise.all(all).then(() => play(deck, [{ transform:"translateY(0px)", opacity:1 }, { transform:"translateY(240px)", opacity:0 }], { duration:380, easing:"ease-in" }))
+          .then(() => deck.remove());
+      },
+      flip(c, back){
+        const D = 680;
+        lift(c, D);
+        play(c.querySelector(".mv"), [{ transform:"translateY(0px) scale(1)" }, { transform:"translateY(-30px) scale(1.08)", offset:.45 }, { transform:"translateY(0px) scale(1)" }], { duration:D, easing:"ease-in-out" });
+        const fr = [{ transform:"rotateY(0deg) rotateZ(0deg)" }, { transform:"rotateY(90deg) rotateZ(-6deg)", offset:.5 }, { transform:"rotateY(180deg) rotateZ(0deg)" }];
+        return play(c.querySelector(".in"), back ? rev(fr) : fr, { duration:D, easing:"cubic-bezier(.45,.05,.3,1)" });
+      } },
+
+  2:{ name:"2 · पंखा खुलना",
+      note:"<b>बाँटना:</b> सारे कार्ड बीच में गड्डी बनकर आते हैं, ताश के पंखे की तरह खुलते हैं, फिर एक-एक करके कर्व में अपनी जगह जाते हैं। <b>क्लिक:</b> कार्ड पलटकर थोड़ा आगे निकल जाता है और स्प्रिंग की तरह झूलकर रुकता है।",
+      deal(cards){
+        /* in ms: the stack shows at 0-230, opens into a fan by 560, holds, then card i leaves at 900 + i*120 and flies 720 */
+        const cx = 666, cy = 420, n = cards.length, FLY = 720, gap = 120, LEAVE = 900;
+        sfx.tap(); later(260, () => swish(.035));
+        const all = cards.map((c, i) => {
+          const g = geo(c), sx = cx - g.x, sy = cy - g.y, ang = (i - (n - 1) / 2) * (n > 4 ? 11 : 17), mv = c.querySelector(".mv");
+          const go = LEAVE + i * gap, Ti = go + FLY, o = ms => ms / Ti, mid = bez([sx, sy], [sx * .5, sy * .5 - 160], [0, 0], 4);
+          mv.style.transformOrigin = "50% 135%";
+          const fr = [
+            { offset:0, opacity:0, transform:`translate(${f1(sx)}px,${f1(sy + 120)}px) rotate(0deg) scale(.6)` },
+            { offset:o(230), opacity:1, transform:`translate(${f1(sx)}px,${f1(sy)}px) rotate(0deg) scale(.6)` },
+            { offset:o(560), opacity:1, transform:`translate(${f1(sx)}px,${f1(sy)}px) rotate(${ang}deg) scale(.6)` },
+            { offset:o(go), opacity:1, transform:`translate(${f1(sx)}px,${f1(sy)}px) rotate(${ang}deg) scale(.6)` } ];
+          mid.slice(1).forEach((p, k) => { const t = (k + 1) / 4;
+            fr.push({ offset:o(go + FLY * t * .86), opacity:1, transform:`translate(${f1(p[0])}px,${f1(p[1])}px) rotate(${f1(ang * (1 - t))}deg) scale(${(.6 + .4 * t + (t === 1 ? .04 : 0)).toFixed(3)})` }); });
+          fr.push({ offset:1, opacity:1, transform:"translate(0px,0px) rotate(0deg) scale(1)" });
+          later(go, () => swish()); later(go + FLY * .86, () => sfx.tap());
+          return play(mv, fr, { duration:Ti, easing:"linear" }).then(() => { mv.style.transformOrigin = ""; });
+        });
+        return Promise.all(all);
+      },
+      flip(c, back){
+        const D = 900;
+        lift(c, D, .8);
+        play(c.querySelector(".mv"), [{ transform:"scale(1,1)" }, { transform:"scale(1.1,.95)", offset:.3 }, { transform:"scale(.98,1.02)", offset:.65 }, { transform:"scale(1,1)" }], { duration:D, easing:"ease-out" });
+        const fr = back ? [{ transform:"rotateY(180deg)" }, { transform:"rotateY(-20deg)", offset:.55 }, { transform:"rotateY(8deg)", offset:.78 }, { transform:"rotateY(-3deg)", offset:.9 }, { transform:"rotateY(0deg)" }]
+                        : [{ transform:"rotateY(0deg)" }, { transform:"rotateY(200deg)", offset:.55 }, { transform:"rotateY(172deg)", offset:.78 }, { transform:"rotateY(183deg)", offset:.9 }, { transform:"rotateY(180deg)" }];
+        return play(c.querySelector(".in"), fr, { duration:D, easing:"cubic-bezier(.3,.6,.3,1)" });
+      } },
+
+  3:{ name:"3 · पत्ते की तरह गिरना",
+      note:"<b>बाँटना:</b> कार्ड ऊपर से पत्ते की तरह दाएँ-बाएँ लहराते हुए गिरते हैं और टेबल पर हल्का उछलकर बैठते हैं। <b>क्लिक:</b> कार्ड ऊपर से नीचे की ओर (आड़ा) पलटता है, थोड़ा उठकर।",
+      deal(cards){
+        const order = cards.map((c, i) => i).sort((a, b) => ((a * 7) % 5) - ((b * 7) % 5) || a - b), T = 1150, gap = 150;
+        return Promise.all(cards.map((c, i) => {
+          const g = geo(c), top = -g.y - g.h, k = order.indexOf(i), s = i % 2 ? 1 : -1;
+          const fr = [
+            { offset:0,   transform:`translate(${70*s}px,${f1(top)}px) rotate(${-26*s}deg) rotateX(40deg) scale(1,1)` },
+            { offset:.25, transform:`translate(${-60*s}px,${f1(top*.62)}px) rotate(${18*s}deg) rotateX(-25deg) scale(1,1)` },
+            { offset:.5,  transform:`translate(${44*s}px,${f1(top*.3)}px) rotate(${-12*s}deg) rotateX(20deg) scale(1,1)` },
+            { offset:.72, transform:`translate(${-16*s}px,${f1(top*.06)}px) rotate(${5*s}deg) rotateX(-8deg) scale(1,1)` },
+            { offset:.82, transform:"translate(0px,0px) rotate(0deg) rotateX(0deg) scale(1.05,.92)" },
+            { offset:.91, transform:"translate(0px,-14px) rotate(0deg) rotateX(0deg) scale(.98,1.03)" },
+            { offset:1,   transform:"translate(0px,0px) rotate(0deg) rotateX(0deg) scale(1,1)" } ];
+          later(k * gap + T * .1, () => swish(.03)); later(k * gap + T * .82, () => sfx.tap());
+          return play(c.querySelector(".mv"), fr, { duration:T, delay:k * gap, easing:"cubic-bezier(.4,0,.6,1)" });
+        }));
+      },
+      flip(c, back){
+        const D = 720;
+        lift(c, D, .7);
+        play(c.querySelector(".mv"), [{ transform:"translateY(0px) scale(1)" }, { transform:"translateY(-22px) scale(1.06)", offset:.45 }, { transform:"translateY(0px) scale(1)" }], { duration:D, easing:"ease-in-out" });
+        const fr = [{ transform:"rotateX(0deg)" }, { transform:"rotateX(-100deg)", offset:.5 }, { transform:"rotateX(-188deg)", offset:.82 }, { transform:"rotateX(-180deg)" }];
+        return play(c.querySelector(".in"), back ? rev(fr) : fr, { duration:D, easing:"cubic-bezier(.45,.05,.35,1)" });
+      } },
+
+  4:{ name:"4 · भंवर",
+      note:"<b>बाँटना:</b> कार्ड बीच से भंवर की तरह गोल-गोल घूमते हुए फैलते हैं और अपनी जगह पहुँचते हैं। <b>क्लिक:</b> कार्ड उछलता है, हवा में डेढ़ चक्कर घूमता है और चमक के साथ खुलता है।",
+      deal(cards){
+        const cx = 666, cy = 380, T = 1250, gap = 95;
+        return Promise.all(cards.map((c, i) => {
+          const g = geo(c), ex = g.x - cx, ey = g.y - cy, r1 = Math.hypot(ex, ey), a1 = Math.atan2(ey, ex), a0 = a1 - Math.PI * 1.6, n = 14, fr = [];
+          for(let k = 0; k <= n; k++){
+            const t = k / n, e = 1 - Math.pow(1 - t, 2.2), a = a0 + (a1 - a0) * e, r = r1 * e;
+            fr.push({ offset:t * .92, opacity:k ? 1 : 0, transform:`translate(${f1(cx + Math.cos(a) * r - g.x)}px,${f1(cy + Math.sin(a) * r - g.y)}px) rotate(${f1(-300 * (1 - e))}deg) scale(${(.25 + .8 * e).toFixed(3)})` });
+          }
+          fr.push({ offset:1, opacity:1, transform:"translate(0px,0px) rotate(0deg) scale(1)" });
+          later(i * gap, () => swish(.035)); later(i * gap + T * .92, () => sfx.tap());
+          return play(c.querySelector(".mv"), fr, { duration:T, delay:i * gap, easing:"linear" });
+        }));
+      },
+      flip(c, back){
+        const D = 1050;
+        lift(c, D, 1.3);
+        play(c.querySelector(".mv"), [{ transform:"translateY(0px) scale(1)" }, { transform:"translateY(-90px) scale(1.14)", offset:.42 }, { transform:"translateY(0px) scale(1)", offset:.8 },
+          { transform:"translateY(-12px) scale(1.02)", offset:.9 }, { transform:"translateY(0px) scale(1)" }], { duration:D, easing:"ease-in-out" });
+        if(!back) later(D * .78, () => sparkle(c));
+        const fr = [{ transform:"rotateY(0deg)" }, { transform:"rotateY(540deg)" }];
+        return play(c.querySelector(".in"), back ? rev(fr) : fr, { duration:D, easing:"cubic-bezier(.35,.1,.2,1)" });
+      } },
+
+  5:{ name:"5 · कर्व टॉस (तिरछा फ्लिप)",
+      note:"<b>बाँटना:</b> कार्ड दाईं ओर से एक-एक करके 3D कर्व में झूलते हुए आते हैं और धीरे से अपनी जगह बैठते हैं। <b>क्लिक:</b> कार्ड ऊपर और साइड, दोनों तरफ़ से घूमते हुए कर्व में पलटता है (जैसा आपने बताया था)।",
+      deal(cards){
+        const sx0 = 1333 + 200, sy0 = 120, T = 900, gap = 150;
+        return Promise.all(cards.map((c, i) => {
+          const g = geo(c), sx = sx0 - g.x, sy = sy0 - g.y, pts = bez([sx, sy], [sx * .35, sy - 260], [0, 0], 8);
+          const fr = pts.map((p, k) => { const t = k / 8, u = 1 - t;
+            return { offset:t * .86, transform:`translate(${f1(p[0])}px,${f1(p[1])}px) rotateY(${f1(-70 * u)}deg) rotateX(${f1(30 * u)}deg) rotateZ(${f1(28 * u)}deg) scale(${(.7 + .3 * t).toFixed(3)})` }; });
+          fr.push({ offset:.93, transform:"translate(-8px,0px) rotateY(6deg) rotateX(-4deg) rotateZ(-2deg) scale(1.02)" }, { offset:1, transform:"translate(0px,0px) rotateY(0deg) rotateX(0deg) rotateZ(0deg) scale(1)" });
+          later(i * gap, () => swish()); later(i * gap + T * .86, () => sfx.tap());
+          return play(c.querySelector(".mv"), fr, { duration:T, delay:i * gap, easing:"cubic-bezier(.25,.5,.3,1)" });
+        }));
+      },
+      flip(c, back){
+        const D = 900;
+        lift(c, D, 1);
+        play(c.querySelector(".mv"), [{ transform:"translate(0px,0px) scale(1)" }, { transform:"translate(-12px,-38px) scale(1.1)", offset:.4 }, { transform:"translate(4px,-10px) scale(1.03)", offset:.75 }, { transform:"translate(0px,0px) scale(1)" }], { duration:D, easing:"ease-in-out" });
+        const fr = [{ transform:"rotateX(0deg) rotateY(0deg) rotateZ(0deg)" },
+                    { transform:"rotateX(30deg) rotateY(70deg) rotateZ(-12deg)", offset:.3 },
+                    { transform:"rotateX(-18deg) rotateY(150deg) rotateZ(7deg)", offset:.6 },
+                    { transform:"rotateX(5deg) rotateY(188deg) rotateZ(-2deg)", offset:.84 },
+                    { transform:"rotateX(0deg) rotateY(180deg) rotateZ(0deg)" }];
+        return play(c.querySelector(".in"), back ? rev(fr) : fr, { duration:D, easing:"cubic-bezier(.4,.1,.3,1)" });
+      } },
+};
+
+/* ---------------- the table */
+function make(){
+  board.innerHTML = ""; board.className = "c" + N + (STYLE === 3 ? " fx3" : "") + " lock";
+  stage.querySelectorAll(".deck,.spk").forEach(e => e.remove());
+  return SETS[N].map(s => {
+    const c = document.createElement("div"); c.className = "card"; c.dataset.s = s;
+    c.innerHTML = `<div class="sh"></div><div class="mv"><div class="in"><div class="face back"></div><div class="face front"><img class="pic" src="${PICS[IMG[s]]}" alt=""><b>${W[s]}</b></div></div></div>`;
+    c.addEventListener("click", () => tap(c)); board.appendChild(c); return c;
+  });
+}
+async function deal(){
+  const id = ++dealId; document.getAnimations().forEach(a => a.cancel());
+  opened = []; busy = false;
+  const cards = make();
+  await STYLES[STYLE].deal(cards);
+  if(id === dealId) board.classList.remove("lock");
+}
+async function tap(c){
+  if(busy || c.classList.contains("open") || c.classList.contains("done")) return;
+  c.classList.add("open"); c.style.zIndex = 5; sfx.flip(); opened.push(c);
+  const p = STYLES[STYLE].flip(c, false);
+  if(opened.length < 2) return;
+  busy = true; await p; await wait(450);
+  const [a, b] = opened; opened = [];
+  if(PAIR[a.dataset.s] === b.dataset.s){
+    sfx.ok(); [a, b].forEach(x => { x.classList.add("done");
+      play(x.querySelector(".mv"), [{ transform:"scale(1)" }, { transform:"scale(1.07)", offset:.4 }, { transform:"scale(1)" }], { duration:420, easing:"ease-out" }); });
+    if(!board.querySelector(".card:not(.done)")) later(900, () => $("#redeal").animate([{ scale:1 }, { scale:1.15 }, { scale:1 }], { duration:500, iterations:3 }));
+  } else {
+    sfx.miss();
+    await Promise.all([a, b].map(x => play(x.querySelector(".mv"), [{ transform:"translateX(0px)" }, { transform:"translateX(-12px)" }, { transform:"translateX(12px)" }, { transform:"translateX(-8px)" }, { transform:"translateX(0px)" }], { duration:420 })));
+    await wait(250);
+    await Promise.all([a, b].map(x => STYLES[STYLE].flip(x, true)));
+    [a, b].forEach(x => { x.classList.remove("open"); x.style.zIndex = ""; });
+  }
+  busy = false;
+}
+
+/* ---------------- controls */
+const tabs = $("#tabs");
+Object.keys(STYLES).forEach(k => { const b = document.createElement("button"); b.textContent = STYLES[k].name; b.dataset.k = k;
+  b.onclick = () => setStyle(+k); tabs.appendChild(b); });
+function setStyle(k){ STYLE = k; tabs.querySelectorAll("button").forEach(b => b.classList.toggle("on", +b.dataset.k === k)); $("#note").innerHTML = STYLES[k].note; return deal(); }
+$("#redeal").onclick = () => deal();
+$("#n4").onclick = () => { N = 4; $("#n4").classList.add("on"); $("#n8").classList.remove("on"); deal(); };
+$("#n8").onclick = () => { N = 8; $("#n8").classList.add("on"); $("#n4").classList.remove("on"); deal(); };
+$("#slow").onchange = e => { SLOW = e.target.checked ? 3 : 1; deal(); };
+$("#go button").onclick = () => { ac(); $("#go").remove(); setStyle(STYLE); };
+fit();
+tabs.querySelector("button").classList.add("on"); $("#note").innerHTML = STYLES[1].note; make();
+window.MOCK = { setStyle, deal, tap, setN(n){ N = n; }, STYLES };
+</script>
+</body>
+</html>

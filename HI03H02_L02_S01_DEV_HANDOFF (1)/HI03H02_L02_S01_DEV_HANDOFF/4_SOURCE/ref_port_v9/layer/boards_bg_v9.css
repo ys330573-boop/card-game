@@ -1,0 +1,17 @@
+/* ============================================================== [v9-bg] pages 4-16 (D1 ... G9, GM): the user's background (2026-12-26)
+   1st: «4th स्लाइड से लेके 15 स्लाइड … ये वाला बैकग्राउंड» (soft pink and lavender). Later (2026-12-26): the soft peach
+   tabletop, tried on page 15 first, then «4 से लेके 16 तक जो स्लाइड है उसमें» — assets/Images/bg_peach_table.webp.
+   boards_bg_v9.js puts body.v9-pastel on those pages (the class name is kept from the 1st round); it replaces the
+   garden (bg_puzzle_bagicha.jpg) on the stage and on the bands outside it. The card game (GM) runs in its own page,
+   game_jodi.html, which gets the same picture from layer/game_bg_v9.css (port_v9.py). The teach pages (T1, T2, T4)
+   and the celebration keep their own looks. */
+/* ONE background for the whole screen (the user: «पूरी स्क्रीन यूज हो … साइड में कोई लाइन ना आए»): the page itself
+   carries the picture, sized to the window; the 16:9 stage is see-through, so there is no seam where the stage
+   ends on a screen that is wider or taller than 16:9 */
+html.look-cable body.v9-pastel .stage:not(.tut), html.look-cable body.v9-pastel .stage:not(.tut) .stage-inner{
+  background:transparent !important; }
+html.look-cable:has(body.v9-pastel), html.look-cable body.v9-pastel{
+  background:#FEDABD url("assets/Images/bg_peach_table.webp") center / cover no-repeat fixed !important; }
+/* page 16, the card game: its frame box is see-through too (it was dark teal while the game page loads), and the
+   game page itself is see-through in the lesson (layer/game_bg_v9.css), so the one picture above runs behind it */
+html.look-cable body.v9-pastel .pg-box, html.look-cable body.v9-pastel .pg-frame{ background:transparent !important; }

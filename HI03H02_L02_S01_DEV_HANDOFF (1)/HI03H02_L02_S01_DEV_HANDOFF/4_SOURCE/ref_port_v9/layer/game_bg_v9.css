@@ -1,0 +1,8 @@
+/* [v9-bg] page 16, the card game (game_jodi.html, its own page in an iframe over the 16:9 stage): the soft peach
+   tabletop of pages 4-16. In the lesson the game page is see-through, so the lesson's ONE full-window picture shows
+   through it (two copies, one sized to the iframe and one to the window, would not line up: a seam at the stage's
+   edges). Opened on its own (html.v9-solo, set by the script port_v9.py puts next to this) it paints the picture itself.
+   Put into game_jodi.html by port_v9.py. */
+html, body{ background:transparent !important; }
+#stage{ background:transparent !important; }
+html.v9-solo, html.v9-solo body{ background:#FEDABD url("assets/Images/bg_peach_table.webp") center / cover no-repeat fixed !important; }

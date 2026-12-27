@@ -1,0 +1,186 @@
+/* ============================================================== «शब्द सेतु» v2 — the G3 MASTER-FILE design system (HI03H02_L02_S01, 2026-12-08)
+   Pattern source: the Grade 3 Master File (binduaurchandrabindu) + the final G2 games (Engine/Hindi).
+     tutorial  = the clean blue-bordered whiteboard (no scenery), big navy words, white picture cards
+     guided    = the instruction banner on top + a FULL-BLEED painted river scene; painted theme
+                 objects (wooden planks, signboards, stone pillars) carry the answers
+     landing   = a white-bordered hero card filled edge to edge with the painted broken bridge
+   Painted assets: bg_setu_nadi · scn_setu_landing · obj_takhta · obj_board · obj_khamba (assets/Images). */
+
+/* ---------- shared: the painted wooden plank (text sits on its light middle) ---------- */
+.su-plank{ position:relative; display:flex; align-items:center; justify-content:center; box-sizing:border-box;
+  width:230px; height:76px; padding:0 30px 4px; background:url("assets/Images/obj_takhta.png") center/100% 100% no-repeat;
+  filter:drop-shadow(0 6px 5px rgba(20,60,80,.28)); transition:filter .25s, opacity .25s; }
+.su-plank-word{ font-family:var(--font-hi); font-size:34px; font-weight:800; color:#3B1F06; white-space:nowrap; line-height:1; }
+.su-float{ animation:suBob 3.2s ease-in-out infinite; cursor:pointer; touch-action:none; }
+.su-float:nth-child(2n){ animation-delay:-1.1s; } .su-float:nth-child(3n){ animation-delay:-2.2s; }
+@keyframes suBob{ 0%,100%{ transform:translateY(0) rotate(-1.4deg); } 50%{ transform:translateY(-8px) rotate(1.4deg); } }
+.su-float.dragging{ animation:none; z-index:50; }
+.su-float::after{ content:""; position:absolute; left:8%; right:8%; bottom:-14px; height:12px; border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.55),transparent); pointer-events:none; }   /* ripple under a floating plank */
+.su-plank.is-reading{ filter:drop-shadow(0 0 0 #FFD640) drop-shadow(0 0 10px rgba(255,200,40,.95)) drop-shadow(0 6px 5px rgba(20,60,80,.28)); }
+.su-plank.is-nudge{ animation:suNudge 1.1s ease-in-out infinite; }
+@keyframes suNudge{ 0%,100%{ filter:drop-shadow(0 0 6px rgba(255,206,46,.95)) drop-shadow(0 6px 5px rgba(20,60,80,.28)); transform:scale(1); }
+  50%{ filter:drop-shadow(0 0 18px rgba(255,206,46,.9)) drop-shadow(0 6px 5px rgba(20,60,80,.28)); transform:scale(1.05); } }
+.su-plank.is-frozen{ opacity:.4; }
+.su-plank.is-done-other{ opacity:.3; }
+.su-plank.su-out{ visibility:hidden; }
+.su-shake{ animation:suShake .5s ease both !important; }
+@keyframes suShake{ 0%,100%{ transform:translateX(0); } 20%{ transform:translateX(-10px) rotate(-3deg); } 40%{ transform:translateX(9px) rotate(2deg); } 60%{ transform:translateX(-6px); } 80%{ transform:translateX(4px); } }
+.su-sink{ animation:suSink 1.2s ease both !important; }
+@keyframes suSink{ 0%{ transform:none; } 25%{ transform:translateY(10px) rotate(-14deg); } 55%{ transform:translateY(50px) rotate(-18deg); opacity:.2; }
+  80%{ transform:translateY(20px) rotate(-6deg); opacity:.7; } 100%{ transform:none; opacity:1; } }
+.su-splash{ position:absolute; width:120px; height:40px; margin:-20px 0 0 -60px; border-radius:50%; pointer-events:none; z-index:6;
+  border:4px solid rgba(255,255,255,.85); animation:suSplash .8s ease-out both; }
+@keyframes suSplash{ from{ transform:scale(.3); opacity:1; } to{ transform:scale(1.6); opacity:0; } }
+.su-drop{ animation:suDrop .6s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes suDrop{ from{ transform:translateY(-110px) rotate(-6deg); opacity:0; } 60%{ opacity:1; } to{ transform:none; opacity:1; } }
+.su-pop{ animation:suPop .45s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes suPop{ from{ transform:scale(.6); opacity:0; } to{ transform:none; opacity:1; } }
+
+/* ---------- master card (white, rounded, light-blue edge) ---------- */
+.su-card{ position:relative; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+  background:#fff; border:4px solid #BBD7F5; border-radius:30px; box-shadow:0 10px 24px rgba(30,80,140,.14);
+  transition:border-color .3s, box-shadow .3s, transform .3s; }
+.su-cimg{ width:62%; height:58%; object-fit:contain; }
+.su-cemoji{ font-size:110px; line-height:1; }
+.su-cwbox{ display:flex; align-items:center; justify-content:center; width:92%; flex:0 0 auto; }
+.su-cword{ font-family:var(--font-hi); font-weight:800; color:#123E8C; line-height:1.1; white-space:nowrap; }
+.su-card.is-on{ border-color:#F5B731; box-shadow:0 0 0 8px rgba(245,183,49,.28),0 10px 24px rgba(30,80,140,.14); transform:translateY(-4px); }
+.su-card.is-same{ border-color:#3DAA5C; box-shadow:0 0 0 8px rgba(61,170,92,.2),0 10px 24px rgba(30,80,140,.14); }
+.su-tick{ position:absolute; right:-14px; top:-14px; width:52px; height:52px; border-radius:50%; background:#3DAA5C; color:#fff;
+  display:none; align-items:center; justify-content:center; font-size:32px; font-weight:900; box-shadow:0 4px 10px rgba(0,0,0,.2); }
+.su-card.is-same .su-tick, .su-col.is-built .su-tick{ display:flex; animation:suPop .4s both; }
+
+/* ================================================================ TUTORIAL — the whiteboard */
+.look-setu .stage.tut .slide-stage{ padding:44px 64px 40px; }               /* master: less padding, more board */
+.look-setu .stage.tut .nav-btn{ bottom:66px; }                              /* master V2: the next pill INSIDE the box */
+.su-wb{ width:1100px; height:530px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px; margin:0 auto; }
+.su-wb-row{ display:flex; align-items:center; justify-content:center; gap:18px; }
+.su-wb .su-card{ width:310px; height:350px; }
+.su-wb .su-cword{ font-size:70px; }
+.su-wb.su-n3 .su-card{ width:270px; height:320px; }
+.su-wb.su-n3 .su-cword{ font-size:60px; }
+.su-link{ width:150px; height:58px; padding:0 0 4px; }
+.su-link .su-plank-word{ font-size:40px; }
+.su-chip{ padding:8px 30px; border-radius:999px; background:#F59E1B; color:#fff; font-family:var(--font-hi); font-size:34px; font-weight:800;
+  box-shadow:0 6px 14px rgba(160,90,0,.28); }
+.su-card-seq-hidden, .su-link-seq-hidden, .su-chip-seq-hidden{ visibility:hidden; }
+
+/* ================================================================ GUIDED — the full-bleed river */
+.stage.su-bg{ background:#9fdce6 url("assets/Images/bg_setu_nadi.png") center 62%/cover no-repeat !important; }
+.stage.su-bg .slide-stage{ background:transparent !important; }
+.stage.su-bg .prompt-band{ background:rgba(232,244,255,.94); }
+.look-setu .slide-host{ position:relative; }
+.su-full{ position:absolute; left:-150px; top:-6px; width:1333px; height:600px; }
+
+/* signboard (painted board on a post; the word sits on its face) */
+.su-sign{ position:absolute; width:190px; height:190px; background:url("assets/Images/obj_board.png") center top/100% auto no-repeat; }
+.su-sign .su-sword{ position:absolute; left:12%; right:12%; top:13%; height:36%; display:flex; align-items:center; justify-content:center;
+  border-radius:12px; transition:background .3s; }
+.su-sign .su-swg{ font-family:var(--font-hi); font-size:44px; font-weight:800; color:#123E8C; white-space:nowrap; line-height:1.1; }
+.su-sign.is-on .su-sword{ background:rgba(255,214,64,.45); }
+.su-sign.is-same .su-sword{ background:rgba(61,170,92,.22); }
+.su-sign.is-same .su-swg{ color:#1E6B34; }
+.su-pil{ position:absolute; width:58px; height:150px; background:url("assets/Images/obj_khamba.png") center top/100% auto no-repeat;
+  -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 98%); mask-image:linear-gradient(180deg,#000 62%,transparent 98%); }
+.su-gap{ position:absolute; box-sizing:border-box; border:4px dashed rgba(255,255,255,.95); border-radius:14px; background:rgba(255,255,255,.18);
+  box-shadow:inset 0 0 0 3px rgba(30,90,120,.15); }
+.su-gap.is-nudge{ box-shadow:0 0 0 6px rgba(255,206,46,.8),0 0 22px 6px rgba(252,188,24,.45); }
+.su-picard{ position:absolute; overflow:hidden; }
+.su-picard .su-cimg{ width:78%; height:78%; }
+.su-picard img[src*="scn_"]{ width:100%; height:100%; object-fit:cover; }
+.su-walker{ position:absolute; height:112px; z-index:6; pointer-events:none; transition:left 1.9s ease-in-out;
+  filter:drop-shadow(0 5px 3px rgba(0,0,0,.2)); }
+.su-walker.su-walking{ animation:suHop .45s ease-in-out infinite; }
+@keyframes suHop{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-10px); } }
+
+/* ---------- PLANK_PICK (1333 × 600 scene) ---------- */
+.su-pick .su-sign-l{ left:50px; top:98px; }
+.su-pick .su-sign-r{ left:1094px; top:98px; }
+.su-pick .su-picard{ left:546px; top:8px; width:240px; height:206px; }
+.su-pick .su-fixed{ position:absolute; top:262px; width:172px; height:62px; padding:0; }
+.su-pick .su-gap{ left:578px; top:262px; width:178px; height:62px; }
+.su-pick .su-walker{ left:262px; top:156px; }
+.su-pick .su-walker.su-across{ left:968px; }
+.su-pick .su-float{ position:absolute; top:418px; z-index:5; }
+.su-pick .su-pil{ height:104px; }
+.su-pf1{ left:246px; } .su-pf2{ left:551px; } .su-pf3{ left:856px; }
+.su-pick .su-plank.su-in-gap{ left:578px !important; top:262px !important; width:178px; height:62px; animation:none; z-index:4;
+  transition:left .55s cubic-bezier(.3,1.3,.5,1), top .55s cubic-bezier(.3,1.3,.5,1), width .55s, height .55s; }
+.su-pick .su-plank.su-in-gap::after{ display:none; }
+.su-pick .su-plank.su-in-gap .su-plank-word{ font-size:30px; }
+
+/* ---------- SWAP («बदलकर देखिए») — master story-fill layout: picture left, sentence card right ---------- */
+.su-swap{ position:relative; width:1100px; display:flex; flex-direction:column; align-items:center; gap:30px; margin:0 auto; }
+.su-swtop{ display:flex; align-items:center; justify-content:center; gap:34px; }
+.su-swpic{ position:relative; width:340px; height:262px; border-radius:28px; overflow:visible; background:#fff; border:6px solid #fff;
+  box-shadow:0 12px 26px rgba(30,70,110,.22); transition:transform .3s; flex:0 0 auto; }
+.su-swpic .su-swimg{ width:100%; height:100%; object-fit:cover; border-radius:22px; transition:filter .35s ease; }
+.su-swemoji{ font-size:140px; display:flex; align-items:center; justify-content:center; height:100%; }
+.su-badge{ position:absolute; right:-16px; top:-16px; width:66px; height:66px; border-radius:50%; display:none;
+  align-items:center; justify-content:center; font-size:42px; font-weight:900; color:#fff; box-shadow:0 4px 10px rgba(0,0,0,.25); z-index:2; }
+.su-ok{ background:#3DAA5C; } .su-q{ background:#F08A24; }
+.su-swpic.is-same .su-ok{ display:flex; animation:suPop .4s both; }
+.su-swpic.is-muddled .su-q{ display:flex; animation:suPop .4s both; }
+.su-swpic.is-muddled .su-swimg{ filter:grayscale(.9) blur(2px); }
+.su-swpic.is-muddled{ animation:suWobble .6s ease both; }
+@keyframes suWobble{ 0%,100%{ transform:none; } 25%{ transform:rotate(-3deg) scale(.98); } 60%{ transform:rotate(2.5deg); } }
+.su-sentcard{ box-sizing:border-box; min-width:520px; max-width:640px; min-height:200px; padding:26px 34px; border-radius:30px;
+  background:#fff; border:4px solid #BBD7F5; box-shadow:0 10px 24px rgba(30,80,140,.14); display:flex; align-items:center; justify-content:center; }
+.su-sent{ font-family:var(--font-hi); font-size:46px; font-weight:800; color:#123E8C; text-align:center; line-height:1.65; }
+.su-slot{ display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; min-width:170px; height:70px; padding:0 26px 4px; margin:0 6px;
+  vertical-align:middle; color:#3B1F06; background:url("assets/Images/obj_takhta.png") center/100% 100% no-repeat;
+  filter:drop-shadow(0 4px 4px rgba(20,60,80,.22)); transition:filter .25s; }
+.su-slot.is-same{ filter:drop-shadow(0 0 0 #3DAA5C) drop-shadow(0 0 8px rgba(61,170,92,.9)); }
+.su-slot.is-diff{ filter:drop-shadow(0 0 8px rgba(224,116,78,.95)); }
+.su-slot.is-diff .su-slot-w{ text-decoration:line-through wavy #E0744E 3px; }
+.su-tray{ position:relative; width:1000px; height:120px; flex:0 0 auto; }
+.su-tray-row{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:60px; }
+/* on the whiteboard (T3) the planks float on a small river strip; on the river scene they float on the painted water */
+.stage.tut .su-tray{ border-radius:30px; background:linear-gradient(180deg,#A6E3EF 0%,#5CBFD6 55%,#3A9FBC 100%);
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.35); }
+.su-on-river{ position:absolute; left:-150px; top:-6px; width:1333px; height:600px; justify-content:flex-start; padding-top:22px; box-sizing:border-box; gap:0; }
+.su-on-river .su-swtop{ height:290px; }
+.su-on-river .su-tray{ position:absolute; left:166px; top:386px; }
+
+/* ---------- PAIR_BRIDGE — master P1 layout: picture cards on top, a plank gap under each, planks in the water ---------- */
+.su-col{ position:absolute; top:0; width:260px; margin-left:-130px; }
+.su-col .su-card{ position:absolute; left:10px; top:4px; width:240px; height:208px; }
+.su-col .su-cimg{ width:60%; height:56%; }
+.su-col .su-cword{ font-size:46px; }
+.su-col.is-built .su-card{ border-color:#3DAA5C; box-shadow:0 0 0 8px rgba(61,170,92,.2),0 10px 24px rgba(30,80,140,.14); }
+.su-col.is-reading .su-card{ border-color:#F5B731; box-shadow:0 0 0 8px rgba(245,183,49,.3); }
+.su-col .su-pil{ top:262px; width:44px; height:118px; }
+.su-col .su-pil-l{ left:0; } .su-col .su-pil-r{ right:0; }
+.su-col .dd-zone.su-zone{ position:absolute; left:14px; width:232px; height:72px; box-sizing:border-box; border-radius:14px; gap:0;
+  border:4px dashed rgba(255,255,255,.95); background:rgba(255,255,255,.2); box-shadow:inset 0 0 0 3px rgba(30,90,120,.15); }
+.su-col .su-zone1{ top:226px; } .su-col .su-zone2{ top:312px; }
+.su-col .dd-zone.su-zone.hover{ background:rgba(255,246,200,.6); border-color:#FFD64A; box-shadow:0 0 0 6px rgba(255,214,74,.35); }
+.su-col .dd-zone.su-zone.filled{ border:0; background:transparent; box-shadow:none; }
+.su-col .dd-zone.su-zone.is-nudge{ box-shadow:0 0 0 6px rgba(255,206,46,.8),0 0 20px 6px rgba(252,188,24,.4); }
+.su-zone .su-plank{ width:100%; height:100%; animation:none; }
+.su-zone .su-plank::after{ display:none; }
+.su-zone .su-plank.su-drop{ animation:suDrop .5s cubic-bezier(.3,1.5,.5,1) both; }
+.su-pairs .su-tray{ position:absolute; left:166px; top:400px; }
+
+/* ================================================================ LANDING — master hero card */
+.look-setu .sg-card{ width:1168px !important; height:620px !important; box-sizing:border-box; border:9px solid #fff; border-radius:44px; overflow:hidden;
+  background:#8fd6e3 url("assets/Images/scn_setu_landing.png") center 70%/cover no-repeat !important; box-shadow:0 18px 40px rgba(10,60,110,.28); }
+.look-setu .sg-content.sl-content{ position:absolute; left:0; right:0; top:34px; margin:0; max-width:none; width:auto; align-items:center; gap:0; }
+.look-setu .sg-title.sl-title{ font-size:80px; color:#1B3F96; letter-spacing:.5px; line-height:1.15;
+  -webkit-text-stroke:12px #fff; paint-order:stroke fill; text-shadow:0 8px 14px rgba(10,50,110,.25); }
+.look-setu .sg-title.sl-title::before, .look-setu .sg-title.sl-title::after{ content:none; }
+.sg-art.sl-show{ position:absolute !important; left:0; top:0; width:1150px !important; height:600px; max-width:none !important; margin:0 !important;
+  background:none !important; border:0 !important; box-shadow:none !important; padding:0 !important; pointer-events:none; }
+.sl-plank{ position:absolute; width:250px; height:80px; animation:suDrop .7s cubic-bezier(.3,1.5,.5,1) both, suBob 3.4s ease-in-out .9s infinite; }
+.sl-plank .su-plank-word{ font-size:32px; }
+.sl-p1{ left:150px; top:200px; } .sl-p2{ left:750px; top:200px; }
+.look-setu #sgBtn.lr-play{ top:auto !important; bottom:38px !important; }
+.look-setu .sg-mascot{ left:6px !important; bottom:-4px !important; }
+.look-setu .end-screen{ background:url("assets/Images/scn_mela_raat.png") center 60%/cover no-repeat; }
+.look-setu .end-screen .end-title, .look-setu .end-screen .end-subtitle{ color:#fff; text-shadow:0 3px 10px rgba(0,0,0,.55); }
+
+@media (prefers-reduced-motion:reduce){
+  .su-float, .su-walker.su-walking, .sl-plank{ animation:none; }
+  .su-walker, .su-pick .su-plank.su-in-gap{ transition:none; }
+}

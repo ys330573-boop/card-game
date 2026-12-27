@@ -1,0 +1,6 @@
+• DRAFT v8 · 2026-12-16 · your changes: game levels 4 → 4 → 6 → 8, familiar words, the master file's hint logic, no repetition.
+• GAME: how-to 4 cards (shown) → 4 → 6 → 8 cards. New 8-card level: चिड़िया–पक्षी, गाँव–ग्राम, कपड़ा–वस्त्र, दरवाज़ा–द्वार. नाव–नौका and साँप–सर्प removed (less familiar).
+• HINTS (whole lesson, not the card game), as in binduaurchandrabindu: Hint 2 reads every option aloud and pops each; Hint 3 greys and locks the wrong ones + glow + hand; after Hint 3 the speaker and idle repeat the Hint-3 line; the question returns after every 13 s of quiet (not while dragging, not in another tab).
+• NO REPETITION: G1 किताब → टोपी; G7 शेर → हाथी, चम्मच → घड़ी; landing pictures shown once; celebration's doubled pictures removed. Audit: no word or picture on two screens.
+• VOICE: 190/190. Ear-check: vo_w_gaanv (wrapped). Earlier list still stands.
+• Checked: build guards OK; 0 JS errors; hint ladder driven on G1/G3/G5; full game inside the lesson → celebration.

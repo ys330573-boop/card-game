@@ -1,0 +1,13 @@
+/* [v9-cardfx] page 16, the card game (game_jodi.html): how the cards come in and how one turns — mock-up 2 of
+   4_SOURCE/mockups, «पंखा खुलना» (the user's choice, 2026-12-27). The moves themselves are played by game_fx_v9.js;
+   these rules only hand them the stage. Put into game_jodi.html by port_v9.py. */
+
+/* the game's own moves give way: its little drop-in deal and its turn by transition */
+.card.deal{ animation:none !important; }
+.card .in{ transition:none !important; }
+/* cards still flying cannot be tapped */
+#board.v9-dealing .card{ pointer-events:none; }
+
+/* the shadow on the table under a card as it turns */
+.card .v9sh{ position:absolute; left:6%; right:6%; top:10%; bottom:-2%; border-radius:30px; background:rgba(110,60,20,.38);
+  filter:blur(16px); opacity:0; pointer-events:none; }

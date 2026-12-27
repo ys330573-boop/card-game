@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>स्लाइड 16: कार्ड के सामने वाले हिस्से के 5 डिज़ाइन</title>
+<meta name="claude:search" content="Five front-face designs for the picture cards of a children's Hindi memory matching game: a coloured frame, the picture in a window at the top and the word at the bottom, in the style of a collectible trading card. Compare them at the game's two card sizes and flip a card to see its back.">
+<!--
+  Five designs for the front of the cards of page 16, the card game (game_jodi.html): the picture up top, the word at
+  the bottom, in the style of the user's sample (a coloured frame with soft clouds, a white window, sparkles).
+  The back of the card stays as it is in the game. Every design is CSS only, on the game's own markup
+  (.card > .in > .face.back + .face.front > img.pic + b), so the chosen one can go into game_cards_v9.css as it is.
+  Built by build_card_front.py from card_front_template.html; nothing in the game is changed.
+-->
+<style>
+/*FONT_CSS*/
+</style>
+<style>
+:root{ --ink:#1F3B63; --font:'Baloo 2', system-ui, sans-serif; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; height:100%; font-family:var(--font); -webkit-user-select:none; user-select:none;
+  background:#FEDABD url("/*BG*/") center / cover no-repeat fixed; }
+body{ display:flex; flex-direction:column; overflow:hidden; }
+
+#bar{ flex:none; display:flex; align-items:center; gap:10px; padding:10px 16px 8px; background:rgba(255,255,255,.85); box-shadow:0 2px 10px rgba(120,70,30,.15); z-index:50; flex-wrap:wrap; }
+#bar .tabs{ display:flex; gap:8px; flex-wrap:wrap; }
+#bar button{ font-family:var(--font); font-weight:700; font-size:17px; border:0; border-radius:999px; padding:7px 16px 3px; cursor:pointer;
+  background:#F1E6FF; color:#5B3796; box-shadow:0 3px 0 #D3BDF2; }
+#bar button.on{ background:#7A4FD1; color:#fff; box-shadow:0 3px 0 #4E2E99; }
+#bar button.act{ background:#FFD54A; color:#5A3B00; box-shadow:0 3px 0 #D9A615; }
+#bar .sep{ width:1px; height:30px; background:#E4D3C2; margin:0 4px; }
+#wrap{ flex:1 1 auto; overflow:auto; }
+#stage{ width:1340px; margin:0 auto; padding:10px 0 40px; transform-origin:top center; }
+
+.sec{ margin:0 0 20px; padding-bottom:16px; }
+.sec h2{ margin:6px 24px 2px; font-size:30px; line-height:1.2; color:#5B3A1E; }
+.sec h2 span{ color:#7A4FD1; }
+.sec p{ margin:0 24px 10px; font-size:19px; font-weight:700; color:#7A5636; line-height:1.35; }
+.sec .lbl{ margin:4px 24px 6px; font-size:16px; font-weight:700; color:#9A7352; }
+body:not(.all) .sec:not(.show){ display:none; }
+
+/* the game's two board sizes: 4 cards (280 x 420) and 8 cards (300 x 322) */
+.board{ display:grid; justify-content:center; gap:30px 40px; margin-bottom:20px; }
+.board.c4{ grid-template-columns:repeat(4, 280px); grid-auto-rows:420px; }
+.board.c8{ grid-template-columns:repeat(4, 300px); grid-auto-rows:322px; gap:26px 30px; }
+
+/* ---- the game's own card (game_jodi.html) */
+.card{ position:relative; perspective:900px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.card .in{ position:absolute; inset:0; transition:transform .6s cubic-bezier(.45,.05,.3,1); transform-style:preserve-3d; }
+.card.open .in{ transform:rotateY(180deg); }
+.face{ position:absolute; inset:0; border-radius:26px; backface-visibility:hidden; -webkit-backface-visibility:hidden; display:flex; align-items:center; justify-content:center; }
+.back{ background:linear-gradient(160deg,#5FB0F5,#2E7BEA); }
+.back::before{ content:"?"; font-size:130px; font-weight:800; color:#fff; opacity:.95; line-height:1; padding-top:14px; text-shadow:0 4px 0 rgba(0,0,0,.12); }
+.back::after{ content:""; position:absolute; inset:12px; border-radius:18px; }
+.front{ transform:rotateY(180deg); background:#fff; flex-direction:column; gap:6px; padding:22px 14px 14px; }
+.front .pic{ flex:1 1 auto; min-height:0; width:100%; object-fit:contain; pointer-events:none; }
+.front b{ flex:none; font-size:74px; font-weight:800; color:var(--ink); line-height:1; padding-top:14px; white-space:nowrap; }
+
+/* the game's v9 card style (game_cards_v9.css), as it is in the game now: the back stays like this */
+/*CARD_CSS*/
+
+/* ================= the five front designs ================= */
+/* in this mock-up the front shows first; a click (or the button) turns a card to its back */
+.mock .card .in{ transform:rotateY(180deg); }
+.mock .card.open .in{ transform:rotateY(0deg); }
+
+/* four card colours, by position, as in the sample (sky blue, candy pink) plus leaf green and sunny orange */
+.mock .card{ --c:#64B4EE; --cd:#2B78C4; --cl:#D3EBFC; --cx:#9FD1F6; }
+.mock .card:nth-child(4n+2){ --c:#EE90D4; --cd:#B2449A; --cl:#FCE0F3; --cx:#F6BCE6; }
+.mock .card:nth-child(4n+3){ --c:#86CC68; --cd:#3A8834; --cl:#E0F4D3; --cx:#B6E2A0; }
+.mock .card:nth-child(4n+4){ --c:#FBAA48; --cd:#C2640F; --cl:#FFE7C6; --cx:#FDCB8C; }
+
+/* shared resets so every design starts from the same card */
+.mock .face.front{ border:0 !important; border-radius:24px !important; gap:0 !important; overflow:hidden; }
+.mock .front .pic{ width:100% !important; box-sizing:border-box; object-fit:contain; object-position:50% 50%; }
+.mock .front b{ display:block !important; text-align:center; position:relative; letter-spacing:.5px; }
+.mock .front b::before, .mock .front b::after{ content:none; }
+
+/* ---- 1. बादल फ़्रेम (closest to the sample): a coloured frame with soft clouds, the picture in a white window with
+   sparkles, the word in white with a deep outline on the frame below; a small round badge in the top corner */
+.v1 .face.front{ padding:14px 14px 8px !important; background:url("/*CLOUDS*/") 0 0 / 190px auto, var(--c) !important;
+  box-shadow:0 6px 0 var(--cd), 0 14px 26px rgba(120,70,30,.22) !important; }
+.v1 .front .pic{ background:url("/*SPARKS*/") 50% 50% / 150px auto, #fff; border-radius:18px; padding:14px 14px 8px;
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.9), 0 3px 0 rgba(0,0,0,.08); }
+.v1 .front b{ color:#fff !important; padding-top:16px !important;
+  text-shadow:0 3px 0 var(--cd), 3px 0 0 var(--cd), -3px 0 0 var(--cd), 0 -3px 0 var(--cd), 2px 2px 0 var(--cd), -2px 2px 0 var(--cd), 2px -2px 0 var(--cd), -2px -2px 0 var(--cd), 0 6px 0 var(--cd); }
+.v1 .face.front::before{ content:""; position:absolute; left:6px; top:6px; width:46px; height:46px; border-radius:50%; z-index:2;
+  background:url("/*STAR*/") center / 26px no-repeat, #fff; box-shadow:0 0 0 4px var(--c), 0 3px 0 4px var(--cd); }
+
+/* ---- 2. रिबन: the same frame and window, the word on a ribbon that crosses the foot of the window */
+.v2 .face.front{ padding:14px 14px 12px !important; background:url("/*CLOUDS*/") 0 0 / 190px auto, var(--c) !important;
+  box-shadow:0 6px 0 var(--cd), 0 14px 26px rgba(120,70,30,.22) !important; }
+.v2 .front .pic{ background:url("/*SPARKS*/") 50% 50% / 150px auto, #fff; border-radius:18px; padding:14px 14px 40px; }
+.v2 .front b{ align-self:stretch; margin:-38px -4px 0; padding:18px 6px 6px !important; color:#fff !important; z-index:1;
+  background:var(--cd); border-radius:14px; box-shadow:0 5px 0 rgba(0,0,0,.18); text-shadow:0 3px 0 rgba(0,0,0,.16); }
+.v2 .front b::before, .v2 .front b::after{ content:""; position:absolute; bottom:-12px; width:16px; height:16px; background:var(--cd); filter:brightness(.72); z-index:-1; }
+.v2 .front b::before{ left:0; clip-path:polygon(0 0, 100% 0, 100% 100%); }
+.v2 .front b::after{ right:0; clip-path:polygon(0 0, 100% 0, 0 100%); }
+
+/* ---- 3. रंगीन खिड़की: a white card, the window itself coloured (light, with white clouds and sparkles), the word below
+   in the card's deep colour */
+.v3 .face.front{ padding:14px 14px 18px !important; background:#fff !important; box-shadow:0 0 0 5px var(--c), 0 9px 0 2px var(--cd), 0 16px 26px rgba(120,70,30,.22) !important; }
+.v3 .front .pic{ background:url("/*SPARKS*/") 50% 50% / 150px auto, url("/*CLOUDS*/") 0 0 / 190px auto, var(--cl);
+  border-radius:18px 18px 18px 18px; padding:14px 14px 8px; }
+.v3 .front b{ color:var(--cd) !important; padding-top:12px !important; }
+
+/* ---- 4. पोल्का फ़्रेम + सफ़ेद पट्टी: a dotted coloured frame, the white window, the word on a white rounded plate,
+   two round badges in opposite corners as in the sample */
+.v4 .face.front{ padding:14px 14px 12px !important;
+  background:radial-gradient(rgba(255,255,255,.32) 3.5px, transparent 4px) 0 0 / 22px 22px, linear-gradient(180deg, var(--c), var(--cd)) !important;
+  box-shadow:0 6px 0 var(--cd), 0 14px 26px rgba(120,70,30,.22) !important; }
+.v4 .front .pic{ background:url("/*SPARKS*/") 50% 50% / 150px auto, #fff; border-radius:18px; padding:14px 14px 8px; margin-bottom:10px; }
+.v4 .front b{ align-self:stretch; background:#fff; color:var(--cd) !important; border-radius:18px; padding:14px 6px 4px !important; box-shadow:0 4px 0 rgba(0,0,0,.14); }
+
+/* ---- 5. स्टिकर: a soft two-tone card with a white stitched edge, the picture as a sticker (a white outline round it)
+   with no window, sparkles on the card, the word in bold white with a deep 3D edge */
+.v5 .face.front{ padding:20px 16px 14px !important;
+  background:url("/*SPARKS_W*/") 50% 30% / 150px auto, radial-gradient(120% 70% at 50% 34%, #fff 0 34%, var(--cl) 62%, var(--c) 100%) !important;
+  box-shadow:0 6px 0 var(--cd), 0 14px 26px rgba(120,70,30,.22) !important; }
+.v5 .face.front::after{ content:""; position:absolute; inset:9px; border-radius:18px; border:3px dashed rgba(255,255,255,.9); pointer-events:none; }
+.v5 .front .pic{ padding:6px 10px 4px; filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 6px 6px rgba(0,0,0,.18)); }
+.v5 .front b{ color:#fff !important; padding-top:6px !important;
+  text-shadow:0 3px 0 var(--cd), 3px 0 0 var(--cd), -3px 0 0 var(--cd), 0 -3px 0 var(--cd), 2px 2px 0 var(--cd), -2px 2px 0 var(--cd), 2px -2px 0 var(--cd), -2px -2px 0 var(--cd), 0 7px 0 var(--cd), 0 10px 8px rgba(0,0,0,.18); }
+</style>
+</head>
+<body class="all">
+<div id="bar">
+  <div class="tabs" id="tabs">
+    <button data-v="all" class="on">सभी 5</button>
+    <button data-v="1">1 · बादल फ़्रेम</button>
+    <button data-v="2">2 · रिबन</button>
+    <button data-v="3">3 · रंगीन खिड़की</button>
+    <button data-v="4">4 · पोल्का फ़्रेम</button>
+    <button data-v="5">5 · स्टिकर</button>
+  </div>
+  <span class="sep"></span>
+  <button id="flip">पीछे की तरफ़ देखें</button>
+</div>
+<div id="wrap"><div id="stage"></div></div>
+<script>
+const PIC = { maa:"/*PIC_maa*/", dharti:"/*PIC_dharti*/", parvat:"/*PIC_parvat*/", khaana:"/*PIC_khaana*/",
+  chidiya:"/*PIC_chidiya*/", darwaza:"/*PIC_darwaza*/", samudra:"/*PIC_samudra*/" };
+const ROW4 = [["maa","माँ"], ["dharti","पृथ्वी"], ["parvat","पहाड़"], ["khaana","खाना"]];
+const ROW8 = [["chidiya","चिड़िया"], ["darwaza","दरवाज़ा"], ["samudra","समुद्र"], ["khaana","भोजन"]];
+const V = [
+  ["बादल फ़्रेम", "आपके सैंपल जैसा: रंगीन फ़्रेम पर हल्के बादल, सफ़ेद खिड़की में तस्वीर और चमकते तारे, नीचे सफ़ेद शब्द गहरे किनारे के साथ, ऊपर कोने में गोल बैज।"],
+  ["रिबन", "वही बादल वाला फ़्रेम और सफ़ेद खिड़की, शब्द एक रिबन पर जो खिड़की के निचले हिस्से पर आता है।"],
+  ["रंगीन खिड़की", "सफ़ेद कार्ड पर रंगीन किनारा, खिड़की हल्के रंग की (बादल और तारे), नीचे शब्द कार्ड के गहरे रंग में।"],
+  ["पोल्का फ़्रेम", "बिंदियों वाला रंगीन फ़्रेम, सफ़ेद खिड़की, शब्द नीचे पूरी चौड़ाई की सफ़ेद पट्टी पर।"],
+  ["स्टिकर", "हल्के दो रंग का कार्ड, सिले हुए जैसा सफ़ेद किनारा, तस्वीर स्टिकर जैसी (चारों तरफ़ सफ़ेद किनारा, बिना खिड़की), नीचे मोटा 3D शब्द।"]
+];
+const card = ([k, w]) => `<div class="card"><div class="in"><div class="face back"></div><div class="face front"><img class="pic" src="${PIC[k]}" alt=""><b>${w}</b></div></div></div>`;
+const stage = document.getElementById("stage");
+stage.innerHTML = V.map(([n, d], i) => `<section class="sec mock v${i + 1}" data-v="${i + 1}">
+  <h2><span>${i + 1}.</span> ${n}</h2><p>${d}</p>
+  <div class="lbl">4 कार्ड वाला लेवल (280 × 420)</div><div class="board c4">${ROW4.map(card).join("")}</div>
+  <div class="lbl">8 कार्ड वाला लेवल (300 × 322)</div><div class="board c8">${ROW8.map(card).join("")}</div>
+</section>`).join("");
+stage.addEventListener("click", e => { const c = e.target.closest(".card"); if(c) c.classList.toggle("open"); });
+let back = false;
+document.getElementById("flip").onclick = function(){ back = !back; this.classList.toggle("act", back);
+  this.textContent = back ? "सामने की तरफ़ देखें" : "पीछे की तरफ़ देखें";
+  document.querySelectorAll(".card").forEach(c => c.classList.toggle("open", back)); };
+function show(v){
+  document.body.classList.toggle("all", v === "all");
+  document.querySelectorAll(".sec").forEach(s => s.classList.toggle("show", s.dataset.v === v));
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  document.getElementById("wrap").scrollTop = 0;
+}
+document.getElementById("tabs").onclick = e => { const b = e.target.closest("button"); if(b) show(b.dataset.v); };
+function fit(){ const s = Math.min(1, (document.getElementById("wrap").clientWidth - 8) / 1340); stage.style.zoom = s; }
+addEventListener("resize", fit); fit();
+window.MOCK = { show, flip: () => document.getElementById("flip").click() };
+</script>
+</body>
+</html>

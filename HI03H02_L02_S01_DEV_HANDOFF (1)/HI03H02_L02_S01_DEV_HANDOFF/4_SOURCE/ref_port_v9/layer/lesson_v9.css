@@ -1,0 +1,77 @@
+/* ============================================================== [v9-lesson] this lesson's screens in the reference frame
+   Sizes follow the user's file 1 (HI03H11_L01_S03) and file 2 (HI03H11_L01_S01), measured on their 1333 x 750 stage:
+   header = Swifty 132 at (17,18) · band 1215 x 84 at (77,46), pill, white rim · speaker 66 at (100,84) · line 36 px navy 800;
+   the play area under it fills y 156 .. 700. The SME's look stays (the garden, the wooden board, the jigsaw pieces):
+   only where things sit and how big they are changes. */
+
+/* ---- the header, exactly the reference's ---- */
+.look-cable .stage{ --mascot-left:16.5px; --mascot-top:18px; --mascot-size:132px;
+  --band-top:46px; --band-left:76.5px; --band-w:1214.59px; --band-h:84px; --band-pad-l:131px; --band-pad-r:150px;
+  --band-radius:999px; --band-border:3px; --band-edge:#FFFFFF; --band-font:36px; --band-bg:#FFFFFF;
+  --chip-top:84px; --chip-left:100px; --chip-size:66px; }
+.look-cable .prompt-band{ box-shadow:0 3px 0 rgba(11,61,140,.05) !important; }
+.look-cable .prompt-band .prompt-text{ color:#0B3D8C !important; font-weight:800; line-height:1.15; }
+.look-cable .mascot-wrap{ border:0; border-radius:0; background:transparent; box-shadow:none; overflow:visible; }
+
+/* ---- the end screen: the sunburst shows through (this lesson's garden rule painted the stage there too) ---- */
+html.look-cable body.is-end .stage,
+html.look-cable body.is-end .stage:not(.tut),
+html.look-cable body.is-end .stage:not(.tut) .stage-inner{ background:transparent !important; }
+
+/* ---- the cover: title on top, the two meaning cards in the middle, the round Play at the bottom (ref layout) ---- */
+.start-gate .sg-content.lr-content{ position:absolute; left:0; right:0; top:58px; margin:0; max-width:none; width:auto; gap:0; }
+.start-gate .sg-title.lr-title{ font-size:96px !important; line-height:1.2; color:#1B3F96; -webkit-text-stroke:14px #fff; paint-order:stroke fill;
+  text-shadow:0 8px 16px rgba(10,50,110,.25); }
+.start-gate .sg-title.lr-title::before, .start-gate .sg-title.lr-title::after{ content:none !important; }
+.look-cable .start-gate .sg-art.lt-show{ margin-top:22px; }
+.start-gate .lt-box{ scale:1.15; transform-origin:50% 0; }
+/* the cards keep their size (Play sits right under them); their picture and words fill the glass like the ref cover */
+.start-gate .lt-car:not(.cb-piconly) .cb-win > .cb-top{ flex:1.15 1 0; }
+.start-gate .lt-car .cb-top .cb-pic{ width:92%; height:96%; }
+.start-gate .lt-car .cb-row .cb-w{ font-size:34px; line-height:1.15; }
+.start-gate .sg-btn.sg-btn--art.sg-btn--play{ bottom:30px; }
+
+/* ---- the puzzle boards: they fill the play area (y 160 .. 700) now that guided screens have no → row ---- */
+.cb-scene.pz.cb-pick .cb-cars, .cb-scene.pz.cb-pairs.cb-n1 .cb-cars, .cb-scene.pz.cb-swap .cb-cars{ top:182px; }
+.cb-scene.pz .cb-station{ top:560px; }
+.cb-scene.pz .cb-opt{ width:262px; height:132px; }
+.cb-scene.pz .cb-ow{ font-size:66px; }
+/* G6: one row, two slots - the picture and the words a size up */
+.cb-scene.pz.cb-pairs.cb-n1 .pz-pic{ width:262px; height:250px; }
+.cb-scene.pz.cb-pairs.cb-n1 .pz-word, .cb-scene.pz.cb-pairs.cb-n1 .pz-slot{ width:222px; height:180px; }
+.cb-scene.pz.cb-pairs.cb-n1 .pz-row::before{ left:262px; }
+.cb-scene.pz.cb-pairs.cb-n1 .cb-w{ font-size:68px; }
+.cb-scene.pz.cb-pairs.cb-n1 .cb-station{ top:560px; }
+/* G3 / G8: three rows - the board as wide as the one-row boards, every piece bigger */
+.cb-scene.pz.cb-pairs.cb-n3 .cb-cars{ left:190px; right:190px; top:160px; gap:12px; padding:18px 34px; }
+.cb-scene.pz.cb-pairs.cb-n3 .cb-cars::before{ left:150px; } .cb-scene.pz.cb-pairs.cb-n3 .cb-cars::after{ right:150px; }
+.cb-scene.pz.cb-pairs.cb-n3 .pz-pic{ width:200px; height:108px; }
+.cb-scene.pz.cb-pairs.cb-n3 .pz-word, .cb-scene.pz.cb-pairs.cb-n3 .pz-slot{ width:296px; height:104px; }
+.cb-scene.pz.cb-pairs.cb-n3 .cb-w{ font-size:62px; }
+.cb-scene.pz.cb-pairs.cb-n3 .cb-seat .cb-socket{ font-size:64px !important; }
+.cb-scene.pz.cb-pairs.cb-n3 .cb-station{ top:598px; }
+.cb-scene.pz.cb-pairs.cb-n3 .cb-opt{ width:244px; height:104px; }
+.cb-scene.pz.cb-pairs.cb-n3 .cb-ow{ font-size:56px; }
+/* SWAP: the sentence a size up */
+.cb-scene.pz.cb-swap .cb-sent{ font-size:50px; }
+
+/* ---- the teach screens (SETU_MEET): the picture and its word bubbles a size up (ref thumbnail 300 x 330) and centred
+   in the 1229 x 646 box, between its top and the → pill ---- */
+.look-cable .stage.tut .rv-stage{ height:500px; margin-top:10px; }
+.rv-pic{ width:300px; height:300px; margin:-150px 0 0 -150px; border-radius:40px; }
+.rv-emoji{ font-size:170px; }
+.rv-ring{ border-radius:50px; }
+.rv-bub{ width:330px; height:148px; margin-top:-74px; border-radius:38px; }
+.rv-bub b{ font-size:86px; }
+.rv-n3 .rv-bub b{ font-size:80px; }
+.rv-l{ left:calc(50% - 530px); --fx:380px; }
+.rv-r{ left:calc(50% + 200px); --fx:-380px; }
+.rv-up{ top:calc(50% - 100px); --fy:100px; } .rv-down{ top:calc(50% + 100px); --fy:-100px; }
+.rv-hand{ right:-40px; bottom:-64px; width:96px; }
+
+/* ---- the bands outside the 16:9 stage (a 4:3 tablet, a tall phone) take the screen's own page, as in the reference:
+   the garden behind the practice screens, white behind the teach screens; the cover keeps its sky (.start-bg) and the
+   end screen its sunburst (.end-bg). Was this lesson's flat #b9dce4. ---- */
+html.look-cable, html.look-cable body{ background:#EAF6FB url("assets/Images/bg_puzzle_bagicha.jpg") center / cover no-repeat fixed; }
+html.look-cable body.v9-tut{ background:#FFFFFF; }
+html.look-cable body.is-start{ background:#47BCFD; }

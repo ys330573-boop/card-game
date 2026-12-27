@@ -1,0 +1,87 @@
+/* ============================================================== [v9-looks] five calmer looks for the board screens D1 … G6
+   (PLANK_PICK one blank, PAIR_BRIDGE n1 two blanks). Off by default; ?look=1 … ?look=5 turns one on (looks_v9.js
+   puts body.lk + body.lkN). Only these two board types are touched: G3/G8 (three rows) and the SWAP pages are not. */
+
+/* ---- all looks: drop the hanging decoration (ropes, dotted rope + nail, gold hooks, option rings, sparkles) ---- */
+body.lk .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-cars::before,
+body.lk .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-cars::after,
+body.lk .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-row::before,
+body.lk .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-row::after{ content:none !important; display:none !important; }
+body.lk .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) :is(.pz-hook, .pz-ring, .pz-spark){ display:none !important; }
+body.lk .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) :is(.pz-word, .pz-slot){ margin-top:0; }
+body.lk .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-cars{ top:160px; }
+body.lk .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-station{ top:566px; }
+
+/* ---- all looks: the answers are plain white tiles (the reference lessons' option buttons), no ring bump ---- */
+body.lk .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-opt > .pz-svg{ display:none; }
+body.lk .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-opt{ width:250px; height:118px;
+  background:#fff !important; border:3px solid #CFE0F3 !important; border-radius:26px !important;
+  box-shadow:0 7px 0 #D3E3F5, 0 14px 22px rgba(30,70,130,.10) !important; }
+body.lk .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-opt-in{ padding:4px 12px 0; }
+body.lk .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-ow{ font-size:62px; }
+body.lk .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-opt:is(.is-reading, .is-nudge){ border-color:#F5B800 !important;
+  box-shadow:0 0 0 6px rgba(255,197,49,.35), 0 7px 0 #EFD27E !important; }
+
+/* ---- softer jigsaw colours (looks 2 and 4): thin strokes, light fills, a faint shadow ---- */
+body:is(.lk2, .lk4) .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-svg{ filter:drop-shadow(0 5px 0 rgba(40,80,130,.07)); }
+body:is(.lk2, .lk4) .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-fill{ stroke-width:4; }
+body:is(.lk2, .lk4) .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-pic .pz-fill{ fill:#F5F9FE; stroke:#D3E3F5; }
+body:is(.lk2, .lk4) .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-word .pz-fill{ fill:#FFF6DC; stroke:#F2C960; }
+body:is(.lk2, .lk4) .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-slot .pz-fill{ fill:#F3F8FF; stroke:#93B9E8; }
+body:is(.lk2, .lk4) .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-piece.is-good .pz-fill{ fill:#E9F8EC; stroke:#3DBE62; }
+body:is(.lk2, .lk4) .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-piece.is-bad .pz-fill{ fill:#FFF0E2; stroke:#F0A04B; }
+body:is(.lk2, .lk4) .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-piece:is(.is-reading, .is-nudge) .pz-fill{ stroke:#F5B800; }
+
+/* ---- plain tiles instead of jigsaw pieces (looks 3 and 5) ---- */
+body:is(.lk3, .lk5) .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-piece > .pz-svg{ display:none; }
+body:is(.lk3, .lk5) .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-row{ gap:24px; }
+body:is(.lk3, .lk5) .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) :is(.pz-pic, .pz-word, .pz-slot){ border-radius:30px !important;
+  box-shadow:0 6px 0 rgba(40,80,130,.08), 0 14px 26px rgba(30,70,130,.12) !important; transition:background .25s, border-color .25s; }
+body:is(.lk3, .lk5) .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-pic{ background:#fff !important; border:4px solid #D6E5F6 !important; }
+body:is(.lk3, .lk5) .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-word{ background:#FFF6DA !important; border:4px solid #F2C960 !important; }
+body:is(.lk3, .lk5) .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-slot{ background:#F3F8FF !important; border:4px dashed #8DB3E2 !important; }
+body:is(.lk3, .lk5) .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-slot:not(.is-empty):not(.is-pending):not(.cb-seat-seq-hidden){ border-style:solid !important; }
+body:is(.lk3, .lk5) .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-piece.is-good{ background:#E9F8EC !important; border-color:#3DBE62 !important; }
+body:is(.lk3, .lk5) .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-piece.is-bad{ background:#FFF0E2 !important; border-color:#F0A04B !important; }
+body:is(.lk3, .lk5) .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-piece:is(.is-reading, .is-nudge){ border-color:#F5B800 !important;
+  box-shadow:0 0 0 7px rgba(255,197,49,.35), 0 14px 26px rgba(30,70,130,.12) !important; }
+body:is(.lk3, .lk5) .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-slot.is-good{ translate:none; }
+/* a light veil over the garden so the tiles, not the leaves, are what the eye meets */
+body:is(.lk3, .lk5) .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1)::before{ content:""; position:absolute; left:0; right:0; top:0; bottom:0;
+  background:linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,.22)); pointer-events:none; }
+
+/* ================= LOOK 1 · साफ़ लकड़ी: the same wooden board, without the hanging parts; lighter frame ================= */
+body.lk1 .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-cars{ border-width:5px; border-color:#D08B48;
+  box-shadow:inset 0 3px 0 rgba(255,236,200,.5), 0 6px 0 #C27C3C, 0 14px 24px rgba(90,60,20,.14); }
+
+/* ================= LOOK 2 · सफ़ेद कार्ड: a white card (as in the reference lessons) holds the soft jigsaw ================= */
+body:is(.lk2, .lk4) .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-cars{ background:#fff; border:3px solid #DCE8F6; border-radius:38px;
+  box-shadow:0 14px 34px rgba(30,70,130,.14); }
+
+/* ================= LOOK 3 · खुले टाइल: no board at all; three tiles on a softened garden ================= */
+body.lk3 .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-cars{ background:none; border:0; box-shadow:none; top:176px; }
+
+/* ================= LOOK 4 · कार्ड + ट्रे: question card on top, answers in their own tray below ================= */
+body.lk4 .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-cars{ top:152px; }
+body.lk4 .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-station{ left:190px; right:190px; top:546px; height:auto; padding:20px 0 24px;
+  background:rgba(231,242,255,.94) !important; border:3px solid #CFE2F7 !important; border-radius:36px;
+  box-shadow:0 10px 26px rgba(30,70,130,.12) !important; }
+body.lk4 .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-opts{ position:static; gap:40px; }
+body.lk4 .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-opt{ width:236px; height:108px; }
+body.lk4 .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-ow{ font-size:58px; }
+
+/* ================= LOOK 5 · चित्र ऊपर: the picture on top, the word and the blank under it, then the answers ================= */
+body.lk5 .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-cars{ background:none; border:0; box-shadow:none; padding:0; top:146px; }
+body.lk5 .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-row{ display:grid !important; grid-auto-flow:column; grid-template-rows:auto auto;
+  column-gap:22px; row-gap:18px; justify-items:center; align-items:center; }
+body.lk5 .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-pic{ grid-row:1; grid-column:1 / span 2; width:380px; height:214px; }
+body.lk5 .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .pz-pic .cb-pic{ width:92%; height:94%; }
+body.lk5 .cb-scene.pz.cb-pairs.cb-n1 .pz-pic{ grid-column:1 / span 3; }
+body.lk5 .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) :is(.pz-word, .pz-slot){ grid-row:2; width:280px; height:150px; }
+body.lk5 .cb-scene.pz.cb-pairs.cb-n1 :is(.pz-word, .pz-slot){ width:236px; height:140px; }
+body.lk5 .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-w{ font-size:74px; }
+body.lk5 .cb-scene.pz.cb-pairs.cb-n1 .cb-w{ font-size:64px; }
+body.lk5 .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-seat .cb-socket{ font-size:72px !important; }
+body.lk5 .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-station{ top:578px; }
+body.lk5 .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-opt{ width:236px; height:108px; }
+body.lk5 .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-ow{ font-size:58px; }

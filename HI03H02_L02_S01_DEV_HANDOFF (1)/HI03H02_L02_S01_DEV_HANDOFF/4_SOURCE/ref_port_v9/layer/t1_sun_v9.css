@@ -1,0 +1,67 @@
+/* ============================================================== [v9-sun] T1 «सूरज और सूर्य»: the user's sun (2026-12-26)
+   The picture is the user's own sun (assets/Images/obj_suraj_face.webp), with no white card. It gets a drawn face (eyes that
+   blink, a smile, cheeks). The intro: the sun rises, one cloud from each side drifts over its edges, the clouds drift off the
+   board, and the sun opens its eyes. When the left word pops out the sun looks left; when the right word pops out it looks
+   right; once both are said it looks ahead with a wide smile. t1_sun_v9.js builds it; nothing else in the module changes. */
+.sun-t1 .rv-pic{ background:transparent; box-shadow:none; border-radius:50%; }
+.sun-t1 .rv-pic.can-tap{ box-shadow:none; }
+/* the module's pop-in is replaced by the sunrise below (only while no other animation of the picture runs) */
+.sun-t1 .rv-pic.rv-in:not(.can-tap):not(.rv-squash){ animation:none; }
+.sun-t1 .rv-ring{ inset:auto; left:50%; top:50%; width:214px; height:214px; margin:-107px 0 0 -107px; border-radius:50%; }
+
+.sun-body{ position:absolute; left:50%; top:50%; width:360px; height:360px; margin:-180px 0 0 -180px; pointer-events:none;
+  animation:sunRise 1.25s ease-in-out backwards; }
+@keyframes sunRise{ 0%{ transform:translateY(130px) scale(.5); opacity:0; } 30%{ opacity:1; }
+  72%{ transform:translateY(-12px) scale(1.04); opacity:1; } 100%{ transform:none; opacity:1; } }
+.sun-head{ position:absolute; inset:0; transition:transform .45s cubic-bezier(.3,1.4,.5,1); }
+.sun-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; -webkit-user-drag:none; user-select:none; }
+.sun-glow{ position:absolute; left:50%; top:50%; width:330px; height:330px; margin:-165px 0 0 -165px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,214,74,.55) 0%, rgba(255,214,74,.22) 45%, rgba(255,214,74,0) 70%); }
+.sun-t1 .rv-pic.can-tap .sun-glow{ animation:sunGlow 1.3s ease-in-out infinite; }
+@keyframes sunGlow{ 50%{ transform:scale(1.14); opacity:.75; } }
+
+/* ---- the face (an SVG over the disc; the disc's centre is 50,50 in its 100 x 100 box) */
+.sun-face{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.sun-eye{ transform-box:fill-box; transform-origin:50% 50%; transform:scaleY(.08); transition:transform .3s cubic-bezier(.3,1.6,.5,1); }
+.sun-pupil{ transition:transform .4s cubic-bezier(.3,1.3,.5,1); }
+.sun-lash{ fill:none; stroke:#7A3300; stroke-width:1.3; stroke-linecap:round; opacity:1; transition:opacity .2s; }
+.sun-smile{ fill:none; stroke:#8A3A00; stroke-width:1.6; stroke-linecap:round; transition:opacity .3s; }
+.sun-grin{ fill:#9B3412; opacity:0; transform-box:fill-box; transform-origin:50% 0; transform:scaleY(.3); transition:opacity .3s, transform .4s cubic-bezier(.3,1.6,.5,1); }
+.sun-tongue{ fill:#FF7F6B; }
+.sun-cheek{ fill:#FF6B4A; opacity:.32; transition:opacity .4s; }
+
+/* asleep -> awake (the JS adds .sun-awake once the clouds start to leave) */
+.sun-awake .sun-lash{ opacity:0; }
+.sun-awake .sun-eye{ transform:none; animation:sunBlink 4.2s ease-in-out 1.2s infinite; }
+@keyframes sunBlink{ 0%, 88%, 100%{ transform:none; } 91%{ transform:scaleY(.08); } 94%{ transform:none; } }
+
+/* looking at the word that just popped out (data-look on the stage, set by the JS) */
+.sun-t1[data-look="l"] .sun-pupil{ transform:translate(-1.6px, .3px); }
+.sun-t1[data-look="r"] .sun-pupil{ transform:translate(1.6px, .3px); }
+.sun-t1[data-look="l"] .sun-head{ transform:rotate(-6deg) translateX(-4px); }
+.sun-t1[data-look="r"] .sun-head{ transform:rotate(6deg) translateX(4px); }
+
+/* both words said: looks ahead, wide smile, rosy cheeks, two little hops */
+.sun-t1.is-good .sun-smile{ opacity:0; }
+.sun-t1.is-good .sun-grin{ opacity:1; transform:none; }
+.sun-t1.is-good .sun-cheek{ opacity:.55; }
+.sun-t1.is-good .sun-head{ animation:sunHop .6s ease-in-out 2; }
+@keyframes sunHop{ 50%{ transform:translateY(-16px); } }
+
+/* ---- the clouds: in from both sides over the sun's edges, a short hover, then off the board */
+.sun-sky{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:4; }
+.sun-cloud{ position:absolute; top:50%; width:300px; height:175px; opacity:0; }
+.sun-cloud svg{ width:100%; height:100%; display:block; overflow:visible; }
+.sun-cl{ left:calc(50% - 345px); margin-top:-30px; }
+.sun-cr{ left:calc(50% + 45px); margin-top:-150px; }
+.sun-intro .sun-cl{ animation:sunCloudL 3s cubic-bezier(.45,0,.4,1) .45s both; }
+.sun-intro .sun-cr{ animation:sunCloudR 3s cubic-bezier(.45,0,.4,1) .6s both; }
+@keyframes sunCloudL{ 0%{ transform:translateX(-640px); opacity:0; } 12%{ opacity:1; } 34%{ transform:translateX(0); }
+  52%{ transform:translateX(12px) translateY(-4px); opacity:1; } 90%{ opacity:1; } 100%{ transform:translateX(-720px); opacity:0; } }
+@keyframes sunCloudR{ 0%{ transform:translateX(640px); opacity:0; } 12%{ opacity:1; } 34%{ transform:translateX(0); }
+  52%{ transform:translateX(-12px) translateY(4px); opacity:1; } 90%{ opacity:1; } 100%{ transform:translateX(720px); opacity:0; } }
+
+@media (prefers-reduced-motion:reduce){
+  .sun-body, .sun-head, .sun-eye, .sun-glow, .sun-t1.is-good .sun-head{ animation:none !important; transition:none !important; }
+  .sun-sky{ display:none; }
+}

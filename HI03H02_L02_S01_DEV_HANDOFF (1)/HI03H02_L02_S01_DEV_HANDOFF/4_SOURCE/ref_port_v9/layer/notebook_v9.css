@@ -1,0 +1,152 @@
+/* ============================================================== [v9-nb] pages 4-15 (D1 ... G9): the notebook look (2026-12-26)
+   The user's mock: the board and its answers sit on one cream notebook page; the pieces are flat tiles with purple
+   rims. Round 2: the picture, word and slots are one card (same size, same light blue), words centred, more page
+   under the answers. Round 3: the page is drawn in CSS (no image) with the spiral on the LEFT, and one board page
+   turns over (right to left) to show the next. The wooden board, ropes, hooks, rings and sparkles are hidden; the
+   jigsaw outlines (SVG) are hidden and the boxes are painted instead.
+   notebook_v9.js builds the page and its spiral, pops the pieces in one by one and turns the page. */
+
+/* ---- the page (4th round, the user 2026-12-26: «लाइनें हटा दो … 3D में दिखे», both sides even): drawn in CSS, plain
+   cream paper with no ruled lines and no margin line. It lies on a purple hard cover (.nb-cover, notebook_v9.js), with a
+   few sheet edges under it at the right and the bottom, light from the top left, a soft fold shadow along the spiral and
+   a deep shadow under the whole book. Box: page x 110..1230, y 150..716; the rings start at x 84 and the cover ends
+   at x 1248, so the book is centred on the 1333 px stage (84 px either side). */
+body.v9-pastel:not(.lk) .cb-scene.pz .nb-cover{ position:absolute; left:98px; top:140px; width:1150px; height:592px; z-index:0;
+  pointer-events:none; box-sizing:border-box; border-radius:30px;
+  background:
+    radial-gradient(120% 90% at 18% 0%, rgba(255,255,255,.28), rgba(255,255,255,0) 60%),
+    linear-gradient(160deg, #B993F0 0%, #9C6EDC 55%, #8558C8 100%);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.45), inset 0 -4px 0 rgba(60,20,110,.28), inset 0 0 0 2px rgba(90,50,150,.35),
+    0 6px 0 #6E45AE, 0 26px 40px rgba(90,50,150,.32), 0 8px 14px rgba(90,50,150,.22); }
+body.v9-pastel:not(.lk) .cb-scene.pz .nb-page{ position:absolute; left:110px; top:150px; width:1120px; height:566px; z-index:0;
+  pointer-events:none; box-sizing:border-box; border-radius:22px; border:1.5px solid #E9D9BD;
+  background:
+    linear-gradient(90deg, rgba(120,90,60,.16) 0, rgba(120,90,60,.05) 34px, rgba(120,90,60,0) 70px),
+    linear-gradient(270deg, rgba(120,90,60,.08) 0, rgba(120,90,60,0) 26px),
+    radial-gradient(110% 80% at 22% 8%, #FFFEF9 0%, rgba(255,254,249,0) 62%),
+    linear-gradient(180deg, #FFFBF1 0%, #FDF5E6 100%);
+  box-shadow: inset 0 2px 0 #FFFFFF, inset 0 -3px 0 rgba(200,175,135,.35),
+    3px 3px 0 -1px #FBF3E3, 3px 3px 0 0 #E4D2B2, 6px 6px 0 -1px #F8EEDB, 6px 6px 0 0 #DDC9A6,
+    9px 9px 0 -1px #F4E8D2, 9px 9px 0 0 #D6C09A, 0 12px 18px rgba(80,50,120,.22); }
+body.v9-pastel:not(.lk) .cb-scene.pz .nb-hole{ position:absolute; left:14px; width:15px; height:15px; margin-top:-7.5px; border-radius:50%;
+  background:radial-gradient(circle at 50% 40%, #4A3A5E, #6E5C84); box-shadow:inset 0 2px 3px rgba(0,0,0,.45), 0 1px 0 rgba(255,255,255,.8); }
+body.v9-pastel:not(.lk) .cb-scene.pz .nb-ring{ position:absolute; left:-26px; width:49px; height:15px; margin-top:-7.5px; border-radius:9px;
+  background:linear-gradient(180deg, #F3EAFF 0%, #CDB0F6 28%, #9D72DD 68%, #7246B8 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.75), inset 0 -2px 0 rgba(70,30,120,.3), 0 3px 3px rgba(60,30,100,.35), 2px 5px 6px rgba(60,30,100,.18); }
+
+/* ---- the page turn (4th round: nothing may be cut at the sides): a copy of the old sheet (.nb-ghost) lifts off the
+   spiral and swings up to edge-on at the spine (0 -> -90deg), fading as it goes; it never passes left of the spine,
+   so it never leaves the stage. The eye sits on the spine near the page's foot, so the lifting sheet grows upward
+   (into the header area) and not off the bottom. The sheet's shadow falls on the new page under it. */
+.nb-turn{ position:absolute; inset:0; z-index:30; pointer-events:none; perspective:6000px; perspective-origin:110px 600px; }
+.nb-flip{ position:absolute; inset:0; transform-style:preserve-3d; transform-origin:110px 50%;
+  animation:nbTurn 1.15s cubic-bezier(.5,0,.35,1) forwards; will-change:transform, opacity; }
+/* the corner lifts first, then the sheet swings over to the spiral and is gone as it stands edge-on */
+@keyframes nbTurn{ 0%{ transform:rotateY(0deg); opacity:1; } 14%{ transform:rotateY(-7deg); opacity:1; }
+  62%{ opacity:1; } 100%{ transform:rotateY(-90deg); opacity:0; } }
+.nb-flip > .nb-ghost{ position:absolute; inset:0; }
+.nb-ghost *{ animation:none !important; transition:none !important; }
+.nb-ghost .nb-cover{ display:none !important; }
+.nb-flip .nb-ghost .nb-page{ box-shadow:inset 0 2px 0 #FFFFFF, 0 10px 24px rgba(80,50,120,.25) !important; overflow:hidden; }
+/* light on the lifting sheet: a soft gloss sweeps across it toward the spiral while the far side darkens */
+.nb-flip .nb-ghost .nb-page::after{ content:""; position:absolute; inset:0; border-radius:inherit;
+  background:linear-gradient(90deg, rgba(90,50,140,0) 15%, rgba(90,50,140,.18)); animation:nbShade 1.15s ease-in forwards !important; }
+.nb-flip .nb-ghost .nb-page::before{ content:""; position:absolute; top:0; bottom:0; left:0; width:100%; z-index:1;
+  background:linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 100%);
+  transform:translateX(100%); animation:nbGloss 1.15s cubic-bezier(.5,0,.35,1) forwards !important; }
+@keyframes nbShade{ from{ opacity:0; } 60%{ opacity:1; } to{ opacity:1; } }
+@keyframes nbGloss{ from{ transform:translateX(100%); opacity:0; } 25%{ opacity:1; } to{ transform:translateX(-60%); opacity:.4; } }
+/* the lifting sheet's shadow on the new page, darkest at the spine */
+.nb-cast{ position:absolute; left:110px; top:150px; width:1120px; height:566px; border-radius:22px; pointer-events:none;
+  background:linear-gradient(90deg, rgba(70,40,110,.24), rgba(70,40,110,.08) 35%, rgba(70,40,110,0) 70%);
+  animation:nbCast 1.15s ease-out forwards; }
+@keyframes nbCast{ 0%{ opacity:0; } 40%{ opacity:1; } 100%{ opacity:0; } }
+/* the old page stays whole while it waits to turn (no shrink-away, no fading answers) */
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-departing .cb-cars,
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-departing :is(.cb-car, .cb-board){ animation:none !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-departing :is(.cb-opts, .cb-fb){ opacity:1 !important; }
+
+/* ---- no wooden board, no hanging parts */
+body.v9-pastel:not(.lk) .cb-scene.pz .cb-cars{ background:none !important; border-color:transparent !important; box-shadow:none !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz .cb-cars::before, body.v9-pastel:not(.lk) .cb-scene.pz .cb-cars::after,
+body.v9-pastel:not(.lk) .cb-scene.pz .pz-row::before, body.v9-pastel:not(.lk) .cb-scene.pz .pz-row::after{ content:none !important; display:none !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz :is(.pz-hook, .pz-ring, .pz-spark){ display:none !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz .pz-piece > .pz-svg{ display:none !important; }
+/* the board rides in with the pieces' pop below, not with its own slide-in */
+body.v9-pastel:not(.lk) .cb-scene.pz .cb-cars.cb-arrive{ animation:none !important; }
+
+/* ---- the tiles (colours measured from the mock): a light fill, a lavender rim with a thin darker line,
+   a deeper band inside the bottom edge and a purple lip under it */
+body.v9-pastel:not(.lk) .cb-scene.pz :is(.pz-pic, .pz-word, .pz-slot, .pz-opt, .pz-sent){
+  border:5px solid #D6A3FA !important; border-radius:28px !important;
+  transition:background-color .25s, border-color .25s, box-shadow .25s, scale .22s cubic-bezier(.3,1.6,.5,1); }
+body.v9-pastel:not(.lk) .cb-scene.pz .pz-pic{ background:linear-gradient(180deg, #CDEFFE, #C5ECFE) !important;
+  box-shadow:inset 0 -7px 0 rgba(110,185,248,.55), 0 0 0 1.5px #B886E8, 0 5px 0 #AC69DC, 0 12px 20px rgba(140,90,200,.16) !important; }
+/* the user (2026-12-26, 2nd round): the picture, the word and the empty slots are ONE card — same size, same colour */
+body.v9-pastel:not(.lk) .cb-scene.pz :is(.pz-word, .pz-slot, .pz-sent){ background:linear-gradient(180deg, #CDEFFE, #C5ECFE) !important; border-color:#D6A3FA !important;
+  box-shadow:inset 0 -7px 0 rgba(110,185,248,.55), 0 0 0 1.5px #B886E8, 0 5px 0 #AC69DC, 0 12px 20px rgba(140,90,200,.16) !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz .pz-slot.is-good{ translate:none; }   /* no jigsaw tab to click into */
+body.v9-pastel:not(.lk) .cb-scene.pz .cb-seat:is(.is-empty, .is-pending, .cb-seat-seq-hidden) .cb-socket{ color:#7A55A8 !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz .pz-opt{ background:linear-gradient(180deg, #FCFAFF, #F8F4FE) !important; border-color:#DFB1FC !important;
+  box-shadow:inset 0 -7px 0 rgba(205,175,245,.45), 0 0 0 1.5px #C597EC, 0 5px 0 #AC66D2, 0 12px 20px rgba(140,90,200,.16) !important; }
+/* SWAP: the word to change in the sentence, in the page's lavender (its right / wrong colours stay) */
+body.v9-pastel:not(.lk) .cb-scene.pz .cb-slot:not(.is-same):not(.is-diff){ background:#F3E8FF; border-color:#C79BF2; color:#6A3FA0; }
+
+/* ---- states: right = green, wrong = orange, being read / nudged = a gold glow (as before, on the new tiles) */
+body.v9-pastel:not(.lk) .cb-scene.pz .pz-piece.is-good{ background:linear-gradient(180deg, #E4F9E8, #D8F5DE) !important; border-color:#4CC46E !important;
+  box-shadow:inset 0 -7px 0 rgba(76,196,110,.3), 0 0 0 1.5px #3AA85A, 0 5px 0 #2F9C50, 0 12px 20px rgba(40,140,80,.16) !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz .pz-piece.is-bad{ background:linear-gradient(180deg, #FFF3E6, #FFEBD8) !important; border-color:#F0A04B !important;
+  box-shadow:inset 0 -7px 0 rgba(240,160,75,.3), 0 0 0 1.5px #D98A35, 0 5px 0 #C97A2A, 0 12px 20px rgba(200,120,40,.16) !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz .pz-piece:is(.is-reading, .is-nudge){ border-color:#F5B800 !important;
+  box-shadow:0 0 0 7px rgba(255,200,40,.42), 0 0 22px rgba(255,200,40,.6), 0 5px 0 #D9A200 !important; }
+
+/* ---- one by one: hidden until their turn (.nb-wait), then each pops («पुक») — scale + opacity only, so the
+   engine's own transform / translate (drag, fly, click-in) are never overridden */
+body.v9-pastel:not(.lk) .cb-scene.pz .nb-wait{ opacity:0 !important; pointer-events:none !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz .nb-pop{ animation:nbPop .5s cubic-bezier(.3,1.35,.5,1) var(--nbd, 0ms) backwards !important; }
+@keyframes nbPop{ 0%{ scale:.3; opacity:0; } 55%{ scale:1.1; opacity:1; } 78%{ scale:.96; } 100%{ scale:1; opacity:1; } }
+@media (prefers-reduced-motion:reduce){
+  body.v9-pastel:not(.lk) .cb-scene.pz .nb-pop{ animation:none !important; }
+}
+
+/* ---- 2nd round (the user, 2026-12-26): equal cards on the board, centred words, more page under the answers ---- */
+/* one row (D1, G1, G2, G7): picture = word = slot */
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-pick :is(.pz-pic, .pz-word, .pz-slot){ width:300px; height:240px; margin-top:0; }
+/* one row, two slots (G6): picture = word = slot = slot */
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-pairs.cb-n1 :is(.pz-pic, .pz-word, .pz-slot){ width:226px; height:206px; margin-top:0; }
+/* three rows (G3, G8): every card in a row the same (the row keeps its width, 820 px) */
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-pairs.cb-n3 :is(.pz-pic, .pz-word, .pz-slot){ width:264px; height:104px; margin-top:0; }
+/* SWAP: the picture and the sentence card the same height and colour */
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .pz-pic, body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .cb-board{ height:236px; }
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .cb-bd, body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .cb-cap{ height:100%; display:flex; align-items:center; justify-content:center; }
+
+/* words in the middle of their cards (no top padding pushing them down) */
+body.v9-pastel:not(.lk) .cb-scene.pz .cb-wbox{ padding:0 14px !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz .cb-w{ line-height:1.32 !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz .cb-seat:is(.is-empty, .is-pending, .cb-seat-seq-hidden) .cb-socket{ padding-top:0 !important; line-height:1 !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz .cb-opt-in{ width:100%; height:100%; box-sizing:border-box; padding:0 12px 4px !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz .cb-ow{ line-height:1.32 !important; }
+
+/* the answers sit a little higher, so the page has room under them */
+body.v9-pastel:not(.lk) .cb-scene.pz .cb-station{ margin-top:-14px; }
+/* the Devanagari face sits ~0.2em low in its line box (measured on the rendered cards): lift the ink to the card's middle */
+body.v9-pastel:not(.lk) .cb-scene.pz :is(.cb-ow, .cb-w){ position:relative; top:-.24em; }
+
+/* the user's new 2D pictures (2026-12-27, trimmed to their drawing by the build of assets_ref): a bigger share of the card */
+body.v9-pastel:not(.lk) .cb-scene.pz .pz-pic .cb-pic{ width:88%; height:86%; }
+/* ---- sentence boards (T3, T5, G5, G4, G9), 2 lines (2026-12-27): line 1 = the sentence with its word, line 2 = the same
+   sentence with an empty box for the new word. The font size stays the file's (50 px). The board is wider so the
+   longest sentence (G4 «बिल्ली को देखकर चूहे को डर लगा।», 690 px) fits inside it: the row runs x 128..1221 on the page
+   (was 143..1190), the picture card is 276 px (was 286) and the gap 24 px (was 34), so the board takes the rest, ~753 px. */
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .cb-cars{ left:128px !important; right:112px !important; padding-left:20px !important; padding-right:20px !important; gap:24px !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .pz-pic{ width:276px !important; flex:none; }
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .cb-board{ width:auto !important; flex:1 1 auto; min-width:0; }
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .cb-board .cb-bd{ width:100% !important; margin:0 !important; padding:0 !important; box-sizing:border-box; }
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .cb-board .cb-cap{ width:100% !important; margin:0 !important; padding:0 16px !important; box-sizing:border-box; }
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .cb-cap.nb-two{ flex-direction:column; gap:14px; }
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .cb-cap.nb-two .cb-sent{ white-space:nowrap; }
+/* line 2's box is empty (a dashed "?") until a word is put in it */
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .nb-line2 .cb-slot:not(.is-same):not(.is-diff){ position:relative; border-style:dashed; background:#FBF6FF; }
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .nb-line2 .cb-slot:not(.is-same):not(.is-diff) .cb-slot-w{ visibility:hidden; }
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .nb-line2 .cb-slot:not(.is-same):not(.is-diff)::after{ content:"?"; position:absolute; inset:0;
+  display:grid; place-items:center; color:#7A55A8; }

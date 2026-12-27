@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D1–G6 बोर्ड स्क्रीन · 5 नए लुक</title>
+<style>
+  :root{ --ink:#1B2B45; --sub:#5A6B85; --line:#E3EAF3; --bg:#F6F8FB; --card:#fff; --navy:#1B3F96; --good:#1E7A3C; --warn:#B4541A; --pick:#F5B800; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 "Noto Sans Devanagari","Nirmala UI","Mangal",system-ui,sans-serif; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:40px 28px 80px; }
+  h1{ font-size:30px; line-height:1.3; margin:0 0 6px; color:var(--navy); }
+  h2{ font-size:22px; margin:52px 0 14px; color:var(--navy); }
+  h3{ font-size:19px; margin:0; }
+  p{ margin:0 0 10px; }
+  .lede{ color:var(--sub); max-width:820px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:0 6px 18px rgba(30,60,110,.05); }
+  img{ display:block; width:100%; height:auto; border-radius:10px; border:1px solid var(--line); }
+  a{ color:var(--navy); }
+
+  /* the current screen with numbered problems */
+  .issues{ display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:26px; align-items:start; }
+  .shot{ position:relative; }
+  .pin{ position:absolute; width:30px; height:30px; margin:-15px 0 0 -15px; border-radius:50%; background:#E0393E; color:#fff;
+        font:700 15px/30px system-ui,sans-serif; text-align:center; box-shadow:0 0 0 3px #fff, 0 3px 8px rgba(0,0,0,.25); }
+  ol.list{ margin:0; padding-left:0; list-style:none; counter-reset:n; }
+  ol.list li{ counter-increment:n; position:relative; padding:0 0 12px 40px; }
+  ol.list li::before{ content:counter(n); position:absolute; left:0; top:1px; width:26px; height:26px; border-radius:50%; background:#E0393E; color:#fff;
+        font:700 13px/26px system-ui,sans-serif; text-align:center; }
+  ol.list b{ color:var(--ink); }
+  .ref{ margin-top:16px; padding:14px 16px; border-radius:12px; background:#EEF5FF; color:#24406E; font-size:15px; }
+
+  /* the looks */
+  .look{ margin-top:22px; }
+  .look-head{ display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin-bottom:6px; }
+  .num{ display:inline-grid; place-items:center; width:34px; height:34px; border-radius:10px; background:var(--navy); color:#fff; font:700 17px system-ui,sans-serif; flex:none; transform:translateY(6px); }
+  .tag{ font-size:13px; padding:2px 10px; border-radius:999px; background:#FFF4CC; color:#7A5600; font-weight:600; }
+  .idea{ color:var(--sub); margin:0 0 14px 48px; }
+  .shots{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+  .shots figure{ margin:0; }
+  figcaption{ font-size:13px; color:var(--sub); margin-top:6px; text-align:center; }
+  .pc{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px; font-size:15px; }
+  .pc div{ padding:12px 14px; border-radius:12px; }
+  .pc .plus{ background:#EEF8F1; } .pc .minus{ background:#FFF3EA; }
+  .pc b{ display:block; margin-bottom:2px; }
+  .plus b{ color:var(--good); } .minus b{ color:var(--warn); }
+  .live{ margin-top:14px; font-size:14px; color:var(--sub); }
+  .live a{ display:inline-block; margin:4px 6px 0 0; padding:4px 12px; border-radius:999px; background:#EEF3FB; text-decoration:none; font-weight:600; }
+  .live a:hover{ background:#DCE7F8; }
+  .best{ outline:3px solid var(--pick); outline-offset:-3px; }
+
+  /* the summary table */
+  table{ width:100%; border-collapse:collapse; font-size:15px; background:#fff; border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+  th, td{ padding:11px 14px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+  th{ background:#F0F4FA; font-size:14px; color:var(--sub); font-weight:600; }
+  tr:last-child td{ border-bottom:0; }
+  td.c{ text-align:center; white-space:nowrap; }
+  .rec{ margin-top:22px; padding:22px 24px; border-radius:18px; background:#FFFBEA; border:2px solid #F5D46A; }
+  .rec h3{ color:#6B4B00; margin-bottom:8px; }
+  .note{ font-size:14px; color:var(--sub); margin-top:30px; }
+  @media (max-width:820px){ .issues, .pc{ grid-template-columns:1fr; } .shots{ grid-template-columns:1fr; } .idea{ margin-left:0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>D1 से G6 तक की बोर्ड स्क्रीन: 5 नए लुक</h1>
+  <p class="lede">D1, G1, G2, G7 (एक खाली खाना) और G6 (दो खाली खाने)। पाठ, आवाज़, हिंट और ड्रैग का तरीका वही है, सिर्फ़ दिखावट बदली है।
+    हर लुक को नीचे दिए बटन से असली पाठ में खोलकर चलाया जा सकता है (Go Live चालू होना चाहिए)।</p>
+
+  <h2>अभी क्या खटक रहा है</h2>
+  <div class="card issues">
+    <div class="shot">
+      <img src="img/cur_g1.jpg" alt="अभी की G1 स्क्रीन">
+      <span class="pin" style="left:24.6%;top:21%">1</span>
+      <span class="pin" style="left:75.9%;top:21%">1</span>
+      <span class="pin" style="left:62.6%;top:28.4%">2</span>
+      <span class="pin" style="left:51.2%;top:33.6%">3</span>
+      <span class="pin" style="left:25.7%;top:70.8%">4</span>
+      <span class="pin" style="left:17.8%;top:34.7%">5</span>
+      <span class="pin" style="left:89.3%;top:55%">6</span>
+      <span class="pin" style="left:50%;top:72.6%">7</span>
+      <span class="pin" style="left:74.3%;top:48.9%">8</span>
+      <span class="pin" style="left:95.3%;top:76%">9</span>
+    </div>
+    <ol class="list">
+      <li><b>रस्सियाँ:</b> हेडर से बोर्ड तक दो रस्सियाँ। इनका कोई काम नहीं, आँख ऊपर खिंचती है।</li>
+      <li><b>बिंदुदार रस्सी और कील:</b> बोर्ड के ऊपर एक और पतली लाइन।</li>
+      <li><b>सुनहरे हुक:</b> शब्द और खाली खाने के ऊपर। छोटे-छोटे पीले निशान बिखरे लगते हैं।</li>
+      <li><b>जवाबों पर छल्ले:</b> तीनों जवाब बोर्ड से "लटके" दिखते हैं, अलग बटन नहीं लगते।</li>
+      <li><b>चमक की लकीरें:</b> चित्र के कोने में, बिना वजह।</li>
+      <li><b>भारी लकड़ी का फ़्रेम:</b> मोटी भूरी किनारी और गहरी परछाईं। सबसे ज़्यादा ध्यान बोर्ड खींचता है, शब्द नहीं।</li>
+      <li><b>सवाल और जवाब चिपके हुए:</b> बोर्ड और जवाबों के बीच बहुत कम जगह, और उसमें भी छल्ले।</li>
+      <li><b>बहुत सारे रंग और किनारे:</b> नीला, पीला, बिंदुदार नीला, नारंगी लकड़ी, सुनहरा, हरा। एक स्क्रीन पर 6 रंग।</li>
+      <li><b>पीछे का बगीचा:</b> पत्तियाँ और झाड़ियाँ बोर्ड से होड़ करती हैं।</li>
+    </ol>
+  </div>
+  <div class="ref"><b>आपकी फ़ाइल 1 और फ़ाइल 2 में क्या है:</b> सफ़ेद कार्ड, पतली हल्की किनारी, हल्की परछाईं, खुली जगह, और जवाब साधारण सफ़ेद बटन।
+    स्क्रीन पर एक ही चीज़ पर ध्यान जाता है। पाँचों लुक इसी नियम से बने हैं।</div>
+
+  <h2>5 लुक</h2>
+  <p class="lede">पाँचों में 1–5 नंबर वाली सजावट (रस्सी, कील, हुक, छल्ले, चमक) हटा दी गई है। जवाब अब फ़ाइल 1 जैसे सादे सफ़ेद बटन हैं और बोर्ड से थोड़ा दूर हैं।
+    फ़र्क़ सिर्फ़ बोर्ड और टुकड़ों में है।</p>
+
+  <!-- LOOK 1 -->
+  <div class="card look">
+    <div class="look-head"><span class="num">1</span><h3>साफ़ लकड़ी</h3><span class="tag">सबसे कम बदलाव</span></div>
+    <p class="idea">वही लकड़ी का बोर्ड और वही पज़ल टुकड़े, बस लटकने वाली सारी चीज़ें हटा दीं और फ़्रेम पतला किया।</p>
+    <div class="shots">
+      <figure><img src="img/l1_g1.jpg" alt=""><figcaption>G1: एक खाली खाना</figcaption></figure>
+      <figure><img src="img/l1_g6.jpg" alt=""><figcaption>G6: दो खाली खाने</figcaption></figure>
+      <figure><img src="img/l1_g1_ok.jpg" alt=""><figcaption>सही जवाब के बाद</figcaption></figure>
+    </div>
+    <div class="pc">
+      <div class="plus"><b>अच्छा</b>SME का लकड़ी वाला थीम बचा रहता है। तुरंत अपनाया जा सकता है।</div>
+      <div class="minus"><b>कमी</b>नारंगी लकड़ी अब भी स्क्रीन की सबसे भारी चीज़ है। रेफ़रेंस फ़ाइलों से मेल कम।</div>
+    </div>
+    <p class="live">लाइव देखें:
+      <a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=3&look=1">D1</a><a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=4&look=1">G1</a><a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=5&look=1">G2</a><a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=6&look=1">G7</a><a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=7&look=1">G6</a></p>
+  </div>
+
+  <!-- LOOK 2 -->
+  <div class="card look best">
+    <div class="look-head"><span class="num">2</span><h3>सफ़ेद कार्ड</h3><span class="tag">सुझाया गया ★</span></div>
+    <p class="idea">लकड़ी की जगह सफ़ेद कार्ड, जैसा फ़ाइल 1 में है। पज़ल के टुकड़े बने रहते हैं पर हल्के रंग और पतली किनारी में।</p>
+    <div class="shots">
+      <figure><img src="img/l2_g1.jpg" alt=""><figcaption>G1: एक खाली खाना</figcaption></figure>
+      <figure><img src="img/l2_g6.jpg" alt=""><figcaption>G6: दो खाली खाने</figcaption></figure>
+      <figure><img src="img/l2_g1_ok.jpg" alt=""><figcaption>सही जवाब के बाद</figcaption></figure>
+    </div>
+    <div class="pc">
+      <div class="plus"><b>अच्छा</b>शांत और साफ़। रेफ़रेंस फ़ाइलों जैसा। पज़ल का "जुड़ना" (समान अर्थ = आपस में फ़िट) अब भी दिखता है। सही जवाब पर हरा रंग साफ़ उभरता है।</div>
+      <div class="minus"><b>कमी</b>लकड़ी वाला "खेल" जैसा एहसास कम हो जाता है।</div>
+    </div>
+    <p class="live">लाइव देखें:
+      <a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=3&look=2">D1</a><a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=4&look=2">G1</a><a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=5&look=2">G2</a><a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=6&look=2">G7</a><a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=7&look=2">G6</a></p>
+  </div>
+
+  <!-- LOOK 3 -->
+  <div class="card look">
+    <div class="look-head"><span class="num">3</span><h3>खुले टाइल</h3><span class="tag">सबसे सादा</span></div>
+    <p class="idea">कोई बोर्ड नहीं। चित्र, शब्द और खाली खाना तीन अलग गोल टाइल हैं। पीछे के बगीचे पर हल्की सफ़ेद परत है।</p>
+    <div class="shots">
+      <figure><img src="img/l3_g1.jpg" alt=""><figcaption>G1: एक खाली खाना</figcaption></figure>
+      <figure><img src="img/l3_g6.jpg" alt=""><figcaption>G6: दो खाली खाने</figcaption></figure>
+      <figure><img src="img/l3_g1_ok.jpg" alt=""><figcaption>सही जवाब के बाद</figcaption></figure>
+    </div>
+    <div class="pc">
+      <div class="plus"><b>अच्छा</b>सबसे कम चीज़ें, सबसे ज़्यादा खुली जगह। बच्चे का ध्यान सीधे शब्द पर।</div>
+      <div class="minus"><b>कमी</b>पज़ल का आकार चला जाता है, इसलिए "ये दोनों जुड़ते हैं" वाला संकेत कमज़ोर। टाइल थोड़े "तैरते" लगते हैं।</div>
+    </div>
+    <p class="live">लाइव देखें:
+      <a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=3&look=3">D1</a><a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=4&look=3">G1</a><a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=5&look=3">G2</a><a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=6&look=3">G7</a><a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=7&look=3">G6</a></p>
+  </div>
+
+  <!-- LOOK 4 -->
+  <div class="card look">
+    <div class="look-head"><span class="num">4</span><h3>कार्ड + जवाब ट्रे</h3><span class="tag">सवाल और जवाब अलग</span></div>
+    <p class="idea">ऊपर लुक 2 वाला सफ़ेद सवाल-कार्ड, नीचे जवाब अपनी हल्की नीली ट्रे में।</p>
+    <div class="shots">
+      <figure><img src="img/l4_g1.jpg" alt=""><figcaption>G1: एक खाली खाना</figcaption></figure>
+      <figure><img src="img/l4_g6.jpg" alt=""><figcaption>G6: दो खाली खाने</figcaption></figure>
+      <figure><img src="img/l4_g1_ok.jpg" alt=""><figcaption>सही जवाब के बाद</figcaption></figure>
+    </div>
+    <div class="pc">
+      <div class="plus"><b>अच्छा</b>"यहाँ सवाल, यहाँ जवाब" सबसे साफ़। ड्रैग कहाँ से कहाँ करना है, तुरंत समझ आता है।</div>
+      <div class="minus"><b>कमी</b>एक डिब्बा और जुड़ गया। स्क्रीन लुक 2 से थोड़ी भरी लगती है।</div>
+    </div>
+    <p class="live">लाइव देखें:
+      <a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=3&look=4">D1</a><a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=4&look=4">G1</a><a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=5&look=4">G2</a><a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=6&look=4">G7</a><a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=7&look=4">G6</a></p>
+  </div>
+
+  <!-- LOOK 5 -->
+  <div class="card look">
+    <div class="look-head"><span class="num">5</span><h3>चित्र ऊपर</h3><span class="tag">ऊपर से नीचे पढ़ना</span></div>
+    <p class="idea">चित्र सबसे ऊपर बीच में, उसके नीचे शब्द और खाली खाना, फिर जवाब। आँख ऊपर से नीचे एक सीधी लाइन में चलती है।</p>
+    <div class="shots">
+      <figure><img src="img/l5_g1.jpg" alt=""><figcaption>G1: एक खाली खाना</figcaption></figure>
+      <figure><img src="img/l5_g6.jpg" alt=""><figcaption>G6: दो खाली खाने</figcaption></figure>
+      <figure><img src="img/l5_g1_ok.jpg" alt=""><figcaption>सही जवाब के बाद</figcaption></figure>
+    </div>
+    <div class="pc">
+      <div class="plus"><b>अच्छा</b>साफ़ क्रम: चित्र → शब्द → जवाब। शब्द और खाली खाना पास-पास, इसलिए जोड़ी साफ़ दिखती है।</div>
+      <div class="minus"><b>कमी</b>चित्र बाकी लुक से छोटा है। स्क्रीन की चौड़ाई कम इस्तेमाल होती है। बाकी स्क्रीन (G3, SWAP) से ढाँचा सबसे ज़्यादा अलग।</div>
+    </div>
+    <p class="live">लाइव देखें:
+      <a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=3&look=5">D1</a><a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=4&look=5">G1</a><a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=5&look=5">G2</a><a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=6&look=5">G7</a><a href="../3_BUILD_v9/HI03H02_L02_S01.html?slide=7&look=5">G6</a></p>
+  </div>
+
+  <h2>एक नज़र में</h2>
+  <table>
+    <tr><th>लुक</th><th>साफ़-सुथरा</th><th>रेफ़रेंस से मेल</th><th>पज़ल का "जुड़ना"</th><th>बदलाव कितना</th></tr>
+    <tr><td>अभी का</td><td class="c">●○○○○</td><td class="c">●○○○○</td><td class="c">●●●●●</td><td class="c">—</td></tr>
+    <tr><td>1 · साफ़ लकड़ी</td><td class="c">●●●○○</td><td class="c">●●○○○</td><td class="c">●●●●●</td><td class="c">कम</td></tr>
+    <tr><td><b>2 · सफ़ेद कार्ड ★</b></td><td class="c">●●●●○</td><td class="c">●●●●●</td><td class="c">●●●●○</td><td class="c">मध्यम</td></tr>
+    <tr><td>3 · खुले टाइल</td><td class="c">●●●●●</td><td class="c">●●●●○</td><td class="c">●●○○○</td><td class="c">मध्यम</td></tr>
+    <tr><td>4 · कार्ड + ट्रे</td><td class="c">●●●○○</td><td class="c">●●●●○</td><td class="c">●●●●○</td><td class="c">मध्यम</td></tr>
+    <tr><td>5 · चित्र ऊपर</td><td class="c">●●●●○</td><td class="c">●●●○○</td><td class="c">●●●○○</td><td class="c">ज़्यादा</td></tr>
+  </table>
+
+  <div class="rec">
+    <h3>सुझाव: लुक 2 (सफ़ेद कार्ड)</h3>
+    <p>यह आपकी फ़ाइल 1 और फ़ाइल 2 के सबसे करीब है: सफ़ेद कार्ड, हल्की किनारी, खुली जगह। सारी फ़ालतू सजावट हट जाती है,
+      पर पज़ल के टुकड़े बने रहते हैं। यही इस पाठ का विचार है: समान अर्थ वाले शब्द आपस में "फ़िट" होते हैं।</p>
+    <p>दूसरा अच्छा विकल्प: <b>लुक 3</b>, अगर आप पज़ल का आकार भी छोड़ना चाहें।</p>
+    <p>जो लुक चुनेंगे, वही G3, G8 और SWAP वाली स्क्रीन (T3, T5, G5, G4, G9) पर भी लगा दिया जाएगा, ताकि पूरा पाठ एक जैसा दिखे।</p>
+  </div>
+
+  <p class="note">तकनीकी नोट: हर लुक सिर्फ़ CSS है (4_SOURCE/ref_port_v9/layer/looks_v9.css)। URL में <code>?look=1</code> … <code>?look=5</code> लगाने से लुक बदलता है,
+    बिना <code>?look</code> के अभी वाला लुक दिखता है। पाँचों लुक में गलत और सही जवाब ड्रैग करके जाँचा गया: जवाब स्वीकार होता है, पेज आगे बढ़ता है, कोई एरर नहीं।</p>
+</div>
+</body>
+</html>

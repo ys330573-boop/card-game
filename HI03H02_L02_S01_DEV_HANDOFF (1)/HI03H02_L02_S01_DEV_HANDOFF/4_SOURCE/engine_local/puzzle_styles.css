@@ -1,0 +1,136 @@
+/* ============================================================== v5 PUZZLE LOOK (the user's sample screen, 2026-12-14)
+   Guided screens only (teaching keeps the grid box). A light garden background; a wooden board hung from the
+   header by two ropes; on it one ROW of jigsaw pieces per meaning: [picture] → [word] → [empty «?» slot]. The
+   answer pieces hang below on gold rings; the child drags one UP into the slot and it clicks in (turns green).
+   Piece outlines are SVG drawn by pzDraw() in cable_modules.js; the boxes themselves stay transparent. */
+
+/* ---- background: light garden (assets/Images/bg_puzzle_bagicha.jpg) */
+html.look-cable .stage:not(.tut), html.look-cable .stage:not(.tut) .stage-inner{
+  background:#EAF6FB url("assets/Images/bg_puzzle_bagicha.jpg") center / cover no-repeat !important; }
+
+/* ---- the wooden board (= .cb-cars) */
+.cb-scene.pz .cb-cars{ position:absolute; left:143px; right:143px; top:150px; height:auto; min-height:0; box-sizing:border-box;
+  display:flex; flex-direction:row; align-items:center; justify-content:center; gap:14px; padding:34px 36px;
+  border-radius:36px; border:7px solid #C77A36;
+  background:
+    repeating-linear-gradient(176deg, rgba(150,85,30,.00) 0 22px, rgba(150,85,30,.07) 22px 24px, rgba(150,85,30,0) 24px 52px),
+    linear-gradient(180deg, #F6C17C 0%, #EBA65B 55%, #E29A4E 100%);
+  box-shadow: inset 0 4px 0 rgba(255,236,200,.55), inset 0 -6px 0 rgba(160,90,30,.25), 0 9px 0 #B26A2B, 0 18px 30px rgba(90,60,20,.22);
+  scale:1; }
+/* two ropes from the header down to the board */
+.cb-scene.pz .cb-cars::before, .cb-scene.pz .cb-cars::after{ content:""; position:absolute; top:-58px; width:16px; height:64px; border-radius:8px; z-index:-1;
+  background:repeating-linear-gradient(160deg, #E9CB97 0 7px, #C9A066 7px 12px); box-shadow:0 2px 3px rgba(0,0,0,.15); }
+.cb-scene.pz .cb-cars::before{ left:170px; } .cb-scene.pz .cb-cars::after{ right:170px; }
+.cb-scene.pz .cb-tower, .cb-scene.pz .cb-line, .cb-scene.pz .cb-hanger, .cb-scene.pz .cb-awn, .cb-scene.pz .cb-badge{ display:none !important; }
+
+/* ---- a row of pieces */
+.cb-scene.pz .pz-row{ position:relative; display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important; align-items:center; gap:14px; width:auto !important; height:auto !important; min-height:0 !important; margin:0; padding:0;
+  background:none !important; border:0 !important; box-shadow:none !important; animation:none; }
+.cb-scene.pz .pz-piece{ position:relative; box-sizing:border-box; flex:none; display:flex; align-items:center; justify-content:center;
+  background:none !important; border:0 !important; box-shadow:none !important; border-radius:0 !important; padding:0; overflow:visible; }
+.cb-scene.pz .pz-piece > *:not(.pz-svg){ position:relative; z-index:1; }
+.cb-scene.pz .pz-svg{ position:absolute; left:0; top:0; overflow:visible; z-index:0; pointer-events:none;
+  filter:drop-shadow(0 6px 0 rgba(40,80,130,.16)); }
+.pz-fill{ stroke-width:6; stroke-linejoin:round; transition:fill .25s, stroke .25s; }
+/* piece colours (the sample) */
+.pz-pic .pz-fill{ fill:#EEF5FD; stroke:#9CC7F0; }
+.pz-word .pz-fill{ fill:#FFF4D6; stroke:#F2C25B; }
+.pz-slot .pz-fill{ fill:#EAF3FD; stroke:#6FA7E8; stroke-dasharray:17 11; }
+.pz-opt .pz-fill{ fill:#FFFFFF; stroke:#8EC1EE; }
+.pz-sent .pz-fill{ fill:#FFFDF6; stroke:#F2C25B; }
+.pz-slot:not(.is-empty):not(.is-pending):not(.cb-seat-seq-hidden) .pz-fill{ stroke-dasharray:none; }
+.pz-piece.is-good .pz-fill{ fill:#E9F8EC; stroke:#3DBE62; stroke-dasharray:none; }
+.pz-piece.is-bad .pz-fill{ fill:#FFF0E2; stroke:#F0A04B; stroke-dasharray:none; }
+.pz-piece.is-reading .pz-fill, .pz-piece.is-nudge .pz-fill{ stroke:#F5B800; }
+.pz-piece.is-reading .pz-svg, .pz-piece.is-nudge .pz-svg{ filter:drop-shadow(0 0 10px rgba(255,200,40,.85)) drop-shadow(0 6px 0 rgba(40,80,130,.16)); }
+.cb-scene.pz .cb-opt.is-reading, .cb-scene.pz .cb-opt.is-nudge, .cb-scene.pz .cb-glass.is-reading{ outline:0 !important; }
+/* the piece clicks in: the joined slot slides into the tab */
+.cb-scene.pz .pz-slot{ transition:translate .25s cubic-bezier(.3,1.6,.5,1); }
+.cb-scene.pz .pz-slot.is-good{ translate:-6px 0; }
+
+/* the picture piece */
+.cb-scene.pz .pz-pic .cb-pic{ width:78%; height:82%; object-fit:contain; max-width:none; max-height:none; }
+.cb-scene.pz .pz-pic .cb-pemoji{ font-size:120px; }
+/* words */
+.cb-scene.pz .cb-wbox{ display:flex; align-items:center; justify-content:center; width:100%; height:100%; background:none; border:0; padding:8px 16px 0; box-sizing:border-box; }
+.cb-scene.pz .cb-w{ font-family:var(--font-hi); font-size:76px; font-weight:800; color:#1F3B63; line-height:1.2; white-space:nowrap; }
+.cb-scene.pz .is-good .cb-w{ color:#1E7A3C; }
+.cb-scene.pz .is-bad .cb-w{ color:#B5651D; }
+.cb-scene.pz .cb-seat .cb-spic{ display:none !important; }
+.cb-scene.pz .cb-seat.is-empty .cb-wbox, .cb-scene.pz .cb-seat.is-pending .cb-wbox, .cb-scene.pz .cb-seat.cb-seat-seq-hidden .cb-wbox{ display:none !important; }
+.cb-scene.pz .cb-seat.is-empty .cb-socket, .cb-scene.pz .cb-seat.is-pending .cb-socket, .cb-scene.pz .cb-seat.cb-seat-seq-hidden .cb-socket{
+  display:flex; align-items:center; justify-content:center; width:auto; height:auto; border:0; background:none;
+  font:800 84px/1 var(--font-hi); color:#8DB3E2; padding-top:12px; }
+/* gold hooks: the word and the slot hang from a rope across the board (one-row screens) */
+.pz-hook{ display:none; }
+.cb-scene.pz.cb-pick .pz-row::before, .cb-scene.pz.cb-pairs.cb-n1 .pz-row::before{ content:""; position:absolute; left:300px; right:-6px; top:-10px; height:9px; border-radius:6px;
+  background:repeating-linear-gradient(120deg, #F3DDB0 0 6px, #D9B37A 6px 10px); box-shadow:0 2px 2px rgba(110,60,10,.2); z-index:0; }
+.cb-scene.pz.cb-pick .pz-row::after, .cb-scene.pz.cb-pairs.cb-n1 .pz-row::after{ content:""; position:absolute; right:-16px; top:-15px; width:18px; height:18px; border-radius:50%;
+  background:#7A4A1E; box-shadow:inset 0 0 0 4px #A86A33; }
+.cb-scene.pz.cb-pick .pz-hook, .cb-scene.pz.cb-pairs.cb-n1 .pz-hook{ display:block; position:absolute; left:50%; top:-42px; width:26px; height:44px; margin-left:-13px; z-index:2; }
+.pz-hook::before{ content:""; position:absolute; left:4px; top:0; width:12px; height:18px; border-radius:7px; border:5px solid #E8AC22; border-bottom:0; }
+.pz-hook::after{ content:""; position:absolute; left:5px; top:16px; width:16px; height:22px; border-radius:6px 6px 9px 9px; background:linear-gradient(180deg,#F7CD4E,#E1A11C); box-shadow:inset 0 -3px 0 rgba(160,100,0,.3); }
+
+/* ---- sizes: ONE row (D1, G1, G2, G7) */
+.cb-scene.pz.cb-pick .cb-cars{ top:148px; }
+.cb-scene.pz.cb-pick .pz-pic{ width:330px; height:262px; }
+.cb-scene.pz.cb-pick .pz-word{ width:290px; height:196px; margin-top:26px; }
+.cb-scene.pz.cb-pick .pz-slot{ width:300px; height:196px; margin-top:26px; }
+.cb-scene.pz.cb-pick .pz-row::before{ left:330px; }
+.cb-scene.pz.cb-pick .cb-w{ font-size:84px; }
+/* ONE row, two slots (G6) */
+.cb-scene.pz.cb-pairs.cb-n1 .cb-cars{ top:148px; }
+.cb-scene.pz.cb-pairs.cb-n1 .pz-pic{ width:240px; height:230px; }
+.cb-scene.pz.cb-pairs.cb-n1 .pz-word, .cb-scene.pz.cb-pairs.cb-n1 .pz-slot{ width:206px; height:164px; margin-top:24px; }
+.cb-scene.pz.cb-pairs.cb-n1 .pz-row::before{ left:240px; }
+.cb-scene.pz.cb-pairs.cb-n1 .cb-w{ font-size:62px; }
+/* THREE rows (G3, G8) */
+.cb-scene.pz.cb-pairs.cb-n3 .cb-cars{ left:296px; right:296px; top:122px; flex-direction:column; gap:14px; padding:20px 30px; }
+.cb-scene.pz.cb-pairs.cb-n3 .cb-cars::before{ left:120px; } .cb-scene.pz.cb-pairs.cb-n3 .cb-cars::after{ right:120px; }
+.cb-scene.pz.cb-pairs.cb-n3 .pz-pic{ width:150px; height:104px; }
+.cb-scene.pz.cb-pairs.cb-n3 .pz-word, .cb-scene.pz.cb-pairs.cb-n3 .pz-slot{ width:226px; height:100px; }
+.cb-scene.pz.cb-pairs.cb-n3 .cb-w{ font-size:52px; }
+.cb-scene.pz.cb-pairs.cb-n3 .cb-seat .cb-socket{ font-size:58px !important; }
+/* SWAP: picture piece joined to the sentence piece */
+.cb-scene.pz.cb-swap .cb-cars{ top:148px; padding:30px 34px; }
+.cb-scene.pz.cb-swap .pz-pic{ width:286px; height:250px; }
+.cb-scene.pz.cb-swap .cb-board{ position:relative; width:650px; height:206px; margin:0; left:auto; top:auto; translate:none; }
+.cb-scene.pz.cb-swap .cb-bd, .cb-scene.pz.cb-swap .cb-cap{ background:none !important; border:0 !important; box-shadow:none !important; padding:0 22px 0 40px; }
+.cb-scene.pz.cb-swap .cb-sent{ font-size:44px; white-space:nowrap; line-height:1.45; color:#1F3B63; text-align:center; }
+.cb-scene.pz.cb-swap .cb-fb{ top:476px; left:0; right:0; }
+
+/* ---- the hanging answer pieces (the station = a row under the board) */
+.cb-scene.pz .cb-station{ left:0; right:0; top:530px; width:auto; padding:0; background:none; border:0; box-shadow:none; z-index:5; }
+.cb-scene.pz .cb-station::after, .cb-scene.pz .cb-station::before{ display:none; }
+.cb-scene.pz .cb-opts{ flex-direction:row; justify-content:center; align-items:flex-start; gap:58px; padding:0; background:none; border:0; box-shadow:none; }
+.cb-scene.pz .cb-opt{ width:252px; height:128px; padding:0; background:none !important; border:0 !important; box-shadow:none !important; border-radius:0 !important; }
+.cb-scene.pz .cb-opt-in{ background:none !important; border:0 !important; box-shadow:none !important; padding:10px 12px 0; display:flex; align-items:center; justify-content:center; }
+.cb-scene.pz .cb-ow{ font-size:64px; color:#1F3B63; }
+.cb-scene.pz .cb-opt:hover{ transform:none; }
+.cb-scene.pz .cb-opt:active{ box-shadow:none !important; }
+.cb-scene.pz .cb-opt.is-boarded::after{ display:none; }
+.cb-scene.pz .cb-opt.is-boarded{ opacity:.4; }
+.pz-ring{ position:absolute !important; left:50%; top:-34px; width:22px; height:22px; margin-left:-16px; border-radius:50%; border:5px solid #E8AC22; z-index:2 !important;
+  box-shadow:0 2px 2px rgba(120,80,0,.25); }
+.pz-ring::before{ content:""; position:absolute; left:4px; top:-18px; width:6px; height:14px; border-radius:3px; background:#D79A1C; }
+.cb-scene.pz.cb-pairs.cb-n3 .cb-station{ top:548px; }
+.cb-scene.pz.cb-pairs.cb-n3 .cb-opt{ width:210px; height:96px; }
+.cb-scene.pz.cb-pairs.cb-n3 .cb-ow{ font-size:50px; }
+.cb-scene.pz.cb-pairs.cb-n1 .cb-station{ top:530px; }
+
+/* sparkle accents by the picture (the sample's little rays) */
+.pz-spark{ position:absolute !important; width:46px; height:40px; pointer-events:none; }
+.pz-spark-l{ left:22px; top:18px; background:
+  linear-gradient(#FFC531,#FFC531) 0 70% / 18px 7px no-repeat, linear-gradient(#FFC531,#FFC531) 22px 0 / 7px 18px no-repeat;
+  border-radius:4px; transform:rotate(-20deg); opacity:.95; }
+.cb-scene.pz.cb-pairs.cb-n3 .pz-spark, .cb-scene.pz.cb-swap .pz-spark{ display:none; }
+
+/* the engine's flying word copy: look like a piece in flight */
+.cb-scene.pz .rp-fly, .cb-scene.pz .fly-copy{ font-size:60px !important; }
+
+/* ---- v8 (2026-12-15): the master file's hint logic */
+/* rung 2 read-through: the word being said pops in its own colour (no glow, no colour change) */
+.cb-scene.pz .pz-piece{ transition:scale .22s cubic-bezier(.3,1.6,.5,1); }
+.cb-scene.pz .pz-piece.pz-say{ scale:1.13; z-index:4; }
+/* rung 3: the wrong options grey out and lock */
+.cb-scene.pz .cb-opt.is-frozen{ opacity:.42; filter:grayscale(.9); pointer-events:none; }

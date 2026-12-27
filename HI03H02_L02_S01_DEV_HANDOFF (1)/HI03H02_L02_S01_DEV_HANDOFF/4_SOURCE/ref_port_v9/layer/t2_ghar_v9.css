@@ -1,0 +1,67 @@
+/* ============================================================== [v9-ghar] T2 «घर और मकान»: the user's cottage (2026-12-26)
+   The picture is the user's own cottage (assets/Images/obj_ghar_cottage.webp), with no white card, standing on a soft
+   shadow. It gets drawn eyes (socket, iris, two highlights, a lid that blinks, brows), cheeks and a small smile. The house
+   wakes up (the lids open), and its eyes follow the words: the left word pops out -> it looks (and leans) left; the right
+   word pops out -> it looks right; while the hand nudges it looks down at the hand; once both are said it looks ahead,
+   smiles wide and hops. t2_ghar_v9.js builds it; nothing else in the module changes. */
+.ghar-t2 .rv-pic{ background:transparent; box-shadow:none; border-radius:40px; }
+.ghar-t2 .rv-pic.can-tap{ box-shadow:none; }
+.ghar-t2 .rv-ring{ display:none; }
+
+.ghar-body{ position:absolute; left:50%; top:50%; width:320px; height:310px; margin:-170px 0 0 -160px; pointer-events:none; }
+.ghar-shadow{ position:absolute; left:50%; bottom:-10px; width:270px; height:30px; margin-left:-135px; border-radius:50%;
+  background:radial-gradient(closest-side, rgba(60,40,20,.26), rgba(60,40,20,0)); transition:transform .45s cubic-bezier(.3,1.4,.5,1); }
+.ghar-head{ position:absolute; inset:0; transform-origin:50% 96%; transition:transform .5s cubic-bezier(.3,1.4,.5,1); }
+.ghar-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; -webkit-user-drag:none; user-select:none;
+  filter:drop-shadow(0 4px 6px rgba(120,70,30,.18)); transition:filter .3s; }
+/* "tap me": a warm glow around the house's own outline (in place of the card's ring) */
+.ghar-t2 .rv-pic.can-tap .ghar-img{ animation:gharGlow 1.3s ease-in-out infinite; }
+@keyframes gharGlow{ 0%, 100%{ filter:drop-shadow(0 0 6px rgba(255,201,60,.65)) drop-shadow(0 4px 6px rgba(120,70,30,.18)); }
+  50%{ filter:drop-shadow(0 0 18px rgba(255,201,60,.95)) drop-shadow(0 0 6px #FFE58A); } }
+
+/* ---- the face (an SVG in the picture's own pixel box, 1024 x 992) */
+.ghar-face{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.ghar-iris{ transition:transform .42s cubic-bezier(.3,1.35,.5,1); }
+.ghar-lid{ transform:translateY(0); transition:transform .32s cubic-bezier(.4,0,.3,1); }   /* closed until the house wakes */
+.ghar-lidline{ fill:none; stroke:#7A4523; stroke-width:7; stroke-linecap:round; opacity:1; transition:opacity .2s; }
+.ghar-brow{ fill:none; stroke:#8A5129; stroke-width:11; stroke-linecap:round; transition:transform .4s cubic-bezier(.3,1.5,.5,1); }
+.ghar-cheek{ fill:#FF8C7A; opacity:.3; transition:opacity .4s; }
+.ghar-smile{ fill:none; stroke:#8A4A22; stroke-width:9; stroke-linecap:round; transition:opacity .3s; }
+.ghar-grin{ opacity:0; transform-box:fill-box; transform-origin:50% 0; transform:scaleY(.3); transition:opacity .3s, transform .4s cubic-bezier(.3,1.6,.5,1); }
+.ghar-eyes{ transform-box:fill-box; transform-origin:50% 60%; transition:transform .3s cubic-bezier(.3,1.5,.5,1); }
+
+/* asleep -> awake (the JS adds .ghar-awake): the lids lift, then blink now and then */
+.ghar-ball{ opacity:0; transition:opacity .12s; }
+.ghar-awake .ghar-ball{ opacity:1; }
+.ghar-awake .ghar-lidline{ opacity:0; }
+.ghar-awake .ghar-lid{ transform:translateY(-150px); animation:gharBlink 4.6s ease-in-out 1.4s infinite; }
+@keyframes gharBlink{ 0%, 90%, 100%{ transform:translateY(-150px); } 93%{ transform:translateY(0); } 96%{ transform:translateY(-150px); } }
+/* a quick blink each time it turns to a new word (JS adds .ghar-blink for a moment) */
+.ghar-awake.ghar-blink .ghar-lid{ animation:gharBlinkOnce .26s ease-in-out; }
+@keyframes gharBlinkOnce{ 0%, 100%{ transform:translateY(-150px); } 45%{ transform:translateY(0); } }
+
+/* looking at the word that just popped out (data-look on the stage, set by the JS) */
+.ghar-t2[data-look="l"] .ghar-iris{ transform:translate(-21px, 3px); }
+.ghar-t2[data-look="r"] .ghar-iris{ transform:translate(21px, 3px); }
+.ghar-t2[data-look="hand"] .ghar-iris{ transform:translate(16px, 19px); }
+.ghar-t2[data-look="l"] .ghar-head{ transform:rotate(-3deg) translateX(-3px); }
+.ghar-t2[data-look="r"] .ghar-head{ transform:rotate(3deg) translateX(3px); }
+.ghar-t2[data-look="l"] .ghar-shadow{ transform:translateX(-8px) scaleX(.97); }
+.ghar-t2[data-look="r"] .ghar-shadow{ transform:translateX(8px) scaleX(.97); }
+.ghar-t2[data-look="l"] .ghar-brow, .ghar-t2[data-look="r"] .ghar-brow{ transform:translateY(-10px); }
+
+/* both words said: looks ahead, happy eyes, wide smile, rosy cheeks, two little hops */
+.ghar-t2.is-good .ghar-eyes{ transform:scaleY(.86); }
+.ghar-t2.is-good .ghar-brow{ transform:translateY(-14px); }
+.ghar-t2.is-good .ghar-smile{ opacity:0; }
+.ghar-t2.is-good .ghar-grin{ opacity:1; transform:none; }
+.ghar-t2.is-good .ghar-cheek{ opacity:.55; }
+.ghar-t2.is-good .ghar-head{ animation:gharHop .6s ease-in-out 2; }
+.ghar-t2.is-good .ghar-shadow{ animation:gharShadow .6s ease-in-out 2; }
+@keyframes gharHop{ 50%{ transform:translateY(-18px) scale(1.02, .98); } }
+@keyframes gharShadow{ 50%{ transform:scale(.82); opacity:.7; } }
+
+@media (prefers-reduced-motion:reduce){
+  .ghar-head, .ghar-shadow, .ghar-iris, .ghar-lid, .ghar-brow, .ghar-eyes, .ghar-img{ animation:none !important; transition:none !important; }
+  .ghar-awake .ghar-lid{ transform:translateY(-150px); }
+}

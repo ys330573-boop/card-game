@@ -1,0 +1,89 @@
+/* ============================================================== [v9-paani] T4 «पानी, जल, नीर»: the user's water glass (2026-12-26)
+   The picture is the user's own glass (assets/Images/obj_paani_glass.webp), with no white card, standing on little legs.
+   It gets a kawaii face (big shiny eyes that blink, pink cheeks, an open smile) and small arms. The three words sit
+   around it: the first to the LEFT, the second to the RIGHT, the third ABOVE it. The glass looks (and points) at each word
+   as it pops out; while the hand nudges it looks down at the hand; once all three are said it looks ahead, both arms up,
+   and hops. t4_paani_v9.js builds it and moves the third bubble above; nothing else in the module changes.
+   Layout (stage centre = C): top word C-238..C-90, glass C-52..C+184 (feet ~C+208), side words centred on C+76. The →
+   pill is below C+270 and स्विफ्टी sits bottom-left below the left word, so nothing overlaps. */
+.glass-t4 .rv-pic{ top:calc(50% + 86px); background:transparent; box-shadow:none; }
+.glass-t4 .rv-pic.can-tap{ box-shadow:none; }
+.glass-t4 .rv-ring{ display:none; }
+.glass-t4 .rv-hand{ right:20px; bottom:-6px; }
+
+/* the three words: left / right on the glass's middle, the third above it */
+.glass-t4 .rv-l, .glass-t4 .rv-r{ top:calc(50% + 76px); --fy:0px; }
+.glass-t4 .rv-top{ left:50%; margin-left:-165px; top:calc(50% - 164px); --fx:0px; --fy:240px; border-color:#F5A623; }
+.glass-t4 .rv-top::after{ top:auto; bottom:-26px; left:50%; margin:0 0 0 -15px; border-left:15px solid transparent; border-right:15px solid transparent;
+  border-top:22px solid #F5A623; border-bottom:0; }
+.glass-t4.is-good .rv-top::after{ border-top-color:#3DBE62; }
+
+.glass-body{ position:absolute; left:50%; top:50%; width:190px; height:236px; margin:-128px 0 0 -95px; pointer-events:none; }
+.glass-shadow{ position:absolute; left:50%; bottom:-34px; width:170px; height:22px; margin-left:-85px; border-radius:50%;
+  background:radial-gradient(closest-side, rgba(30,60,110,.22), rgba(30,60,110,0)); transition:transform .45s cubic-bezier(.3,1.4,.5,1); }
+.glass-head{ position:absolute; inset:0; transform-origin:50% 100%; transition:transform .5s cubic-bezier(.3,1.4,.5,1); }
+.glass-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; -webkit-user-drag:none; user-select:none; }
+.glass-limbs, .glass-face{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.glass-t4 .rv-pic.can-tap .glass-img{ animation:glassGlow 1.3s ease-in-out infinite; }
+@keyframes glassGlow{ 0%, 100%{ filter:drop-shadow(0 0 5px rgba(255,201,60,.6)); } 50%{ filter:drop-shadow(0 0 16px rgba(255,201,60,.95)) drop-shadow(0 0 5px #FFE58A); } }
+/* a gentle idle sway once it is awake (the module's own tap-me breath runs on the card around it) */
+.glass-awake .glass-bob{ animation:glassBob 2.6s ease-in-out infinite; }
+.glass-bob{ position:absolute; inset:0; }
+@keyframes glassBob{ 50%{ transform:translateY(-4px); } }
+
+/* ---- limbs (behind the glass): arms turn on the shoulder, so a raised arm points at the word */
+.glass-arm{ transform-origin:0 0; transition:transform .5s cubic-bezier(.3,1.5,.5,1); }
+.glass-limb{ fill:none; stroke:#2E0B0B; stroke-width:20; stroke-linecap:round; stroke-linejoin:round; }
+.glass-hand, .glass-foot{ fill:#2E0B0B; }
+.glass-t4[data-look="l"] .glass-arm-l{ transform:rotate(100deg); animation:glassWaveL .55s ease-in-out .45s 2; }
+.glass-t4[data-look="r"] .glass-arm-r{ transform:rotate(-100deg); animation:glassWaveR .55s ease-in-out .45s 2; }
+.glass-t4[data-look="u"] .glass-arm-l{ transform:rotate(112deg); animation:glassWaveL2 .55s ease-in-out .45s 2; }
+.glass-t4[data-look="u"] .glass-arm-r{ transform:rotate(-112deg); animation:glassWaveR2 .55s ease-in-out .45s 2; }
+.glass-t4.is-good .glass-arm-l{ transform:rotate(114deg); animation:glassWaveL2 .5s ease-in-out .2s 3; }
+.glass-t4.is-good .glass-arm-r{ transform:rotate(-114deg); animation:glassWaveR2 .5s ease-in-out .2s 3; }
+@keyframes glassWaveL{ 50%{ transform:rotate(122deg); } }
+@keyframes glassWaveR{ 50%{ transform:rotate(-122deg); } }
+@keyframes glassWaveL2{ 50%{ transform:rotate(94deg); } }
+@keyframes glassWaveR2{ 50%{ transform:rotate(-94deg); } }
+
+/* ---- the face (in the picture's own pixel box, 716 x 890) */
+.glass-look, .glass-eyes{ transition:transform .42s cubic-bezier(.3,1.35,.5,1); }
+.glass-eye{ transform-box:fill-box; transform-origin:50% 50%; transform:scaleY(.1); transition:transform .3s cubic-bezier(.3,1.6,.5,1); }
+.glass-blush{ fill:#FFB3C4; opacity:.8; transition:opacity .4s; }
+.glass-mouth{ transform-box:fill-box; transform-origin:50% 0; transition:transform .4s cubic-bezier(.3,1.6,.5,1); }
+.glass-asleep{ fill:none; stroke:#2A0C0C; stroke-width:9; stroke-linecap:round; transition:opacity .2s; }
+
+/* asleep -> awake (the JS adds .glass-awake): the eyes open, then blink now and then (sometimes twice) */
+.glass-awake .glass-asleep{ opacity:0; }
+.glass-awake .glass-eye{ transform:none; animation:glassBlink 4.4s ease-in-out 1.2s infinite; }
+@keyframes glassBlink{ 0%, 84%, 100%{ transform:none; } 87%{ transform:scaleY(.1); } 90%{ transform:none; } 93%{ transform:scaleY(.1); } 96%{ transform:none; } }
+.glass-awake.glass-blink .glass-eye{ animation:glassBlinkOnce .26s ease-in-out; }
+@keyframes glassBlinkOnce{ 0%, 100%{ transform:none; } 45%{ transform:scaleY(.1); } }
+
+/* looking at the word that just popped out (data-look on the stage, set by the JS) */
+.glass-t4[data-look="l"] .glass-look{ transform:translate(-14px, 0); }
+.glass-t4[data-look="r"] .glass-look{ transform:translate(14px, 0); }
+.glass-t4[data-look="u"] .glass-look{ transform:translate(0, -22px); }
+.glass-t4[data-look="hand"] .glass-look{ transform:translate(10px, 12px); }
+.glass-t4[data-look="l"] .glass-eyes{ transform:translate(-12px, 0); }
+.glass-t4[data-look="r"] .glass-eyes{ transform:translate(12px, 0); }
+.glass-t4[data-look="u"] .glass-eyes{ transform:translate(0, -12px); }
+.glass-t4[data-look="hand"] .glass-eyes{ transform:translate(9px, 10px); }
+.glass-t4[data-look="l"] .glass-head{ transform:rotate(-4deg); }
+.glass-t4[data-look="r"] .glass-head{ transform:rotate(4deg); }
+.glass-t4[data-look="u"] .glass-head{ transform:translateY(-3px) scale(1.02, 1.01); }
+.glass-t4[data-look="l"] .glass-shadow{ transform:translateX(-6px); }
+.glass-t4[data-look="r"] .glass-shadow{ transform:translateX(6px); }
+
+/* all three said: looks ahead, big smile, rosy cheeks, both arms up, two little hops */
+.glass-t4.is-good .glass-mouth{ transform:scale(1.25, 1.35); }
+.glass-t4.is-good .glass-blush{ opacity:1; }
+.glass-t4.is-good .glass-head{ animation:glassHop .6s ease-in-out 2; }
+.glass-t4.is-good .glass-shadow{ animation:glassShadow .6s ease-in-out 2; }
+@keyframes glassHop{ 50%{ transform:translateY(-18px) scale(1.02, .98); } }
+@keyframes glassShadow{ 50%{ transform:scale(.8); opacity:.7; } }
+
+@media (prefers-reduced-motion:reduce){
+  .glass-head, .glass-shadow, .glass-bob, .glass-arm, .glass-look, .glass-eyes, .glass-eye, .glass-mouth, .glass-img{ animation:none !important; transition:none !important; }
+  .glass-awake .glass-eye{ transform:none; }
+}

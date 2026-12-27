@@ -1,0 +1,25 @@
+/* ============================================================== [v9-ans] pages 4-15 (D1 ... G9): the answers' words, and the solved board (2026-12-27)
+   The user: «नीचे ऑप्शंस … सेंटर अलाइन नहीं है … फ़ॉन्ट का टेक्स्ट साइज़ … सबका सेम ही रहे» and «सही होने के बाद ऑप्शंस गायब हो जाए,
+   और क्वेश्चन नीचे की तरफ आके थोड़ा सा जूम हो जाए, बट ओवरलैप ना करे».
+   1. Every answer card's word shares ONE baseline (answers_v9.js): the engine moved each word by its own ink, so a word
+      with a matra above (टोपी) sat low and one with a matra below (वृक्ष) sat high. Now the letters' top line (शिरोरेखा)
+      is at the same height in every card, with the core of the letters in the card's middle; one font size for the row.
+   2. When the whole board is right: the answers fade down and away, and the board glides down to the middle of the
+      notebook page and grows a little (at most 1.12x, never past the page or the → button). */
+body:not(.lk) .cb-scene.pz .cb-opts .cb-opt .cb-ow.ans-base{ transform:translateY(var(--ans-ty, 0px)) !important; }
+
+/* ---- 2. the solved board */
+body:not(.lk) .cb-scene.pz.ans-solved .cb-station{ pointer-events:none !important; }
+body:not(.lk) .cb-scene.pz.ans-solved .cb-opts .cb-opt{ opacity:0 !important; translate:0 26px; scale:.86;
+  transition:opacity .38s ease, translate .45s cubic-bezier(.5,0,.75,0), scale .45s ease !important; }
+body:not(.lk) .cb-scene.pz.ans-solved .cb-opts .cb-opt:nth-child(2){ transition-delay:.07s !important; }
+body:not(.lk) .cb-scene.pz.ans-solved .cb-opts .cb-opt:nth-child(3){ transition-delay:.14s !important; }
+body:not(.lk) .cb-scene.pz.ans-solved .cb-opts .cb-opt:nth-child(n+4){ transition-delay:.2s !important; }
+body:not(.lk) .cb-scene.pz .cb-cars.ans-zoom{ transform-origin:var(--ans-ox) var(--ans-oy) !important;
+  transform:translate(var(--ans-dx), var(--ans-dy)) scale(var(--ans-s)) !important;
+  transition:transform .8s cubic-bezier(.3,1.18,.45,1) .22s !important; }
+body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !important; transition:translate .8s cubic-bezier(.3,1.18,.45,1) .22s !important; }
+@media (prefers-reduced-motion:reduce){
+  body:not(.lk) .cb-scene.pz.ans-solved .cb-opts .cb-opt, body:not(.lk) .cb-scene.pz .cb-cars.ans-zoom,
+  body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ transition:none !important; }
+}

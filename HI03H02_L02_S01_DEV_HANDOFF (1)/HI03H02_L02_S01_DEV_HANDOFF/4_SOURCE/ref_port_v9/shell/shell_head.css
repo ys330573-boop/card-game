@@ -1,0 +1,138 @@
+/* [v9-port] VENDORED from github.com/ys330573-boop/SWFITY-RUN _build/base_engine_S02.html (file 1), the parts of
+   its [file9-chrome] / [file9-view] / [qa-ref] CSS that are not tied to file 1's own modules. Unchanged. */
+/* ==================================================================================================
+   [file9-chrome] HI02H04_L03_S02 (File9 · जलेबी) — its buttons, speakers, transition screens, end screen,
+   page background and its option / text-box look, ported 2026-12-07. The round-3 quest (R0, M1–M4, R1–R5:
+   .stage.quest) is deliberately left as it was: every look rule below is scoped to .stage:not(.quest).
+   ================================================================================================== */
+
+/* ---- page background: File9's warm off-white (the teaching card keeps its white surround) ---- */
+html,body{background:#FFFFFF;}   /* [qa-ref] white, not cream (#FAF7F1) */
+body:has(.stage.quest){background:#F2F7FA;}
+.stage:not(.quest){--bg:#FFFFFF;}
+
+/* ---- loader ---- */
+.boot-loader img{width:118px;height:118px;}
+
+/* ---- landing play button: the round gold button (hidden while the greeting speaks; pop, then pulse) ---- */
+.start-gate .sg-btn.sg-btn--art{background:none;border:0;border-radius:0;box-shadow:none;padding:0;min-width:0;height:auto;
+  line-height:0;display:block;-webkit-tap-highlight-color:transparent;animation:none;}
+.start-gate .sg-btn.sg-btn--art.sg-btn--play{width:140px;bottom:12px;}
+.start-gate .sg-btn.sg-btn--art img{width:100%;height:auto;display:block;pointer-events:none;user-select:none;filter:none;}
+.start-gate .sg-btn.sg-btn--art.sg-btn--play:focus-visible{outline:3px solid #0B3D8C;border-radius:50%;outline-offset:2px;}
+.start-gate .sg-btn.sg-btn--art:active{transform:translateX(-50%) translateY(3px);}
+.start-gate .sg-btn.sg-waiting{visibility:hidden !important;pointer-events:none !important;cursor:default;animation:none;}
+.start-gate .sg-btn.sg-shown.sg-waiting{visibility:visible !important;pointer-events:none !important;animation:none;}
+.start-gate .sg-btn.sg-btn--play.sg-pop{animation:sgPlayPop .6s cubic-bezier(.34,1.3,.5,1) both;}
+.start-gate .sg-btn.sg-btn--play.idle-pulse{animation:sgPlayPulse 1.15s cubic-bezier(.34,.62,.3,1) infinite;}
+@keyframes sgPlayPop{
+  0%  {transform:translateX(-50%) scale(1);}
+  35% {transform:translateX(-50%) scale(1.20);}
+  60% {transform:translateX(-50%) scale(.93);}
+  80% {transform:translateX(-50%) scale(1.05);}
+  100%{transform:translateX(-50%) scale(1);}
+}
+@keyframes sgPlayPulse{
+  0%,100%{transform:translateX(-50%) scale(1);}
+  30%    {transform:translateX(-50%) scale(1.10);}
+  58%    {transform:translateX(-50%) scale(.985);}
+}
+@media (prefers-reduced-motion:reduce){ .start-gate .sg-btn.sg-btn--play.sg-pop,.start-gate .sg-btn.sg-btn--play.idle-pulse{animation:none;} }
+
+/* ---- speakers: grey (.45, greyscale) and untappable while any voice plays, and 0.7 s after (body.spk-busy) ---- */
+body.spk-busy .stage:not(.quest) .audio-chip, body.spk-busy .stage:not(.quest) .tut-audio, body.spk-busy .sg-vo{
+  pointer-events:none !important;cursor:default;opacity:.45;filter:grayscale(.75);}
+.stage:not(.quest) .audio-chip, .stage:not(.quest) .tut-audio, .sg-vo{transition:opacity .25s ease, filter .25s ease;}
+
+/* ---- Next: the yellow → pill, 170 x 62. Hidden until the page is done, then it pulses; once shown on a page it
+        stays in its place grey + untappable during a replay (.nav-shown / body.vo-busy) ---- */
+.stage:not(.quest) .nav-btn,.stage:not(.quest) .nav-btn.active{width:170px;min-width:170px;height:62px;padding:0;
+  display:flex;align-items:center;justify-content:center;border:3px solid #FFFFFF;border-radius:9999px;box-sizing:border-box;
+  background:#FCB717;color:#0B3D8C;font-size:0;font-family:var(--font-hi);font-weight:800;filter:none;transform-origin:50% 50%;
+  box-shadow:0 6px 6px rgba(0,0,0,.25),inset 4.54px 9.09px 12.12px rgba(255,255,255,.25),inset -4.54px -4.54px 13.63px rgba(116,60,0,.19);}
+.stage:not(.quest) .nav-btn::after{content:"→";font-size:52px;line-height:1;color:#0B3D8C;font-family:var(--font-hi);font-weight:800;}
+.stage:not(.quest) .nav-btn.active:hover{transform:translateX(-50%);}
+.stage:not(.quest) .nav-btn.active:active{transform:translateX(-50%) translateY(3px);
+  box-shadow:0 3px 3px rgba(0,0,0,.25),inset 4.54px 9.09px 12.12px rgba(255,255,255,.25),inset -4.54px -4.54px 13.63px rgba(116,60,0,.19);}
+.stage:not(.quest) .nav-btn:not(.active){visibility:hidden !important;pointer-events:none !important;}
+@keyframes ltNavPulse{ 0%,100%{transform:translateX(-50%) scale(1);} 50%{transform:translateX(-50%) scale(1.09);} }
+.stage:not(.quest) .nav-btn.active:not(:disabled){animation:ltNavPulse 1.3s ease-in-out infinite;}
+.stage:not(.quest) .nav-btn.active:not(:disabled):active{animation:none;}
+.stage:not(.quest) .nav-btn.nav-shown:not(.active),
+body.vo-busy .stage:not(.quest) .nav-btn.nav-shown.active{visibility:visible !important;pointer-events:none !important;
+  animation:none !important;opacity:.45;filter:grayscale(.75);cursor:default;transition:opacity .2s,filter .2s;}
+/* [repo-nav] Next on the teaching slides sits as in HINDI-DEAR-STOTRY (HI02H02_L01_S01, story slides, measured headless
+   1333x750): the blue frame runs down to 45 px from the bottom (outer edge y 705), and the pill is centred under the content at
+   bottom 91 px, 34 px clear of the frame's inner edge. At bottom 89 with the frame ending at y 658 the pill sat ON the border. */
+.stage.tut:not(.quest) .slide-stage{padding-bottom:45px;}
+.stage.tut:not(.quest) .nav-btn{bottom:91px;}
+@media (prefers-reduced-motion:reduce){ .stage:not(.quest) .nav-btn.active:not(:disabled){animation:none;} }
+
+/* ---- the transition screens: peeking_talk_up Swiftie bottom-centre, magenta headline wiping in as she says it ---- */
+.phase-gate,body.is-start .phase-gate{background:rgba(57,55,55,.6) !important;
+  backdrop-filter:blur(15.8px) !important;-webkit-backdrop-filter:blur(15.8px) !important;}
+.phase-gate{align-items:center !important;--pgf:min(96px, 12.8vh, 13vw);}
+.phase-gate .pg-title{z-index:3 !important;opacity:1 !important;}
+.pg-title{font-family:var(--font-hi) !important;font-weight:800 !important;letter-spacing:0 !important;
+  left:50% !important;transform:translateX(-50%) !important;
+  top:max(8px, min(271px, calc(58.8vh - 1.2 * var(--pgf) - 12px))) !important;
+  width:max-content !important;max-width:94vw !important;white-space:nowrap !important;
+  font-size:var(--pgf) !important;line-height:1.14 !important;color:#CD0FD5 !important;
+  -webkit-text-stroke:calc(var(--pgf) * 0.104) #FFFFFF !important;paint-order:stroke fill !important;
+  text-shadow:none !important;background:none !important;}
+.pg-title:empty{display:none;}
+.pg-title.pg-pop{animation:pgWipe .9s cubic-bezier(.25,.6,.3,1) both;}
+@keyframes pgWipe{from{clip-path:inset(-24px 100% -24px -24px);}to{clip-path:inset(-24px -24px -24px -24px);}}
+.phase-gate #phaseGateImg{position:fixed !important;left:50% !important;bottom:0 !important;z-index:1;margin:0 !important;
+  height:min(52.8vh,624px,92vw) !important;width:min(52.8vh,624px,92vw) !important;object-fit:contain !important;
+  transform:translateX(-50%);animation:none !important;}
+@supports (height: 1svh){
+  .phase-gate{--pgf:min(96px, 12.8svh, 13vw);}
+  .pg-title{top:max(8px, min(271px, calc(58.8svh - 1.2 * var(--pgf) - 12px))) !important;}
+  .phase-gate #phaseGateImg{height:min(52.8svh,624px,92vw) !important;width:min(52.8svh,624px,92vw) !important;}
+}
+.phase-gate.pg-up #phaseGateImg{animation:pgUpIn .3s ease-out both !important;}
+@keyframes pgUpIn{from{transform:translate(-50%,28%);}to{transform:translate(-50%,0);}}
+.phase-gate.pg-talk.pg-sink #phaseGateImg{animation:pgPeekDown .34s ease-in both !important;}
+@keyframes pgPeekDown{from{transform:translate(-50%,0);}to{transform:translate(-50%,100%);}}
+@media (prefers-reduced-motion:reduce){ .pg-title.pg-pop,.phase-gate.pg-up #phaseGateImg,.phase-gate.pg-talk.pg-sink #phaseGateImg{animation:none !important;} }
+
+/* ---- the end screen: sunburst, the celebration Swiftie (jump, then lip-synced line), the yellow → pill ---- */
+.end-screen .end-mascot{display:none !important;}
+.swc-sprite{position:relative;width:100%;height:100%;animation:swcPop .55s cubic-bezier(.34,1.5,.6,1);}
+.swc-sprite .swc-art{position:absolute;left:50%;bottom:0;height:117.3%;transform:translateX(-50%);background-repeat:no-repeat;background-size:600% 600%;filter:drop-shadow(0 12px 22px rgba(0,47,118,.22));}
+@keyframes swcPop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.end-btn,.end-btn.show{width:auto;height:88px;min-width:0;padding:14px 44px;box-sizing:border-box;align-items:center;justify-content:center;
+  border:4px solid #FFFFFF;border-radius:44.56px;background:#FCB717;color:#0B3D8C;font-size:0;filter:none;
+  box-shadow:0 6px 6px rgba(0,0,0,.25),inset 4.54px 9.09px 12.12px rgba(255,255,255,.25),inset -4.54px -4.54px 13.63px rgba(116,60,0,.19);}
+.end-btn::after{content:"→";font-size:52px;line-height:1;color:#0B3D8C;font-family:var(--font-hi);font-weight:800;}
+.end-btn:active{transform:translateY(3px);box-shadow:0 3px 3px rgba(0,0,0,.25),inset 4.54px 9.09px 12.12px rgba(255,255,255,.25),inset -4.54px -4.54px 13.63px rgba(116,60,0,.19);}
+@keyframes pvBtnPop{0%{scale:1;}35%{scale:1.2;}60%{scale:.93;}80%{scale:1.05;}100%{scale:1;}}
+@keyframes pvBtnPulse{0%,100%{scale:1;}30%{scale:1.1;}58%{scale:.985;}}
+.end-btn.show{animation:pvBtnPop .6s cubic-bezier(.34,1.3,.5,1) both,pvBtnPulse 1.15s cubic-bezier(.34,.62,.3,1) .6s infinite;}
+.end-btn.show:active{animation:none;}
+@media (prefers-reduced-motion:reduce){ .end-btn.show,.swc-sprite{animation:none;} }
+
+
+/* the screen around the stage (fit()): centred in the phone's safe area, and the "turn your phone" card */
+.stage-wrap{left:var(--safe-dx,0px);top:var(--safe-dy,0px);}
+.rotate-ask{position:fixed;inset:0;z-index:200000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:30px;
+  background:#47BCFD url("assets/UI/startnew_bg.webp") center/cover no-repeat;font-family:var(--font-hi);text-align:center;cursor:pointer;}
+html.ask-rotate .rotate-ask{display:flex;}
+.ra-phone{position:relative;width:84px;height:140px;border:7px solid #FFFFFF;border-radius:18px;background:rgba(255,255,255,.16);
+  box-shadow:0 8px 18px rgba(0,47,118,.25);animation:raTurn 2.6s ease-in-out infinite;}
+.ra-phone i{position:absolute;left:50%;bottom:8px;width:20px;height:5px;margin-left:-10px;border-radius:3px;background:#FFFFFF;}
+.ra-text{font-size:32px;font-weight:800;color:#FFFFFF;text-shadow:0 3px 0 #1F6FC9,0 6px 14px rgba(0,40,120,.3);}
+@keyframes raTurn{0%,15%{transform:rotate(0deg);}45%,80%{transform:rotate(-90deg);}100%{transform:rotate(0deg);}}
+@media (prefers-reduced-motion:reduce){.ra-phone{animation:none;transform:rotate(-90deg);}}
+
+
+/* [qa-ref] 2026-12-08, behaviour from HINDI-DEAR-STOTRY + the HTML Self Review Checklist:
+   - teaching pages (T1-T3): Next is ON SCREEN from the start, grey and untappable, until the page's VO is done; then it
+     lights up and pulses (checklist: "The Next button disabled is used till the VO and CTA for a screen is complete").
+   - guided pages have no Next: they move on by themselves after the correct answer (see autoAdvance()).
+   - pictures cannot be dragged out or long-pressed into a "save image" menu. */
+.stage.tut:not(.quest) .nav-btn:not(.active){visibility:visible !important;pointer-events:none !important;animation:none !important;
+  opacity:.45;filter:grayscale(.75);cursor:default;}
+img{-webkit-user-drag:none;-webkit-touch-callout:none;}
+

@@ -1,0 +1,265 @@
+/* ============================================================== «केबल कार» look v3b (HI03H02_L02_S01, 2026-12-11)
+   THE USER'S THEME, value for value: Saman_Arth_Cable_Car_Source/index.html. Its stage is 1600×900;
+   ours is 1333×750, so every length below is the theme's × 0.8333 (noted as «theme N»). Colours,
+   gradients, borders and shadows are the theme's own — do not re-tint. Scoped under .look-cable. */
+
+/* ---------- the world: theme .scenery + .wash ---------- */
+.look-cable .stage, .look-cable .stage.tut{
+  background:linear-gradient(180deg,#ffffff42,transparent 45%,#fff9e83a), #e2f4fc url("assets/Images/bg_cable_valley.svg") center/cover no-repeat !important; }
+body.look-cable-page, .look-cable body{ background:#b9dce4; }
+.look-cable .stage .slide-stage{ background:transparent !important; }
+.look-cable .slide-host{ pointer-events:none; }   /* the modules draw in .cb-scene; the empty host must not swallow taps */
+.look-cable .tut-card{ display:none !important; }
+
+/* ---------- the header on EVERY screen: theme .top (स्विफ्टी circle · speaker · pill) ---------- */
+.look-cable .stage{ --mascot-left:30px; --mascot-top:16px; --mascot-size:102px;
+  --band-top:29px; --band-left:150px; --band-w:1153px; --band-h:78px; --band-pad-l:32px; --band-pad-r:32px;
+  --band-radius:29px; --band-border:3px; --band-edge:#fff; --band-font:33px;
+  --band-bg:linear-gradient(180deg,#f8fdff,#d5edfc);
+  --chip-top:78px; --chip-left:98px; --chip-size:48px; }
+.look-cable .stage.tut .header-row{ display:block !important; }
+.look-cable .stage.tut .mascot-wrap{ display:block !important; }
+.look-cable .prompt-band{ box-shadow:0 4px 0 #769eb82d !important; }
+.look-cable .prompt-band .prompt-text{ color:#173e65 !important; font-weight:750; line-height:1.36; }
+.look-cable .mascot-wrap{ border-radius:50%; background:#f0fbff; border:4px solid #fff; box-shadow:0 4px 0 #639cc43b; overflow:hidden; box-sizing:border-box; }
+.look-cable .audio-chip{ z-index:42; }
+
+/* ---------- आगे: theme .next (yellow pill), our label ---------- */
+.look-cable .stage .nav-btn, .look-cable .stage.tut .nav-btn{ left:50%; right:auto; bottom:18px; transform:translateX(-50%); z-index:30;
+  min-width:157px; height:52px; padding:0 30px; font-size:25px; border-radius:26px;
+  background:#dce8e6; color:#728b96; border:4px solid #f5fbf5; box-shadow:none; opacity:.6; }
+.look-cable .stage .nav-btn.active{ background:linear-gradient(#ffdf78,#ffc13e); color:#174c7c; border-color:#fff7d7;
+  box-shadow:0 5px 0 #ad873842; opacity:1; }
+
+/* ---------- the scene layer: theme .line / .tower / .cars / .options / .feedback ---------- */
+.cb-scene{ position:absolute; left:0; top:0; width:1333px; height:750px; z-index:1; pointer-events:none; }
+.cb-scene > *{ pointer-events:auto; }
+.cb-scene .cb-line, .cb-scene .cb-tower{ pointer-events:none; }
+.cb-line{ position:absolute; top:162px; left:-8px; right:-8px; height:8px; border-radius:17px; z-index:1;
+  background:linear-gradient(180deg,#859da5 0%,#405d72 32%,#354c5f 72%,#213c50 100%); box-shadow:0 3px 3px #33566929; }
+.cb-line::before{ content:""; position:absolute; left:0; right:0; top:2px; height:2px; background:#dae5e6; opacity:.8; }
+.cb-tower{ position:absolute; top:145px; left:13px; width:30px; height:512px; border-radius:8px; opacity:.78; z-index:0;
+  background:linear-gradient(90deg,#6e95a3,#b3cbd1 43%,#7797a6 72%,#51798b); box-shadow:3px 3px 0 #34556825; }
+.cb-tower.cb-right{ left:auto; right:13px; }
+.cb-tower::before{ content:""; position:absolute; top:3px; left:-13px; right:-13px; height:29px; border-radius:7px;
+  background:linear-gradient(#8faab3,#577684); border:3px solid #537384; }
+.cb-cars{ position:absolute; left:236px; right:46px; top:156px; height:389px; display:flex; justify-content:center; align-items:flex-start;
+  gap:25px; z-index:2; }
+.cb-pairs.cb-n3 .cb-cars{ gap:64px; }
+.cb-swap .cb-cars{ gap:34px; }
+/* the word station on the LEFT (v3a idea, narrower): a striped awning on a pale-blue booth; tickets stacked, dragged RIGHT */
+.cb-station{ position:absolute; left:54px; top:196px; width:176px; z-index:4; padding:0 0 16px; }
+.cb-station::after{ content:""; position:absolute; left:16px; right:16px; bottom:0; height:9px; border-radius:6px;
+  background:linear-gradient(#8faab3,#577684); box-shadow:0 3px 0 #34556825; }
+.cb-awn{ position:relative; height:34px; margin:0 -8px; border-radius:12px 12px 6px 6px; z-index:2;
+  background:repeating-linear-gradient(90deg,#2d83bd 0 22px,#f8fdff 22px 44px); border:3px solid #fff; box-shadow:0 4px 0 #1f5f8c40; }
+.cb-awn::after{ content:""; position:absolute; left:4px; right:4px; bottom:-11px; height:11px;
+  background:radial-gradient(circle at 11px 0,#2d83bd 9px,transparent 10px) 0 0/22px 11px repeat-x; }
+.cb-opts{ position:relative; display:flex; flex-direction:column; align-items:center; gap:14px; padding:24px 12px 16px;
+  margin-top:-6px; border-radius:0 0 22px 22px; background:linear-gradient(180deg,#f8fdffd9,#d5edfcd9);
+  border:3px solid #fff; border-top:0; box-shadow:0 5px 0 #769eb82d, 0 10px 18px #284e601c; }
+.cb-fb{ position:absolute; left:250px; right:60px; top:560px; min-height:40px; display:flex; align-items:center; justify-content:center; gap:10px;
+  font-family:var(--font-hi); font-size:24px; font-weight:700; color:#155c38; text-align:center; line-height:1.3; z-index:3; }
+.cb-fb:empty{ display:none; }
+.cb-tick{ display:inline-grid; place-items:center; flex-shrink:0; width:33px; height:33px; border-radius:50%; background:#208b53; color:#fff; font-family:Arial,sans-serif; font-size:21px; }
+.cb-fb-seq-hidden{ visibility:hidden; }
+
+/* ---------- the SQUARE cabin: theme .car / .body / .windows / .glass ---------- */
+.cb-car{ --hue:#e18a32; --shell:#f4ad53; --light:#ffe0a0; --dark:#b86b30;
+  position:relative; width:var(--s); padding-top:71px; flex-shrink:0; filter:drop-shadow(0 12px 10px #244f6630); transform-origin:50% 0; }
+.cb-car.cb-teal{ --hue:#298c91; --shell:#69c6bc; --light:#c0f1df; --dark:#267b80; }
+.cb-car.cb-purple{ --hue:#6979bf; --shell:#a0abe5; --light:#d8defb; --dark:#6574b6; }
+.cb-car.cb-blue{ --hue:#357eb9; --shell:#7dbbe4; --light:#cbeaff; --dark:#387cb0; }
+.cb-hanger{ position:absolute; top:0; left:50%; transform:translateX(-50%); width:92px; height:82px; z-index:1; }
+.cb-hanger svg{ width:100%; height:100%; overflow:visible; }
+.cb-body{ position:relative; width:var(--s); height:var(--s); box-sizing:border-box; display:flex; flex-direction:column;
+  padding:25px 18px 30px; border:4px solid var(--dark); border-radius:54px 54px 52px 52px;
+  background:linear-gradient(180deg,var(--light) 0%,var(--shell) 18%,var(--shell) 72%,var(--hue) 100%);
+  box-shadow:inset 0 4px 0 #ffffff80, inset 0 -8px 0 #0000000e, 0 5px 0 #3a52674a; }
+.cb-body::before{ content:""; position:absolute; left:10%; right:10%; top:-14px; height:19px; border-radius:20px 20px 4px 4px;
+  border:3px solid var(--dark); background:linear-gradient(var(--light),var(--shell)); z-index:-1; }
+.cb-body::after{ content:""; position:absolute; bottom:-9px; left:12%; right:12%; height:10px; border-radius:0 0 13px 13px; background:#405e6d; z-index:-1; }
+.cb-door{ position:absolute; left:50%; top:12px; width:3px; height:12px; background:var(--dark); opacity:.45; }
+.cb-trim{ position:absolute; bottom:12px; left:37px; right:37px; height:8px; border-top:3px solid #fffc; display:flex; justify-content:space-between; }
+.cb-trim::before, .cb-trim::after{ content:""; width:11px; height:11px; border-radius:50%; background:#ffedbd; border:2px solid #ad814a; box-shadow:0 0 6px #fff4c3; }
+.cb-win{ display:flex; flex-direction:column; gap:8px; flex:1; min-height:0; background:#35576c; border:4px solid #2d4f63; border-radius:27px;
+  padding:8px; box-shadow:inset 0 2px 9px #152f4380, 0 3px 0 #ffffff80; }
+.cb-row{ display:flex; gap:8px; flex:1 1 0; min-height:0; }
+.cb-glass{ position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:4px; min-width:0;
+  background:linear-gradient(135deg,#ffffff 0%,#f6fbfe 59%,#e8f6fa 100%); border:3px solid #e9f9ff; border-radius:19px;
+  box-shadow:inset 0 0 0 2px #afd0df, inset 0 -7px 15px #bfdce52a; transition:background .2s, border .2s; line-height:1.3; }
+.cb-glass::before{ content:""; position:absolute; top:4px; left:4px; width:56px; height:40px; border-radius:15px; pointer-events:none; z-index:0;
+  background:linear-gradient(130deg,#fff9 49%,transparent 50%); }
+.cb-top{ flex:1.25 1 0; min-height:0; padding:4px 8px; }
+.cb-row .cb-glass{ flex:1 1 0; }
+.cb-top .cb-pic{ position:relative; height:86%; width:44%; object-fit:contain; mix-blend-mode:multiply; flex:0 0 auto; }
+.cb-top .cb-pemoji{ position:relative; font-size:72px; line-height:1; flex:0 0 auto; }
+.cb-wbox{ position:relative; flex:1 1 0; min-width:0; display:flex; align-items:center; justify-content:center; }
+.cb-w{ font-family:var(--font-hi); font-size:44px; line-height:1.35; font-weight:800; color:#173e65; white-space:nowrap; padding:2px 4px 0; }
+.cb-row .cb-w{ font-size:42px; }
+.cb-two .cb-row .cb-w{ font-size:38px; }
+.cb-piconly .cb-top{ padding:8px; }
+.cb-piconly .cb-top .cb-pic{ width:100%; height:100%; border-radius:12px; mix-blend-mode:normal; transition:filter .35s, opacity .35s; }
+/* theme .glass states */
+.cb-glass.is-good{ border-color:#9cda9b; background:linear-gradient(#f2fff0,#d7f5d4); box-shadow:inset 0 0 0 2px #6abb68; }
+.cb-glass.is-good .cb-w{ color:#147c49; }
+.cb-glass.is-bad{ background:#fff3dc; border-color:#eac086; }
+.cb-glass.is-bad .cb-w{ color:#9d6527; text-decoration:line-through wavy #d9822b 3px; }
+.cb-glass.is-reading{ box-shadow:inset 0 0 0 4px #e8b34d; background:#fff1c6; }
+/* the empty seat: theme .glass.empty + .socket */
+.cb-socket{ display:none; }
+.cb-seat.is-empty, .cb-seat.cb-seat-seq-hidden, .cb-seat.is-pending{ background:linear-gradient(135deg,#dbeef7,#bcdce9); box-shadow:inset 0 0 0 2px #8eb9ce; }
+.cb-seat.is-empty .cb-wbox, .cb-seat.cb-seat-seq-hidden .cb-wbox, .cb-seat.is-pending .cb-wbox{ display:none; }
+.cb-seat.is-empty .cb-socket, .cb-seat.cb-seat-seq-hidden .cb-socket, .cb-seat.is-pending .cb-socket{ display:flex; align-items:center; justify-content:center;
+  width:78%; height:76%; border:4px dashed #82abc2; border-radius:17px; font-size:52px; font-weight:800; color:#749fb8; background:#edf9ff7d; }
+.cb-seat.is-nudge{ animation:cbSeat 1.1s ease-in-out infinite; }
+@keyframes cbSeat{ 0%,100%{ box-shadow:inset 0 0 0 4px #e8b34d; } 50%{ box-shadow:inset 0 0 0 4px #e8b34d, 0 0 0 6px rgba(255,202,79,.55); } }
+/* cabin states */
+.cb-badge{ position:absolute; right:-14px; top:84px; width:54px; height:54px; border-radius:50%; display:none; z-index:4;
+  align-items:center; justify-content:center; font-size:32px; font-weight:900; color:#fff; border:4px solid #fff; box-shadow:0 4px 10px rgba(0,0,0,.22); }
+.cb-ok{ background:#208b53; } .cb-q{ background:#e9a64a; }
+.cb-car.is-same .cb-ok{ display:flex; animation:cbPop .4s both; }
+.cb-car.is-muddled .cb-q{ display:flex; animation:cbPop .4s both; }
+.cb-car.is-muddled .cb-pic{ filter:grayscale(.85); opacity:.6; }
+.cb-car.is-muddled, .cb-car.cb-no{ animation:cbShake .35s ease-in-out; }
+.cb-scene .cb-car.dd-zone.hover .cb-body, .cb-scene .cb-board.dd-zone.hover .cb-bd{ box-shadow:inset 0 4px 0 #ffffff80, 0 0 0 7px rgba(255,202,79,.75); }
+.cb-pop{ animation:cbPop .45s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes cbPop{ from{ transform:scale(.6); opacity:0; } to{ transform:none; opacity:1; } }
+@keyframes cbShake{ 25%{ transform:translateX(-7px); } 75%{ transform:translateX(7px); } }
+/* the engine styles every .dd-zone (150×150, relative, dashed) — reset it on our drop zones */
+.cb-scene .cb-car.dd-zone, .cb-scene .cb-board.dd-zone{ width:auto; height:auto; border:0; border-radius:0; background:none; display:block; gap:0; position:relative; }
+.cb-scene .cb-car.dd-zone{ width:var(--s); }
+.cb-scene .cb-car.dd-zone.hover, .cb-scene .cb-board.dd-zone.hover{ background:none; border:0; box-shadow:none; }
+
+/* ---------- the sentence board (sentence screens): theme .windows + .glass + .caption + .word-in ---------- */
+.cb-board{ position:relative; width:600px; padding-top:71px; flex-shrink:0; filter:drop-shadow(0 12px 10px #244f6630); }
+.cb-board .cb-hanger{ left:22%; }
+.cb-board .cb-hanger + .cb-hanger{ left:78%; }
+.cb-bd{ height:300px; box-sizing:border-box; display:flex; background:#35576c; border:5px solid #2d4f63; border-radius:32px; padding:9px;
+  box-shadow:inset 0 2px 9px #152f4380, 0 5px 0 #3a52674a; }
+.cb-cap{ flex:1; padding:14px 20px; }
+.cb-sent{ position:relative; font-family:var(--font-hi); font-size:41px; font-weight:800; color:#173e65; line-height:1.65; text-align:center; }
+.cb-slot{ display:inline-block; border-radius:11px; padding:3px 13px 0; border:3px solid #d8b066; background:#fff0c9; color:#8b5e18; white-space:nowrap; line-height:1.45; min-width:88px; transition:background .2s, border .2s; }
+.cb-slot.is-same{ background:#d8f4d9; border-color:#78bf7e; color:#197846; }
+.cb-slot.is-diff{ background:#fff0cf; border-color:#dca054; color:#a46b1e; }
+.cb-slot.is-diff .cb-slot-w{ text-decoration:line-through wavy #d9822b 3px; }
+.cb-slot.is-nudge, .cb-slot.is-hover{ box-shadow:0 0 0 5px rgba(255,202,79,.8); }
+.cb-slot.is-reading{ box-shadow:0 0 0 5px rgba(255,202,79,.8); }
+
+/* ---------- the word ticket: theme .option ---------- */
+.cb-opt{ position:relative; box-sizing:border-box; width:150px; height:68px; padding:6px; border-radius:18px !important; display:flex; align-items:center; justify-content:center;
+  border:4px solid #4e87a8; border-radius:22px; background:linear-gradient(#bfe5f7,#82c1df);
+  box-shadow:0 6px 0 #426b85, 0 9px 14px #284e6026, inset 0 3px 0 #fff9; cursor:pointer; touch-action:none; user-select:none;
+  transition:transform .12s, opacity .25s; }
+.cb-opt-in{ width:100%; height:100%; box-sizing:border-box; display:grid; place-items:center; padding:7px 15px 0; white-space:nowrap;
+  border-radius:14px; background:linear-gradient(#fff,#eef8fb); border:3px solid #d4edf9; box-shadow:inset 0 0 0 2px #b7d3df; }
+.cb-ow{ font-family:var(--font-hi); font-size:32px; font-weight:800; color:#173e65; line-height:1.15; }
+.cb-opt:active{ transform:translateY(3px); box-shadow:0 3px 0 #426b85; }
+.cb-opt.is-reading{ outline:4px solid #ffca4f; outline-offset:4px; transform:translateY(-5px); }
+.cb-opt.is-nudge{ outline:4px solid #f6c04f; outline-offset:4px; animation:cbPulse 1s ease-in-out infinite; }
+@keyframes cbPulse{ 50%{ outline-offset:9px; } }
+.cb-opt.is-frozen{ opacity:.45; }
+.cb-opt.is-done-other{ opacity:.35; }
+.cb-opt.cb-out{ visibility:hidden; }
+.cb-tk-seq-hidden{ visibility:hidden; }
+.cb-opt.is-boarded{ opacity:.5; }
+.cb-opt.is-boarded::after{ content:"✓"; position:absolute; right:-9px; top:-9px; width:26px; height:26px; border-radius:50%; background:#208b53; color:#fff; border:2px solid #fff; display:grid; place-items:center; font:900 15px Arial,sans-serif; }
+.cb-opt:hover{ transform:translateY(-2px); }
+.cb-opt.dragging{ z-index:60; box-shadow:0 14px 22px rgba(20,50,70,.3); }
+.cb-opt.is-dragging{ z-index:60; transition:transform 1.4s cubic-bezier(.45,.05,.4,1); }
+.cb-ghost{ position:absolute; bottom:-10px; right:-7px; width:40px; height:45px; pointer-events:none; z-index:6;
+  filter:drop-shadow(1px 2px 1px #163c6855); animation:cbTap .95s infinite; }
+.cb-opt.is-dragging .cb-ghost{ animation:none; }
+@keyframes cbTap{ 50%{ transform:translate(-3px,-8px); } }
+.cb-shake{ animation:cbShake .35s ease-in-out !important; }
+/* the flying word: theme .floating-word */
+.look-cable .cb-scene .rp-fly{ z-index:40; padding:6px 20px; border-radius:15px; border:4px solid #58a961; background:#e0f5db; color:#157b42;
+  font-family:var(--font-hi); font-size:35px; font-weight:800; box-shadow:0 6px 13px #294f6940; }
+
+/* ---------- motion: theme arrive / depart / sway ---------- */
+.cb-cars.cb-arrive{ animation:cbArrive .67s cubic-bezier(.18,.7,.27,1) both; }
+@keyframes cbArrive{ from{ transform:translateX(-1400px); } to{ transform:translateX(0); } }
+.cb-departing .cb-cars{ animation:cbDepart 1.75s cubic-bezier(.38,.12,.68,.9) forwards; }
+@keyframes cbDepart{ from{ transform:translateX(0); } to{ transform:translateX(1460px); } }
+.cb-departing .cb-car, .cb-departing .cb-board{ animation:cbSway .65s ease-in-out 3; transform-origin:50% 0; }
+@keyframes cbSway{ 0%,100%{ rotate:0deg; } 50%{ rotate:-2deg; } }
+.cb-departing .cb-opts, .cb-departing .cb-fb{ opacity:0; transition:opacity .3s; }
+
+/* ================================================================ TITLE: the «नाम वाले शब्द» landing (engine start card, ✦ title ✦,
+   standing स्विफ्टी, round ▶ — all from the engine + rope_styles) with a cable carrying TWO theme cabins */
+.look-cable .sg-art.lt-show{ display:block; width:100%; margin-top:0; }
+.lt-box{ position:relative; width:780px; height:292px; margin:0 auto; }
+.lt-line{ position:absolute; left:-30px; right:-30px; top:14px; height:7px; border-radius:6px;
+  background:linear-gradient(180deg,#859da5 0%,#405d72 32%,#354c5f 72%,#213c50 100%); box-shadow:0 2px 3px #33566929; }
+.lt-float{ position:absolute; top:6px; width:236px; animation:ltEnter .8s cubic-bezier(.18,.7,.27,1) both; }
+.lt-float:nth-of-type(1){ left:84px; } .lt-float:nth-of-type(2){ right:84px; }
+.lt-float .cb-car{ animation:ltSway 4s ease-in-out infinite; }
+.lt-float:nth-of-type(2) .cb-car{ animation-delay:-2s; }
+.lt-car{ padding-top:46px; }
+.lt-car .cb-hanger{ width:60px; height:54px; }
+.lt-car .cb-body{ height:228px; padding:15px 12px 20px; border-radius:38px 38px 36px 36px; }
+.lt-car .cb-win{ gap:6px; padding:6px; border-radius:20px; border-width:3px; }
+.lt-car .cb-row{ gap:6px; }
+.lt-car .cb-glass{ border-radius:13px; }
+.lt-car .cb-top{ flex:1.3 1 0; }
+.lt-car .cb-top .cb-pic{ width:80%; height:90%; }
+.lt-car .cb-w{ font-size:31px; }
+.lt-car .cb-trim{ bottom:7px; left:26px; right:26px; }
+.lt-car .cb-body::before{ top:-10px; height:13px; }
+@keyframes ltEnter{ from{ opacity:0; transform:translateX(-90px); } to{ opacity:1; transform:none; } }
+@keyframes ltSway{ 0%,100%{ rotate:-1.2deg; } 50%{ rotate:1.2deg; } }
+@media (prefers-reduced-motion:reduce){ .lt-float, .lt-float .cb-car{ animation:none; } }
+
+/* the finish screen's hero row (theme .title-scene.finish): sloped cable + cabin.svg cars + स्विफ्टी circle */
+.cl-line{ position:absolute; left:-17px; right:-17px; top:217px; height:11px; border-radius:12px; transform:rotate(-4deg); transform-origin:50% 50%;
+  background:linear-gradient(#97aeb7,#3b596c 45%,#283f54); }
+.cl-cabins{ position:absolute; left:142px; right:67px; top:207px; display:flex; align-items:center; justify-content:space-between; transform:rotate(-4deg); }
+.cl-car{ position:relative; width:342px; height:283px; transform:rotate(4deg); transform-origin:50% 0; filter:drop-shadow(0 12px 8px #234b6655); animation:clFloat 4s ease-in-out infinite; }
+.cl-car:nth-child(2){ animation-delay:-1.3s; } .cl-car:nth-child(3){ animation-delay:-2.6s; }
+.cl-car:nth-child(2) .cl-shell{ filter:hue-rotate(126deg) saturate(.8); }
+.cl-car:nth-child(3) .cl-shell{ filter:hue-rotate(195deg) saturate(.75); }
+.look-cable .cl-car img.cl-shell{ position:absolute; inset:0; width:100%; height:100%; max-width:none; max-height:none; object-fit:fill; }
+.look-cable .cl-car img.cl-hw{ position:absolute; top:39%; height:31%; width:33%; max-width:none; max-height:none; object-fit:contain; mix-blend-mode:multiply; }
+.look-cable .cl-car img.cl-l{ left:15%; } .look-cable .cl-car img.cl-r{ left:53%; }
+@keyframes clFloat{ 0%,100%{ rotate:0deg; } 50%{ rotate:1.8deg; } }
+.cl-mascot{ position:absolute; left:71px; bottom:57px; width:188px; height:188px; box-sizing:border-box; border-radius:50%; overflow:hidden; z-index:3;
+  background:#edf9ff; border:6px solid #fff; box-shadow:0 7px 0 #669c9b35; }
+.look-cable .cl-mascot img{ width:100%; height:100%; max-width:none; max-height:none; object-fit:contain; }
+
+/* ================================================================ CELEBRATION: theme .title-scene.finish */
+.look-cable .end-screen{ background:linear-gradient(#eaf9ff66,transparent 45%), #e2f4fc url("assets/Images/bg_cable_valley.svg") center/cover no-repeat !important; }
+.look-cable .end-screen .end-mascot, .look-cable .end-screen .end-title, .look-cable .end-screen .end-subtitle{ display:none !important; }
+.ce-deco{ position:absolute; inset:0; pointer-events:none; z-index:1; }
+.ce-title{ position:absolute; left:103px; right:103px; top:54px; text-align:center; font-family:var(--font-hi);
+  font-size:62px; line-height:1.25; font-weight:900; color:#124b7b; letter-spacing:-1px; paint-order:stroke fill; -webkit-text-stroke:7px #fff9ec; text-shadow:0 7px 0 #7bacc34d; }
+.ce-msg{ position:absolute; left:0; right:0; top:156px; text-align:center; font-family:var(--font-hi); font-size:31px; font-weight:750; color:#173e65; }
+.ce-deco .cl-line{ top:234px; }
+.ce-deco .cl-cabins{ top:225px; }
+.look-cable .end-screen .end-btn{ position:absolute; left:50%; bottom:67px; transform:translateX(-50%); z-index:6;
+  min-width:205px; height:80px; padding:0 34px; border-radius:46px; border:5px solid #fff8dc; color:#1c5585;
+  background:linear-gradient(#ffe98a,#ffcc3e 70%,#f6b52c); box-shadow:0 8px 0 #bd8c2866, 0 13px 20px #3c626638; }
+.look-cable .end-screen .end-btn:active{ transform:translate(-50%,4px); }
+
+@media (prefers-reduced-motion:reduce){
+  .cb-cars.cb-arrive{ animation-duration:.1s; } .cb-departing .cb-cars{ animation-duration:.15s; }
+  .cl-car, .cb-opt.is-nudge, .cb-ghost, .cb-seat.is-nudge{ animation:none !important; }
+}
+
+/* ---------- v3d: the picture beside every same-meaning word (all screens) ---------- */
+.cb-car:not(.cb-piconly) .cb-win > .cb-top{ flex:1 1 0; }
+.cb-spic{ position:relative; flex:0 0 auto; display:flex; align-items:center; justify-content:center; height:84%; width:36%; }
+.cb-spic .cb-spic-i{ width:100%; height:100%; object-fit:contain; mix-blend-mode:multiply; }
+.cb-spic .cb-semoji{ font-size:46px; line-height:1; }
+.cb-seat{ padding:3px 6px; }
+.cb-row .cb-w{ font-size:40px; }
+/* two seats side by side: picture above the word */
+.cb-two .cb-row .cb-seat, .lt-car .cb-row .cb-seat{ flex-direction:column; gap:0; padding:4px 4px 2px; }
+.cb-two .cb-row .cb-spic, .lt-car .cb-row .cb-spic{ width:70%; height:46%; }
+.cb-two .cb-row .cb-wbox, .lt-car .cb-row .cb-wbox{ flex:0 0 auto; width:100%; }
+.cb-two .cb-row .cb-w{ font-size:31px; line-height:1.25; }
+.lt-car .cb-row .cb-w{ font-size:24px; line-height:1.2; }
+.cb-two .cb-row .cb-semoji{ font-size:30px; }
+/* the picture shows only once the right word is seated */
+.cb-seat.is-empty .cb-spic, .cb-seat.cb-seat-seq-hidden .cb-spic, .cb-seat.is-pending .cb-spic, .cb-seat.is-bad .cb-spic{ display:none; }
+.cb-car.cb-two:not(.cb-piconly) .cb-win > .cb-top, .lt-car:not(.cb-piconly) .cb-win > .cb-top{ flex:.78 1 0; }
+.cb-two .cb-row .cb-spic, .lt-car .cb-row .cb-spic{ width:78%; height:54%; }
