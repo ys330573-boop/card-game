@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>कवर पेज: पांडा वाले 5 एनिमेशन</title>
+<meta name="claude:search" content="Five animated cover-page mock-ups for a children's Hindi lesson on synonyms: a cute cartoon panda at a blue table in a cosy room picks up a little house and looks left and right while the two words for house, घर and मकान, appear on either side. Compare the five intro animations, replay them or slow them down.">
+<!--
+  Five intro animations for the lesson's cover page (the start screen's box panel): the user, 2026-12-29 — a little panda at
+  a table inside a room, it picks up a house, the words घर and मकान come one on each side and the panda looks left and right
+  at them. Outside the panel nothing changes: the start screen's own background, Swiftee and the play button.
+  The room, the table, the panda and the house are drawn here (SVG), so the panda's head, eyes, mouth and arms can move.
+  Built by build_cover_panda.py from cover_panda_template.html; nothing in the lesson is changed.
+-->
+<style>
+/*FONT_CSS*/
+</style>
+<style>
+:root{ --font:'Baloo 2', system-ui, sans-serif; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; height:100%; overflow:hidden; font-family:var(--font); -webkit-user-select:none; user-select:none; background:#5DB8F2; }
+body{ display:flex; flex-direction:column; }
+#bar{ flex:none; display:flex; align-items:center; gap:10px; padding:10px 16px 8px; background:rgba(255,255,255,.9); box-shadow:0 2px 10px rgba(20,60,120,.18); z-index:50; flex-wrap:wrap; }
+#bar .tabs{ display:flex; gap:8px; flex-wrap:wrap; }
+#bar button{ font-family:var(--font); font-weight:700; font-size:17px; border:0; border-radius:999px; padding:7px 16px 3px; cursor:pointer;
+  background:#F1E6FF; color:#5B3796; box-shadow:0 3px 0 #D3BDF2; }
+#bar button.on{ background:#7A4FD1; color:#fff; box-shadow:0 3px 0 #4E2E99; }
+#bar button.act{ background:#FFD54A; color:#5A3B00; box-shadow:0 3px 0 #D9A615; }
+#bar .sep{ width:1px; height:30px; background:#D9E2EE; margin:0 4px; }
+#bar label{ font-size:16px; font-weight:700; color:#30507A; display:flex; align-items:center; gap:6px; cursor:pointer; }
+#note{ flex:none; padding:6px 22px 4px; font-size:18px; font-weight:700; color:#1F3B63; background:rgba(240,248,255,.95); line-height:1.35; z-index:49; }
+#note b{ color:#7A4FD1; }
+#wrap{ flex:1 1 auto; position:relative; overflow:hidden; }
+#stage{ position:absolute; left:50%; top:50%; width:1333px; height:750px; transform-origin:center; overflow:hidden; }
+
+/* ---- the start screen as it is: its background, Swiftee, the play button */
+#bg{ position:absolute; inset:0; background:url("/*BG*/") center / cover no-repeat; }
+#bg::after{ content:""; position:absolute; inset:0; background:radial-gradient(38% 25% at 50% 79%, rgba(255,255,255,.34), rgba(255,255,255,0)); }
+#panel{ position:absolute; left:52px; top:52px; width:1229px; height:646px; border-radius:40px; overflow:hidden;
+  box-shadow:0 18px 40px rgba(0,47,118,.25); }
+#panel::after{ content:""; position:absolute; inset:0; border-radius:40px; box-shadow:inset 0 0 0 8px #fff; pointer-events:none; z-index:5; }
+#sc{ position:absolute; left:-52px; top:-52px; width:1333px; height:750px; display:block; }
+#title{ position:absolute; left:0; right:0; top:104px; text-align:center; font-weight:800; font-size:96px; line-height:1.2; color:#1B3F96;
+  -webkit-text-stroke:14px #fff; paint-order:stroke fill; text-shadow:0 8px 16px rgba(10,50,110,.25); z-index:6; pointer-events:none; }
+body.notitle #title{ display:none; }
+#mascot{ position:absolute; left:22px; top:486px; width:230px; height:226px; z-index:8; pointer-events:none; }
+#play{ position:absolute; left:597px; top:528px; width:140px; height:140px; z-index:8; opacity:0; transform-origin:50% 50%; pointer-events:none; }
+.spk{ position:absolute; width:26px; height:26px; margin:-13px 0 0 -13px; z-index:9; pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z' fill='%23FFC531'/%3E%3C/svg%3E") center/contain no-repeat; }
+
+/* the SVG scene */
+.wt{ font-family:var(--font); font-weight:800; font-size:80px; fill:#1B3F96; }
+.wboard .wt{ fill:#6B3A12; }
+#wL > g, #wR > g{ display:none; }
+body.s-card #wL .wcard, body.s-card #wR .wcard, body.s-board #wL .wboard, body.s-board #wR .wboard, body.s-bub #wL .wbub, body.s-bub #wR .wbub{ display:inline; }
+body:not(.s-board) .peg{ display:none; }
+</style>
+</head>
+<body class="s-card">
+<div id="bar">
+  <div class="tabs" id="tabs"></div>
+  <span class="sep"></span>
+  <button class="act" id="again">▶ फिर से चलाएँ</button>
+  <label><input type="checkbox" id="slow"> धीमा (3×)</label>
+  <label><input type="checkbox" id="ttl" checked> शीर्षक</label>
+</div>
+<div id="note"></div>
+<div id="wrap"><div id="stage">
+  <div id="bg"></div>
+  <div id="panel">
+<svg id="sc" viewBox="0 0 1333 750" aria-hidden="true">
+  <defs>
+    <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6E6"/><stop offset="1" stop-color="#FCE0BC"/></linearGradient>
+    <pattern id="gStripe" width="46" height="46" patternUnits="userSpaceOnUse"><rect width="23" height="46" fill="#FFFFFF" opacity=".35"/></pattern>
+    <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FDCFF"/><stop offset="1" stop-color="#E6F7FF"/></linearGradient>
+    <linearGradient id="gTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9E2FF"/><stop offset="1" stop-color="#6FC2F2"/></linearGradient>
+    <linearGradient id="gFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F9EE6"/><stop offset="1" stop-color="#2F7FCC"/></linearGradient>
+    <filter id="fSh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#7A4A1E" flood-opacity=".25"/></filter>
+    <clipPath id="cArms"><rect x="0" y="0" width="1333" height="556"/></clipPath>
+  </defs>
+
+  <!-- the room -->
+  <g id="room">
+    <rect x="0" y="0" width="1333" height="750" fill="url(#gWall)"/>
+    <rect x="0" y="0" width="1333" height="750" fill="url(#gStripe)"/>
+    <!-- window with curtains (left) -->
+    <line x1="58" y1="100" x2="280" y2="100" stroke="#B07A45" stroke-width="7" stroke-linecap="round"/>
+    <rect x="86" y="112" width="166" height="160" rx="14" fill="#fff" stroke="#D9A872" stroke-width="6"/>
+    <rect x="100" y="126" width="138" height="132" rx="6" fill="url(#gSky)"/>
+    <path d="M118,200 a16,16 0 0 1 27,-12 a20,20 0 0 1 36,5 a13,13 0 0 1 4,25 h-60 a12,12 0 0 1 -7,-18Z" fill="#fff" opacity=".95"/>
+    <path d="M169,126 V258 M100,192 H238" stroke="#D9A872" stroke-width="6"/>
+    <rect x="74" y="270" width="190" height="16" rx="6" fill="#E8B47E"/>
+    <path d="M62,102 C88,150 66,214 96,288 L68,288 C50,222 72,150 54,102Z" fill="#F7A6C0"/>
+    <path d="M276,102 C250,150 272,214 242,288 L270,288 C288,222 266,150 284,102Z" fill="#F7A6C0"/>
+    <!-- picture frame and shelf (right) -->
+    <rect x="1094" y="112" width="112" height="86" rx="8" fill="#fff" stroke="#D9A872" stroke-width="6"/>
+    <path d="M1102,190 Q1130,150 1158,176 Q1176,160 1198,190Z" fill="#9AD67A"/><circle cx="1178" cy="138" r="12" fill="#FFC531"/>
+    <rect x="1062" y="266" width="182" height="14" rx="5" fill="#C98B4F"/>
+    <rect x="1074" y="212" width="18" height="54" rx="3" fill="#F26D6D"/><rect x="1094" y="222" width="16" height="44" rx="3" fill="#5BB4F0"/>
+    <rect x="1112" y="206" width="20" height="60" rx="3" fill="#FFC23D"/><rect x="1134" y="226" width="40" height="16" rx="3" fill="#86CC68" transform="rotate(-12 1150 236)"/>
+    <path d="M1196,266 L1190,236 H1226 L1220,266Z" fill="#E98A2E"/>
+    <path d="M1208,238 C1196,214 1184,214 1182,200 C1196,202 1206,214 1208,238 C1212,212 1220,200 1236,198 C1232,214 1220,222 1208,238Z" fill="#5FB35A"/>
+  </g>
+
+  <!-- the panda (behind the table) -->
+  <g id="panda">
+    <ellipse cx="0" cy="-30" rx="84" ry="100" fill="#fff" stroke="#2A2A35" stroke-width="5"/>
+    <path d="M-84,-40 C-84,-110 -50,-128 0,-128 C50,-128 84,-110 84,-40 C58,-80 -58,-80 -84,-40Z" fill="#2A2A35"/>
+    <g id="head">
+      <circle cx="-66" cy="-262" r="30" fill="#2A2A35"/><circle cx="-66" cy="-262" r="15" fill="#F28CA6"/>
+      <circle cx="66" cy="-262" r="30" fill="#2A2A35"/><circle cx="66" cy="-262" r="15" fill="#F28CA6"/>
+      <ellipse cx="0" cy="-190" rx="96" ry="84" fill="#fff" stroke="#2A2A35" stroke-width="5"/>
+      <path d="M-14,-271 C-14,-290 2,-292 0,-274 C6,-292 22,-286 12,-271" fill="#fff" stroke="#2A2A35" stroke-width="4" stroke-linejoin="round"/>
+      <ellipse cx="-66" cy="-158" rx="15" ry="9" fill="#FFB0C0" opacity=".85"/><ellipse cx="66" cy="-158" rx="15" ry="9" fill="#FFB0C0" opacity=".85"/>
+      <ellipse cx="-38" cy="-190" rx="25" ry="31" transform="rotate(28 -38 -190)" fill="#2A2A35"/>
+      <ellipse cx="38" cy="-190" rx="25" ry="31" transform="rotate(-28 38 -190)" fill="#2A2A35"/>
+      <circle cx="-36" cy="-194" r="15" fill="#fff"/><circle cx="36" cy="-194" r="15" fill="#fff"/>
+      <g id="pupils">
+        <circle cx="-35" cy="-193" r="10" fill="#15151C"/><circle cx="-31" cy="-198" r="4" fill="#fff"/><circle cx="-38" cy="-189" r="2" fill="#fff"/>
+        <circle cx="37" cy="-193" r="10" fill="#15151C"/><circle cx="41" cy="-198" r="4" fill="#fff"/><circle cx="34" cy="-189" r="2" fill="#fff"/>
+      </g>
+      <ellipse id="lidL" cx="-36" cy="-194" rx="17" ry="0" fill="#2A2A35"/><ellipse id="lidR" cx="36" cy="-194" rx="17" ry="0" fill="#2A2A35"/>
+      <path d="M-12,-168 Q0,-176 12,-168 Q9,-157 0,-155 Q-9,-157 -12,-168Z" fill="#2A2A35"/>
+      <path d="M0,-156 V-148" stroke="#2A2A35" stroke-width="4" stroke-linecap="round"/>
+      <g id="mouth">
+        <path d="M-22,-148 Q0,-151 22,-148 Q16,-120 0,-118 Q-16,-120 -22,-148Z" fill="#7A2335" stroke="#2A2A35" stroke-width="3" stroke-linejoin="round"/>
+        <ellipse cx="0" cy="-127" rx="12" ry="7" fill="#FF7E9A"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- the table -->
+  <g id="table">
+    <path d="M178,510 H1155 Q1184,510 1187,538 L1190,556 H143 L146,538 Q149,510 178,510Z" fill="url(#gTop)" stroke="#2A78C2" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M190,522 H1140" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+    <rect x="158" y="554" width="1017" height="170" fill="url(#gFront)" stroke="#2A78C2" stroke-width="5"/>
+    <rect x="190" y="578" width="953" height="140" rx="16" fill="none" stroke="#fff" stroke-width="4" opacity=".22"/>
+  </g>
+
+  <!-- the left arm goes behind the house; only its paw is in front, holding it -->
+  <g clip-path="url(#cArms)"><path id="armL" fill="none" stroke="#2A2A35" stroke-linecap="round"/></g>
+
+  <!-- the house -->
+  <g id="house">
+    <ellipse cx="0" cy="2" rx="58" ry="7" fill="#000" opacity=".14"/>
+    <rect x="20" y="-150" width="18" height="40" fill="#C0473F" stroke="#6E2A22" stroke-width="4"/>
+    <rect x="-52" y="-98" width="104" height="98" rx="8" fill="#FFEBC6" stroke="#5B3A1E" stroke-width="5"/>
+    <path d="M-72,-90 L0,-156 L72,-90 Q74,-82 66,-80 L-66,-80 Q-74,-82 -72,-90Z" fill="#EF4036" stroke="#8C1D17" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-48,-93 L0,-137 L48,-93" fill="none" stroke="#FF9A8C" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+    <path d="M-34,0 L-34,-42 Q-34,-58 -20,-58 Q-6,-58 -6,-42 L-6,0Z" fill="#E98A2E" stroke="#5B3A1E" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="-12" cy="-26" r="3" fill="#5B3A1E"/>
+    <rect x="8" y="-68" width="34" height="32" rx="4" fill="#8ED6FF" stroke="#2C6CB0" stroke-width="4"/>
+    <path d="M25,-68 V-36 M8,-52 H42" stroke="#2C6CB0" stroke-width="3"/>
+  </g>
+
+  <!-- the arms (in front of the table top and the house; never on the table's front) -->
+  <g clip-path="url(#cArms)">
+    <circle id="pawL" r="0" fill="#2A2A35"/>
+    <path id="armR" fill="none" stroke="#2A2A35" stroke-linecap="round"/>
+  </g>
+
+  <!-- the pegs for the hanging boards -->
+  <g class="peg"><circle id="pegL" cx="290" cy="248" r="9" fill="#A8662A"/><circle id="pegR" cx="1040" cy="248" r="9" fill="#A8662A"/></g>
+
+  <!-- the two words: a card, a hanging board or a speech bubble -->
+  <g id="wL">
+    <g class="wcard" filter="url(#fSh)"><rect x="-125" y="-62" width="250" height="124" rx="28" fill="#fff" stroke="#64B4EE" stroke-width="7"/><text class="wt" x="0" y="27" text-anchor="middle">घर</text></g>
+    <g class="wboard" filter="url(#fSh)"><path d="M0,0 L-96,96 M0,0 L96,96" stroke="#8A5A2B" stroke-width="4" fill="none"/>
+      <rect x="-130" y="94" width="260" height="126" rx="16" fill="#F6C987" stroke="#A8662A" stroke-width="6"/>
+      <path d="M-112,124 H-40 M30,196 H110" stroke="#E2A85F" stroke-width="4" stroke-linecap="round"/><text class="wt" x="0" y="184" text-anchor="middle">घर</text></g>
+    <g class="wbub" filter="url(#fSh)"><path d="M-75,-65 H75 A65,65 0 0 1 75,65 H70 L140,112 L22,65 H-75 A65,65 0 0 1 -75,-65Z" fill="#fff" stroke="#1B3F96" stroke-width="6" stroke-linejoin="round"/><text class="wt" x="0" y="27" text-anchor="middle">घर</text></g>
+  </g>
+  <g id="wR">
+    <g class="wcard" filter="url(#fSh)"><rect x="-140" y="-62" width="280" height="124" rx="28" fill="#fff" stroke="#FBAA48" stroke-width="7"/><text class="wt" x="0" y="27" text-anchor="middle">मकान</text></g>
+    <g class="wboard" filter="url(#fSh)"><path d="M0,0 L-104,96 M0,0 L104,96" stroke="#8A5A2B" stroke-width="4" fill="none"/>
+      <rect x="-145" y="94" width="290" height="126" rx="16" fill="#F6C987" stroke="#A8662A" stroke-width="6"/>
+      <path d="M-126,124 H-54 M40,196 H124" stroke="#E2A85F" stroke-width="4" stroke-linecap="round"/><text class="wt" x="0" y="184" text-anchor="middle">मकान</text></g>
+    <g class="wbub" filter="url(#fSh)"><path transform="scale(-1,1)" d="M-82,-65 H82 A65,65 0 0 1 82,65 H77 L147,112 L29,65 H-82 A65,65 0 0 1 -82,-65Z" fill="#fff" stroke="#1B3F96" stroke-width="6" stroke-linejoin="round"/><text class="wt" x="0" y="27" text-anchor="middle">मकान</text></g>
+  </g>
+</svg>
+    <div id="title">समान अर्थ वाले शब्द</div>
+  </div>
+  <img id="mascot" src="/*MASCOT*/" alt="">
+  <img id="play" src="/*PLAY*/" alt="">
+</div></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const stage = $("#stage");
+function fit(){ const w = $("#wrap"), z = Math.min(w.clientWidth / 1333, w.clientHeight / 750); stage.style.transform = `translate(-50%,-50%) scale(${z})`; }
+addEventListener("resize", fit); fit();
+
+/* ---------------- easing and keyframe tracks: [[ms, value, ease of the step that ends here], ...] or a function (t, S) */
+const E = {
+  lin: t => t, out: t => 1 - Math.pow(1 - t, 3), in: t => t * t * t,
+  inout: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+  back: t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); },
+  bounce: t => { const n = 7.5625, d = 2.75; if(t < 1 / d) return n * t * t; if(t < 2 / d) return n * (t -= 1.5 / d) * t + .75;
+    if(t < 2.5 / d) return n * (t -= 2.25 / d) * t + .9375; return n * (t -= 2.625 / d) * t + .984375; }
+};
+function at(tr, t){
+  if(t <= tr[0][0]) return tr[0][1];
+  for(let i = 1; i < tr.length; i++){
+    const [t1, v1, e] = tr[i];
+    if(t <= t1){ const [t0, v0] = tr[i - 1]; const k = t1 > t0 ? (t - t0) / (t1 - t0) : 1; return v0 + (v1 - v0) * (E[e || "inout"])(k); }
+  }
+  return tr[tr.length - 1][1];
+}
+const tri = (t, a, len) => (t >= a && t <= a + len) ? 1 - Math.abs((t - a) / len * 2 - 1) : 0;   /* 0 → 1 → 0 */
+const talk = (t, a, b) => (t > a && t < b) ? .45 + .45 * Math.sin((t - a) / 65) : 0;
+
+/* ---------------- the places */
+const PX = 666, PY = 530, K = .95;                     /* the panda's foot on the table, its size */
+const LX = 290, LY = 405, RX = 1040, RY = 405;          /* the two words */
+const HX = 520, HY = 458, HR = -6, HX0 = 530, HY0 = 548; /* the house held, the house on the table */
+const DEF = { px:0, py:0, head:0, look:0, lookY:0, blink:0, mouth:0, grip:0, wave:0,
+  hx:HX0, hy:HY0, hr:0, hs:1, lx:LX, ly:LY, ls:1, lo:0, lr:0, Rx:RX, Ry:RY, Rs:1, Ro:0, Rr:0, play:0 };
+
+/* ---------------- the five variations */
+const V = {
+  1:{ name:"1 · झाँककर उठाना", style:"card", dur:5300, idleY:0,
+      note:"पांडा टेबल के पीछे से <b>झाँककर ऊपर आता है</b>, पलक झपकाता है, टेबल पर रखा <b>घर उठाता है</b>। बाईं ओर देखता है तो <b>“घर”</b> का कार्ड उछलकर आता है, दाईं ओर देखता है तो <b>“मकान”</b>। फिर वो बार-बार बाएँ-दाएँ देखता रहता है।",
+      tr:{ py:[[0,300],[350,300],[1050,-14,"out"],[1250,0]],
+        blink:(t)=> tri(t,1300,150),
+        look:[[0,0],[1450,0],[1700,-.7],[2950,-.7],[3150,-1],[3700,-1],[3950,1],[4500,1],[4800,0]],
+        head:[[0,0],[1450,0],[1700,-5],[2950,-5],[3150,-9],[3700,-9],[3950,9],[4500,9],[4800,0]],
+        grip:[[0,0],[1750,0],[2150,1]],
+        hx:[[0,HX0],[2200,HX0],[2800,HX]], hy:[[0,HY0],[2200,HY0],[2550,HY-10,"out"],[2800,HY]], hr:[[0,0],[2200,0],[2500,-12,"out"],[2800,HR]],
+        lo:[[0,0],[3000,0],[3040,1]], ls:[[0,.2],[3000,.2],[3450,1,"back"]], lx:[[0,470],[3000,470],[3450,LX,"out"]], ly:[[0,520],[3000,520],[3450,LY,"back"]], lr:[[0,-30],[3000,-30],[3450,0,"out"]],
+        Ro:[[0,0],[3800,0],[3840,1]], Rs:[[0,.2],[3800,.2],[4250,1,"back"]], Ry:[[0,560],[3800,560],[4250,RY,"back"]], Rr:[[0,20],[3800,20],[4250,0,"out"]],
+        mouth:(t)=> .7 * (tri(t,3050,400) + tri(t,3850,400)),
+        play:[[0,0],[5000,0],[5300,1,"back"]] },
+      fx:[[3450,LX,LY],[4250,RX,RY]] },
+
+  2:{ name:"2 · चलकर आना", style:"card", dur:6000, idleY:0,
+      note:"पांडा <b>बाईं ओर से चलता हुआ</b> (हल्का उछलते हुए) टेबल के पीछे आता है, रुककर <b>घर उठाता है</b>। बाईं ओर देखते ही <b>“घर”</b> का कार्ड किनारे से फिसलकर आता है, दाईं ओर देखते ही <b>“मकान”</b>। फिर बाएँ-दाएँ देखता रहता है।",
+      tr:{ px:[[0,-820],[300,-820],[2300,0,"out"]],
+        py:(t)=> (t > 300 && t < 2300) ? -Math.abs(Math.sin((t - 300) / 2000 * Math.PI * 6)) * 18 * (1 - (t - 300) / 2600) : 0,
+        head:(t)=> (t > 300 && t < 2300) ? 5 * Math.sin((t - 300) / 2000 * Math.PI * 6) : at([[2300,0],[2500,-5],[3400,-5],[3600,-9],[4400,-9],[4650,9],[5300,9],[5600,0]], t),
+        look:[[0,1],[2300,1],[2500,-.6],[3400,-.6],[3600,-1],[4400,-1],[4650,1],[5300,1],[5600,0]],
+        blink:(t)=> tri(t,2350,150),
+        grip:[[0,0],[2500,0],[2900,1]],
+        hx:[[0,HX0],[2900,HX0],[3400,HX]], hy:[[0,HY0],[2900,HY0],[3250,HY-10,"out"],[3400,HY]], hr:[[0,0],[2900,0],[3200,-12,"out"],[3400,HR]],
+        lo:[[0,1]], lx:[[0,-220],[3650,-220],[4300,LX,"back"]], lr:[[0,-25],[3650,-25],[4300,0,"out"]],
+        Ro:[[0,1]], Rx:[[0,1560],[4600,1560],[5250,RX,"back"]], Rr:[[0,25],[4600,25],[5250,0,"out"]],
+        mouth:(t)=> .7 * (tri(t,4250,400) + tri(t,5200,400)),
+        play:[[0,0],[5700,0],[6000,1,"back"]] },
+      fx:[[4300,LX,LY],[5250,RX,RY]] },
+
+  3:{ name:"3 · गिरता घर", style:"card", dur:6100, idleY:0,
+      note:"पांडा ऊँघ रहा है, तभी <b>ऊपर से घर टेबल पर गिरता है</b>। पांडा चौंककर आँखें खोलता है और घर उठा लेता है। फिर <b>घर के दरवाज़े से शब्द उड़कर</b> निकलते हैं: <b>“घर”</b> बाईं ओर, <b>“मकान”</b> पांडा के सिर के ऊपर से दाईं ओर, और पांडा की आँखें उनके पीछे-पीछे जाती हैं।",
+      tr:{ blink:[[0,.85],[1080,.85],[1150,0,"out"]],
+        head:(t)=> t < 1100 ? 4 * Math.sin(t / 260) : at([[1100,0],[1300,-6],[2100,-6],[2900,-4],[3550,-9],[3900,-2],[4300,3],[4750,9],[5300,9],[5600,0]], t),
+        mouth:[[0,0],[1080,0],[1160,1,"out"],[1600,.3],[1900,0],[3500,0],[3650,.6],[3850,0],[4650,0],[4800,.6],[5000,0]],
+        hx:[[0,HX0],[2100,HX0],[2600,HX]], hy:[[0,-160],[450,-160],[1100,HY0,"bounce"],[2100,HY0],[2450,HY-10,"out"],[2600,HY]],
+        hr:[[0,-40],[450,-40],[1100,0,"out"],[2100,0],[2400,-12,"out"],[2600,HR]],
+        hs:[[0,1],[1100,1],[1170,.88,"out"],[1320,1,"back"]],
+        grip:[[0,0],[1700,0],[2100,1]],
+        look:[[0,0],[1100,0],[1300,-.6],[2900,-.6],[3550,-1],[3900,-.2],[4300,.2],[4750,1],[5300,1],[5600,0]],
+        lookY:[[0,0],[3900,0],[4300,-1],[4750,0]],
+        lo:[[0,0],[2880,0],[2900,1]], lx:[[0,HX-30],[2900,HX-30],[3550,LX]], ly:[[0,440],[2900,440],[3230,300,"out"],[3550,LY,"bounce"]],
+        lr:[[0,-360],[2900,-360],[3550,0,"out"]], ls:[[0,.2],[2900,.2],[3550,1,"out"]],
+        Ro:[[0,0],[3880,0],[3900,1]], Rx:[[0,HX-30],[3900,HX-30],[4700,RX]], Ry:[[0,440],[3900,440],[4300,315,"out"],[4700,RY,"bounce"]],
+        Rr:[[0,360],[3900,360],[4700,0,"out"]], Rs:[[0,.2],[3900,.2],[4700,1,"out"]],
+        play:[[0,0],[5800,0],[6100,1,"back"]] },
+      fx:[[1100,HX0,HY0 - 20],[2900,HX - 30,440],[3900,HX - 30,440],[3550,LX,LY],[4700,RX,RY]] },
+
+  4:{ name:"4 · लटकते बोर्ड", style:"board", dur:6200, idleY:-.5,
+      note:"पांडा <b>घर पकड़े हुए</b> टेबल के पीछे से ऊपर आता है। दीवार की खूँटी से <b>लकड़ी का बोर्ड “घर”</b> गिरकर झूलता है, पांडा ऊपर-बाईं ओर देखता है; फिर दाईं खूँटी से <b>“मकान”</b> वाला बोर्ड। बाद में बोर्ड हल्के-हल्के झूलते रहते हैं और पांडा बाएँ-दाएँ देखता है।",
+      tr:{ grip:[[0,1]], py:[[0,300],[300,300],[1000,-12,"out"],[1200,0]],
+        hx:[[0,HX]], hr:[[0,HR]], hy:(t, S)=> HY + S.py,
+        blink:(t)=> tri(t,1250,150),
+        look:[[0,0],[1400,0],[1650,-1],[2900,-1],[3150,1],[4300,1],[4600,0]],
+        lookY:[[0,0],[1400,0],[1650,-1],[2500,-1],[2800,-.4],[2950,-.4],[3150,-1],[4000,-1],[4300,-.4]],
+        head:[[0,0],[1400,0],[1650,-9],[2900,-9],[3150,9],[4300,9],[4600,0]],
+        lo:[[0,1]], ly:[[0,-320],[1500,-320],[2150,248,"bounce"]],
+        lr:(t)=> t < 2150 ? 0 : 14 * Math.exp(-(t - 2150) / 800) * Math.sin((t - 2150) / 170),
+        Ro:[[0,1]], Ry:[[0,-320],[2900,-320],[3550,248,"bounce"]],
+        Rr:(t)=> t < 3550 ? 0 : -14 * Math.exp(-(t - 3550) / 800) * Math.sin((t - 3550) / 170),
+        mouth:(t)=> .6 * (tri(t,2150,380) + tri(t,3550,380)),
+        play:[[0,0],[5900,0],[6200,1,"back"]] },
+      fx:[[2150,LX,LY],[3550,RX,RY]] },
+
+  5:{ name:"5 · बोलता पांडा", style:"bub", dur:6700, idleY:0,
+      note:"पांडा ऊपर आकर <b>हाथ हिलाकर हैलो</b> करता है, फिर घर उठाता है। <b>बाईं ओर मुँह करके बोलता है</b> तो बुलबुले में <b>“घर”</b> आता है, <b>दाईं ओर बोलता है</b> तो <b>“मकान”</b>। बाद में बुलबुले हल्के तैरते रहते हैं और पांडा बाएँ-दाएँ देखता है।",
+      tr:{ py:[[0,300],[300,300],[1000,-12,"out"],[1200,0]],
+        wave:[[0,0],[1150,0],[1450,1,"out"],[2250,1],[2550,0]],
+        blink:(t)=> tri(t,1100,150),
+        mouth:(t)=> Math.max(t > 1300 && t < 2200 ? .6 : 0, talk(t,3700,4250), talk(t,4600,5150)),
+        grip:[[0,0],[2550,0],[2950,1]],
+        hx:[[0,HX0],[2950,HX0],[3450,HX]], hy:[[0,HY0],[2950,HY0],[3300,HY-24,"out"],[3450,HY-14]], hr:[[0,0],[2950,0],[3250,-12,"out"],[3450,HR]],
+        look:[[0,0],[3450,0],[3650,-1],[4350,-1],[4550,1],[5300,1],[5600,0]],
+        head:[[0,0],[1300,0],[1500,6],[2200,6],[2400,0],[3450,0],[3650,-10],[4350,-10],[4550,10],[5300,10],[5600,0]],
+        lx:[[0,250]], ly:[[0,LY-40]], lo:[[0,0],[3700,0],[3720,1]], ls:[[0,0],[3700,0],[4150,1,"back"]],
+        Rx:[[0,1082]], Ry:[[0,RY-40]], Ro:[[0,0],[4600,0],[4620,1]], Rs:[[0,0],[4600,0],[5050,1,"back"]],
+        play:[[0,0],[6400,0],[6700,1,"back"]] },
+      fx:[[4150,250,LY - 40],[5050,1082,RY - 40]] },
+};
+
+/* ---------------- one frame */
+const el = { panda:$("#panda"), head:$("#head"), pupils:$("#pupils"), lidL:$("#lidL"), lidR:$("#lidR"), mouth:$("#mouth"),
+  house:$("#house"), armL:$("#armL"), pawL:$("#pawL"), armR:$("#armR"), wL:$("#wL"), wR:$("#wR"), play:$("#play") };
+function state(v, t){
+  const S = Object.assign({}, DEF), fns = [];
+  for(const k in v.tr){ const tr = v.tr[k]; if(typeof tr === "function") fns.push(k); else S[k] = at(tr, t); }
+  for(const k of fns) S[k] = v.tr[k](t, S);
+  return S;
+}
+function idle(v, S, t2){
+  /* left, middle, right, middle … each held 1.5 s, the turns take 0.35 s */
+  const seq = [-1, 0, 1, 0], p = t2 % 6000, i = Math.floor(p / 1500), f = E.inout(Math.min(1, (p % 1500) / 350));
+  const prev = seq[(i + 3) % 4], cur = seq[i], lk = prev + (cur - prev) * f;
+  S.look = lk; S.head = lk * 9; S.lookY = v.idleY * Math.abs(lk);
+  S.blink = Math.max(S.blink, tri(t2 % 3300, 2100, 150));
+  S.hy += Math.sin(t2 / 600) * 3; S.hr += Math.sin(t2 / 900) * 1.5;
+  const gl = Math.max(0, -lk), gr = Math.max(0, lk);
+  S.ls *= 1 + .07 * gl; S.Rs *= 1 + .07 * gr;
+  if(v.style === "board"){ S.lr += 2.4 * Math.sin(t2 / 650); S.Rr -= 2.4 * Math.sin(t2 / 700 + 1); }
+  if(v.style === "bub"){ S.ly += 4 * Math.sin(t2 / 520); S.Ry += 4 * Math.sin(t2 / 560 + 1.3); }
+  S.mouth = Math.max(S.mouth, .25 * (gl + gr));
+}
+const f1 = n => n.toFixed(1);
+function draw(v, S, t){
+  const k = K, bx = PX + S.px, by = PY + S.py;
+  const loc = (x, y) => [bx + x * k, by + y * k];
+  el.panda.setAttribute("transform", `translate(${f1(bx)} ${f1(by)}) scale(${k})`);
+  el.head.setAttribute("transform", `rotate(${f1(S.head)} 0 -125) translate(${f1(S.look * 5)} ${f1(S.lookY * 3)})`);
+  el.pupils.setAttribute("transform", `translate(${f1(S.look * 7)} ${f1(S.lookY * 5)})`);
+  const ry = f1(17 * Math.min(1, S.blink)); el.lidL.setAttribute("ry", ry); el.lidR.setAttribute("ry", ry);
+  el.mouth.setAttribute("transform", `translate(0 -148) scale(1 ${f1(1 + S.mouth * .9)}) translate(0 148)`);
+  const hs = S.hs * .9;
+  el.house.setAttribute("transform", `translate(${f1(S.hx)} ${f1(S.hy)}) rotate(${f1(S.hr)}) scale(${hs.toFixed(3)})`);
+  /* the left arm: from the shoulder to its paw — on the table, or holding the house by its left wall */
+  const a = S.hr * Math.PI / 180, gx = -40 * hs, gy = -14 * hs;
+  const grabX = S.hx + gx * Math.cos(a) - gy * Math.sin(a), grabY = S.hy + gx * Math.sin(a) + gy * Math.cos(a);
+  const [sLx, sLy] = loc(-58, -100), [rLx, rLy] = loc(-92, -6);
+  const pLx = rLx + (grabX - rLx) * S.grip, pLy = rLy + (grabY - rLy) * S.grip;
+  el.armL.setAttribute("d", `M${f1(sLx)},${f1(sLy)} L${f1(pLx)},${f1(pLy)}`); el.armL.setAttribute("stroke-width", f1(42 * k));
+  el.pawL.setAttribute("cx", f1(pLx)); el.pawL.setAttribute("cy", f1(pLy)); el.pawL.setAttribute("r", f1(24 * k * S.grip));
+  /* the right arm: on the table, or up and waving */
+  const [sRx, sRy] = loc(58, -100), [rRx, rRy] = loc(92, -6), [wRx, wRy] = loc(112 + 14 * Math.sin(t / 110), -176 + 6 * Math.cos(t / 110));
+  const pRx = rRx + (wRx - rRx) * S.wave, pRy = rRy + (wRy - rRy) * S.wave;
+  el.armR.setAttribute("d", `M${f1(sRx)},${f1(sRy)} L${f1(pRx)},${f1(pRy)}`); el.armR.setAttribute("stroke-width", f1(42 * k));
+  el.wL.setAttribute("transform", `translate(${f1(S.lx)} ${f1(S.ly)}) rotate(${f1(S.lr)}) scale(${S.ls.toFixed(3)})`); el.wL.setAttribute("opacity", S.lo.toFixed(2));
+  el.wR.setAttribute("transform", `translate(${f1(S.Rx)} ${f1(S.Ry)}) rotate(${f1(S.Rr)}) scale(${S.Rs.toFixed(3)})`); el.wR.setAttribute("opacity", S.Ro.toFixed(2));
+  el.play.style.opacity = Math.min(1, Math.max(0, S.play)).toFixed(2); el.play.style.transform = `scale(${(.6 + .4 * S.play).toFixed(3)})`;
+}
+
+/* ---------------- sparkles */
+function sparkle(x, y){
+  for(let i = 0; i < 10; i++){
+    const s = document.createElement("i"); s.className = "spk"; s.style.left = x + "px"; s.style.top = y + "px"; stage.appendChild(s);
+    const ang = i / 10 * Math.PI * 2 + Math.random() * .4, d = 120 + Math.random() * 60;
+    s.animate([{ transform:"translate(0,0) scale(.2)", opacity:0 }, { transform:`translate(${Math.cos(ang) * d * .6}px,${Math.sin(ang) * d * .6}px) scale(1.1)`, opacity:1, offset:.4 },
+      { transform:`translate(${Math.cos(ang) * d}px,${Math.sin(ang) * d}px) scale(.4) rotate(160deg)`, opacity:0 }], { duration:800 * SLOW, easing:"ease-out" }).onfinish = () => s.remove();
+  }
+}
+
+/* ---------------- the loop */
+let CUR = 1, SLOW = 1, t0 = performance.now(), fired = 0, frozen = null;
+function frame(now){
+  const v = V[CUR], t = frozen != null ? frozen : (now - t0) / SLOW;
+  let S;
+  if(t <= v.dur) S = state(v, t);
+  else { S = state(v, v.dur); idle(v, S, t - v.dur); }
+  if(frozen == null){ while(fired < v.fx.length && v.fx[fired][0] <= t){ sparkle(v.fx[fired][1], v.fx[fired][2]); fired++; } }
+  draw(v, S, t);
+  requestAnimationFrame(frame);
+}
+function show(k){
+  CUR = k; t0 = performance.now(); fired = 0;
+  document.body.classList.remove("s-card", "s-board", "s-bub"); document.body.classList.add("s-" + V[k].style);
+  [...$("#tabs").children].forEach(b => b.classList.toggle("on", +b.dataset.k === k));
+  $("#note").innerHTML = V[k].note;
+}
+Object.keys(V).forEach(k => { const b = document.createElement("button"); b.textContent = V[k].name; b.dataset.k = k; b.onclick = () => show(+k); $("#tabs").appendChild(b); });
+$("#again").onclick = () => show(CUR);
+$("#slow").onchange = e => { SLOW = e.target.checked ? 3 : 1; show(CUR); };
+$("#ttl").onchange = e => document.body.classList.toggle("notitle", !e.target.checked);
+show(1); requestAnimationFrame(frame);
+/* for screenshots: MOCK.at(k, ms) holds variation k at a moment */
+window.MOCK = { show, at(k, ms){ show(k); frozen = ms; }, run(){ frozen = null; t0 = performance.now(); fired = 0; }, V };
+</script>
+</body>
+</html>

@@ -27,31 +27,41 @@
     const cards = [...sc.querySelectorAll(".cb-opts .cb-opt")];
     const words = cards.map(c => c.querySelector(".cb-ow"));
     if(!cards.length || words.some(w => !w)) return;
-    if(cards.some(c => c.classList.contains("dragging") || c.classList.contains("is-dragging") || c.classList.contains("nb-pop"))){ later(sc, 400); return; }
+    /* the 2026-12-29 fix: measured in layout px (offsets), which no pop, scale or drag changes, so the words get their
+       place before the cards pop in and never move after (they used to wait for the pop and then jump 3-12 px) */
+    if(cards.some(c => c.classList.contains("dragging") || c.classList.contains("is-dragging"))){ later(sc, 400); return; }
     /* one size for the row */
     const sizes = words.map(w => parseFloat(getComputedStyle(w).fontSize) || 0);
     const px = Math.min.apply(null, sizes);
     if(!(px > 0)) return;
     words.forEach((w, i) => { if(Math.abs(sizes[i] - px) > 0.5) w.style.fontSize = px + "px"; });
     const half = coreAscent(words[0], px) / 2;
+    let placed = 0;
     cards.forEach((c, i) => {
-      const w = words[i], cr = c.getBoundingClientRect();
-      if(!c.offsetHeight || cr.height < 4) return;
-      const z = cr.height / c.offsetHeight;                     /* stage scale x the card's own pop / nudge scale */
+      const w = words[i];
+      if(!c.offsetHeight) return;
       const probe = document.createElement("span");
       probe.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline;";
       w.appendChild(probe);
-      const base = probe.getBoundingClientRect().top;
+      let at = 0, e = probe;                                    /* the baseline's place in the card, no transforms */
+      while(e && e !== c){ at += e.offsetTop; e = e.offsetParent; }
+      if(e === c) at += c.clientTop;
+      else{                                                     /* the card is not the words' offset parent: by its box */
+        const cr = c.getBoundingClientRect(), z = cr.height / c.offsetHeight;
+        const t = getComputedStyle(w).transform, now = (t && t !== "none") ? (new DOMMatrixReadOnly(t)).m42 : 0;
+        at = (probe.getBoundingClientRect().top - cr.top) / z - now;
+      }
       w.removeChild(probe);
-      const t = getComputedStyle(w).transform;
-      const now = (t && t !== "none") ? (new DOMMatrixReadOnly(t)).m42 : 0;
-      const at = (base - cr.top) / z - now;                     /* the baseline's place in the card with no shift */
+      if(!isFinite(at)) return;
+      placed++;
       const face = c.offsetHeight - 7;                          /* the card's face: above its 7 px inner bottom band */
       const ty = Math.round((face / 2 + half - at) * 10) / 10;
       const old = parseFloat(w.style.getPropertyValue("--ans-ty"));
       if(!(Math.abs(old - ty) < 0.5)) w.style.setProperty("--ans-ty", ty + "px");
       w.classList.add("ans-base");
     });
+    /* the words show once they have their place with the real font (ans-ready; answers_v9.css hides them till then) */
+    if(placed === cards.length && (!document.fonts || document.fonts.status === "loaded")) sc.classList.add("ans-ready");
   }
   function later(sc, ms){
     clearTimeout(sc.__ansT);
@@ -63,9 +73,13 @@
     const rows = [...sc.querySelectorAll(".cb-cars .cb-car")];
     return rows.length > 0 && rows.every(r => r.classList.contains("is-done"));
   }
+  /* [v9-keep-go] the pages after T3 (data.keep_opts: G5, T5, G4, G9; the user 2026-12-30 «सही होने पर इमेज गायब ना हो»):
+     the option cards stay as they are and the board stays in place; only taps on them are switched off (.ans-kept) */
+  const keepOpts = ()=>{ try{ const s = CARD.slides[state.idx]; return !!(s && s.data && s.data.keep_opts); }catch(e){ return false; } };
   function grow(sc){
     if(sc.__ansDone || !sc.isConnected || !on()) return;
     sc.__ansDone = true;
+    if(keepOpts()){ sc.classList.add("ans-kept"); return; }
     sc.classList.add("ans-solved");
     const cars = sc.querySelector(".cb-cars"), page = sc.querySelector(".nb-page") || sc;
     if(!cars) return;
@@ -111,7 +125,9 @@
   function dress(sc){
     if(!sc || sc.__ans || sc.classList.contains("nb-ghost")) return;
     sc.__ans = true;
+    guard(()=> align(sc));
     [0, 350, 1200, 2600].forEach(ms => setTimeout(()=> guard(()=> align(sc)), ms));
+    setTimeout(()=> sc.classList.add("ans-ready"), 3000);       /* never keep a word hidden */
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=> later(sc, 50));
     const mo = new MutationObserver((muts)=> guard(()=>{
       if(!sc.isConnected){ mo.disconnect(); return; }

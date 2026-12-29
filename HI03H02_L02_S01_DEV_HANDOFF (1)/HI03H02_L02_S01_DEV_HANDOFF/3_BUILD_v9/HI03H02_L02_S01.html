@@ -3870,6 +3870,14 @@ html.look-cable body.is-end .stage:not(.tut) .stage-inner{ background:transparen
 .start-gate .sg-content.lr-content{ position:absolute; left:0; right:0; top:58px; margin:0; max-width:none; width:auto; gap:0; }
 .start-gate .sg-title.lr-title{ font-size:96px !important; line-height:1.2; color:#1B3F96; -webkit-text-stroke:14px #fff; paint-order:stroke fill;
   text-shadow:0 8px 16px rgba(10,50,110,.25); }
+/* [v9-title-pink] the user: "font like solid 3d shading pink" — pink letters on a solid deep-pink 3D block (stacked 1 px
+   shadows, darker toward the bottom). The white outline goes round the letters AND their block together (four 1-direction
+   drop-shadows, which add up to a ring), then a soft shadow under it all; the text-stroke is off, else the block covers it. */
+.start-gate .sg-title.lr-title{ color:#FF4F9E; -webkit-text-stroke:0; paint-order:normal;
+  text-shadow:0 1px 0 #F0347F, 0 2px 0 #E92E79, 0 3px 0 #E02873, 0 4px 0 #D6226C, 0 5px 0 #CC1D66, 0 6px 0 #C2185F,
+    0 7px 0 #B71459, 0 8px 0 #AC1053, 0 9px 0 #A00C4C, 0 10px 0 #940946;
+  filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff)
+    drop-shadow(0 10px 12px rgba(120,10,60,.30)); }
 .start-gate .sg-title.lr-title::before, .start-gate .sg-title.lr-title::after{ content:none !important; }
 .look-cable .start-gate .sg-art.lt-show{ margin-top:22px; }
 .start-gate .lt-box{ scale:1.15; transform-origin:50% 0; }
@@ -3916,6 +3924,9 @@ html.look-cable body.is-end .stage:not(.tut) .stage-inner{ background:transparen
 .rv-r{ left:calc(50% + 200px); --fx:-380px; }
 .rv-up{ top:calc(50% - 100px); --fy:100px; } .rv-down{ top:calc(50% + 100px); --fy:-100px; }
 .rv-hand{ right:-40px; bottom:-64px; width:96px; }
+/* the user 2026-12-29: the hand sits in the middle, just under the picture, and taps straight up */
+.rv-pic .rv-hand{ left:50%; right:auto; bottom:-70px; margin-left:-42px; animation-name:rvTapUp; }
+@keyframes rvTapUp{ 50%{ transform:translateY(-12px) scale(.94); } }
 
 /* ---- the bands outside the 16:9 stage (a 4:3 tablet, a tall phone) take the screen's own page, as in the reference:
    the garden behind the practice screens, white behind the teach screens; the cover keeps its sky (.start-bg) and the
@@ -4021,7 +4032,8 @@ body.lk5 .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-ow{ font-size:58px; }
 .sun-t1 .rv-pic.can-tap{ box-shadow:none; }
 /* the module's pop-in is replaced by the sunrise below (only while no other animation of the picture runs) */
 .sun-t1 .rv-pic.rv-in:not(.can-tap):not(.rv-squash){ animation:none; }
-.sun-t1 .rv-ring{ inset:auto; left:50%; top:50%; width:214px; height:214px; margin:-107px 0 0 -107px; border-radius:50%; }
+/* the user 2026-12-29: no pulsing circle around the sun (its own glow still pulses) */
+.sun-t1 .rv-ring{ display:none; }
 
 .sun-body{ position:absolute; left:50%; top:50%; width:360px; height:360px; margin:-180px 0 0 -180px; pointer-events:none;
   animation:sunRise 1.25s ease-in-out backwards; }
@@ -4159,7 +4171,7 @@ body.lk5 .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-ow{ font-size:58px; }
 .glass-t4 .rv-pic{ top:calc(50% + 86px); background:transparent; box-shadow:none; }
 .glass-t4 .rv-pic.can-tap{ box-shadow:none; }
 .glass-t4 .rv-ring{ display:none; }
-.glass-t4 .rv-hand{ right:20px; bottom:-6px; }
+.glass-t4 .rv-pic .rv-hand{ left:50%; right:auto; bottom:-40px; margin-left:-42px; }
 
 /* the three words: left / right on the glass's middle, the third above it */
 .glass-t4 .rv-l, .glass-t4 .rv-r{ top:calc(50% + 76px); --fy:0px; }
@@ -4487,9 +4499,14 @@ body.v9-pastel:not(.lk) .cb-scene.pz .cb-opt.pz-opt.df-wig{ animation:dfWig .6s 
    2. When the whole board is right: the answers fade down and away, and the board glides down to the middle of the
       notebook page and grows a little (at most 1.12x, never past the page or the → button). */
 body:not(.lk) .cb-scene.pz .cb-opts .cb-opt .cb-ow.ans-base{ transform:translateY(var(--ans-ty, 0px)) !important; }
+/* 2026-12-29: a word stays hidden until it has its place (ans-ready, set by answers_v9.js; 3 s at the latest), so it is never
+   seen jumping up or down onto the line */
+body:not(.lk) .cb-scene.pz:not(.ans-ready) .cb-opts .cb-opt .cb-ow{ visibility:hidden !important; }
 
 /* ---- 2. the solved board */
 body:not(.lk) .cb-scene.pz.ans-solved .cb-station{ pointer-events:none !important; }
+/* [v9-keep-go] the pages after T3 (G5, T5, G4, G9): the options stay as they are, just no longer tappable */
+body:not(.lk) .cb-scene.pz.ans-kept .cb-station, body:not(.lk) .cb-scene.pz.ans-kept .cb-opts .cb-opt{ pointer-events:none !important; }
 body:not(.lk) .cb-scene.pz.ans-solved .cb-opts .cb-opt{ opacity:0 !important; translate:0 26px; scale:.86;
   transition:opacity .38s ease, translate .45s cubic-bezier(.5,0,.75,0), scale .45s ease !important; }
 body:not(.lk) .cb-scene.pz.ans-solved .cb-opts .cb-opt:nth-child(2){ transition-delay:.07s !important; }
@@ -4503,6 +4520,160 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
   body:not(.lk) .cb-scene.pz.ans-solved .cb-opts .cb-opt, body:not(.lk) .cb-scene.pz .cb-cars.ans-zoom,
   body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ transition:none !important; }
 }
+
+/* ============================================================== [sme-r3] the SME's third review — the look (behaviour: sme3_v9.js) */
+
+/* P1 · Next is NOT on the screen until the page is done. The shell kept a grey, untappable Next on the teach pages
+   (.stage.tut … opacity:.45); now it is fully hidden there, with no placeholder. After it has appeared once on a page
+   (.nav-shown, e.g. during a replay) it stays as it was. */
+.stage .nav-btn:not(.active):not(.nav-shown),
+.stage.tut:not(.quest) .nav-btn:not(.active):not(.nav-shown){ visibility:hidden !important; pointer-events:none !important; }
+
+/* P1 · the word the voice is saying: a short warm glow + lift, then back to rest (no endless pulse) */
+.v9-say{ color:#F57C00 !important; -webkit-text-fill-color:#F57C00 !important; }   /* the user 2026-12-29: orange only, no pulse */
+.v9w{ display:inline-block; }
+
+.rv-stage{ position:relative; }
+
+/* P2 · busy: a tap while the voice talks gets a small dip on that one card (the three dots removed, the user 2026-12-29) */
+.v9-wait{ animation:v9Wait .5s ease-out; position:relative; }
+@keyframes v9Wait{ 0%{ transform:scale(1); } 40%{ transform:scale(.95); } 100%{ transform:scale(1); } }
+
+/* P3 · the reward bits (sit inside the picture piece) */
+.pz-pic{ overflow:visible; }
+.v9rw{ position:absolute; z-index:8; pointer-events:none; display:block; }
+.v9rw svg{ width:100%; height:100%; display:block; }
+.v9rw-leaf{ width:34px; height:34px; margin:-17px 0 0 -17px; transform:scale(0); animation:v9Leaf .9s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes v9Leaf{ 0%{ transform:scale(0); opacity:0; } 60%{ transform:scale(1.25); opacity:1; } 100%{ transform:scale(1); opacity:1; } }
+.v9rw-heart{ width:56px; height:50px; margin-left:-28px; animation:v9Heart 1.4s ease-out both; }
+@keyframes v9Heart{ 0%{ transform:translateY(20px) scale(0); opacity:0; } 30%{ transform:translateY(0) scale(1.2); opacity:1; }
+  45%{ transform:scale(.95); } 60%{ transform:scale(1.08); } 100%{ transform:translateY(-26px) scale(1); opacity:0; } }
+.v9rw-fly{ width:52px; height:44px; left:-10%; top:55%; animation:v9Fly 1.7s ease-in-out both; }
+.v9rw-fly svg{ animation:v9Flap .18s ease-in-out infinite alternate; transform-origin:50% 50%; }
+@keyframes v9Fly{ 0%{ left:-8%; top:62%; opacity:0; } 12%{ opacity:1; } 35%{ top:30%; } 65%{ top:46%; } 90%{ opacity:1; } 100%{ left:92%; top:12%; opacity:0; } }
+@keyframes v9Flap{ from{ transform:scaleX(1); } to{ transform:scaleX(.45); } }
+.v9rw-star{ width:26px; height:26px; margin:-13px 0 0 -13px; animation:v9Star 1.2s ease-out both; }
+@keyframes v9Star{ 0%{ transform:scale(0) rotate(0); opacity:0; } 35%{ transform:scale(1.2) rotate(40deg); opacity:1; } 100%{ transform:scale(.6) rotate(110deg); opacity:0; } }
+.v9rw-wind{ width:110px; height:56px; left:-14%; top:24%; animation:v9Wind 1.2s ease-out both; }
+@keyframes v9Wind{ 0%{ transform:translateX(-20px); opacity:0; } 30%{ opacity:.95; } 100%{ transform:translateX(90px); opacity:0; } }
+.v9rw-trail{ width:30px; height:30px; left:6%; top:70%; animation:v9Trail 1.2s ease-in-out both; }
+@keyframes v9Trail{ 0%{ left:8%; top:78%; opacity:0; transform:scale(.4); } 20%{ opacity:1; transform:scale(1); } 100%{ left:62%; top:18%; opacity:0; transform:scale(.6) rotate(180deg); } }
+.v9rw-puff{ width:64px; height:44px; animation:v9Puff 1.1s ease-out both; }
+@keyframes v9Puff{ 0%{ transform:scale(.2); opacity:0; } 30%{ transform:scale(1); opacity:.95; } 100%{ transform:translate(30px,-24px) scale(1.4); opacity:0; } }
+
+.v9rw-ov{ position:absolute; z-index:30; pointer-events:none; }
+
+/* the CEL takeaway (the SME): one line at the top of the end screen */
+#v9Takeaway{ position:absolute; left:50%; top:56px; transform:translateX(-50%); z-index:6; width:max-content; max-width:1100px; text-align:center;
+  padding:16px 44px 10px; border-radius:40px; background:rgba(255,255,255,.94); box-shadow:0 8px 24px rgba(160,90,0,.22);
+  font:800 38px/1.3 "Baloo 2","Mukta","Noto Sans Devanagari",sans-serif; color:#1F3B63; animation:v9Take .6s .4s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes v9Take{ from{ opacity:0; transform:translate(-50%, -16px) scale(.9); } }
+
+/* the G3 demo: a soft copy of one word glides to its row; the target glows */
+.v9-ghostcopy{ box-shadow:0 10px 24px rgba(0,0,0,.18); }
+.v9-ghosthand{ position:absolute; width:64px; height:auto; z-index:41; pointer-events:none; filter:drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+.cb-seat.v9-demo-target{ box-shadow:0 0 0 6px rgba(255,202,79,.75) !important; transition:box-shadow .3s; }
+
+@media (prefers-reduced-motion:reduce){
+  .v9-say{ animation:none; }
+  .v9-wait{ animation:none; }
+  .v9rw{ display:none; }
+}
+
+/* D1: the burning campfire, drawn over its still picture (sme3_v9.js, fireThenGo) */
+.v9-fire{ position:absolute; z-index:2; pointer-events:none; display:block; }
+
+/* the user 2026-12-29: a word (or option) being read is highlighted in orange only: no lift, no scale, no glow,
+   the words stay still */
+.cb-scene.pz .cb-opt.is-reading, .cb-scene.pz .pz-piece.is-reading, .cb-scene.pz .cb-opt.is-nudge, .cb-scene.pz .pz-piece.is-nudge,
+.rv-bub.is-reading, .cb-slot.is-reading, .cb-glass.is-reading{ transform:none !important; translate:none !important; scale:none !important; animation:none !important; }
+.cb-scene.pz .cb-opt.is-reading, .cb-scene.pz .pz-piece.is-reading, .cb-scene.pz .cb-opt.is-reading *, .cb-scene.pz .pz-piece.is-reading *,
+.rv-bub.is-reading b, .cb-slot.is-reading .cb-slot-w, .cb-glass.is-reading *{ color:#F57C00 !important; -webkit-text-fill-color:#F57C00 !important; }
+html body .cb-scene.pz .cb-opt.is-reading.is-reading.is-reading, html body .cb-scene.pz .pz-piece.is-reading.is-reading.is-reading{ border-color:#F57C00 !important; }
+.rv-bub.is-reading{ border-color:#F57C00 !important; box-shadow:0 10px 22px rgba(30,60,110,.14) !important; }
+.cb-scene.pz .pz-piece.is-reading .pz-fill{ stroke:#F57C00 !important; }
+/* 2nd round (the user, 2026-12-29: «केवल हाईलाइट … ऑरेंज में … ग्लो वगैरह कुछ नहीं»): no yellow ring or glow around a card being
+   read or nudged, and no grow on a nudged slot: the card keeps its own shadow and only its rim turns orange */
+html body .cb-scene.pz .cb-opt:is(.is-reading, .is-nudge), html body .cb-scene.pz .pz-piece:is(.is-reading, .is-nudge){ outline:0 !important; }
+html body.v9-pastel .cb-scene.pz .pz-piece.pz-opt:is(.is-reading, .is-nudge).pz-opt{ border-color:#F57C00 !important;
+  box-shadow:inset 0 -7px 0 rgba(205,175,245,.45), 0 0 0 1.5px #C597EC, 0 5px 0 #AC66D2, 0 12px 20px rgba(140,90,200,.16) !important; }
+html body.v9-pastel .cb-scene.pz .pz-piece.pz-piece:is(.pz-word, .pz-slot, .pz-sent, .pz-pic):is(.is-reading, .is-nudge){ border-color:#F57C00 !important;
+  box-shadow:inset 0 -7px 0 rgba(110,185,248,.55), 0 0 0 1.5px #B886E8, 0 5px 0 #AC69DC, 0 12px 20px rgba(140,90,200,.16) !important; }
+html body.v9-pastel .cb-scene.pz .pz-slot.is-nudge.is-empty.is-empty{ scale:none !important; }
+
+/* ============================================================== [v9-swr] SWFITY-RUN's QA-passed speaker / cover looks (the user, 2026-12-29)
+   Copied as they are from github.com/ys330573-boop/SWFITY-RUN @cfdef63, _build/ref_s01/ref_layer.css lines 599-602, 656-659,
+   695-699: the speaker grey while a page opens / after the right answer / after Next (swr_qa_v9.js), the cover's speaker grey
+   until the greeting is over, and Play grey while the cover's speaker replays the greeting. */
+/* [s03-title-replay-grey] user 2026-12-22 «Speaker दबाने पर Play grey» (like Visheshan-grade-3): while the title speaker
+   replays the greeting, the Play button stays in place but greyed out - no pulse, no taps - and comes back in colour
+   (with its pop + pulse) when the line ends. Only once it has been shown (lt-play-shown), so the first VO still hides it. */
+#startGate .sg-btn--play.lt-play-shown.sg-waiting{ opacity:.45 !important; filter:grayscale(.85) !important;
+  animation:none !important; pointer-events:none !important; transition:opacity .2s, filter .2s; }
+
+/* [s03-spk-repo] the speaker is grey and takes no tap while the page opens, after the right answer and while leaving the page
+   (ref_layer.js), exactly as while a voice plays (body.spk-busy) */
+body.s03-spk-hold .stage:not(.quest) .audio-chip, body.s03-spk-hold .stage:not(.quest) .tut-audio{
+  pointer-events:none !important; cursor:default; opacity:.45; filter:grayscale(.75); }
+
+/* [s03-cover-spk-grey] user 2026-12-23 «कवर पेज का स्पीकर आइकन स्टार्टिंग से ही ग्रे आउट रहे, जब तक VO चलता है; VO खत्म हो तो ब्लू में आ
+   जाए, बाकी सब सेम»: on the cover the speaker is grey and takes no tap (exactly the spk-busy look) from the first frame - through
+   the wait for the first tap, the truck and the greeting - until the greeting is over, which is the moment Play comes up
+   (#sgBtn.lt-play-shown, ref_layer.js). The cover's first tap is caught on window, so a tap on the grey speaker still starts it. */
+body.is-start:has(#sgBtn:not(.lt-play-shown)) .sg-vo{ pointer-events:none !important; cursor:default; opacity:.45; filter:grayscale(.75); }
+
+/* ============================================================== [v9-cover-panda] the cover: the user's picture «Smiling
+   Panda in a Cozy Toy House» (art_src/cover_panda_src.png, cut into layers by art_src/make_cover_panda.py), animated like
+   cover mockup 1 «झाँककर उठाना»: the panda peeks up from behind the blue table, blinks, shows its house, looks left and
+   «घर» pops up, looks right and «मकान» pops up, then keeps looking left and right. The title, Swiftee, the speaker and the
+   Play button stay as they are; the old two-card hero (#sgHero) is hidden but keeps its room, so nothing else moves.
+   Geometry (stage px, 1333 x 750): the card's inside is 60 .. 1273 x 60 .. 690; the picture is drawn at 0.58 of its size
+   with its (0,0) at (198,152.5), so the table's top edge (picture y 625) sits at y 515, just above Play (528 .. 668). */
+
+/* the wall of the picture instead of the garden */
+.start-gate .sg-card{ background:#FAE6BC radial-gradient(ellipse 62% 58% at 50% 40%, #FDF1D6 0%, #FBE9C3 55%, #F7DFAF 100%) !important; }
+.start-gate .sg-card #sgHero{ visibility:hidden !important; }
+
+.cpz{ position:absolute; inset:8px; border-radius:32px; overflow:hidden; z-index:1; pointer-events:none; }
+.cpz-sc{ position:absolute; left:138px; top:92.5px; width:1672px; height:941px; transform:scale(.58); transform-origin:0 0; }
+
+/* the table, in three parts: its ends as drawn, its middle stretched; 1952 picture px wide = stage x 100 .. 1232 */
+.cpz-tb{ position:absolute; left:-169px; top:600px; width:1952px; height:341px; display:flex; }
+.cpz-tb i{ display:block; height:100%; background:center / 100% 100% no-repeat; }
+.cpz-tb .l{ flex:0 0 260px; background-image:url("assets/Images/cover_table_l.webp"); }
+.cpz-tb .m{ flex:1 1 auto; background-image:url("assets/Images/cover_table_m.webp"); margin:0 -1px; }
+.cpz-tb .r{ flex:0 0 260px; background-image:url("assets/Images/cover_table_r.webp"); }
+
+/* the house's and the paw's shadows on the table (the cut table has none) */
+.cpz-sh{ position:absolute; border-radius:50%; background:rgba(28,96,170,.30); filter:blur(7px); opacity:0; }
+.cpz-sh.h{ left:470px; top:636px; width:310px; height:30px; }
+.cpz-sh.p{ left:890px; top:628px; width:200px; height:26px; }
+
+/* the panda, cut off at the table's top edge while it comes up from behind it */
+.cpz-clip{ position:absolute; left:-400px; top:-300px; width:2500px; height:925px; overflow:hidden; }
+.cpz-p{ position:absolute; left:855px; top:435px; width:705px; height:533px; transform-origin:435px 533px; will-change:transform; }
+.cpz-p > img{ position:absolute; left:0; top:0; width:100%; height:100%; }
+/* the eyes: the irises and the lids are drawn only inside the two dark patches */
+.cpz-eyes{ position:absolute; inset:0; -webkit-mask:url("assets/Images/cover_panda_patch.png") 0 0 / 100% 100% no-repeat;
+  mask:url("assets/Images/cover_panda_patch.png") 0 0 / 100% 100% no-repeat; }
+.cpz-ir{ position:absolute; width:83px; height:83px; background:url("assets/Images/cover_panda_eye.webp") center / 100% 100% no-repeat; }
+.cpz-ir.l{ left:313.5px; top:155.5px; }
+.cpz-ir.r{ left:478.5px; top:184.5px; scale:1.03 1.06; }
+.cpz-lid{ position:absolute; width:130px; height:120px; background:rgb(57,52,56); border-radius:0 0 50% 50% / 0 0 34% 34%;
+  transform:scaleY(0); transform-origin:50% 0; }
+.cpz-lid.l{ left:290px; top:136px; }
+.cpz-lid.r{ left:455px; top:164px; height:126px; }
+
+/* the two words, in stage px less the card's inside (60) */
+.cpz-w{ position:absolute; left:0; top:0; box-sizing:border-box; height:124px; min-width:250px; padding:10px 34px 0;
+  display:flex; align-items:center; justify-content:center; background:#fff; border:7px solid var(--wc); border-radius:28px;
+  font-family:'Baloo 2', system-ui, sans-serif; font-weight:800; font-size:80px; line-height:1; color:#1B3F96; white-space:nowrap;
+  box-shadow:0 7px 0 var(--wd), 0 16px 26px rgba(120,80,20,.22); opacity:0; will-change:transform, opacity; }
+.cpz-w.l{ --wc:#64B4EE; --wd:#2B78C4; }
+.cpz-w.r{ --wc:#FBAA48; --wd:#C2640F; }
+
+.cpz-spk{ position:absolute; width:26px; height:26px; margin:-13px 0 0 -13px; background:#FFC93C;
+  clip-path:polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
 
 </style>
 </head>
@@ -4694,7 +4865,7 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
       }
     ],
     "end_title": "वाह!",
-    "end_msg": "आपने समान अर्थ वाले शब्द पहचानना सीख लिया!"
+    "end_msg": "आपने समान अर्थ वाले शब्दों की जोड़ियाँ बनाईं!"
   },
   "phase_transition_audio": {
     "tutorial": "vo_pt_tutorial",
@@ -4725,7 +4896,8 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
     "hand_on_hint3": true,
     "lock_after_hint3": true,
     "reveal_on_attempt": 3,
-    "silent_after_reveal": true
+    "silent_after_reveal": true,
+    "guided_next_button": true
   },
   "signals_expected": [
     "slide_entered",
@@ -4770,7 +4942,9 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
     "scn_patang_aasman": "🪁",
     "scn_sonu_khush": "😄",
     "scn_chooha_dar": "🐭",
-    "scn_sher_gussa": "🦁"
+    "scn_sher_gussa": "🦁",
+    "obj_aag_campfire": "🔥",
+    "obj_dost_highfive": "🧑‍🤝‍🧑"
   },
   "assets": {
     "audio": {
@@ -5193,7 +5367,9 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
       "scn_patang_aasman": "assets/Images/scn_patang_aasman.png",
       "scn_rasta": "assets/Images/scn_rasta.png",
       "scn_sher_gussa": "assets/Images/scn_sher_gussa.png",
-      "scn_sonu_khush": "assets/Images/scn_sonu_khush.png"
+      "scn_sonu_khush": "assets/Images/scn_sonu_khush.png",
+      "obj_aag_campfire": "assets/Images/obj_aag_campfire.png",
+      "obj_dost_highfive": "assets/Images/obj_dost_highfive.png"
     },
     "audio_ext": "ogg",
     "img_ext": "png",
@@ -5236,7 +5412,7 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
       "phase": "tutorial",
       "eis": "iconic",
       "type": "SETU_MEET",
-      "prompt_hi": "घर और मकान",
+      "prompt_hi": "चित्र पर टैप कीजिए।",
       "audio": {
         "prompt": "vo_t2_prompt"
       },
@@ -5261,7 +5437,7 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
       "phase": "tutorial",
       "eis": "iconic",
       "type": "SETU_MEET",
-      "prompt_hi": "एक शब्द, कई साथी",
+      "prompt_hi": "चित्र पर टैप कीजिए।",
       "audio": {
         "prompt": "vo_t4_prompt"
       },
@@ -5288,7 +5464,7 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
       "phase": "guided",
       "eis": "iconic",
       "type": "PLANK_PICK",
-      "prompt_hi": "पहले देखिए, यह कैसे करते हैं।",
+      "prompt_hi": "देखिए, सही शब्द कैसे चुनें।",
       "audio": {
         "prompt": "vo_d1_prompt",
         "ghost": "vo_d1_ghost",
@@ -5297,7 +5473,7 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
       "data": {
         "mode": "demo",
         "word": "आग",
-        "img": "obj_aag",
+        "img": "obj_aag_campfire",
         "emoji": "🔥",
         "audio_word": "vo_w_aag",
         "no_heading": false,
@@ -5317,7 +5493,11 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
             "ok": false,
             "audio": "vo_w_kursi"
           }
-        ]
+        ],
+        "fire_sprite": {
+          "strip": "assets/Images/obj_aag_fire_strip.png",
+          "frames": 16
+        }
       },
       "_banner": true,
       "_unguarded": true
@@ -5379,7 +5559,7 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
       },
       "data": {
         "word": "दोस्त",
-        "img": "obj_dost",
+        "img": "obj_dost_highfive",
         "emoji": "🧑‍🤝‍🧑",
         "audio_word": "vo_w_dost",
         "no_heading": false,
@@ -5402,7 +5582,36 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
             "audio": "vo_w_bas",
             "why": "vo_why_g2_bas"
           }
-        ]
+        ],
+        "fire_sprite": {
+          "strip": "assets/Images/obj_dost_highfive_strip.png",
+          "frames": 8,
+          "seq": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            5,
+            6,
+            7,
+            0,
+            1,
+            2,
+            3,
+            4,
+            4,
+            5,
+            6,
+            7
+          ],
+          "step": 190,
+          "fade": 0.45,
+          "loop": false,
+          "ms": 4200,
+          "sfx": "chime"
+        }
       },
       "_banner": true
     },
@@ -5449,61 +5658,11 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
       "_banner": true
     },
     {
-      "id": "G6",
-      "phase": "guided",
-      "eis": "enactive",
-      "type": "PAIR_BRIDGE",
-      "prompt_hi": "दोनों को खींचकर आँख के साथ रखिए।",
-      "audio": {
-        "prompt": "vo_g6_prompt",
-        "hint1": "vo_g6_hint1",
-        "hint2": "vo_g6_hint2"
-      },
-      "data": {
-        "rows": [
-          {
-            "key": "aankh",
-            "word": "आँख",
-            "img": "obj_aankh",
-            "emoji": "👁️",
-            "audio": "vo_w_aankh",
-            "cap": 2
-          }
-        ],
-        "planks": [
-          {
-            "w": "नेत्र",
-            "bin": "aankh",
-            "audio": "vo_w_netra",
-            "correct": "vo_ok_g6_netra",
-            "reveal": "vo_rev_g6_netra"
-          },
-          {
-            "w": "चश्मा",
-            "bin": null,
-            "audio": "vo_w_chashma",
-            "keep": "vo_keep_g6_chashma",
-            "why": "vo_keep_g6_chashma"
-          },
-          {
-            "w": "नयन",
-            "bin": "aankh",
-            "audio": "vo_w_nayan",
-            "correct": "vo_ok_g6_nayan",
-            "reveal": "vo_rev_g6_nayan"
-          }
-        ],
-        "no_heading": false,
-        "hint3_hand": true
-      },
-      "_banner": true
-    },
-    {
       "id": "G3",
       "phase": "guided",
       "eis": "enactive",
       "type": "PAIR_BRIDGE",
-      "prompt_hi": "हर शब्द को खींचकर उसी मतलब वाले शब्द के साथ रखिए।",
+      "prompt_hi": "समान अर्थ वाले शब्दों की जोड़ियाँ बनाइए।",
       "audio": {
         "prompt": "vo_g3_prompt",
         "hint1": "vo_g3_hint1",
@@ -5560,7 +5719,8 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
           }
         ],
         "no_heading": false,
-        "hint3_hand": true
+        "hint3_hand": true,
+        "demo_drag": true
       },
       "_banner": true
     },
@@ -5569,7 +5729,7 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
       "phase": "guided",
       "eis": "enactive",
       "type": "PAIR_BRIDGE",
-      "prompt_hi": "इन तीनों शब्दों के समान अर्थ वाले शब्द खींचकर सही शब्द के साथ रखिए।",
+      "prompt_hi": "समान अर्थ वाले शब्दों की जोड़ियाँ बनाइए।",
       "audio": {
         "prompt": "vo_g8_prompt",
         "hint1": "vo_g8_hint1",
@@ -5631,11 +5791,61 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
       "_banner": true
     },
     {
+      "id": "G6",
+      "phase": "guided",
+      "eis": "enactive",
+      "type": "PAIR_BRIDGE",
+      "prompt_hi": "आँख के समान अर्थ वाले दो शब्द चुनकर खींचिए।",
+      "audio": {
+        "prompt": "vo_g6_prompt",
+        "hint1": "vo_g6_hint1",
+        "hint2": "vo_g6_hint2"
+      },
+      "data": {
+        "rows": [
+          {
+            "key": "aankh",
+            "word": "आँख",
+            "img": "obj_aankh",
+            "emoji": "👁️",
+            "audio": "vo_w_aankh",
+            "cap": 2
+          }
+        ],
+        "planks": [
+          {
+            "w": "नेत्र",
+            "bin": "aankh",
+            "audio": "vo_w_netra",
+            "correct": "vo_ok_g6_netra",
+            "reveal": "vo_rev_g6_netra"
+          },
+          {
+            "w": "चश्मा",
+            "bin": null,
+            "audio": "vo_w_chashma",
+            "keep": "vo_keep_g6_chashma",
+            "why": "vo_keep_g6_chashma"
+          },
+          {
+            "w": "नयन",
+            "bin": "aankh",
+            "audio": "vo_w_nayan",
+            "correct": "vo_ok_g6_nayan",
+            "reveal": "vo_rev_g6_nayan"
+          }
+        ],
+        "no_heading": false,
+        "hint3_hand": true
+      },
+      "_banner": true
+    },
+    {
       "id": "T3",
       "phase": "guided",
       "eis": "iconic",
       "type": "SWAP",
-      "prompt_hi": "आइए, सुंदर की जगह दूसरा शब्द रखकर देखें।",
+      "prompt_hi": "सुंदर की जगह खूबसूरत रखकर देखिए।",
       "audio": {
         "prompt": "vo_t3_prompt",
         "summary": "vo_t3_summary"
@@ -5667,55 +5877,11 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
       "_banner": true
     },
     {
-      "id": "T5",
-      "phase": "guided",
-      "eis": "symbolic",
-      "type": "SWAP",
-      "prompt_hi": "आसमान की जगह कौन-सा शब्द रखें, कि मतलब न बदले?",
-      "audio": {
-        "prompt": "vo_t5_prompt",
-        "hint1": "vo_t5_hint1",
-        "hint2": "vo_t5_hint2",
-        "hint3": "vo_t5_hint3",
-        "correct": "vo_t5_correct"
-      },
-      "data": {
-        "mode": "test",
-        "pre": "",
-        "word": "आसमान",
-        "post": "में पतंग उड़ रही है।",
-        "img": "scn_patang_aasman",
-        "emoji": "🪁",
-        "no_heading": false,
-        "hint3_hand": true,
-        "options": [
-          {
-            "w": "तारे",
-            "ok": false,
-            "audio": "vo_w_taare",
-            "why": "vo_why_t5_taare"
-          },
-          {
-            "w": "आकाश",
-            "ok": true,
-            "audio": "vo_w_aakash"
-          },
-          {
-            "w": "चम्मच",
-            "ok": false,
-            "audio": "vo_w_chammach",
-            "why": "vo_why_t5_chammach"
-          }
-        ]
-      },
-      "_banner": true
-    },
-    {
       "id": "G5",
       "phase": "guided",
       "eis": "symbolic",
       "type": "SWAP",
-      "prompt_hi": "खुश की जगह कौन-सा शब्द रखें, कि मतलब न बदले?",
+      "prompt_hi": "खुश की जगह सही शब्द चुनिए।",
       "audio": {
         "prompt": "vo_g5_prompt",
         "hint1": "vo_g5_hint1",
@@ -5750,7 +5916,55 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
             "audio": "vo_w_pencil",
             "why": "vo_why_g5_pencil"
           }
-        ]
+        ],
+        "keep_opts": true,
+        "auto_next": true
+      },
+      "_banner": true
+    },
+    {
+      "id": "T5",
+      "phase": "guided",
+      "eis": "symbolic",
+      "type": "SWAP",
+      "prompt_hi": "आसमान की जगह सही शब्द चुनिए।",
+      "audio": {
+        "prompt": "vo_t5_prompt",
+        "hint1": "vo_t5_hint1",
+        "hint2": "vo_t5_hint2",
+        "hint3": "vo_t5_hint3",
+        "correct": "vo_t5_correct"
+      },
+      "data": {
+        "mode": "test",
+        "pre": "",
+        "word": "आसमान",
+        "post": "में पतंग उड़ रही है।",
+        "img": "scn_patang_aasman",
+        "emoji": "🪁",
+        "no_heading": false,
+        "hint3_hand": true,
+        "options": [
+          {
+            "w": "तारे",
+            "ok": false,
+            "audio": "vo_w_taare",
+            "why": "vo_why_t5_taare"
+          },
+          {
+            "w": "आकाश",
+            "ok": true,
+            "audio": "vo_w_aakash"
+          },
+          {
+            "w": "चम्मच",
+            "ok": false,
+            "audio": "vo_w_chammach",
+            "why": "vo_why_t5_chammach"
+          }
+        ],
+        "keep_opts": true,
+        "auto_next": true
       },
       "_banner": true
     },
@@ -5759,7 +5973,7 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
       "phase": "guided",
       "eis": "symbolic",
       "type": "SWAP",
-      "prompt_hi": "डर की जगह कौन-सा शब्द रखें, कि मतलब न बदले?",
+      "prompt_hi": "डर की जगह सही शब्द चुनिए।",
       "audio": {
         "prompt": "vo_g4_prompt",
         "hint1": "vo_g4_hint1",
@@ -5794,7 +6008,9 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
             "ok": true,
             "audio": "vo_w_bhay"
           }
-        ]
+        ],
+        "keep_opts": true,
+        "auto_next": true
       },
       "_banner": true
     },
@@ -5803,7 +6019,7 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
       "phase": "guided",
       "eis": "symbolic",
       "type": "SWAP",
-      "prompt_hi": "गुस्सा की जगह कौन-सा शब्द रखें, कि मतलब न बदले?",
+      "prompt_hi": "गुस्सा की जगह सही शब्द चुनिए।",
       "audio": {
         "prompt": "vo_g9_prompt",
         "hint1": "vo_g9_hint1",
@@ -5838,7 +6054,9 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
             "audio": "vo_w_katori",
             "why": "vo_why_g9_katori"
           }
-        ]
+        ],
+        "keep_opts": true,
+        "auto_next": true
       },
       "_banner": true
     },
@@ -5847,7 +6065,7 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
       "phase": "practice",
       "eis": "enactive",
       "type": "IFRAME_GAME",
-      "prompt_hi": "खेल: समान अर्थ वाली जोड़ी मिलाइए।",
+      "prompt_hi": "कार्ड खोलिए। समान अर्थ वाली जोड़ी ढूँढिए।",
       "audio": {
         "prompt": "vo_gm_howto"
       },
@@ -5899,11 +6117,13 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
       "phase": "independent",
       "eis": "iconic",
       "type": "CELEBRATION",
-      "prompt_hi": "वाह! आपने समान अर्थ वाले शब्द पहचानना सीख लिया!",
+      "prompt_hi": "आपने समान अर्थ वाले शब्दों की जोड़ियाँ बनाईं!",
       "audio": {
         "prompt": "vo_cel_prompt"
       },
-      "data": {}
+      "data": {
+        "takeaway_hi": "आपने समान अर्थ वाले शब्दों की जोड़ियाँ बनाईं!"
+      }
     }
   ],
   "end_anim": {
@@ -6016,6 +6236,6289 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
       "step_ms": 25,
       "ms": 3875
     }
+  },
+  "vo_cues": {
+    "vo_d1_prompt": [
+      [
+        "पहले",
+        240,
+        710
+      ],
+      [
+        "देखिए",
+        870,
+        1050
+      ],
+      [
+        "यह",
+        1340,
+        1611
+      ],
+      [
+        "कैसे",
+        1611,
+        1750
+      ],
+      [
+        "करते",
+        1830,
+        2273
+      ],
+      [
+        "हैं",
+        2273,
+        2430
+      ]
+    ],
+    "vo_d1_ghost": [
+      [
+        "आग",
+        250,
+        440
+      ],
+      [
+        "का",
+        550,
+        650
+      ],
+      [
+        "समान",
+        760,
+        1290
+      ],
+      [
+        "अर्थ",
+        1410,
+        1587
+      ],
+      [
+        "वाला",
+        1587,
+        1763
+      ],
+      [
+        "शब्द",
+        1763,
+        1920
+      ],
+      [
+        "खींचकर",
+        2200,
+        2750
+      ],
+      [
+        "आग",
+        3020,
+        3170
+      ],
+      [
+        "के",
+        3270,
+        3370
+      ],
+      [
+        "साथ",
+        3470,
+        3610
+      ],
+      [
+        "ऐसे",
+        3790,
+        4051
+      ],
+      [
+        "जोड़ते",
+        4051,
+        4429
+      ],
+      [
+        "हैं",
+        4429,
+        4580
+      ]
+    ],
+    "vo_d1_summary": [
+      [
+        "आग",
+        130,
+        431
+      ],
+      [
+        "और",
+        431,
+        750
+      ],
+      [
+        "अग्नि",
+        830,
+        1033
+      ],
+      [
+        "का",
+        1033,
+        1200
+      ],
+      [
+        "मतलब",
+        1200,
+        1710
+      ],
+      [
+        "एक",
+        1810,
+        1950
+      ],
+      [
+        "ही",
+        2020,
+        2236
+      ],
+      [
+        "है",
+        2236,
+        2370
+      ],
+      [
+        "अब",
+        2710,
+        2813
+      ],
+      [
+        "आपकी",
+        2813,
+        2950
+      ],
+      [
+        "बारी",
+        3090,
+        3490
+      ]
+    ],
+    "vo_gm_howto": [
+      [
+        "देखिए",
+        260,
+        700
+      ],
+      [
+        "यह",
+        1030,
+        1307
+      ],
+      [
+        "जोड़ी",
+        1307,
+        1584
+      ],
+      [
+        "वाला",
+        1584,
+        1840
+      ],
+      [
+        "खेल",
+        1910,
+        2137
+      ],
+      [
+        "है",
+        2137,
+        2260
+      ],
+      [
+        "एक",
+        2690,
+        2754
+      ],
+      [
+        "कार्ड",
+        2754,
+        2810
+      ],
+      [
+        "खोलिए",
+        2940,
+        3570
+      ],
+      [
+        "फिर",
+        3890,
+        4006
+      ],
+      [
+        "उसका",
+        4006,
+        4120
+      ],
+      [
+        "समान",
+        4180,
+        4330
+      ],
+      [
+        "अर्थ",
+        4460,
+        4782
+      ],
+      [
+        "वाला",
+        4782,
+        5105
+      ],
+      [
+        "कार्ड",
+        5105,
+        5427
+      ],
+      [
+        "ढूँढिए",
+        5427,
+        5900
+      ]
+    ],
+    "vo_gm_demo_miss": [
+      [
+        "माँ",
+        170,
+        353
+      ],
+      [
+        "और",
+        353,
+        590
+      ],
+      [
+        "धरती",
+        700,
+        1100
+      ],
+      [
+        "का",
+        1190,
+        1288
+      ],
+      [
+        "मतलब",
+        1288,
+        1840
+      ],
+      [
+        "एक",
+        1930,
+        2070
+      ],
+      [
+        "नहीं",
+        2130,
+        2469
+      ],
+      [
+        "है",
+        2469,
+        2600
+      ],
+      [
+        "इसलिए",
+        2950,
+        3030
+      ],
+      [
+        "कार्ड",
+        3150,
+        3380
+      ],
+      [
+        "फिर",
+        3450,
+        3740
+      ],
+      [
+        "से",
+        3820,
+        4000
+      ],
+      [
+        "बंद",
+        4110,
+        4383
+      ],
+      [
+        "हो",
+        4383,
+        4516
+      ],
+      [
+        "गए",
+        4516,
+        4730
+      ]
+    ],
+    "vo_gm_demo_hit": [
+      [
+        "माँ",
+        130,
+        322
+      ],
+      [
+        "और",
+        322,
+        601
+      ],
+      [
+        "माता",
+        601,
+        880
+      ],
+      [
+        "का",
+        880,
+        1034
+      ],
+      [
+        "मतलब",
+        1034,
+        1530
+      ],
+      [
+        "एक",
+        1690,
+        1800
+      ],
+      [
+        "ही",
+        1860,
+        2079
+      ],
+      [
+        "है",
+        2079,
+        2190
+      ],
+      [
+        "जोड़ी",
+        2520,
+        2800
+      ],
+      [
+        "बन",
+        2800,
+        3081
+      ],
+      [
+        "गई",
+        3081,
+        3330
+      ]
+    ],
+    "vo_gm_guided": [
+      [
+        "चलिए",
+        270,
+        610
+      ],
+      [
+        "साथ",
+        880,
+        1138
+      ],
+      [
+        "में",
+        1138,
+        1316
+      ],
+      [
+        "खेलें",
+        1316,
+        1580
+      ],
+      [
+        "किसी",
+        1920,
+        2010
+      ],
+      [
+        "एक",
+        2100,
+        2300
+      ],
+      [
+        "कार्ड",
+        2420,
+        2640
+      ],
+      [
+        "पर",
+        2740,
+        2835
+      ],
+      [
+        "टैप",
+        2835,
+        3020
+      ],
+      [
+        "कीजिए",
+        3130,
+        3500
+      ]
+    ],
+    "vo_gm_find": [
+      [
+        "अब",
+        270,
+        520
+      ],
+      [
+        "इसका",
+        660,
+        790
+      ],
+      [
+        "समान",
+        930,
+        1264
+      ],
+      [
+        "अर्थ",
+        1264,
+        1470
+      ],
+      [
+        "वाला",
+        1630,
+        1918
+      ],
+      [
+        "कार्ड",
+        1918,
+        2207
+      ],
+      [
+        "ढूँढिए",
+        2207,
+        2630
+      ]
+    ],
+    "vo_gm_miss": [
+      [
+        "इन",
+        270,
+        510
+      ],
+      [
+        "दोनों",
+        510,
+        783
+      ],
+      [
+        "का",
+        783,
+        1000
+      ],
+      [
+        "मतलब",
+        1060,
+        1240
+      ],
+      [
+        "एक",
+        1310,
+        1611
+      ],
+      [
+        "नहीं",
+        1611,
+        1883
+      ],
+      [
+        "है",
+        1883,
+        1990
+      ],
+      [
+        "फिर",
+        2380,
+        2500
+      ],
+      [
+        "से",
+        2580,
+        2739
+      ],
+      [
+        "कोशिश",
+        2739,
+        3010
+      ],
+      [
+        "कीजिए",
+        3080,
+        3380
+      ]
+    ],
+    "vo_gm_hint": [
+      [
+        "चमकता",
+        50,
+        280
+      ],
+      [
+        "हुआ",
+        410,
+        750
+      ],
+      [
+        "कार्ड",
+        820,
+        1110
+      ],
+      [
+        "खोलकर",
+        1180,
+        1740
+      ],
+      [
+        "देखिए",
+        1890,
+        2020
+      ]
+    ],
+    "vo_gm_stage1": [
+      [
+        "पहला",
+        250,
+        610
+      ],
+      [
+        "पड़ाव",
+        690,
+        1040
+      ],
+      [
+        "इन",
+        1420,
+        1675
+      ],
+      [
+        "कार्डों",
+        1675,
+        1963
+      ],
+      [
+        "में",
+        1963,
+        2110
+      ],
+      [
+        "तीन",
+        2230,
+        2485
+      ],
+      [
+        "जोड़ियाँ",
+        2485,
+        2960
+      ],
+      [
+        "छिपी",
+        3030,
+        3143
+      ],
+      [
+        "हैं",
+        3143,
+        3290
+      ],
+      [
+        "सारी",
+        3690,
+        3940
+      ],
+      [
+        "जोड़ियाँ",
+        3940,
+        4334
+      ],
+      [
+        "ढूँढिए",
+        4334,
+        4700
+      ]
+    ],
+    "vo_gm_stage2": [
+      [
+        "शाबाश",
+        450,
+        1050
+      ],
+      [
+        "अब",
+        1380,
+        1517
+      ],
+      [
+        "दूसरा",
+        1517,
+        1700
+      ],
+      [
+        "पड़ाव",
+        1820,
+        2240
+      ],
+      [
+        "इस",
+        2610,
+        2730
+      ],
+      [
+        "बार",
+        2800,
+        3040
+      ],
+      [
+        "चार",
+        3220,
+        3467
+      ],
+      [
+        "जोड़ियाँ",
+        3467,
+        3857
+      ],
+      [
+        "ढूँढिए",
+        3857,
+        4220
+      ]
+    ],
+    "vo_gm_final": [
+      [
+        "वाह",
+        260,
+        730
+      ],
+      [
+        "आपने",
+        1030,
+        1160
+      ],
+      [
+        "सारी",
+        1230,
+        1350
+      ],
+      [
+        "जोड़ियाँ",
+        1460,
+        1978
+      ],
+      [
+        "ढूँढ",
+        1978,
+        2350
+      ],
+      [
+        "लीं",
+        2350,
+        2540
+      ]
+    ],
+    "vo_gm_ok_pahaad": [
+      [
+        "शाबाश",
+        220,
+        890
+      ],
+      [
+        "पहाड़",
+        1310,
+        1628
+      ],
+      [
+        "और",
+        1628,
+        1800
+      ],
+      [
+        "पर्वत",
+        1890,
+        2140
+      ],
+      [
+        "का",
+        2240,
+        2289
+      ],
+      [
+        "मतलब",
+        2289,
+        2680
+      ],
+      [
+        "एक",
+        2910,
+        3150
+      ],
+      [
+        "ही",
+        3210,
+        3322
+      ],
+      [
+        "है",
+        3322,
+        3440
+      ]
+    ],
+    "vo_gm_ok_khaana": [
+      [
+        "शाबाश",
+        270,
+        890
+      ],
+      [
+        "खाना",
+        1350,
+        1604
+      ],
+      [
+        "और",
+        1604,
+        1858
+      ],
+      [
+        "भोजन",
+        1858,
+        2224
+      ],
+      [
+        "का",
+        2224,
+        2365
+      ],
+      [
+        "मतलब",
+        2365,
+        2830
+      ],
+      [
+        "एक",
+        2930,
+        3070
+      ],
+      [
+        "ही",
+        3220,
+        3353
+      ],
+      [
+        "है",
+        3353,
+        3460
+      ]
+    ],
+    "vo_gm_ok_subah": [
+      [
+        "शाबाश",
+        200,
+        980
+      ],
+      [
+        "सुबह",
+        1370,
+        1574
+      ],
+      [
+        "और",
+        1574,
+        1700
+      ],
+      [
+        "सवेरा",
+        1850,
+        1980
+      ],
+      [
+        "का",
+        2100,
+        2520
+      ],
+      [
+        "मतलब",
+        2750,
+        3250
+      ],
+      [
+        "एक",
+        3340,
+        3470
+      ],
+      [
+        "ही",
+        3620,
+        3781
+      ],
+      [
+        "है",
+        3781,
+        3910
+      ]
+    ],
+    "vo_gm_ok_samudra": [
+      [
+        "शाबाश",
+        380,
+        1000
+      ],
+      [
+        "समुद्र",
+        1500,
+        1756
+      ],
+      [
+        "और",
+        1756,
+        1980
+      ],
+      [
+        "सागर",
+        2040,
+        2170
+      ],
+      [
+        "का",
+        2300,
+        2495
+      ],
+      [
+        "मतलब",
+        2495,
+        3120
+      ],
+      [
+        "एक",
+        3230,
+        3370
+      ],
+      [
+        "ही",
+        3450,
+        3650
+      ],
+      [
+        "है",
+        3650,
+        3770
+      ]
+    ],
+    "vo_gm_ok_bachcha": [
+      [
+        "शाबाश",
+        390,
+        1150
+      ],
+      [
+        "बच्चा",
+        1480,
+        1670
+      ],
+      [
+        "और",
+        1840,
+        2040
+      ],
+      [
+        "बालक",
+        2250,
+        2506
+      ],
+      [
+        "का",
+        2506,
+        2605
+      ],
+      [
+        "मतलब",
+        2605,
+        2920
+      ],
+      [
+        "एक",
+        3120,
+        3615
+      ],
+      [
+        "ही",
+        3615,
+        3890
+      ],
+      [
+        "है",
+        3890,
+        4110
+      ]
+    ],
+    "vo_gm_ok_chidiya": [
+      [
+        "शाबाश",
+        140,
+        950
+      ],
+      [
+        "चिड़िया",
+        1340,
+        1702
+      ],
+      [
+        "और",
+        1702,
+        1910
+      ],
+      [
+        "पक्षी",
+        1990,
+        2070
+      ],
+      [
+        "का",
+        2150,
+        2344
+      ],
+      [
+        "मतलब",
+        2344,
+        2790
+      ],
+      [
+        "एक",
+        3040,
+        3310
+      ],
+      [
+        "ही",
+        3310,
+        3460
+      ],
+      [
+        "है",
+        3460,
+        3580
+      ]
+    ],
+    "vo_gm_ok_gaanv": [
+      [
+        "शाबाश",
+        170,
+        990
+      ],
+      [
+        "गाँव",
+        1210,
+        1572
+      ],
+      [
+        "और",
+        1572,
+        1891
+      ],
+      [
+        "ग्राम",
+        1891,
+        2211
+      ],
+      [
+        "का",
+        2211,
+        2388
+      ],
+      [
+        "मतलब",
+        2388,
+        3030
+      ],
+      [
+        "एक",
+        3110,
+        3311
+      ],
+      [
+        "ही",
+        3311,
+        3488
+      ],
+      [
+        "है",
+        3488,
+        3630
+      ]
+    ],
+    "vo_gm_ok_kapda": [
+      [
+        "शाबाश",
+        110,
+        950
+      ],
+      [
+        "कपड़ा",
+        1350,
+        1641
+      ],
+      [
+        "और",
+        1641,
+        1820
+      ],
+      [
+        "वस्त्र",
+        1950,
+        2185
+      ],
+      [
+        "का",
+        2185,
+        2290
+      ],
+      [
+        "मतलब",
+        2450,
+        3060
+      ],
+      [
+        "एक",
+        3270,
+        3420
+      ],
+      [
+        "ही",
+        3480,
+        3721
+      ],
+      [
+        "है",
+        3721,
+        3850
+      ]
+    ],
+    "vo_gm_ok_darwaza": [
+      [
+        "शाबाश",
+        50,
+        690
+      ],
+      [
+        "दरवाज़ा",
+        1040,
+        1489
+      ],
+      [
+        "और",
+        1489,
+        1726
+      ],
+      [
+        "द्वार",
+        1726,
+        1964
+      ],
+      [
+        "का",
+        1964,
+        2096
+      ],
+      [
+        "मतलब",
+        2096,
+        2510
+      ],
+      [
+        "एक",
+        2580,
+        2750
+      ],
+      [
+        "ही",
+        2810,
+        2914
+      ],
+      [
+        "है",
+        2914,
+        3020
+      ]
+    ],
+    "vo_gm_rv_pahaad": [
+      [
+        "पहाड़",
+        200,
+        561
+      ],
+      [
+        "और",
+        561,
+        720
+      ],
+      [
+        "पर्वत",
+        820,
+        1090
+      ],
+      [
+        "का",
+        1170,
+        1309
+      ],
+      [
+        "मतलब",
+        1309,
+        1670
+      ],
+      [
+        "एक",
+        1740,
+        2030
+      ],
+      [
+        "ही",
+        2030,
+        2169
+      ],
+      [
+        "है",
+        2169,
+        2280
+      ]
+    ],
+    "vo_gm_rv_khaana": [
+      [
+        "खाना",
+        40,
+        272
+      ],
+      [
+        "और",
+        272,
+        504
+      ],
+      [
+        "भोजन",
+        504,
+        839
+      ],
+      [
+        "का",
+        839,
+        968
+      ],
+      [
+        "मतलब",
+        968,
+        1406
+      ],
+      [
+        "एक",
+        1406,
+        1638
+      ],
+      [
+        "ही",
+        1638,
+        1767
+      ],
+      [
+        "है",
+        1767,
+        1870
+      ]
+    ],
+    "vo_t1_prompt": [
+      [
+        "देखिए",
+        270,
+        760
+      ],
+      [
+        "यह",
+        1140,
+        1340
+      ],
+      [
+        "क्या",
+        1450,
+        1694
+      ],
+      [
+        "है",
+        1694,
+        1890
+      ],
+      [
+        "चित्र",
+        2420,
+        2690
+      ],
+      [
+        "पर",
+        2770,
+        2880
+      ],
+      [
+        "टैप",
+        2970,
+        3120
+      ],
+      [
+        "कीजिए",
+        3250,
+        3650
+      ]
+    ],
+    "vo_t1_rule": [
+      [
+        "जिन",
+        240,
+        533
+      ],
+      [
+        "शब्दों",
+        533,
+        866
+      ],
+      [
+        "का",
+        866,
+        1029
+      ],
+      [
+        "मतलब",
+        1029,
+        1550
+      ],
+      [
+        "एक",
+        1670,
+        1830
+      ],
+      [
+        "जैसा",
+        1960,
+        2259
+      ],
+      [
+        "होता",
+        2259,
+        2557
+      ],
+      [
+        "है",
+        2557,
+        2690
+      ],
+      [
+        "उन्हें",
+        3000,
+        3270
+      ],
+      [
+        "समान",
+        3390,
+        3740
+      ],
+      [
+        "अर्थ",
+        3810,
+        3930
+      ],
+      [
+        "वाले",
+        4070,
+        4292
+      ],
+      [
+        "शब्द",
+        4292,
+        4490
+      ],
+      [
+        "कहते",
+        4650,
+        4971
+      ],
+      [
+        "हैं",
+        4971,
+        5100
+      ]
+    ],
+    "vo_t1_a": [
+      [
+        "यह",
+        200,
+        470
+      ],
+      [
+        "सूरज",
+        650,
+        1078
+      ],
+      [
+        "है",
+        1078,
+        1210
+      ]
+    ],
+    "vo_t1_b1": [
+      [
+        "सूरज",
+        330,
+        670
+      ],
+      [
+        "को",
+        750,
+        890
+      ],
+      [
+        "सूर्य",
+        1030,
+        1293
+      ],
+      [
+        "भी",
+        1293,
+        1439
+      ],
+      [
+        "कहते",
+        1439,
+        1818
+      ],
+      [
+        "हैं",
+        1818,
+        1970
+      ]
+    ],
+    "vo_t1_line": [
+      [
+        "सूरज",
+        360,
+        770
+      ],
+      [
+        "और",
+        830,
+        970
+      ],
+      [
+        "सूर्य",
+        1110,
+        1460
+      ],
+      [
+        "दोनों",
+        1690,
+        1983
+      ],
+      [
+        "का",
+        1983,
+        2126
+      ],
+      [
+        "मतलब",
+        2126,
+        2614
+      ],
+      [
+        "एक",
+        2614,
+        2730
+      ],
+      [
+        "ही",
+        2790,
+        3015
+      ],
+      [
+        "है",
+        3015,
+        3130
+      ]
+    ],
+    "vo_t2_prompt": [
+      [
+        "अब",
+        250,
+        580
+      ],
+      [
+        "इस",
+        730,
+        850
+      ],
+      [
+        "चित्र",
+        1060,
+        1170
+      ],
+      [
+        "पर",
+        1280,
+        1680
+      ],
+      [
+        "टैप",
+        1820,
+        2000
+      ],
+      [
+        "कीजिए",
+        2180,
+        2610
+      ]
+    ],
+    "vo_t2_a": [
+      [
+        "यह",
+        260,
+        620
+      ],
+      [
+        "घर",
+        620,
+        980
+      ],
+      [
+        "है",
+        980,
+        1140
+      ]
+    ],
+    "vo_t2_b1": [
+      [
+        "घर",
+        260,
+        610
+      ],
+      [
+        "को",
+        700,
+        798
+      ],
+      [
+        "मकान",
+        798,
+        1298
+      ],
+      [
+        "भी",
+        1298,
+        1490
+      ],
+      [
+        "कहते",
+        1490,
+        1840
+      ],
+      [
+        "हैं",
+        1920,
+        2190
+      ]
+    ],
+    "vo_t2_line": [
+      [
+        "घर",
+        220,
+        437
+      ],
+      [
+        "और",
+        437,
+        630
+      ],
+      [
+        "मकान",
+        910,
+        1200
+      ],
+      [
+        "का",
+        1270,
+        1442
+      ],
+      [
+        "मतलब",
+        1442,
+        1800
+      ],
+      [
+        "एक",
+        1880,
+        2180
+      ],
+      [
+        "ही",
+        2330,
+        2463
+      ],
+      [
+        "है",
+        2463,
+        2570
+      ]
+    ],
+    "vo_t4_prompt": [
+      [
+        "एक",
+        230,
+        574
+      ],
+      [
+        "शब्द",
+        574,
+        830
+      ],
+      [
+        "के",
+        900,
+        1070
+      ],
+      [
+        "एक",
+        1180,
+        1340
+      ],
+      [
+        "से",
+        1400,
+        1440
+      ],
+      [
+        "ज़्यादा",
+        1540,
+        1700
+      ],
+      [
+        "समान",
+        1760,
+        2090
+      ],
+      [
+        "अर्थ",
+        2200,
+        2620
+      ],
+      [
+        "वाले",
+        2780,
+        2972
+      ],
+      [
+        "शब्द",
+        2972,
+        3165
+      ],
+      [
+        "भी",
+        3165,
+        3250
+      ],
+      [
+        "हो",
+        3380,
+        3512
+      ],
+      [
+        "सकते",
+        3512,
+        3830
+      ],
+      [
+        "हैं",
+        3940,
+        4190
+      ],
+      [
+        "चित्र",
+        4640,
+        4900
+      ],
+      [
+        "पर",
+        4960,
+        5090
+      ],
+      [
+        "टैप",
+        5150,
+        5340
+      ],
+      [
+        "कीजिए",
+        5430,
+        5740
+      ]
+    ],
+    "vo_t4_a": [
+      [
+        "यह",
+        270,
+        570
+      ],
+      [
+        "पानी",
+        720,
+        1059
+      ],
+      [
+        "है",
+        1059,
+        1210
+      ]
+    ],
+    "vo_t4_b1": [
+      [
+        "पानी",
+        340,
+        648
+      ],
+      [
+        "को",
+        648,
+        819
+      ],
+      [
+        "जल",
+        819,
+        1127
+      ],
+      [
+        "भी",
+        1127,
+        1370
+      ],
+      [
+        "कहते",
+        1430,
+        1742
+      ],
+      [
+        "हैं",
+        1742,
+        1920
+      ]
+    ],
+    "vo_t4_b2": [
+      [
+        "और",
+        280,
+        460
+      ],
+      [
+        "पानी",
+        580,
+        930
+      ],
+      [
+        "को",
+        990,
+        1071
+      ],
+      [
+        "नीर",
+        1071,
+        1386
+      ],
+      [
+        "भी",
+        1386,
+        1562
+      ],
+      [
+        "कहते",
+        1562,
+        1860
+      ],
+      [
+        "हैं",
+        1940,
+        2200
+      ]
+    ],
+    "vo_t4_line": [
+      [
+        "पानी",
+        260,
+        660
+      ],
+      [
+        "जल",
+        940,
+        1141
+      ],
+      [
+        "और",
+        1141,
+        1320
+      ],
+      [
+        "नीर",
+        1620,
+        1833
+      ],
+      [
+        "तीनों",
+        1833,
+        2050
+      ],
+      [
+        "का",
+        2500,
+        2661
+      ],
+      [
+        "मतलब",
+        2661,
+        3210
+      ],
+      [
+        "एक",
+        3210,
+        3440
+      ],
+      [
+        "ही",
+        3530,
+        3661
+      ],
+      [
+        "है",
+        3661,
+        3790
+      ]
+    ],
+    "vo_g1_prompt": [
+      [
+        "पेड़",
+        270,
+        530
+      ],
+      [
+        "का",
+        600,
+        760
+      ],
+      [
+        "समान",
+        850,
+        1215
+      ],
+      [
+        "अर्थ",
+        1215,
+        1530
+      ],
+      [
+        "वाला",
+        1530,
+        1845
+      ],
+      [
+        "शब्द",
+        1845,
+        2150
+      ],
+      [
+        "चुनिए",
+        2210,
+        2580
+      ]
+    ],
+    "vo_g1_hint1": [
+      [
+        "फिर",
+        410,
+        580
+      ],
+      [
+        "से",
+        700,
+        790
+      ],
+      [
+        "सोचिए",
+        920,
+        1370
+      ],
+      [
+        "वह",
+        1780,
+        2050
+      ],
+      [
+        "शब्द",
+        2050,
+        2290
+      ],
+      [
+        "चुनिए",
+        2470,
+        2668
+      ],
+      [
+        "जिसका",
+        2668,
+        2850
+      ],
+      [
+        "मतलब",
+        3020,
+        3620
+      ],
+      [
+        "पेड़",
+        3840,
+        4153
+      ],
+      [
+        "जैसा",
+        4153,
+        4480
+      ],
+      [
+        "ही",
+        4540,
+        4620
+      ],
+      [
+        "हो",
+        4700,
+        4780
+      ]
+    ],
+    "vo_g1_hint2": [
+      [
+        "इस",
+        200,
+        518
+      ],
+      [
+        "शब्द",
+        518,
+        850
+      ],
+      [
+        "की",
+        910,
+        1014
+      ],
+      [
+        "शुरुआत",
+        1014,
+        1580
+      ],
+      [
+        "वृ",
+        1830,
+        2052
+      ],
+      [
+        "से",
+        2052,
+        2180
+      ],
+      [
+        "होती",
+        2280,
+        2520
+      ],
+      [
+        "है",
+        2600,
+        2850
+      ]
+    ],
+    "vo_g1_hint3": [
+      [
+        "यह",
+        280,
+        494
+      ],
+      [
+        "देखिए",
+        494,
+        780
+      ],
+      [
+        "वृक्ष",
+        1140,
+        1510
+      ],
+      [
+        "पेड़",
+        1900,
+        2093
+      ],
+      [
+        "और",
+        2093,
+        2285
+      ],
+      [
+        "वृक्ष",
+        2285,
+        2430
+      ],
+      [
+        "का",
+        2490,
+        2560
+      ],
+      [
+        "मतलब",
+        2620,
+        2949
+      ],
+      [
+        "एक",
+        2949,
+        3120
+      ],
+      [
+        "ही",
+        3250,
+        3333
+      ],
+      [
+        "है",
+        3333,
+        3400
+      ],
+      [
+        "वृक्ष",
+        3780,
+        4002
+      ],
+      [
+        "पर",
+        4002,
+        4223
+      ],
+      [
+        "टैप",
+        4223,
+        4420
+      ],
+      [
+        "कीजिए",
+        4570,
+        4820
+      ]
+    ],
+    "vo_g1_correct": [
+      [
+        "शाबाश",
+        290,
+        850
+      ],
+      [
+        "पेड़",
+        1270,
+        1600
+      ],
+      [
+        "और",
+        1670,
+        1816
+      ],
+      [
+        "वृक्ष",
+        1816,
+        2089
+      ],
+      [
+        "का",
+        2089,
+        2241
+      ],
+      [
+        "मतलब",
+        2241,
+        2730
+      ],
+      [
+        "एक",
+        2810,
+        3000
+      ],
+      [
+        "ही",
+        3110,
+        3266
+      ],
+      [
+        "है",
+        3266,
+        3390
+      ]
+    ],
+    "vo_why_g1_patta": [
+      [
+        "पत्ता",
+        140,
+        220
+      ],
+      [
+        "पेड़",
+        390,
+        510
+      ],
+      [
+        "पर",
+        630,
+        849
+      ],
+      [
+        "लगता",
+        849,
+        1140
+      ],
+      [
+        "है",
+        1260,
+        1530
+      ],
+      [
+        "पर",
+        1750,
+        1850
+      ],
+      [
+        "पत्ता",
+        1980,
+        2060
+      ],
+      [
+        "का",
+        2200,
+        2321
+      ],
+      [
+        "मतलब",
+        2321,
+        2710
+      ],
+      [
+        "पेड़",
+        2830,
+        3059
+      ],
+      [
+        "नहीं",
+        3059,
+        3318
+      ],
+      [
+        "है",
+        3318,
+        3420
+      ]
+    ],
+    "vo_why_g1_topi": [
+      [
+        "टोपी",
+        190,
+        330
+      ],
+      [
+        "का",
+        390,
+        568
+      ],
+      [
+        "मतलब",
+        568,
+        1000
+      ],
+      [
+        "पेड़",
+        1170,
+        1469
+      ],
+      [
+        "नहीं",
+        1469,
+        1807
+      ],
+      [
+        "है",
+        1807,
+        1940
+      ]
+    ],
+    "vo_g2_prompt": [
+      [
+        "अब",
+        270,
+        529
+      ],
+      [
+        "दोस्त",
+        529,
+        760
+      ],
+      [
+        "का",
+        940,
+        1070
+      ],
+      [
+        "समान",
+        1180,
+        1459
+      ],
+      [
+        "अर्थ",
+        1459,
+        1630
+      ],
+      [
+        "वाला",
+        1770,
+        2067
+      ],
+      [
+        "शब्द",
+        2067,
+        2340
+      ],
+      [
+        "चुनिए",
+        2420,
+        2760
+      ]
+    ],
+    "vo_g2_hint1": [
+      [
+        "फिर",
+        240,
+        400
+      ],
+      [
+        "से",
+        480,
+        560
+      ],
+      [
+        "सोचिए",
+        640,
+        990
+      ],
+      [
+        "वह",
+        1460,
+        1669
+      ],
+      [
+        "शब्द",
+        1669,
+        1850
+      ],
+      [
+        "चुनिए",
+        1950,
+        2181
+      ],
+      [
+        "जिसका",
+        2181,
+        2460
+      ],
+      [
+        "मतलब",
+        2580,
+        2970
+      ],
+      [
+        "दोस्त",
+        3180,
+        3340
+      ],
+      [
+        "जैसा",
+        3470,
+        3610
+      ],
+      [
+        "ही",
+        3680,
+        3921
+      ],
+      [
+        "हो",
+        3921,
+        4050
+      ]
+    ],
+    "vo_g2_hint2": [
+      [
+        "इस",
+        280,
+        400
+      ],
+      [
+        "शब्द",
+        530,
+        850
+      ],
+      [
+        "की",
+        920,
+        1001
+      ],
+      [
+        "शुरुआत",
+        1001,
+        1540
+      ],
+      [
+        "मि",
+        1850,
+        2150
+      ],
+      [
+        "से",
+        2260,
+        2443
+      ],
+      [
+        "होती",
+        2443,
+        2773
+      ],
+      [
+        "है",
+        2773,
+        2920
+      ]
+    ],
+    "vo_g2_hint3": [
+      [
+        "यह",
+        140,
+        480
+      ],
+      [
+        "देखिए",
+        610,
+        950
+      ],
+      [
+        "मित्र",
+        1280,
+        1439
+      ],
+      [
+        "दोस्त",
+        1439,
+        1580
+      ],
+      [
+        "और",
+        1850,
+        2140
+      ],
+      [
+        "मित्र",
+        2220,
+        2303
+      ],
+      [
+        "का",
+        2303,
+        2429
+      ],
+      [
+        "मतलब",
+        2429,
+        2810
+      ],
+      [
+        "एक",
+        2880,
+        3083
+      ],
+      [
+        "ही",
+        3083,
+        3209
+      ],
+      [
+        "है",
+        3209,
+        3310
+      ],
+      [
+        "मित्र",
+        3710,
+        3850
+      ],
+      [
+        "पर",
+        3910,
+        4172
+      ],
+      [
+        "टैप",
+        4172,
+        4330
+      ],
+      [
+        "कीजिए",
+        4420,
+        4710
+      ]
+    ],
+    "vo_g2_correct": [
+      [
+        "शाबाश",
+        280,
+        1030
+      ],
+      [
+        "दोस्त",
+        1250,
+        1425
+      ],
+      [
+        "और",
+        1425,
+        1580
+      ],
+      [
+        "मित्र",
+        1720,
+        2030
+      ],
+      [
+        "का",
+        2100,
+        2182
+      ],
+      [
+        "मतलब",
+        2182,
+        2710
+      ],
+      [
+        "एक",
+        2820,
+        3075
+      ],
+      [
+        "ही",
+        3075,
+        3217
+      ],
+      [
+        "है",
+        3217,
+        3330
+      ]
+    ],
+    "vo_why_g2_khel": [
+      [
+        "दोस्त",
+        170,
+        420
+      ],
+      [
+        "के",
+        570,
+        670
+      ],
+      [
+        "साथ",
+        740,
+        870
+      ],
+      [
+        "खेलते",
+        980,
+        1366
+      ],
+      [
+        "हैं",
+        1366,
+        1520
+      ],
+      [
+        "पर",
+        1790,
+        1920
+      ],
+      [
+        "खेल",
+        1980,
+        2244
+      ],
+      [
+        "का",
+        2244,
+        2370
+      ],
+      [
+        "मतलब",
+        2370,
+        2798
+      ],
+      [
+        "दोस्त",
+        2798,
+        3000
+      ],
+      [
+        "नहीं",
+        3130,
+        3403
+      ],
+      [
+        "है",
+        3403,
+        3510
+      ]
+    ],
+    "vo_why_g2_bas": [
+      [
+        "बस",
+        230,
+        490
+      ],
+      [
+        "का",
+        640,
+        762
+      ],
+      [
+        "मतलब",
+        762,
+        1175
+      ],
+      [
+        "दोस्त",
+        1175,
+        1370
+      ],
+      [
+        "नहीं",
+        1510,
+        1833
+      ],
+      [
+        "है",
+        1833,
+        1960
+      ]
+    ],
+    "vo_g7_prompt": [
+      [
+        "जंगल",
+        220,
+        640
+      ],
+      [
+        "का",
+        640,
+        800
+      ],
+      [
+        "समान",
+        890,
+        1172
+      ],
+      [
+        "अर्थ",
+        1172,
+        1300
+      ],
+      [
+        "वाला",
+        1360,
+        1704
+      ],
+      [
+        "शब्द",
+        1704,
+        1940
+      ],
+      [
+        "चुनिए",
+        2050,
+        2430
+      ]
+    ],
+    "vo_g7_hint1": [
+      [
+        "फिर",
+        240,
+        420
+      ],
+      [
+        "से",
+        520,
+        590
+      ],
+      [
+        "सोचिए",
+        660,
+        970
+      ],
+      [
+        "वह",
+        1390,
+        1607
+      ],
+      [
+        "शब्द",
+        1607,
+        1800
+      ],
+      [
+        "चुनिए",
+        1920,
+        2280
+      ],
+      [
+        "जिसका",
+        2370,
+        2618
+      ],
+      [
+        "मतलब",
+        2618,
+        3075
+      ],
+      [
+        "जंगल",
+        3075,
+        3456
+      ],
+      [
+        "जैसा",
+        3456,
+        3540
+      ],
+      [
+        "ही",
+        3630,
+        3833
+      ],
+      [
+        "हो",
+        3833,
+        3940
+      ]
+    ],
+    "vo_g7_hint2": [
+      [
+        "इस",
+        500,
+        620
+      ],
+      [
+        "शब्द",
+        870,
+        1050
+      ],
+      [
+        "की",
+        1230,
+        1394
+      ],
+      [
+        "शुरुआत",
+        1394,
+        1920
+      ],
+      [
+        "व",
+        2270,
+        2442
+      ],
+      [
+        "से",
+        2442,
+        2580
+      ],
+      [
+        "होती",
+        2690,
+        3133
+      ],
+      [
+        "है",
+        3133,
+        3330
+      ]
+    ],
+    "vo_g7_hint3": [
+      [
+        "यह",
+        240,
+        514
+      ],
+      [
+        "देखिए",
+        514,
+        880
+      ],
+      [
+        "वन",
+        1320,
+        1750
+      ],
+      [
+        "जंगल",
+        2100,
+        2396
+      ],
+      [
+        "और",
+        2396,
+        2583
+      ],
+      [
+        "वन",
+        2583,
+        2750
+      ],
+      [
+        "का",
+        3080,
+        3247
+      ],
+      [
+        "मतलब",
+        3247,
+        3770
+      ],
+      [
+        "एक",
+        3830,
+        4040
+      ],
+      [
+        "ही",
+        4130,
+        4250
+      ],
+      [
+        "है",
+        4390,
+        4650
+      ],
+      [
+        "वन",
+        5160,
+        5385
+      ],
+      [
+        "पर",
+        5385,
+        5610
+      ],
+      [
+        "टैप",
+        5680,
+        5810
+      ],
+      [
+        "कीजिए",
+        5930,
+        6290
+      ]
+    ],
+    "vo_g7_correct": [
+      [
+        "शाबाश",
+        260,
+        950
+      ],
+      [
+        "जंगल",
+        1280,
+        1680
+      ],
+      [
+        "और",
+        1680,
+        1934
+      ],
+      [
+        "वन",
+        1934,
+        2188
+      ],
+      [
+        "का",
+        2188,
+        2329
+      ],
+      [
+        "मतलब",
+        2329,
+        2780
+      ],
+      [
+        "एक",
+        2990,
+        3140
+      ],
+      [
+        "ही",
+        3220,
+        3363
+      ],
+      [
+        "है",
+        3363,
+        3470
+      ]
+    ],
+    "vo_why_g7_haathi": [
+      [
+        "हाथी",
+        220,
+        440
+      ],
+      [
+        "जंगल",
+        520,
+        975
+      ],
+      [
+        "में",
+        975,
+        1177
+      ],
+      [
+        "रहता",
+        1177,
+        1600
+      ],
+      [
+        "है",
+        1600,
+        1730
+      ],
+      [
+        "पर",
+        2120,
+        2371
+      ],
+      [
+        "हाथी",
+        2371,
+        2623
+      ],
+      [
+        "का",
+        2623,
+        2762
+      ],
+      [
+        "मतलब",
+        2762,
+        3237
+      ],
+      [
+        "जंगल",
+        3237,
+        3633
+      ],
+      [
+        "नहीं",
+        3633,
+        3918
+      ],
+      [
+        "है",
+        3918,
+        4030
+      ]
+    ],
+    "vo_why_g7_ghadi": [
+      [
+        "घड़ी",
+        270,
+        553
+      ],
+      [
+        "का",
+        553,
+        711
+      ],
+      [
+        "मतलब",
+        711,
+        1246
+      ],
+      [
+        "जंगल",
+        1246,
+        1693
+      ],
+      [
+        "नहीं",
+        1693,
+        2014
+      ],
+      [
+        "है",
+        2014,
+        2140
+      ]
+    ],
+    "vo_ok_g6_netra": [
+      [
+        "आँख",
+        100,
+        550
+      ],
+      [
+        "और",
+        700,
+        1080
+      ],
+      [
+        "नेत्र",
+        1190,
+        1320
+      ],
+      [
+        "मतलब",
+        1570,
+        1890
+      ],
+      [
+        "एक",
+        2120,
+        2411
+      ],
+      [
+        "ही",
+        2411,
+        2540
+      ]
+    ],
+    "vo_rev_g6_netra": [
+      [
+        "नेत्र",
+        260,
+        500
+      ],
+      [
+        "का",
+        590,
+        806
+      ],
+      [
+        "मतलब",
+        806,
+        1430
+      ],
+      [
+        "है",
+        1800,
+        2020
+      ],
+      [
+        "आँख",
+        2130,
+        2180
+      ],
+      [
+        "नेत्र",
+        2770,
+        2980
+      ],
+      [
+        "को",
+        3060,
+        3170
+      ],
+      [
+        "आँख",
+        3230,
+        3420
+      ],
+      [
+        "के",
+        3650,
+        3910
+      ],
+      [
+        "साथ",
+        4020,
+        4550
+      ],
+      [
+        "रखिए",
+        4720,
+        4860
+      ]
+    ],
+    "vo_keep_g6_chashma": [
+      [
+        "चश्मा",
+        270,
+        544
+      ],
+      [
+        "आँखों",
+        544,
+        891
+      ],
+      [
+        "पर",
+        891,
+        1166
+      ],
+      [
+        "लगाते",
+        1166,
+        1440
+      ],
+      [
+        "हैं",
+        1510,
+        1720
+      ],
+      [
+        "पर",
+        2050,
+        2140
+      ],
+      [
+        "चश्मा",
+        2220,
+        2525
+      ],
+      [
+        "का",
+        2525,
+        2657
+      ],
+      [
+        "मतलब",
+        2657,
+        3000
+      ],
+      [
+        "आँख",
+        3090,
+        3375
+      ],
+      [
+        "नहीं",
+        3375,
+        3644
+      ],
+      [
+        "है",
+        3644,
+        3750
+      ],
+      [
+        "इसे",
+        4080,
+        4270
+      ],
+      [
+        "किसी",
+        4330,
+        4430
+      ],
+      [
+        "के",
+        4490,
+        4680
+      ],
+      [
+        "साथ",
+        4750,
+        4860
+      ],
+      [
+        "मत",
+        4920,
+        5148
+      ],
+      [
+        "रखिए",
+        5148,
+        5460
+      ]
+    ],
+    "vo_ok_g6_nayan": [
+      [
+        "आँख",
+        180,
+        570
+      ],
+      [
+        "और",
+        720,
+        947
+      ],
+      [
+        "नयन",
+        947,
+        1250
+      ],
+      [
+        "मतलब",
+        1550,
+        1880
+      ],
+      [
+        "एक",
+        2070,
+        2180
+      ],
+      [
+        "ही",
+        2350,
+        2460
+      ]
+    ],
+    "vo_rev_g6_nayan": [
+      [
+        "नयन",
+        310,
+        750
+      ],
+      [
+        "का",
+        750,
+        919
+      ],
+      [
+        "मतलब",
+        919,
+        1495
+      ],
+      [
+        "भी",
+        1495,
+        1630
+      ],
+      [
+        "है",
+        1750,
+        1870
+      ],
+      [
+        "आँख",
+        1870,
+        2090
+      ],
+      [
+        "नयन",
+        2720,
+        3051
+      ],
+      [
+        "को",
+        3051,
+        3178
+      ],
+      [
+        "आँख",
+        3178,
+        3438
+      ],
+      [
+        "के",
+        3438,
+        3540
+      ],
+      [
+        "साथ",
+        3680,
+        3989
+      ],
+      [
+        "रखिए",
+        3989,
+        4400
+      ]
+    ],
+    "vo_g6_prompt": [
+      [
+        "आँख",
+        120,
+        430
+      ],
+      [
+        "के",
+        540,
+        784
+      ],
+      [
+        "दो",
+        784,
+        980
+      ],
+      [
+        "समान",
+        1090,
+        1362
+      ],
+      [
+        "अर्थ",
+        1362,
+        1530
+      ],
+      [
+        "वाले",
+        1670,
+        1914
+      ],
+      [
+        "शब्द",
+        1914,
+        2130
+      ],
+      [
+        "हैं",
+        2240,
+        2350
+      ],
+      [
+        "दोनों",
+        2720,
+        3044
+      ],
+      [
+        "को",
+        3044,
+        3200
+      ],
+      [
+        "खींचकर",
+        3260,
+        3750
+      ],
+      [
+        "आँख",
+        4020,
+        4470
+      ],
+      [
+        "के",
+        4550,
+        4660
+      ],
+      [
+        "साथ",
+        4790,
+        4850
+      ],
+      [
+        "रखिए",
+        5010,
+        5100
+      ]
+    ],
+    "vo_g6_hint1": [
+      [
+        "फिर",
+        300,
+        639
+      ],
+      [
+        "से",
+        639,
+        790
+      ],
+      [
+        "देखिए",
+        940,
+        1080
+      ],
+      [
+        "शब्द",
+        1550,
+        1787
+      ],
+      [
+        "को",
+        1787,
+        1860
+      ],
+      [
+        "उस",
+        1940,
+        2130
+      ],
+      [
+        "शब्द",
+        2280,
+        2380
+      ],
+      [
+        "के",
+        2510,
+        2670
+      ],
+      [
+        "साथ",
+        2770,
+        2860
+      ],
+      [
+        "रखिए",
+        2940,
+        3250
+      ],
+      [
+        "जिसका",
+        3390,
+        3530
+      ],
+      [
+        "मतलब",
+        3750,
+        4402
+      ],
+      [
+        "वही",
+        4402,
+        4747
+      ],
+      [
+        "हो",
+        4747,
+        4900
+      ]
+    ],
+    "vo_g6_hint2": [
+      [
+        "अब",
+        260,
+        360
+      ],
+      [
+        "सोचिए",
+        510,
+        920
+      ],
+      [
+        "किस",
+        1220,
+        1300
+      ],
+      [
+        "शब्द",
+        1410,
+        1562
+      ],
+      [
+        "का",
+        1562,
+        1630
+      ],
+      [
+        "मतलब",
+        1770,
+        2286
+      ],
+      [
+        "यही",
+        2286,
+        2559
+      ],
+      [
+        "है",
+        2559,
+        2680
+      ]
+    ],
+    "vo_ok_g3_megh": [
+      [
+        "बादल",
+        280,
+        713
+      ],
+      [
+        "और",
+        713,
+        1013
+      ],
+      [
+        "मेघ",
+        1013,
+        1280
+      ],
+      [
+        "मतलब",
+        1550,
+        1981
+      ],
+      [
+        "एक",
+        1981,
+        2209
+      ],
+      [
+        "ही",
+        2209,
+        2310
+      ]
+    ],
+    "vo_rev_g3_megh": [
+      [
+        "मेघ",
+        250,
+        569
+      ],
+      [
+        "का",
+        569,
+        690
+      ],
+      [
+        "मतलब",
+        750,
+        1348
+      ],
+      [
+        "है",
+        1348,
+        1525
+      ],
+      [
+        "बादल",
+        1525,
+        1950
+      ],
+      [
+        "मेघ",
+        2390,
+        2591
+      ],
+      [
+        "को",
+        2591,
+        2680
+      ],
+      [
+        "बादल",
+        2790,
+        3295
+      ],
+      [
+        "के",
+        3295,
+        3450
+      ],
+      [
+        "साथ",
+        3520,
+        3800
+      ],
+      [
+        "रखिए",
+        3950,
+        4070
+      ]
+    ],
+    "vo_ok_g3_chandrama": [
+      [
+        "चाँद",
+        300,
+        636
+      ],
+      [
+        "और",
+        636,
+        900
+      ],
+      [
+        "चंद्रमा",
+        1020,
+        1500
+      ],
+      [
+        "मतलब",
+        1920,
+        2334
+      ],
+      [
+        "एक",
+        2334,
+        2440
+      ],
+      [
+        "ही",
+        2510,
+        2650
+      ]
+    ],
+    "vo_rev_g3_chandrama": [
+      [
+        "चंद्रमा",
+        250,
+        720
+      ],
+      [
+        "का",
+        780,
+        899
+      ],
+      [
+        "मतलब",
+        899,
+        1440
+      ],
+      [
+        "है",
+        1620,
+        1754
+      ],
+      [
+        "चाँद",
+        1754,
+        2000
+      ],
+      [
+        "चंद्रमा",
+        2500,
+        2820
+      ],
+      [
+        "को",
+        2820,
+        2960
+      ],
+      [
+        "चाँद",
+        3030,
+        3140
+      ],
+      [
+        "के",
+        3260,
+        3880
+      ],
+      [
+        "साथ",
+        3990,
+        4070
+      ],
+      [
+        "रखिए",
+        4230,
+        4330
+      ]
+    ],
+    "vo_ok_g3_pawan": [
+      [
+        "हवा",
+        210,
+        486
+      ],
+      [
+        "और",
+        486,
+        760
+      ],
+      [
+        "पवन",
+        830,
+        1130
+      ],
+      [
+        "मतलब",
+        1460,
+        1874
+      ],
+      [
+        "एक",
+        1874,
+        2093
+      ],
+      [
+        "ही",
+        2093,
+        2190
+      ]
+    ],
+    "vo_rev_g3_pawan": [
+      [
+        "पवन",
+        210,
+        608
+      ],
+      [
+        "का",
+        608,
+        810
+      ],
+      [
+        "मतलब",
+        880,
+        1250
+      ],
+      [
+        "है",
+        1430,
+        1565
+      ],
+      [
+        "हवा",
+        1565,
+        1780
+      ],
+      [
+        "पवन",
+        2260,
+        2662
+      ],
+      [
+        "को",
+        2662,
+        2750
+      ],
+      [
+        "हवा",
+        2830,
+        3095
+      ],
+      [
+        "के",
+        3095,
+        3280
+      ],
+      [
+        "साथ",
+        3340,
+        3460
+      ],
+      [
+        "रखिए",
+        3520,
+        3900
+      ]
+    ],
+    "vo_g3_prompt": [
+      [
+        "हर",
+        290,
+        634
+      ],
+      [
+        "शब्द",
+        634,
+        920
+      ],
+      [
+        "को",
+        1000,
+        1130
+      ],
+      [
+        "खींचकर",
+        1320,
+        1540
+      ],
+      [
+        "उसी",
+        1600,
+        1780
+      ],
+      [
+        "मतलब",
+        2080,
+        2753
+      ],
+      [
+        "वाले",
+        2753,
+        3109
+      ],
+      [
+        "शब्द",
+        3109,
+        3510
+      ],
+      [
+        "के",
+        3590,
+        3663
+      ],
+      [
+        "साथ",
+        3663,
+        3980
+      ],
+      [
+        "रखिए",
+        4150,
+        4290
+      ]
+    ],
+    "vo_g3_hint1": [
+      [
+        "फिर",
+        250,
+        450
+      ],
+      [
+        "से",
+        550,
+        780
+      ],
+      [
+        "देखिए",
+        930,
+        1020
+      ],
+      [
+        "शब्द",
+        1440,
+        1613
+      ],
+      [
+        "को",
+        1613,
+        1690
+      ],
+      [
+        "उस",
+        1840,
+        2010
+      ],
+      [
+        "शब्द",
+        2220,
+        2340
+      ],
+      [
+        "के",
+        2430,
+        2610
+      ],
+      [
+        "साथ",
+        2740,
+        2840
+      ],
+      [
+        "रखिए",
+        2920,
+        3230
+      ],
+      [
+        "जिसका",
+        3370,
+        3490
+      ],
+      [
+        "मतलब",
+        3660,
+        4240
+      ],
+      [
+        "वही",
+        4330,
+        4561
+      ],
+      [
+        "हो",
+        4561,
+        4700
+      ]
+    ],
+    "vo_g3_hint2": [
+      [
+        "अब",
+        260,
+        350
+      ],
+      [
+        "सोचिए",
+        510,
+        860
+      ],
+      [
+        "किस",
+        1240,
+        1360
+      ],
+      [
+        "शब्द",
+        1450,
+        1584
+      ],
+      [
+        "का",
+        1584,
+        1660
+      ],
+      [
+        "मतलब",
+        1780,
+        2239
+      ],
+      [
+        "यही",
+        2239,
+        2482
+      ],
+      [
+        "है",
+        2482,
+        2590
+      ]
+    ],
+    "vo_ok_g8_pustak": [
+      [
+        "किताब",
+        130,
+        625
+      ],
+      [
+        "और",
+        625,
+        930
+      ],
+      [
+        "पुस्तक",
+        1050,
+        1160
+      ],
+      [
+        "मतलब",
+        1470,
+        1861
+      ],
+      [
+        "एक",
+        1861,
+        2068
+      ],
+      [
+        "ही",
+        2068,
+        2160
+      ]
+    ],
+    "vo_rev_g8_pustak": [
+      [
+        "पुस्तक",
+        270,
+        370
+      ],
+      [
+        "का",
+        510,
+        590
+      ],
+      [
+        "मतलब",
+        680,
+        1187
+      ],
+      [
+        "है",
+        1187,
+        1270
+      ],
+      [
+        "किताब",
+        1350,
+        1710
+      ],
+      [
+        "पुस्तक",
+        2190,
+        2280
+      ],
+      [
+        "को",
+        2420,
+        2490
+      ],
+      [
+        "किताब",
+        2600,
+        3050
+      ],
+      [
+        "के",
+        3150,
+        3182
+      ],
+      [
+        "साथ",
+        3182,
+        3472
+      ],
+      [
+        "रखिए",
+        3472,
+        3860
+      ]
+    ],
+    "vo_ok_g8_maarg": [
+      [
+        "रास्ता",
+        260,
+        520
+      ],
+      [
+        "और",
+        700,
+        1055
+      ],
+      [
+        "मार्ग",
+        1055,
+        1370
+      ],
+      [
+        "मतलब",
+        1600,
+        1980
+      ],
+      [
+        "एक",
+        1980,
+        2181
+      ],
+      [
+        "ही",
+        2181,
+        2270
+      ]
+    ],
+    "vo_rev_g8_maarg": [
+      [
+        "मार्ग",
+        220,
+        540
+      ],
+      [
+        "का",
+        640,
+        728
+      ],
+      [
+        "मतलब",
+        728,
+        1345
+      ],
+      [
+        "है",
+        1345,
+        1490
+      ],
+      [
+        "रास्ता",
+        1630,
+        1710
+      ],
+      [
+        "मार्ग",
+        2340,
+        2520
+      ],
+      [
+        "को",
+        2520,
+        2600
+      ],
+      [
+        "रास्ता",
+        2710,
+        3000
+      ],
+      [
+        "के",
+        3100,
+        3182
+      ],
+      [
+        "साथ",
+        3182,
+        3485
+      ],
+      [
+        "रखिए",
+        3485,
+        3890
+      ]
+    ],
+    "vo_ok_g8_pushp": [
+      [
+        "फूल",
+        230,
+        530
+      ],
+      [
+        "और",
+        590,
+        740
+      ],
+      [
+        "पुष्प",
+        840,
+        1060
+      ],
+      [
+        "मतलब",
+        1500,
+        1948
+      ],
+      [
+        "एक",
+        1948,
+        2090
+      ],
+      [
+        "ही",
+        2190,
+        2290
+      ]
+    ],
+    "vo_rev_g8_pushp": [
+      [
+        "पुष्प",
+        230,
+        390
+      ],
+      [
+        "का",
+        460,
+        688
+      ],
+      [
+        "मतलब",
+        688,
+        1240
+      ],
+      [
+        "है",
+        1340,
+        1408
+      ],
+      [
+        "फूल",
+        1408,
+        1670
+      ],
+      [
+        "पुष्प",
+        2050,
+        2240
+      ],
+      [
+        "को",
+        2300,
+        2540
+      ],
+      [
+        "फूल",
+        2630,
+        2810
+      ],
+      [
+        "के",
+        2810,
+        3020
+      ],
+      [
+        "साथ",
+        3100,
+        3230
+      ],
+      [
+        "रखिए",
+        3290,
+        3670
+      ]
+    ],
+    "vo_g8_prompt": [
+      [
+        "इन",
+        150,
+        330
+      ],
+      [
+        "तीनों",
+        390,
+        750
+      ],
+      [
+        "शब्दों",
+        750,
+        1068
+      ],
+      [
+        "के",
+        1068,
+        1270
+      ],
+      [
+        "समान",
+        1360,
+        1630
+      ],
+      [
+        "अर्थ",
+        1630,
+        1880
+      ],
+      [
+        "वाले",
+        2010,
+        2280
+      ],
+      [
+        "शब्द",
+        2280,
+        2520
+      ],
+      [
+        "खींचकर",
+        2670,
+        3260
+      ],
+      [
+        "सही",
+        3370,
+        3632
+      ],
+      [
+        "शब्द",
+        3632,
+        3894
+      ],
+      [
+        "के",
+        3894,
+        4000
+      ],
+      [
+        "साथ",
+        4070,
+        4200
+      ],
+      [
+        "रखिए",
+        4290,
+        4650
+      ]
+    ],
+    "vo_g8_hint1": [
+      [
+        "फिर",
+        120,
+        432
+      ],
+      [
+        "से",
+        432,
+        605
+      ],
+      [
+        "देखिए",
+        605,
+        1020
+      ],
+      [
+        "शब्द",
+        1460,
+        1700
+      ],
+      [
+        "को",
+        1800,
+        1861
+      ],
+      [
+        "उस",
+        1861,
+        2090
+      ],
+      [
+        "शब्द",
+        2300,
+        2544
+      ],
+      [
+        "के",
+        2544,
+        2679
+      ],
+      [
+        "साथ",
+        2679,
+        2910
+      ],
+      [
+        "रखिए",
+        2970,
+        3290
+      ],
+      [
+        "जिसका",
+        3380,
+        3600
+      ],
+      [
+        "मतलब",
+        3780,
+        4454
+      ],
+      [
+        "वही",
+        4454,
+        4811
+      ],
+      [
+        "हो",
+        4811,
+        4970
+      ]
+    ],
+    "vo_g8_hint2": [
+      [
+        "अब",
+        240,
+        320
+      ],
+      [
+        "सोचिए",
+        530,
+        930
+      ],
+      [
+        "किस",
+        1380,
+        1626
+      ],
+      [
+        "शब्द",
+        1626,
+        1730
+      ],
+      [
+        "का",
+        1830,
+        2009
+      ],
+      [
+        "मतलब",
+        2009,
+        2474
+      ],
+      [
+        "यही",
+        2474,
+        2721
+      ],
+      [
+        "है",
+        2721,
+        2830
+      ]
+    ],
+    "vo_t3_prompt": [
+      [
+        "यह",
+        250,
+        574
+      ],
+      [
+        "वाक्य",
+        574,
+        898
+      ],
+      [
+        "सुनिए",
+        898,
+        1330
+      ],
+      [
+        "बगीचा",
+        1900,
+        2195
+      ],
+      [
+        "बहुत",
+        2195,
+        2490
+      ],
+      [
+        "सुंदर",
+        2490,
+        2790
+      ],
+      [
+        "है",
+        2920,
+        3061
+      ],
+      [
+        "आइए",
+        3061,
+        3400
+      ],
+      [
+        "सुंदर",
+        3910,
+        4360
+      ],
+      [
+        "की",
+        4690,
+        4860
+      ],
+      [
+        "जगह",
+        4860,
+        5302
+      ],
+      [
+        "दूसरा",
+        5302,
+        5710
+      ],
+      [
+        "शब्द",
+        5770,
+        6050
+      ],
+      [
+        "रखकर",
+        6050,
+        6627
+      ],
+      [
+        "देखें",
+        6627,
+        6940
+      ]
+    ],
+    "vo_t3_summary": [
+      [
+        "शब्द",
+        210,
+        467
+      ],
+      [
+        "को",
+        467,
+        590
+      ],
+      [
+        "वाक्य",
+        670,
+        866
+      ],
+      [
+        "में",
+        866,
+        1030
+      ],
+      [
+        "रखकर",
+        1130,
+        1500
+      ],
+      [
+        "देखिए",
+        1610,
+        2130
+      ],
+      [
+        "मतलब",
+        2700,
+        3155
+      ],
+      [
+        "वही",
+        3155,
+        3396
+      ],
+      [
+        "रहे",
+        3396,
+        3610
+      ],
+      [
+        "तो",
+        4290,
+        4359
+      ],
+      [
+        "वह",
+        4359,
+        4484
+      ],
+      [
+        "समान",
+        4484,
+        4650
+      ],
+      [
+        "अर्थ",
+        4790,
+        5133
+      ],
+      [
+        "वाला",
+        5133,
+        5475
+      ],
+      [
+        "शब्द",
+        5475,
+        5818
+      ],
+      [
+        "है",
+        5818,
+        5970
+      ]
+    ],
+    "vo_t3_d1": [
+      [
+        "बगीचा",
+        220,
+        510
+      ],
+      [
+        "बहुत",
+        580,
+        881
+      ],
+      [
+        "खूबसूरत",
+        881,
+        1390
+      ],
+      [
+        "है",
+        1520,
+        1890
+      ],
+      [
+        "मतलब",
+        2220,
+        2630
+      ],
+      [
+        "वही",
+        2630,
+        2847
+      ],
+      [
+        "रहा",
+        2847,
+        3040
+      ],
+      [
+        "सुंदर",
+        3520,
+        3737
+      ],
+      [
+        "और",
+        3737,
+        3874
+      ],
+      [
+        "खूबसूरत",
+        3874,
+        4180
+      ],
+      [
+        "का",
+        4310,
+        4490
+      ],
+      [
+        "मतलब",
+        4560,
+        4932
+      ],
+      [
+        "एक",
+        4932,
+        5186
+      ],
+      [
+        "ही",
+        5186,
+        5327
+      ],
+      [
+        "है",
+        5327,
+        5440
+      ]
+    ],
+    "vo_t3_ghost": [
+      [
+        "देखिए",
+        270,
+        700
+      ],
+      [
+        "शब्द",
+        1260,
+        1405
+      ],
+      [
+        "को",
+        1405,
+        1470
+      ],
+      [
+        "खींचकर",
+        1710,
+        2380
+      ],
+      [
+        "वाक्य",
+        2440,
+        2670
+      ],
+      [
+        "में",
+        2890,
+        3100
+      ],
+      [
+        "ऐसे",
+        3200,
+        3510
+      ],
+      [
+        "रखते",
+        3580,
+        3950
+      ],
+      [
+        "हैं",
+        4120,
+        4340
+      ]
+    ],
+    "vo_t5_prompt": [
+      [
+        "यह",
+        230,
+        680
+      ],
+      [
+        "वाक्य",
+        790,
+        900
+      ],
+      [
+        "सुनिए",
+        1010,
+        1340
+      ],
+      [
+        "आसमान",
+        1980,
+        2150
+      ],
+      [
+        "में",
+        2300,
+        2518
+      ],
+      [
+        "पतंग",
+        2518,
+        2970
+      ],
+      [
+        "उड़",
+        3050,
+        3300
+      ],
+      [
+        "रही",
+        3420,
+        3842
+      ],
+      [
+        "है",
+        3842,
+        4030
+      ],
+      [
+        "आसमान",
+        4730,
+        4884
+      ],
+      [
+        "की",
+        4884,
+        4920
+      ],
+      [
+        "जगह",
+        5070,
+        5507
+      ],
+      [
+        "कौन-सा",
+        5507,
+        5910
+      ],
+      [
+        "शब्द",
+        6170,
+        6704
+      ],
+      [
+        "रखें",
+        6704,
+        7250
+      ],
+      [
+        "कि",
+        7570,
+        7706
+      ],
+      [
+        "मतलब",
+        7706,
+        8168
+      ],
+      [
+        "न",
+        8168,
+        8304
+      ],
+      [
+        "बदले",
+        8304,
+        8630
+      ]
+    ],
+    "vo_t5_hint1": [
+      [
+        "मतलब",
+        220,
+        676
+      ],
+      [
+        "बदल",
+        676,
+        1025
+      ],
+      [
+        "गया",
+        1025,
+        1240
+      ],
+      [
+        "फिर",
+        1780,
+        1930
+      ],
+      [
+        "से",
+        2020,
+        2110
+      ],
+      [
+        "सोचिए",
+        2190,
+        2590
+      ]
+    ],
+    "vo_t5_hint2": [
+      [
+        "वह",
+        250,
+        604
+      ],
+      [
+        "शब्द",
+        604,
+        930
+      ],
+      [
+        "चुनिए",
+        1020,
+        1430
+      ],
+      [
+        "जिसका",
+        1600,
+        1740
+      ],
+      [
+        "मतलब",
+        1860,
+        2300
+      ],
+      [
+        "आसमान",
+        2460,
+        2620
+      ],
+      [
+        "जैसा",
+        2750,
+        3220
+      ],
+      [
+        "ही",
+        3290,
+        3497
+      ],
+      [
+        "हो",
+        3497,
+        3710
+      ]
+    ],
+    "vo_t5_hint3": [
+      [
+        "यह",
+        220,
+        560
+      ],
+      [
+        "देखिए",
+        710,
+        840
+      ],
+      [
+        "आकाश",
+        1180,
+        1680
+      ],
+      [
+        "आसमान",
+        2130,
+        2239
+      ],
+      [
+        "और",
+        2239,
+        2290
+      ],
+      [
+        "आकाश",
+        2430,
+        2700
+      ],
+      [
+        "का",
+        2780,
+        2978
+      ],
+      [
+        "मतलब",
+        2978,
+        3550
+      ],
+      [
+        "एक",
+        3650,
+        3768
+      ],
+      [
+        "ही",
+        3768,
+        3890
+      ],
+      [
+        "है",
+        4040,
+        4220
+      ],
+      [
+        "आकाश",
+        4660,
+        4977
+      ],
+      [
+        "पर",
+        4977,
+        5197
+      ],
+      [
+        "टैप",
+        5197,
+        5310
+      ],
+      [
+        "कीजिए",
+        5410,
+        5710
+      ]
+    ],
+    "vo_t5_correct": [
+      [
+        "शाबाश",
+        250,
+        920
+      ],
+      [
+        "आकाश",
+        1410,
+        1842
+      ],
+      [
+        "में",
+        1842,
+        2070
+      ],
+      [
+        "पतंग",
+        2170,
+        2540
+      ],
+      [
+        "उड़",
+        2630,
+        2818
+      ],
+      [
+        "रही",
+        2818,
+        3117
+      ],
+      [
+        "है",
+        3117,
+        3250
+      ],
+      [
+        "मतलब",
+        3750,
+        4140
+      ],
+      [
+        "वही",
+        4270,
+        4556
+      ],
+      [
+        "रहा",
+        4556,
+        4810
+      ]
+    ],
+    "vo_why_t5_taare": [
+      [
+        "आसमान",
+        240,
+        440
+      ],
+      [
+        "में",
+        550,
+        839
+      ],
+      [
+        "तारे",
+        839,
+        1258
+      ],
+      [
+        "होते",
+        1258,
+        1570
+      ],
+      [
+        "हैं",
+        1640,
+        1920
+      ],
+      [
+        "पर",
+        2210,
+        2340
+      ],
+      [
+        "तारे",
+        2440,
+        2634
+      ],
+      [
+        "का",
+        2634,
+        2752
+      ],
+      [
+        "मतलब",
+        2752,
+        3153
+      ],
+      [
+        "आसमान",
+        3153,
+        3530
+      ],
+      [
+        "नहीं",
+        3640,
+        4093
+      ],
+      [
+        "है",
+        4093,
+        4270
+      ]
+    ],
+    "vo_why_t5_chammach": [
+      [
+        "चम्मच",
+        270,
+        710
+      ],
+      [
+        "का",
+        770,
+        1020
+      ],
+      [
+        "मतलब",
+        1090,
+        1540
+      ],
+      [
+        "आसमान",
+        1660,
+        2069
+      ],
+      [
+        "नहीं",
+        2069,
+        2314
+      ],
+      [
+        "है",
+        2314,
+        2410
+      ]
+    ],
+    "vo_g5_prompt": [
+      [
+        "यह",
+        260,
+        480
+      ],
+      [
+        "वाक्य",
+        670,
+        844
+      ],
+      [
+        "सुनिए",
+        844,
+        1096
+      ],
+      [
+        "आज",
+        1096,
+        1320
+      ],
+      [
+        "सोनू",
+        1400,
+        1444
+      ],
+      [
+        "बहुत",
+        1444,
+        1630
+      ],
+      [
+        "खुश",
+        1710,
+        1850
+      ],
+      [
+        "है",
+        2290,
+        2429
+      ],
+      [
+        "खुश",
+        2429,
+        2540
+      ],
+      [
+        "की",
+        2600,
+        2819
+      ],
+      [
+        "जगह",
+        2819,
+        3181
+      ],
+      [
+        "कौन-सा",
+        3181,
+        3543
+      ],
+      [
+        "शब्द",
+        3543,
+        3794
+      ],
+      [
+        "रखें",
+        3794,
+        4050
+      ],
+      [
+        "कि",
+        4240,
+        4359
+      ],
+      [
+        "मतलब",
+        4359,
+        4765
+      ],
+      [
+        "न",
+        4765,
+        4884
+      ],
+      [
+        "बदले",
+        4884,
+        5170
+      ]
+    ],
+    "vo_g5_hint1": [
+      [
+        "मतलब",
+        150,
+        539
+      ],
+      [
+        "बदल",
+        539,
+        837
+      ],
+      [
+        "गया",
+        837,
+        1020
+      ],
+      [
+        "फिर",
+        1370,
+        1600
+      ],
+      [
+        "से",
+        1690,
+        1731
+      ],
+      [
+        "सोचिए",
+        1731,
+        2040
+      ]
+    ],
+    "vo_g5_hint2": [
+      [
+        "वह",
+        220,
+        495
+      ],
+      [
+        "शब्द",
+        495,
+        740
+      ],
+      [
+        "चुनिए",
+        890,
+        1310
+      ],
+      [
+        "जो",
+        1530,
+        1576
+      ],
+      [
+        "खुश",
+        1576,
+        1650
+      ],
+      [
+        "जैसा",
+        1780,
+        2030
+      ],
+      [
+        "ही",
+        2110,
+        2230
+      ],
+      [
+        "मन",
+        2310,
+        2667
+      ],
+      [
+        "बताए",
+        2667,
+        3130
+      ]
+    ],
+    "vo_g5_hint3": [
+      [
+        "यह",
+        200,
+        570
+      ],
+      [
+        "देखिए",
+        710,
+        870
+      ],
+      [
+        "प्रसन्न",
+        1160,
+        1650
+      ],
+      [
+        "खुश",
+        2050,
+        2330
+      ],
+      [
+        "और",
+        2410,
+        2520
+      ],
+      [
+        "प्रसन्न",
+        2580,
+        2901
+      ],
+      [
+        "का",
+        2901,
+        3039
+      ],
+      [
+        "मतलब",
+        3039,
+        3440
+      ],
+      [
+        "एक",
+        3520,
+        3710
+      ],
+      [
+        "ही",
+        3770,
+        3890
+      ],
+      [
+        "है",
+        3890,
+        4000
+      ],
+      [
+        "प्रसन्न",
+        4390,
+        4730
+      ],
+      [
+        "पर",
+        4790,
+        4900
+      ],
+      [
+        "टैप",
+        4960,
+        5080
+      ],
+      [
+        "कीजिए",
+        5190,
+        5550
+      ]
+    ],
+    "vo_g5_correct": [
+      [
+        "शाबाश",
+        320,
+        720
+      ],
+      [
+        "आज",
+        1120,
+        1280
+      ],
+      [
+        "सोनू",
+        1470,
+        1714
+      ],
+      [
+        "बहुत",
+        1714,
+        2040
+      ],
+      [
+        "प्रसन्न",
+        2150,
+        2509
+      ],
+      [
+        "है",
+        2509,
+        2620
+      ],
+      [
+        "मतलब",
+        3010,
+        3490
+      ],
+      [
+        "वही",
+        3490,
+        3744
+      ],
+      [
+        "रहा",
+        3744,
+        3970
+      ]
+    ],
+    "vo_why_g5_tohfa": [
+      [
+        "तोहफ़ा",
+        190,
+        570
+      ],
+      [
+        "पाकर",
+        650,
+        1010
+      ],
+      [
+        "सोनू",
+        1180,
+        1491
+      ],
+      [
+        "खुश",
+        1491,
+        1802
+      ],
+      [
+        "है",
+        1802,
+        1940
+      ],
+      [
+        "पर",
+        2290,
+        2341
+      ],
+      [
+        "तोहफ़ा",
+        2341,
+        2410
+      ],
+      [
+        "का",
+        2570,
+        2740
+      ],
+      [
+        "मतलब",
+        2830,
+        3250
+      ],
+      [
+        "खुश",
+        3340,
+        3674
+      ],
+      [
+        "नहीं",
+        3674,
+        4038
+      ],
+      [
+        "है",
+        4038,
+        4180
+      ]
+    ],
+    "vo_why_g5_pencil": [
+      [
+        "पेंसिल",
+        240,
+        470
+      ],
+      [
+        "का",
+        580,
+        735
+      ],
+      [
+        "मतलब",
+        735,
+        1230
+      ],
+      [
+        "खुश",
+        1440,
+        1743
+      ],
+      [
+        "नहीं",
+        1743,
+        2086
+      ],
+      [
+        "है",
+        2086,
+        2220
+      ]
+    ],
+    "vo_g4_prompt": [
+      [
+        "यह",
+        180,
+        456
+      ],
+      [
+        "वाक्य",
+        456,
+        680
+      ],
+      [
+        "सुनिए",
+        750,
+        1100
+      ],
+      [
+        "बिल्ली",
+        1290,
+        1428
+      ],
+      [
+        "को",
+        1428,
+        1490
+      ],
+      [
+        "देखकर",
+        1640,
+        2000
+      ],
+      [
+        "चूहे",
+        2070,
+        2247
+      ],
+      [
+        "को",
+        2247,
+        2363
+      ],
+      [
+        "डर",
+        2363,
+        2573
+      ],
+      [
+        "लगा",
+        2573,
+        2760
+      ],
+      [
+        "डर",
+        3270,
+        3570
+      ],
+      [
+        "की",
+        3640,
+        3728
+      ],
+      [
+        "जगह",
+        3728,
+        4120
+      ],
+      [
+        "कौन-सा",
+        4240,
+        4673
+      ],
+      [
+        "शब्द",
+        4673,
+        4990
+      ],
+      [
+        "रखें",
+        5070,
+        5280
+      ],
+      [
+        "कि",
+        5530,
+        5653
+      ],
+      [
+        "मतलब",
+        5653,
+        6072
+      ],
+      [
+        "न",
+        6072,
+        6195
+      ],
+      [
+        "बदले",
+        6195,
+        6490
+      ]
+    ],
+    "vo_g4_hint1": [
+      [
+        "मतलब",
+        260,
+        604
+      ],
+      [
+        "बदल",
+        604,
+        868
+      ],
+      [
+        "गया",
+        868,
+        1030
+      ],
+      [
+        "फिर",
+        1430,
+        1520
+      ],
+      [
+        "से",
+        1590,
+        1810
+      ],
+      [
+        "सोचिए",
+        1870,
+        2020
+      ]
+    ],
+    "vo_g4_hint2": [
+      [
+        "वह",
+        260,
+        541
+      ],
+      [
+        "शब्द",
+        541,
+        790
+      ],
+      [
+        "चुनिए",
+        900,
+        1328
+      ],
+      [
+        "जो",
+        1328,
+        1460
+      ],
+      [
+        "डर",
+        1700,
+        2020
+      ],
+      [
+        "जैसा",
+        2080,
+        2330
+      ],
+      [
+        "ही",
+        2400,
+        2530
+      ],
+      [
+        "एहसास",
+        2620,
+        3260
+      ],
+      [
+        "बताए",
+        3410,
+        3730
+      ]
+    ],
+    "vo_g4_hint3": [
+      [
+        "यह",
+        150,
+        450
+      ],
+      [
+        "देखिए",
+        600,
+        700
+      ],
+      [
+        "भय",
+        1140,
+        1400
+      ],
+      [
+        "डर",
+        1950,
+        2178
+      ],
+      [
+        "और",
+        2178,
+        2300
+      ],
+      [
+        "भय",
+        2380,
+        2634
+      ],
+      [
+        "का",
+        2634,
+        2760
+      ],
+      [
+        "मतलब",
+        2760,
+        3070
+      ],
+      [
+        "एक",
+        3170,
+        3310
+      ],
+      [
+        "ही",
+        3390,
+        3520
+      ],
+      [
+        "है",
+        3650,
+        3860
+      ],
+      [
+        "भय",
+        4320,
+        4540
+      ],
+      [
+        "पर",
+        4600,
+        4768
+      ],
+      [
+        "टैप",
+        4768,
+        4890
+      ],
+      [
+        "कीजिए",
+        4990,
+        5290
+      ]
+    ],
+    "vo_g4_correct": [
+      [
+        "शाबाश",
+        260,
+        880
+      ],
+      [
+        "बिल्ली",
+        1240,
+        1530
+      ],
+      [
+        "को",
+        1530,
+        1692
+      ],
+      [
+        "देखकर",
+        1692,
+        2210
+      ],
+      [
+        "चूहे",
+        2310,
+        2530
+      ],
+      [
+        "को",
+        2530,
+        2692
+      ],
+      [
+        "भय",
+        2692,
+        2982
+      ],
+      [
+        "लगा",
+        2982,
+        3240
+      ],
+      [
+        "मतलब",
+        3590,
+        4040
+      ],
+      [
+        "वही",
+        4040,
+        4278
+      ],
+      [
+        "रहा",
+        4278,
+        4490
+      ]
+    ],
+    "vo_why_g4_billi": [
+      [
+        "बिल्ली",
+        290,
+        639
+      ],
+      [
+        "से",
+        639,
+        770
+      ],
+      [
+        "चूहा",
+        850,
+        1181
+      ],
+      [
+        "डरता",
+        1181,
+        1685
+      ],
+      [
+        "है",
+        1685,
+        1840
+      ],
+      [
+        "पर",
+        2250,
+        2509
+      ],
+      [
+        "बिल्ली",
+        2509,
+        2768
+      ],
+      [
+        "का",
+        2768,
+        2912
+      ],
+      [
+        "मतलब",
+        2912,
+        3402
+      ],
+      [
+        "डर",
+        3402,
+        3661
+      ],
+      [
+        "नहीं",
+        3661,
+        3955
+      ],
+      [
+        "है",
+        3955,
+        4070
+      ]
+    ],
+    "vo_why_g4_doodh": [
+      [
+        "दूध",
+        160,
+        474
+      ],
+      [
+        "का",
+        474,
+        600
+      ],
+      [
+        "मतलब",
+        660,
+        1241
+      ],
+      [
+        "डर",
+        1241,
+        1555
+      ],
+      [
+        "नहीं",
+        1555,
+        1911
+      ],
+      [
+        "है",
+        1911,
+        2050
+      ]
+    ],
+    "vo_g9_prompt": [
+      [
+        "यह",
+        150,
+        486
+      ],
+      [
+        "वाक्य",
+        486,
+        840
+      ],
+      [
+        "सुनिए",
+        930,
+        1270
+      ],
+      [
+        "शेर",
+        1640,
+        1896
+      ],
+      [
+        "को",
+        1896,
+        2040
+      ],
+      [
+        "बहुत",
+        2130,
+        2360
+      ],
+      [
+        "गुस्सा",
+        2450,
+        2690
+      ],
+      [
+        "आया",
+        2790,
+        2890
+      ],
+      [
+        "गुस्सा",
+        3010,
+        3245
+      ],
+      [
+        "की",
+        3245,
+        3350
+      ],
+      [
+        "जगह",
+        3830,
+        4010
+      ],
+      [
+        "कौन-सा",
+        4120,
+        4710
+      ],
+      [
+        "शब्द",
+        4810,
+        5347
+      ],
+      [
+        "रखें",
+        5347,
+        5860
+      ],
+      [
+        "कि",
+        6010,
+        6136
+      ],
+      [
+        "मतलब",
+        6136,
+        6563
+      ],
+      [
+        "न",
+        6563,
+        6688
+      ],
+      [
+        "बदले",
+        6688,
+        6990
+      ]
+    ],
+    "vo_g9_hint1": [
+      [
+        "मतलब",
+        290,
+        688
+      ],
+      [
+        "बदल",
+        688,
+        993
+      ],
+      [
+        "गया",
+        993,
+        1180
+      ],
+      [
+        "फिर",
+        1480,
+        1640
+      ],
+      [
+        "से",
+        1730,
+        1820
+      ],
+      [
+        "सोचिए",
+        1900,
+        2220
+      ]
+    ],
+    "vo_g9_hint2": [
+      [
+        "वह",
+        260,
+        566
+      ],
+      [
+        "शब्द",
+        566,
+        872
+      ],
+      [
+        "चुनिए",
+        872,
+        1280
+      ],
+      [
+        "जो",
+        1530,
+        1668
+      ],
+      [
+        "गुस्से",
+        1668,
+        1890
+      ],
+      [
+        "जैसा",
+        2050,
+        2340
+      ],
+      [
+        "ही",
+        2430,
+        2542
+      ],
+      [
+        "मन",
+        2542,
+        2858
+      ],
+      [
+        "बताए",
+        2858,
+        3280
+      ]
+    ],
+    "vo_g9_hint3": [
+      [
+        "यह",
+        150,
+        403
+      ],
+      [
+        "देखिए",
+        403,
+        740
+      ],
+      [
+        "क्रोध",
+        1250,
+        1462
+      ],
+      [
+        "गुस्सा",
+        1462,
+        1650
+      ],
+      [
+        "और",
+        2080,
+        2270
+      ],
+      [
+        "क्रोध",
+        2410,
+        2780
+      ],
+      [
+        "का",
+        2840,
+        2876
+      ],
+      [
+        "मतलब",
+        2876,
+        3441
+      ],
+      [
+        "एक",
+        3441,
+        3680
+      ],
+      [
+        "ही",
+        3740,
+        3907
+      ],
+      [
+        "है",
+        3907,
+        4040
+      ],
+      [
+        "क्रोध",
+        4410,
+        4700
+      ],
+      [
+        "पर",
+        4770,
+        4839
+      ],
+      [
+        "टैप",
+        4839,
+        5030
+      ],
+      [
+        "कीजिए",
+        5150,
+        5460
+      ]
+    ],
+    "vo_g9_correct": [
+      [
+        "शाबाश",
+        380,
+        1050
+      ],
+      [
+        "शेर",
+        1560,
+        1770
+      ],
+      [
+        "को",
+        1860,
+        1980
+      ],
+      [
+        "बहुत",
+        1980,
+        2340
+      ],
+      [
+        "क्रोध",
+        2480,
+        2755
+      ],
+      [
+        "आया",
+        2755,
+        3000
+      ],
+      [
+        "मतलब",
+        3500,
+        3900
+      ],
+      [
+        "वही",
+        4060,
+        4367
+      ],
+      [
+        "रहा",
+        4367,
+        4640
+      ]
+    ],
+    "vo_why_g9_dahaad": [
+      [
+        "गुस्से",
+        280,
+        487
+      ],
+      [
+        "में",
+        487,
+        630
+      ],
+      [
+        "शेर",
+        630,
+        837
+      ],
+      [
+        "दहाड़ता",
+        837,
+        1228
+      ],
+      [
+        "है",
+        1228,
+        1320
+      ],
+      [
+        "पर",
+        1750,
+        1988
+      ],
+      [
+        "दहाड़",
+        1988,
+        2333
+      ],
+      [
+        "का",
+        2333,
+        2500
+      ],
+      [
+        "मतलब",
+        2570,
+        2960
+      ],
+      [
+        "गुस्सा",
+        3040,
+        3154
+      ],
+      [
+        "नहीं",
+        3154,
+        3424
+      ],
+      [
+        "है",
+        3424,
+        3530
+      ]
+    ],
+    "vo_why_g9_katori": [
+      [
+        "कटोरी",
+        300,
+        636
+      ],
+      [
+        "का",
+        636,
+        765
+      ],
+      [
+        "मतलब",
+        765,
+        1203
+      ],
+      [
+        "गुस्सा",
+        1203,
+        1410
+      ],
+      [
+        "नहीं",
+        1540,
+        1856
+      ],
+      [
+        "है",
+        1856,
+        1980
+      ]
+    ],
+    "vo_cel_prompt": [
+      [
+        "वाह",
+        200,
+        540
+      ],
+      [
+        "आपने",
+        820,
+        1180
+      ],
+      [
+        "समान",
+        1290,
+        1730
+      ],
+      [
+        "अर्थ",
+        1790,
+        1902
+      ],
+      [
+        "वाले",
+        1902,
+        2153
+      ],
+      [
+        "शब्द",
+        2153,
+        2403
+      ],
+      [
+        "पहचानना",
+        2403,
+        2960
+      ],
+      [
+        "सीख",
+        3100,
+        3190
+      ],
+      [
+        "लिया",
+        3250,
+        3540
+      ]
+    ],
+    "vo_tap_again": [
+      [
+        "फिर",
+        130,
+        310
+      ],
+      [
+        "से",
+        400,
+        518
+      ],
+      [
+        "टैप",
+        518,
+        640
+      ],
+      [
+        "कीजिए",
+        740,
+        1100
+      ]
+    ],
+    "vo_landing": [
+      [
+        "नमस्ते",
+        280,
+        510
+      ],
+      [
+        "दोस्त",
+        640,
+        970
+      ],
+      [
+        "मैं",
+        1390,
+        1484
+      ],
+      [
+        "हूँ",
+        1484,
+        1578
+      ],
+      [
+        "स्विफ्टी",
+        1578,
+        1700
+      ],
+      [
+        "आज",
+        1840,
+        2180
+      ],
+      [
+        "हम",
+        2630,
+        2810
+      ],
+      [
+        "ऐसे",
+        2870,
+        3160
+      ],
+      [
+        "शब्द",
+        3240,
+        3520
+      ],
+      [
+        "सीखेंगे",
+        3670,
+        4150
+      ],
+      [
+        "जिनका",
+        4400,
+        4711
+      ],
+      [
+        "मतलब",
+        4711,
+        5100
+      ],
+      [
+        "एक",
+        5180,
+        5310
+      ],
+      [
+        "ही",
+        5430,
+        5650
+      ],
+      [
+        "होता",
+        5710,
+        5842
+      ],
+      [
+        "है",
+        5842,
+        5960
+      ]
+    ],
+    "vo_try_again": [
+      [
+        "एक",
+        260,
+        488
+      ],
+      [
+        "बार",
+        488,
+        650
+      ],
+      [
+        "फिर",
+        730,
+        920
+      ],
+      [
+        "सुनिए",
+        1050,
+        1350
+      ]
+    ],
+    "vo_pt_tutorial": [
+      [
+        "चलिए",
+        310,
+        630
+      ],
+      [
+        "शुरू",
+        860,
+        1073
+      ],
+      [
+        "करें",
+        1073,
+        1290
+      ]
+    ],
+    "vo_pt_guided": [
+      [
+        "चलिए",
+        220,
+        530
+      ],
+      [
+        "साथ",
+        740,
+        850
+      ],
+      [
+        "में",
+        950,
+        1070
+      ],
+      [
+        "करें",
+        1070,
+        1270
+      ]
+    ]
   }
 }
 </script>
@@ -6327,6 +12830,21 @@ const SwiftPAL = window.SwiftPAL = {
 };
 
 /* ---------- 3. AUDIO ---------- */
+/* [s03-stale-page] the page a timer callback belongs to (null = not inside a timer callback, or a fresh page) */
+window.__s03CbSeq = null;
+(function(){
+  const st = window.setTimeout;
+  window.setTimeout = function(fn, ms){
+    if(typeof fn !== "function") return st.apply(window, arguments);
+    const seq = (typeof state !== "undefined" && state) ? (state.mountSeq || 0) : 0;
+    const rest = Array.prototype.slice.call(arguments, 2);
+    return st.call(window, function(){
+      const prev = window.__s03CbSeq; window.__s03CbSeq = seq;
+      try{ return fn.apply(this, rest); } finally { window.__s03CbSeq = prev; }
+    }, ms);
+  };
+})();
+function _s03Stale(){ try{ return window.__s03CbSeq !== null && typeof state !== "undefined" && window.__s03CbSeq !== (state.mountSeq || 0); }catch(e){ return false; } }
 let isPlaying=false, currentAudio=null, currentVoiceSource=null, _audioGen=0, _voStart=0;
 /* [31x] ANDROID LOW-LATENCY VO — decode every short clip ONCE and replay it from memory.
    The tab plays over Wi-Fi from a LAN server; a per-play() fetch costs 200-500ms AT THE MOMENT the clip is
@@ -6352,7 +12870,7 @@ function _voiceContext(){
    so vo-lock never lifts. */
 function _resumeVoiceAudio(){
   const c=_voiceContext();
-  if(c && c.state==="suspended" && !document.hidden) try{ const p=c.resume(); if(p&&p.catch)p.catch(()=>{}); }catch(e){}   // [qa-ref] not while hidden
+  if(c && (c.state==="suspended" || c.state==="interrupted") && !document.hidden) try{ const p=c.resume(); if(p&&p.catch)p.catch(()=>{}); }catch(e){}   // [qa-ref] not while hidden
   return c;
 }
 function _loadVoiceBuffer(src){
@@ -6362,9 +12880,15 @@ function _loadVoiceBuffer(src){
   const p=(async()=>{
     const c=_voiceContext();
     if(!c||!window.fetch) throw new Error("Web Audio unavailable");
-    const r=await fetch(src,{cache:"force-cache"});
-    if(!r.ok) throw new Error("audio fetch failed: "+r.status);
-    const b=await c.decodeAudioData(await r.arrayBuffer());
+    /* [s03-net-stall] a download may not hang: 10 s, then one fresh try of 10 s */
+    const _get=async(ms,mode)=>{ const ab=(typeof AbortController!=="undefined")?new AbortController():null;
+      const tm=setTimeout(()=>{ try{ if(ab) ab.abort(); }catch(e){} }, ms);
+      try{ const r=await fetch(src,ab?{cache:mode,signal:ab.signal}:{cache:mode});
+        if(!r.ok) throw new Error("audio fetch failed: "+r.status);
+        return await r.arrayBuffer(); }
+      finally{ clearTimeout(tm); } };
+    let _ab; try{ _ab=await _get(10000,"force-cache"); }catch(e){ _ab=await _get(10000,"reload"); }
+    const b=await Promise.race([c.decodeAudioData(_ab), new Promise((_,rej)=>setTimeout(()=>rej(new Error("decode timeout")),8000))]);   /* [s03-vo-sure] */
     _voiceBuffers.set(src,b); return b;
   })();
   _voiceLoads.set(src,p);
@@ -6398,12 +12922,15 @@ function setPlaying(on){
      between two lines of one sequence. body.vo-busy greys a Next button that is already on screen during a replay. */
   document.body.classList.toggle("vo-busy", !!on);
   clearTimeout(setPlaying._spkT);
+  if(!on) window.__s03VoEnd = performance.now();   /* [s03-spk-blue] when the last voice ended */
   if(on) document.body.classList.add("spk-busy");
   else setPlaying._spkT = setTimeout(function spkFree(){
     if(isPlaying) return;
     /* [qa-ref] grey for the WHOLE self-running sequence (the T1 walk, the one-by-one option reveal), not only while a
        clip sounds: the short gaps between its clips must not flash the speaker blue (taps are ignored there anyway). */
-    if(typeof state !== "undefined" && (state.demoRunning || state.revealing)){ setPlaying._spkT = setTimeout(spkFree, 200); return; }
+    if(typeof state !== "undefined" && (state.demoRunning || state.revealing)
+       && document.body.classList.contains("tut-page")   /* only the teach walks: on the activity pages a card pop-in / demo with no voice leaves it blue */
+       && !window.__s03TapAgainSay && performance.now() - (window.__s03VoEnd || 0) < 2500){ setPlaying._spkT = setTimeout(spkFree, 200); return; }   /* [s03-spk-blue] */
     document.body.classList.remove("spk-busy"); }, 700);
   if(typeof bgmUpdate === "function") bgmUpdate();
 }
@@ -6439,6 +12966,18 @@ function bgmStart(){
   }catch(e){}
 }
 function bgmStop(){ _bgmOn = false; bgmUpdate(); }
+/* [s03-audio-wake] a tap or key wakes a context the system stopped (inside the gesture, as iOS requires) */
+(function(){
+  const wake = ()=>{ try{
+    if(document.hidden || typeof _voiceAC === "undefined" || !_voiceAC) return;
+    const c = _voiceAC; if(c.state === "running" || c.state === "closed") return;
+    const p = c.resume(); if(p && p.catch) p.catch(()=>{});
+    const s = c.createBufferSource(); s.buffer = c.createBuffer(1, 1, 22050); s.connect(c.destination); s.start(0);
+  }catch(e){} };
+  ["pointerdown", "touchstart", "touchend", "mousedown", "keydown", "click"].forEach(ev => document.addEventListener(ev, wake, true));
+  window.addEventListener("pageshow", ()=>{ try{ _resumeVoiceAudio(); }catch(e){} });
+  window.addEventListener("focus", ()=>{ try{ _resumeVoiceAudio(); }catch(e){} });
+})();
 /* [qa-ref] TAB-AWAY AUDIO: hidden → the voice context (every VO, SFX and the music) is suspended, so a clip resumes on
    the sample it stopped on and its onended (which drives the next step) waits too; an <audio> fallback clip and the
    music element are paused. Visible again → all of it carries on (unless the phone is still asking to be turned). */
@@ -6451,7 +12990,7 @@ document.addEventListener("visibilitychange", ()=>{
       if(_bgm && !_bgm.paused) _bgm.pause();
     } else {
       if(typeof _askRotate !== "undefined" && _askRotate) return;   // the rotate screen resumes it when the phone turns
-      if(_tabHeldCtx){ _tabHeldCtx = false; _resumeVoiceAudio(); }
+      _tabHeldCtx = false; _resumeVoiceAudio();   /* [s03-audio-wake] also a context the system stopped itself */
       if(_tabHeldAudio && _tabHeldAudio === currentAudio && currentAudio.paused) currentAudio.play().catch(()=>{});
       _tabHeldAudio = null;
       if(typeof _idleSince !== "undefined") _idleSince = 0;            // the 7 s of quiet start again on return
@@ -6459,6 +12998,57 @@ document.addEventListener("visibilitychange", ()=>{
     }
   }catch(e){}
 });
+/* [s03-idle-bg] idle voices only in the foreground; a return to the page clears a lock with no sound behind it */
+(function(){
+  let away = false, focused = true;
+  const B = ()=> document.body;
+  const ctxRun = ()=>{ try{ return !!(_voiceAC && _voiceAC.state === "running"); }catch(e){ return false; } };
+  const live = ()=>{ try{
+    if(currentVoiceSource && ctxRun()) return true;
+    if(currentAudio && !currentAudio.paused && !currentAudio.ended) return true;
+    if(window.speechSynthesis && speechSynthesis.speaking) return true;
+  }catch(e){} return false; };
+  const loading = ()=> (window.__s03PlayWait || 0) > 0;
+  window.__s03VoLive = live;
+  window.__s03IdleOk = ()=>{ try{
+    return !away && focused && !document.hidden && ctxRun() && !isPlaying && !loading()
+           && !(typeof state !== "undefined" && (state.revealing || state.demoRunning));
+  }catch(e){ return false; } };
+  function endStale(){ try{
+    if(document.hidden) return;
+    if(isPlaying){ if(!live() && !loading()){ if(!(window.__s03VoFinish && window.__s03VoFinish())) stopAudio(); } return; }
+    const b = B(); if(!b) return;
+    b.classList.remove("vo-lock", "vo-busy");
+    if(b.classList.contains("spk-busy") && performance.now() - (window.__s03VoEnd || 0) > 1500
+       && !(typeof state !== "undefined" && (state.revealing || state.demoRunning))) b.classList.remove("spk-busy");
+  }catch(e){} }
+  const gone = ()=>{ away = true; };
+  const back = ()=>{ if(document.hidden) return; try{ _resumeVoiceAudio(); }catch(e){} setTimeout(endStale, 1500); setTimeout(endStale, 3500); };
+  document.addEventListener("visibilitychange", ()=>{ if(document.hidden) gone(); else back(); });
+  window.addEventListener("pagehide", gone);
+  window.addEventListener("blur", ()=>{ focused = false; gone(); });
+  window.addEventListener("focus", ()=>{ focused = true; back(); });
+  window.addEventListener("pageshow", back);
+  const touch = ()=>{ if(!document.hidden){ away = false; focused = true; } };
+  ["pointerdown", "touchstart", "keydown"].forEach(ev => document.addEventListener(ev, touch, true));
+  /* a tap on a grey speaker over a dead lock: clear it, then the speaker's own tap (replay, Next line, hint 3) */
+  document.addEventListener("pointerdown", e => { try{
+    const b = B(); if(!b || b.classList.contains("is-start") || typeof state === "undefined") return;
+    if(!(isPlaying || b.classList.contains("spk-busy") || b.classList.contains("s03-spk-hold") || b.classList.contains("vo-lock"))) return;
+    const x = e.clientX, y = e.clientY;
+    const chip = [...document.querySelectorAll("#audioChip, #stage .tut-audio")].find(c => { const r = c.getBoundingClientRect();
+      return r.width > 0 && getComputedStyle(c).display !== "none" && getComputedStyle(c).visibility !== "hidden"
+             && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; });
+    if(!chip) return;
+    if(live() || loading() || state.locked || state.revealing || state.demoRunning) return;   /* a real voice / step: grey as before */
+    if(isPlaying){ if(!(window.__s03VoFinish && window.__s03VoFinish())) stopAudio(); }
+    if(isPlaying) return;                                       /* the page's next line has started: that is its voice */
+    window.__spkIntro = false;
+    b.classList.remove("spk-busy", "s03-spk-hold", "vo-lock", "vo-busy");
+    try{ _resumeVoiceAudio(); }catch(_){}
+    setTimeout(()=>{ try{ if(!isPlaying) chip.click(); }catch(_){} }, 0);
+  }catch(err){} }, true);
+})();
 /* [qa-ref] LOCKS (QA): no pinch / ctrl+wheel / ctrl +/-/0 zoom (iPhone Safari ignores user-scalable=no), no long-press
    context menu, no dragging a picture out of the page. */
 (function(){
@@ -6530,16 +13120,22 @@ function _chainMs(srcs, gapMs){
   return total;
 }
 function play(src, onEnd){
+  if(_s03Stale()) return;   /* [s03-stale-page] an earlier page's timer: its line is not this page's */
   stopAudio(); setPlaying(true);
   const myGen=_audioGen;
   let done=false; const fire=()=>{ if(done || myGen!==_audioGen)return; done=true; currentVoiceSource=null; currentAudio=null; _curVoMs=null; setPlaying(false); if(onEnd) onEnd(); };
+  /* [s03-vo-sure] end THIS line the normal way (its onEnd runs); a no-op once a newer play()/stopAudio() has run */
+  window.__s03VoFinish=()=>{ if(done || myGen!==_audioGen) return false;
+    try{ if(currentVoiceSource){ currentVoiceSource.onended=null; currentVoiceSource.stop(); currentVoiceSource.disconnect(); } }catch(e){}
+    try{ if(currentAudio){ currentAudio.onended=null; currentAudio.onerror=null; currentAudio.pause(); } }catch(e){}
+    fire(); return true; };
   if(src){
     /* [31u] trim window if this game has a VO_TRIM map; games without one play the clip whole. */
     const _tw = (typeof _trimFor === "function") ? _trimFor(src) : null;
     /* The pre-[31x] element path, kept verbatim as the fallback for EVERY failure: no Web Audio, fetch or
        decode error, start() throw. Failure mode = today's behaviour, never worse, and never TTS. */
     const htmlFallback=()=>{
-      if(myGen!==_audioGen)return;
+      if(myGen!==_audioGen || done)return;   /* [s03-vo-sure] */
       const a=new Audio(src); currentAudio=a; a.preload="auto";
       a.playbackRate = 1.0;   // natural recorded pace — any pep-up factor makes HUMAN VO too fast (Yasir 2026-07-24)
       if(_tw){
@@ -6549,6 +13145,17 @@ function play(src, onEnd){
       let handled=false;
       const onFail=()=>{ if(handled||myGen!==_audioGen)return; handled=true; currentAudio=null; setTimeout(fire,1200); }; /* [30o] silent beat — never a synthetic voice (Yasir) */
       a.onended=fire; a.onerror=onFail;
+      /* [s03-net-stall] an <audio> fallback that never starts must not hold the lock */
+      setTimeout(()=>{ if(handled || myGen!==_audioGen || currentAudio!==a) return;
+        if(a.currentTime > 0 || a.readyState >= 3) return;
+        handled=true; try{ a.onended=null; a.onerror=null; a.pause(); }catch(e){} currentAudio=null; fire(); }, 8000);
+      /* [s03-vo-sure] started, then stalled mid-line: 8 s with no progress (tab visible, not paused by the tab) ends it */
+      { let lastT=-1, still=0; const pw=setInterval(()=>{
+          if(done || handled || myGen!==_audioGen || currentAudio!==a){ clearInterval(pw); return; }
+          if(document.hidden || a.paused){ still=0; return; }
+          if(a.currentTime!==lastT){ lastT=a.currentTime; still=0; return; }
+          if((still+=1000) >= 8000){ clearInterval(pw); handled=true; try{ a.onended=null; a.onerror=null; a.pause(); }catch(e){} currentAudio=null; fire(); }
+        }, 1000); }
       /* [30n] AN AUTOPLAY REFUSAL IS NOT A MISSING FILE. NotAllowedError/AbortError fire on every load
          before the child's first gesture; treating them as a load failure is what made a game with perfect
          human VO speak the OS voice on the landing. fire() here is NOT optional — play() already ran
@@ -6562,11 +13169,24 @@ function play(src, onEnd){
       });
     };
     _loadVoiceBuffer(src).then(buffer=>{
-      if(myGen!==_audioGen)return;                 // superseded while decoding
+      if(myGen!==_audioGen || done)return;   /* [s03-vo-sure] ended by a net while it downloaded: never start late */                 // superseded while decoding
       const c=_resumeVoiceAudio(); if(!c){htmlFallback();return;}  /* resume, NOT _voiceContext(): a suspended
          context queues the clip SILENTLY with vo-lock held — no sound, no onended, screen soft-locked. */
       const source=c.createBufferSource(); source.buffer=buffer; source.connect(c.destination);
       source.onended=fire; currentVoiceSource=source;
+      /* [s03-audio-wake] watchdog: a stopped context must not hold the lock */
+      { const t0=c.currentTime, lenS=(_tw ? Math.max(0.01, Math.min(_tw[1],buffer.duration) - Math.max(0,Math.min(_tw[0],buffer.duration))) : buffer.duration);
+        let stalled=0;
+        const wd=()=>{ if(done || myGen!==_audioGen || currentVoiceSource!==source) return;
+          if(c.state!=="running"){
+            if(document.hidden){ stalled=0; setTimeout(wd, 400); return; }   /* [s03-vo-sure] the tab's own suspend: wait for it */
+            if(++stalled < 8){ _resumeVoiceAudio(); setTimeout(wd, 250); return; }
+            try{ source.onended=null; source.stop(); }catch(e){} try{ source.disconnect(); }catch(e){}
+            currentVoiceSource=null; htmlFallback(); return; }
+          stalled=0;
+          if(c.currentTime - t0 > lenS + 1){ try{ source.onended=null; source.stop(); }catch(e){} fire(); return; }
+          setTimeout(wd, 250); };
+        setTimeout(wd, 250); }
       _curVoMs = (_tw ? Math.max(0, Math.min(_tw[1],buffer.duration) - Math.max(0,Math.min(_tw[0],buffer.duration))) : buffer.duration) * 1000;
       try{
         if(_tw){
@@ -6599,8 +13219,14 @@ function _tone(freqs, type, dur, vol){ const c = _ac(); if(!c) return; const t0 
     const t = t0 + i*(dur/freqs.length); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t+0.02);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur/freqs.length); o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur/freqs.length); }); }
 const sfxTap       = ()=> _tone([520], "sine", 0.09, 0.09);
-const sfxCorrect   = ()=> _tone([660, 880, 1180], "sine", 0.42, 0.13);   // rising major arpeggio
-const sfxWrongSoft = ()=> _tone([300, 235], "triangle", 0.20, 0.08);      // gentle, never harsh
+function _s03K(n, vol, fb){ try{ if(typeof isMuted !== "undefined" && isMuted) return; const c = _resumeVoiceAudio(); if(!c){ fb(); return; }
+  _loadVoiceBuffer("assets/Audio/" + n + "." + AUDIO_EXT).then(buf => { const s = c.createBufferSource(), g = c.createGain();
+    s.buffer = buf; g.gain.value = vol; s.connect(g).connect(c.destination); s.start(0); }).catch(fb); }catch(e){ try{ fb(); }catch(_){} } }   /* [s03-fb-sfx] */
+const sfxCorrect   = ()=> _s03K("sfx_fb_correct", .55, ()=> _tone([660, 880, 1180], "sine", 0.42, 0.13));   /* [s03-fb-sfx] */
+/* [v9-fb-warm] both files fetched and decoded early, so the first right / wrong answer sounds at once (after load: no timer
+   may start while the engine is still being read - SWFITY-RUN's [s03-stale-page] timers look at state) */
+window.addEventListener("load", ()=> setTimeout(()=>{ ["sfx_fb_correct", "sfx_fb_incorrect"].forEach(n => { try{ _loadVoiceBuffer("assets/Audio/" + n + "." + AUDIO_EXT).catch(()=>{}); }catch(e){} }); }, 1500));
+const sfxWrongSoft = ()=> _s03K("sfx_fb_incorrect", .55, ()=> _tone([300, 235], "triangle", 0.20, 0.08));   /* [s03-fb-sfx] */
 /* a joyful star/confetti pop, centred on the play stage (upper-middle) */
 function burstStars(){ const stage = document.querySelector(".slide-stage") || document.body;
   const cx = stage.offsetWidth/2, cy = stage.offsetHeight*0.38, emo = ["⭐","✨","🌟","💫","🎉"];
@@ -6765,6 +13391,7 @@ function autoAdvance(){
   })();
 }
 function setNavActive(on){
+  if(on && _s03Stale()) return;   /* [s03-stale-page] */
   const btn = $("navBtn");
   { const _s = CARD.slides[state.idx] || {};
     if(on && _s.phase === "guided" && !(CARD.scaffold_rules && CARD.scaffold_rules.guided_next_button)){
@@ -7097,6 +13724,7 @@ function armIdleVo(){
     const s = CARD.slides[state.idx];
     if(_NO_IDLE(s)){ stopIdleVo(); return; }
     if(state.locked || state.hintActive || isPlaying || state.revealing || state.demoRunning){ _idleSince = 0; return; }
+    if(window.__s03IdleOk && !window.__s03IdleOk()){ _idleSince = 0; return; }   /* [s03-idle-bg] */
     if(_away()){ _idleSince = 0; return; }
     if(document.querySelector(".dragging")){ _idleSince = 0; return; }
     if(!_idleSince){ _idleSince = Date.now(); return; }
@@ -12134,6 +18762,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
            engine has had its turn, or while the child is actually touching the screen — a drag
            does not go through touch(), so the pointer clock is what keeps this off a busy child. */
         if(isPlaying || state.revealing || state.demoRunning){ arm(); return; }
+        if(window.__s03IdleOk && !window.__s03IdleOk()){ spentAt = 0; arm(); return; }   /* [s03-idle-bg] the clock restarts in the foreground */
         /* the clock starts when the ENGINE's reminder is spent, not at mount, or the two land
            back to back and the child hears the question and a hint in one breath */
         if(!engineReminderSpent()){ arm(); return; }
@@ -14178,13 +20807,13 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
         if(m.event === "ready"){ send(); return; }
         const p = Object.assign({ slide_id: slide.id, phase: slide.phase }, m); delete p.type;
         SwiftPAL.emit("game_" + m.event, p);
-        if(m.event === "complete"){
-          /* the game's own treasure panel + final line play first (about 4 s), then the celebration */
+        if(m.event === "continue"){
+          /* [sme-r3] the child taps «आगे बढ़ें» on the game's end card */
           setTimeout(()=>{ if(state.idx !== mine) return;
             state.demoRunning = false;
             gameTeardown();
             $("navBtn").style.display = "";
-            completeSlide(true); }, 4200);
+            completeSlide(true); }, 120);
         }
       };
       window.addEventListener("message", window.__pgMsg);
@@ -15138,7 +21767,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
       const arm = ()=>{ if(!live()) return; armed = true; pic.classList.add("can-tap");
         clearIdle(); idleT = setTimeout(()=>{ if(!live() || !armed) return;
           hand = document.createElement("img"); hand.className = "rv-hand"; hand.src = "assets/UI/nudge_hand_new.svg"; hand.alt = "";
-          pic.appendChild(hand); }, 5000); };
+          pic.appendChild(hand); }, 60); };
       const finish = ()=>{
         if(!live()) return;
         state.demoRunning = false; armed = false; clearIdle(); pic.classList.remove("can-tap");
@@ -16051,7 +22680,8 @@ function clearHost(){
 }
 
 function mountSlide(idx){
-  state.mountSeq = (state.mountSeq || 0) + 1;   /* [v9-ref] see say() */
+  state.mountSeq = (state.mountSeq || 0) + 1;
+  window.__s03CbSeq = null;   /* [s03-stale-page] what runs from here on belongs to this page */   /* [v9-ref] see say() */
   state.idx = idx;
   { const nb = $("navBtn"); if(nb) nb.classList.remove("nav-shown"); }   // [file9-chrome] a new page: → hidden until its activity is done
   state.slideStart = Date.now();
@@ -16391,7 +23021,8 @@ function _collectAudioIds(o,out){
 }
 function _warmAudioSources(srcs,concurrency){
   let next=0;
-  const worker=async()=>{while(next<srcs.length){const src=srcs[next++];try{await _loadVoiceBuffer(src);}catch(e){}}};
+  const worker=async()=>{while(next<srcs.length){ while((window.__s03PlayWait||0)>0) await new Promise(r=>setTimeout(r,150));   /* [s03-net-queue] */
+    const src=srcs[next++];try{await _loadVoiceBuffer(src);}catch(e){}}};
   const count=Math.max(1,Math.min(concurrency||4,srcs.length||1));
   return Promise.all(Array.from({length:count},worker)).then(()=>{});
 }
@@ -16413,7 +23044,7 @@ function warmCardAudio(){
     const rest=[...allIds].filter(id=>!initialIds.has(id)).map(toSrc);
     window.__voWarm=_voiceBuffers;
     _initialAudioWarmPromise=_warmAudioSources(first,4);
-    _audioWarmPromise=_initialAudioWarmPromise.then(()=>_warmAudioSources(rest,6));
+    _audioWarmPromise=_initialAudioWarmPromise.then(()=>_warmAudioSources(rest,2));   /* [s03-net-queue] was 6 */
     return _audioWarmPromise;
   }catch(e){_initialAudioWarmPromise=Promise.resolve();_audioWarmPromise=Promise.resolve();return _audioWarmPromise;}
 }
@@ -17654,11 +24285,14 @@ boot();
           const old = document.querySelector("#stage .cb-scene.pz:not(.nb-ghost)");
           if(on() && !reduce() && old && old.querySelector(".nb-page")) g = ghostOf(old);
         });
-        const r = _mount.apply(this, arguments);
+        window.__v9turnPending = !!g;                    /* the voice waits for the turn (sme3_v9.js, play) */
+        let r;
+        try{ r = _mount.apply(this, arguments); } finally { window.__v9turnPending = false; }
         /* only when the new page is a board page too */
         const next = document.querySelector("#stage .cb-scene.pz:not(.nb-ghost)");
         turning = !!(g && on() && next);
         guard(scan);
+        window.__v9turnEnd = turning ? performance.now() + TURN_MS : 0;
         if(turning) guard(()=> turn(g));
         turning = false;
         return r;
@@ -17852,31 +24486,41 @@ boot();
     const cards = [...sc.querySelectorAll(".cb-opts .cb-opt")];
     const words = cards.map(c => c.querySelector(".cb-ow"));
     if(!cards.length || words.some(w => !w)) return;
-    if(cards.some(c => c.classList.contains("dragging") || c.classList.contains("is-dragging") || c.classList.contains("nb-pop"))){ later(sc, 400); return; }
+    /* the 2026-12-29 fix: measured in layout px (offsets), which no pop, scale or drag changes, so the words get their
+       place before the cards pop in and never move after (they used to wait for the pop and then jump 3-12 px) */
+    if(cards.some(c => c.classList.contains("dragging") || c.classList.contains("is-dragging"))){ later(sc, 400); return; }
     /* one size for the row */
     const sizes = words.map(w => parseFloat(getComputedStyle(w).fontSize) || 0);
     const px = Math.min.apply(null, sizes);
     if(!(px > 0)) return;
     words.forEach((w, i) => { if(Math.abs(sizes[i] - px) > 0.5) w.style.fontSize = px + "px"; });
     const half = coreAscent(words[0], px) / 2;
+    let placed = 0;
     cards.forEach((c, i) => {
-      const w = words[i], cr = c.getBoundingClientRect();
-      if(!c.offsetHeight || cr.height < 4) return;
-      const z = cr.height / c.offsetHeight;                     /* stage scale x the card's own pop / nudge scale */
+      const w = words[i];
+      if(!c.offsetHeight) return;
       const probe = document.createElement("span");
       probe.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline;";
       w.appendChild(probe);
-      const base = probe.getBoundingClientRect().top;
+      let at = 0, e = probe;                                    /* the baseline's place in the card, no transforms */
+      while(e && e !== c){ at += e.offsetTop; e = e.offsetParent; }
+      if(e === c) at += c.clientTop;
+      else{                                                     /* the card is not the words' offset parent: by its box */
+        const cr = c.getBoundingClientRect(), z = cr.height / c.offsetHeight;
+        const t = getComputedStyle(w).transform, now = (t && t !== "none") ? (new DOMMatrixReadOnly(t)).m42 : 0;
+        at = (probe.getBoundingClientRect().top - cr.top) / z - now;
+      }
       w.removeChild(probe);
-      const t = getComputedStyle(w).transform;
-      const now = (t && t !== "none") ? (new DOMMatrixReadOnly(t)).m42 : 0;
-      const at = (base - cr.top) / z - now;                     /* the baseline's place in the card with no shift */
+      if(!isFinite(at)) return;
+      placed++;
       const face = c.offsetHeight - 7;                          /* the card's face: above its 7 px inner bottom band */
       const ty = Math.round((face / 2 + half - at) * 10) / 10;
       const old = parseFloat(w.style.getPropertyValue("--ans-ty"));
       if(!(Math.abs(old - ty) < 0.5)) w.style.setProperty("--ans-ty", ty + "px");
       w.classList.add("ans-base");
     });
+    /* the words show once they have their place with the real font (ans-ready; answers_v9.css hides them till then) */
+    if(placed === cards.length && (!document.fonts || document.fonts.status === "loaded")) sc.classList.add("ans-ready");
   }
   function later(sc, ms){
     clearTimeout(sc.__ansT);
@@ -17888,9 +24532,13 @@ boot();
     const rows = [...sc.querySelectorAll(".cb-cars .cb-car")];
     return rows.length > 0 && rows.every(r => r.classList.contains("is-done"));
   }
+  /* [v9-keep-go] the pages after T3 (data.keep_opts: G5, T5, G4, G9; the user 2026-12-30 «सही होने पर इमेज गायब ना हो»):
+     the option cards stay as they are and the board stays in place; only taps on them are switched off (.ans-kept) */
+  const keepOpts = ()=>{ try{ const s = CARD.slides[state.idx]; return !!(s && s.data && s.data.keep_opts); }catch(e){ return false; } };
   function grow(sc){
     if(sc.__ansDone || !sc.isConnected || !on()) return;
     sc.__ansDone = true;
+    if(keepOpts()){ sc.classList.add("ans-kept"); return; }
     sc.classList.add("ans-solved");
     const cars = sc.querySelector(".cb-cars"), page = sc.querySelector(".nb-page") || sc;
     if(!cars) return;
@@ -17936,7 +24584,9 @@ boot();
   function dress(sc){
     if(!sc || sc.__ans || sc.classList.contains("nb-ghost")) return;
     sc.__ans = true;
+    guard(()=> align(sc));
     [0, 350, 1200, 2600].forEach(ms => setTimeout(()=> guard(()=> align(sc)), ms));
+    setTimeout(()=> sc.classList.add("ans-ready"), 3000);       /* never keep a word hidden */
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=> later(sc, 50));
     const mo = new MutationObserver((muts)=> guard(()=>{
       if(!sc.isConnected){ mo.disconnect(); return; }
@@ -17956,6 +24606,785 @@ boot();
       document.querySelectorAll(".cb-scene.pz:not(.nb-ghost)").forEach(sc => later(sc, 0))), 250); });
     guard(scan);
   });
+})();
+
+/* ============================================================== [sme-r3] the SME's third review (Synonyms_Developer_Handoff, 2026-12-28)
+   1. VO ↔ text: each word on the screen pulses while the voice says it (CARD.vo_cues, estimated by vo_cues.py at build time)
+   2. (removed: the «चित्र पर टैप कीजिए।» pill, the user 2026-12-29)
+   3. the reward: on G1 G2 G7 G6 G3 G8 G5 G9 (T5, G4: the chime only) a short picture animation + a soft sound AFTER the
+      correct voice line, then Next appears (Next is held while it plays)
+   4. G3 (now the first matching page): a ghost hand shows the drag once, while the prompt is read (input is locked then)
+   5. a subtle busy look on the answer cards while a line plays
+   The engine's own logic, taps and voice are untouched; this wraps play(), setNavActive() and three module mounts.
+   The look lives in sme3_v9.css. */
+(function(){
+  "use strict";
+  const guard = (fn)=>{ try{ return fn(); }catch(e){ try{ console.warn("[sme-r3]", e && e.message); }catch(_){} } };
+  const reduce = ()=>{ try{ return matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; } };
+  const CUES = (typeof CARD === "object" && CARD && CARD.vo_cues) || {};
+  const slideNow = ()=> (typeof CARD === "object" && typeof state === "object") ? (CARD.slides[state.idx] || {}) : {};
+  const stageEl = ()=> document.getElementById("stage");
+  const norm = (s)=> String(s || "").replace(/[।,!?.:;"“”‘’'()\s\u200c\u200d]/g, "");
+
+  /* ------------------------------------------------------------------ 1. the spoken word pulses */
+  const SEL = ".rv-bub b, .cb-w, .cb-ow, .cb-slot-w, .v9w";
+  function targets(word){
+    const st = stageEl(); if(!st) return [];
+    let all = [...st.querySelectorAll(SEL)].filter(e => norm(e.textContent) === word && e.getClientRects().length &&
+      !e.closest(".cb-opt.cb-out, .nb-ghost, .nb-turn, .rv-seq-hidden"));
+    /* a word that is in the sentence pulses there only (not on an answer card that happens to carry the same word) */
+    const inSent = all.filter(e => e.closest(".cb-sent"));
+    if(inSent.length) all = inSent;
+    /* a sentence page has the sentence twice: line 1 (as it was) and line 2 (the child's). Line 2 once its word is in */
+    const two = all.filter(e => e.closest(".nb-line2")), one = all.filter(e => e.closest(".nb-line1"));
+    const filled = !!(st.querySelector(".nb-line2 .cb-slot.is-same"));
+    if(two.length && one.length) all = all.filter(e => !(filled ? e.closest(".nb-line1") : e.closest(".nb-line2")));
+    /* the replacement word said once it is in: the original word on line 1 lights up with it (both words, the SME) */
+    if(filled && all.some(e => e.closest(".nb-line2 .cb-slot"))){
+      const orig = st.querySelector(".nb-line1 .cb-slot-w");
+      if(orig && all.indexOf(orig) < 0) all.push(orig);
+    }
+    return all;
+  }
+  function pulse(el, ms){
+    el.classList.remove("v9-say"); void el.offsetWidth; el.classList.add("v9-say");
+    clearTimeout(el.__v9say); el.__v9say = setTimeout(()=> el.classList.remove("v9-say"), ms);
+    /* the user 2026-12-29: only the orange colour, nothing moves */
+  }
+  let cueRun = 0;
+  function armCues(src){
+    const id = String(src || "").replace(/^.*\//, "").replace(/\.[a-z0-9]+$/i, "");
+    const list = CUES[id];
+    const run = ++cueRun;
+    if(!list || !list.length) return;
+    const gen = (typeof _audioGen !== "undefined") ? _audioGen : 0, seq = state.mountSeq;
+    let t0 = 0, k = 0;
+    const alive = ()=> run === cueRun && (typeof _audioGen === "undefined" || _audioGen === gen) && state.mountSeq === seq;
+    (function tick(){
+      if(!alive()) return;
+      const started = (typeof currentVoiceSource !== "undefined" && currentVoiceSource) || (typeof currentAudio !== "undefined" && currentAudio);
+      if(!t0){ if(started) t0 = performance.now(); else { if(isPlaying) requestAnimationFrame(tick); return; } }
+      const el = performance.now() - t0;
+      while(k < list.length && list[k][1] <= el + 40){
+        const [w, a, b] = list[k++];
+        const ms = Math.max(420, Math.min(900, (b - a) + 220));
+        targets(w).forEach(e => pulse(e, ms));
+      }
+      if(k < list.length && isPlaying) requestAnimationFrame(tick);
+    })();
+  }
+  guard(function(){
+    if(typeof play !== "function" || play.__sme3) return;
+    const _play = play;
+    /* the user 2026-12-29: after a page turn, the new page's voice starts 0.5 s after the turn has ended */
+    const AFTER_TURN = 500;
+    let tok = 0;
+    play = function(src){
+      const self = this, args = arguments, my = ++tok;
+      const run = ()=>{ const r = _play.apply(self, args); guard(()=> armCues(src)); return r; };
+      const left = ()=> window.__v9turnEnd ? window.__v9turnEnd + AFTER_TURN - performance.now() : 0;   /* only after a real page turn */
+      if(window.__v9turnPending || left() > 0){
+        const idx = state.idx;
+        setTimeout(function fire(){
+          if(my !== tok || state.idx !== idx) return;      /* a newer line, or the page has gone */
+          const w = left(); if(w > 0){ setTimeout(fire, w); return; }
+          run();
+        }, 0);
+        return;
+      }
+      return run();
+    };
+    play.__sme3 = true;
+  });
+
+  /* the sentence boards: each word of the sentence is its own span, so it can pulse alone (both lines) */
+  function splitSentence(sc){
+    sc.querySelectorAll(".cb-sent > span:not(.cb-slot):not(.v9-split)").forEach(sp => {
+      if(sp.children.length) return;
+      const words = sp.textContent.split(/(\s+)/);
+      sp.innerHTML = words.map(w => /^\s+$/.test(w) || !w ? w : '<span class="v9w">' + w + "</span>").join("");
+      sp.classList.add("v9-split");
+    });
+  }
+
+  /* 2. (removed, the user 2026-12-29: no «चित्र पर टैप कीजिए।» pill; the engine's own idle hand still points at the picture) */
+
+  /* ------------------------------------------------------------------ 3. the reward, then Next */
+  let AC = null;
+  const ac = ()=>{
+    try{ if(typeof _resumeVoiceAudio === "function"){ const c = _resumeVoiceAudio(); if(c) return c; } }catch(e){}
+    try{ if(!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if(AC.state === "suspended") AC.resume(); }catch(e){ AC = null; }
+    return AC;
+  };
+  const muted = ()=> typeof isMuted !== "undefined" && isMuted;
+  function tone(f0, f1, dur, vol, delay, type){
+    const a = ac(); if(!a || muted()) return;
+    const t = a.currentTime + (delay || 0), o = a.createOscillator(), g = a.createGain();
+    o.type = type || "triangle"; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .05);
+  }
+  function noise(dur, f0, f1, vol, delay){
+    const a = ac(); if(!a || muted()) return;
+    const t = a.currentTime + (delay || 0), b = a.createBuffer(1, Math.floor(a.sampleRate * dur), a.sampleRate), d = b.getChannelData(0);
+    for(let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / d.length);
+    const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; f.type = "bandpass"; f.Q.value = 1.1;
+    f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur); g.gain.value = vol;
+    s.connect(f).connect(g).connect(a.destination); s.start(t);
+  }
+  const SFX = {
+    chime(){ tone(988, 988, .22, .05); tone(1319, 1319, .34, .045, .11); },
+    rustle(){ noise(.5, 1800, 3600, .05); noise(.4, 2400, 4200, .035, .2); },
+    forest(){ noise(.6, 900, 1600, .03); tone(2400, 3000, .09, .025, .25, "sine"); tone(2600, 3300, .08, .022, .42, "sine"); },
+    puff(){ noise(.35, 600, 260, .06); }
+  };
+  addEventListener("pointerdown", ()=> guard(ac), { capture:true, passive:true });
+
+  const picOf = (sc, key)=>{
+    const car = key ? sc.querySelector('.cb-car[data-key="' + key + '"]') : sc.querySelector(".cb-car");
+    return car ? car.querySelector(".pz-pic") : null;
+  };
+  const anim = (el, frames, o)=> (el && el.animate) ? el.animate(frames, Object.assign({ duration:900, easing:"ease-in-out" }, o || {})) : null;
+  function over(p){
+    if(!p) return null;
+    if(p.__v9ov && p.__v9ov.isConnected) return p.__v9ov;
+    const sc = p.closest(".cb-scene"), img = p.querySelector("img") || p;
+    if(!sc) return p;
+    const z = sc.getBoundingClientRect().width / sc.offsetWidth || 1, sr = sc.getBoundingClientRect(), r = img.getBoundingClientRect();
+    const o = document.createElement("div");
+    o.className = "v9rw-ov"; o.setAttribute("aria-hidden", "true");
+    Object.assign(o.style, { left:((r.left - sr.left) / z) + "px", top:((r.top - sr.top) / z) + "px", width:(r.width / z) + "px", height:(r.height / z) + "px" });
+    sc.appendChild(o);
+    return (p.__v9ov = o);
+  }
+  function bit(host, cls, html, style){
+    if(!host) return null;
+    if(host.classList && host.classList.contains("pz-pic")) host = over(host);
+    const e = document.createElement("span");
+    e.className = "v9rw " + cls; e.setAttribute("aria-hidden", "true");
+    if(html) e.innerHTML = html;
+    if(style) Object.assign(e.style, style);
+    host.appendChild(e);
+    return e;
+  }
+  const LEAF = '<svg viewBox="0 0 40 40"><path d="M20 3C9 9 5 22 20 37 35 22 31 9 20 3Z" fill="#5DBB46" stroke="#2F7D2A" stroke-width="2"/><path d="M20 8V34" stroke="#2F7D2A" stroke-width="2"/></svg>';
+  const HEART = '<svg viewBox="0 0 40 36"><path d="M20 34S3 23 3 12A8.5 8.5 0 0 1 20 7 8.5 8.5 0 0 1 37 12C37 23 20 34 20 34Z" fill="#FF6B8B" stroke="#D93A63" stroke-width="2"/></svg>';
+  const STAR = '<svg viewBox="0 0 24 24"><path d="M12 1.5l2.6 7.1 7.4.3-5.8 4.6 2 7.2L12 16.6 5.8 20.7l2-7.2L2 8.9l7.4-.3z" fill="#FFD54A" stroke="#E0A10E" stroke-width="1.2"/></svg>';
+  const FLY = '<svg viewBox="0 0 48 40"><ellipse cx="14" cy="14" rx="12" ry="11" fill="#FF9F43"/><ellipse cx="34" cy="14" rx="12" ry="11" fill="#FF9F43"/>' +
+    '<ellipse cx="15" cy="29" rx="9" ry="8" fill="#FFC56B"/><ellipse cx="33" cy="29" rx="9" ry="8" fill="#FFC56B"/><rect x="22" y="8" width="4" height="28" rx="2" fill="#5A3A1E"/></svg>';
+  const WIND = '<svg viewBox="0 0 120 60"><path d="M4 18H80c14 0 14-16 2-16M4 34H100c12 0 12 16 0 16M14 26H64" fill="none" stroke="#7CC4F0" stroke-width="5" stroke-linecap="round"/></svg>';
+  const PUFF = '<svg viewBox="0 0 60 40"><circle cx="18" cy="24" r="12" fill="#E8E8EE"/><circle cx="32" cy="16" r="14" fill="#F2F2F6"/><circle cx="44" cy="26" r="11" fill="#E8E8EE"/></svg>';
+  const sparkles = (host, n, box)=>{
+    for(let i = 0; i < n; i++){
+      const x = (box ? box[0] : 10) + Math.random() * (box ? box[2] : 80), y = (box ? box[1] : 10) + Math.random() * (box ? box[3] : 70);
+      const s = bit(host, "v9rw-star", STAR, { left:x + "%", top:y + "%", animationDelay:(i * 110) + "ms" });
+      if(s) setTimeout(()=> s.remove(), 1500 + i * 110);
+    }
+  };
+  /* each reward: the picture the word is about does one short thing (about 1.5 s), then rests. Placeholder motion on the
+     lesson's current pictures; when the layered art arrives (see the README) these swap to it. */
+  const REWARD = {
+    G1(sc){   /* «पेड़ = वृक्ष»: a few new leaves come out on the tree */
+      const p = picOf(sc); if(!p) return 0;
+      SFX.rustle();
+      anim(p.querySelector("img"), [{ rotate:"0deg", transformOrigin:"50% 95%" }, { rotate:"-2deg", transformOrigin:"50% 95%" }, { rotate:"2deg", transformOrigin:"50% 95%" }, { rotate:"0deg", transformOrigin:"50% 95%" }], { duration:1100 });
+      [[30, 14], [56, 8], [72, 22], [22, 32], [64, 36], [44, 22]].forEach(([x, y], i) =>
+        bit(p, "v9rw-leaf", LEAF, { left:x + "%", top:y + "%", animationDelay:(120 + i * 130) + "ms", rotate:((i % 2 ? 1 : -1) * (20 + i * 9)) + "deg" }));
+      return 1500;
+    },
+    G2(sc){   /* «दोस्त = मित्र»: the two friends hug (a squeeze) and a heart pops up */
+      const p = picOf(sc); if(!p) return 0;
+      SFX.chime();
+      anim(p.querySelector("img"), [{ scale:"1 1" }, { scale:".9 1.03", offset:.4 }, { scale:"1.04 .98", offset:.7 }, { scale:"1 1" }], { duration:1000 });
+      bit(p, "v9rw-heart", HEART, { left:"50%", top:"6%" });
+      return 1500;
+    },
+    G7(sc){   /* «जंगल = वन»: a slow look into the forest; a butterfly crosses it */
+      const p = picOf(sc); if(!p) return 0;
+      SFX.forest();
+      anim(p.querySelector("img"), [{ scale:"1" }, { scale:"1.07", offset:.6 }, { scale:"1" }], { duration:1600 });
+      bit(p, "v9rw-fly", FLY);
+      return 1700;
+    },
+    G6(sc){   /* «आँख = नेत्र = नयन» (after BOTH words): the eye blinks once */
+      const p = picOf(sc); if(!p) return 0;
+      anim(p.querySelector("img"), [{ scale:"1 1" }, { scale:"1 1", offset:.3 }, { scale:"1 .08", offset:.42 }, { scale:"1 1", offset:.56 }, { scale:"1 1" }], { duration:1100, easing:"ease-in-out" });
+      return 1200;
+    },
+    G3(sc){   /* after ALL three pairs: the moon twinkles, the wind blows, the cloud drifts — one short sequence */
+      SFX.chime();
+      const m = picOf(sc, "chaand"), h = picOf(sc, "hawa"), b = picOf(sc, "baadal");
+      if(m){ sparkles(m, 4, [8, 6, 80, 60]); anim(m.querySelector("img"), [{ filter:"brightness(1)" }, { filter:"brightness(1.25) drop-shadow(0 0 14px #FFE680)" }, { filter:"brightness(1)" }], { duration:1000 }); }
+      if(h){ setTimeout(()=>{ bit(h, "v9rw-wind", WIND); anim(h.querySelector("img"), [{ translate:"0 0" }, { translate:"8px 0" }, { translate:"-4px 0" }, { translate:"0 0" }], { duration:900 }); }, 380); }
+      if(b){ setTimeout(()=> anim(b.querySelector("img"), [{ translate:"0 0" }, { translate:"14px -2px", offset:.5 }, { translate:"0 0" }], { duration:1200 }), 720); }
+      return 1950;
+    },
+    G8(sc){   /* after ALL three pairs: the flower blooms, the book opens a little, a sparkle runs along the path */
+      SFX.chime();
+      const f = picOf(sc, "phool"), k = picOf(sc, "kitaab"), r = picOf(sc, "raasta");
+      if(f){ anim(f.querySelector("img"), [{ scale:"1" }, { scale:".88", offset:.25 }, { scale:"1.14", offset:.65 }, { scale:"1" }], { duration:1100 }); sparkles(f, 3, [15, 5, 70, 40]); }
+      if(k){ setTimeout(()=>{ anim(k.querySelector("img"), [{ transform:"perspective(400px) rotateY(0deg)" }, { transform:"perspective(400px) rotateY(-24deg)", offset:.5 }, { transform:"perspective(400px) rotateY(0deg)" }], { duration:1000 }); sparkles(k, 2, [30, 10, 40, 40]); }, 350); }
+      if(r){ setTimeout(()=>{ const s = bit(r, "v9rw-trail", STAR); if(s) setTimeout(()=> s.remove(), 1300); }, 650); }
+      return 2000;
+    },
+    G5(sc){   /* «खुश = प्रसन्न»: Sonu does one small happy jump */
+      const p = picOf(sc); if(!p) return 0;
+      SFX.chime();
+      anim(p.querySelector("img"), [{ translate:"0 0" }, { translate:"0 -16px", offset:.25 }, { translate:"0 0", offset:.5 }, { translate:"0 -9px", offset:.7 }, { translate:"0 0" }], { duration:1000, easing:"ease-out" });
+      sparkles(p, 3, [10, 4, 80, 40]);
+      return 1400;
+    },
+    G9(sc){   /* «गुस्सा = क्रोध»: the lion huffs once (a short shake and a soft puff), then rests */
+      const p = picOf(sc); if(!p) return 0;
+      SFX.puff();
+      anim(p.querySelector("img"), [{ translate:"0 0" }, { translate:"-6px 0", offset:.15 }, { translate:"6px 0", offset:.3 }, { translate:"-4px 0", offset:.45 }, { translate:"0 0", offset:.6 }, { translate:"0 0" }], { duration:1000 });
+      bit(p, "v9rw-puff", PUFF, { left:"62%", top:"30%" });
+      return 1400;
+    },
+    T5(){ SFX.chime(); return 600; },
+    G4(){ SFX.chime(); return 600; }
+  };
+  /* D1, the user 2026-12-29: no Next. The campfire (the user's sprite sheet, frame 0 is the page's picture from the
+     start) comes alive once the page is done: a canvas over the picture plays the 16-frame strip with a soft cross-fade
+     from frame to frame (no image swaps, so no flicker), for a few seconds; then the lesson moves on by itself. */
+  /* The same for G2 (the user, 2026-12-29: the two schoolboys high-five). data.fire_sprite may also give: seq (the frames
+     in order; default 0..N-1 again and again), step (ms a frame), fade (the part of a step that blends into the next:
+     1 = all the time, for the fire; less for poses, so an arm is never seen twice), loop (false: stay on the last frame),
+     ms (how long before moving on) and sfx (a sound as it starts). */
+  const FIRE_MS = 4200, FIRE_STEP = 105;
+  const strips = {};
+  const fireStrip = (fs)=>{ if(!strips[fs.strip]){ const im = new Image(); im.decoding = "async"; im.src = fs.strip; strips[fs.strip] = im; } return strips[fs.strip]; };
+  function fireThenGo(s, key){
+    const fs = s.data.fire_sprite, live = ()=> state.slideStart + ":" + state.mountSeq === key;
+    const sc = document.querySelector("#stage .cb-scene.pz:not(.nb-ghost)"), p = sc && picOf(sc), img = p && p.querySelector("img");
+    const go = ()=>{ if(!live()) return; const b = document.getElementById("navBtn"); if(b && typeof b.onclick === "function") b.onclick(); };
+    const strip = fireStrip(fs), MS = fs.ms || FIRE_MS, STEP = fs.step || FIRE_STEP;
+    if(fs.sfx && SFX[fs.sfx]) guard(()=> SFX[fs.sfx]());
+    if(!img || reduce() || !strip.complete || !strip.naturalWidth){ setTimeout(go, reduce() ? 1200 : MS); return; }
+    if(getComputedStyle(p).position === "static") p.style.position = "relative";
+    const cv = document.createElement("canvas"), cx = cv.getContext("2d");
+    cv.className = "v9-fire"; cv.setAttribute("aria-hidden", "true");
+    Object.assign(cv.style, { position:"absolute", margin:"0", zIndex:"2", pointerEvents:"none", display:"block", maxWidth:"none" });
+    p.appendChild(cv);
+    const N = fs.frames, fw = strip.naturalWidth / N, fh = strip.naturalHeight;
+    const SEQ = fs.seq || [...Array(N).keys()], LOOP = fs.loop !== false, FADE = Math.min(1, Math.max(0.01, fs.fade || 1));
+    const place = ()=>{
+      const pr = p.getBoundingClientRect(), ir = img.getBoundingClientRect(), z = (pr.width / p.offsetWidth) || 1;   /* the picture's own scale (the board zooms) */
+      const w = ir.width / z, h = ir.height / z, dpr = Math.min(2, window.devicePixelRatio || 1);
+      Object.assign(cv.style, { left:((ir.left - pr.left) / z - p.clientLeft) + "px", top:((ir.top - pr.top) / z - p.clientTop) + "px", width:w + "px", height:h + "px" });
+      const W = Math.round(w * dpr * z), H = Math.round(h * dpr * z);
+      if(cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; }
+    };
+    const draw = (f)=>{
+      const W = cv.width, H = cv.height, k = Math.min(W / fw, H / fh), dw = fw * k, dh = fh * k, dx = (W - dw) / 2, dy = (H - dh) / 2;
+      const L = SEQ.length, i = LOOP ? Math.floor(f) % L : Math.min(Math.floor(f), L - 1);
+      const a = SEQ[i], b = LOOP ? SEQ[(i + 1) % L] : SEQ[Math.min(i + 1, L - 1)];
+      const t = Math.max(0, (f - Math.floor(f) - (1 - FADE)) / FADE);
+      cx.clearRect(0, 0, W, H);
+      cx.globalCompositeOperation = "lighter";            /* (1-t)·A + t·B: a true blend of two see-through frames */
+      cx.globalAlpha = 1 - t; cx.drawImage(strip, a * fw, 0, fw, fh, dx, dy, dw, dh);
+      cx.globalAlpha = t;     cx.drawImage(strip, b * fw, 0, fw, fh, dx, dy, dw, dh);
+      cx.globalAlpha = 1; cx.globalCompositeOperation = "source-over";
+    };
+    place(); draw(0); img.style.visibility = "hidden";   /* same picture (frame 0): the switch does not show */
+    const t0 = performance.now();
+    (function tick(now){
+      if(!cv.isConnected || !img.isConnected){ return; }
+      if(state.mountSeq + "" !== key.split(":")[1]){ cv.remove(); img.style.visibility = ""; return; }
+      place(); draw((now - t0) / STEP);
+      requestAnimationFrame(tick);
+    })(t0);
+    setTimeout(go, MS);
+  }
+  guard(function(){ (CARD.slides || []).forEach(x => { if(x.data && x.data.fire_sprite) fireStrip(x.data.fire_sprite); }); });
+
+  function runReward(s, done){
+    const sc = document.querySelector("#stage .cb-scene.pz:not(.nb-ghost)");
+    let ms = 0;
+    if(sc){
+      if(reduce()){ SFX.chime(); ms = 400; }
+      else ms = guard(()=> REWARD[s.id](sc)) || 0;
+    }
+    if(sc) sc.classList.add("v9-rewarding");
+    setTimeout(()=>{ if(sc) sc.classList.remove("v9-rewarding"); done(); }, ms + 150);
+  }
+  /* [v9-keep-go] the pages after T3 (data.auto_next: G5, T5, G4, G9; the user 2026-12-30 «स्लाइड का व्यू कंप्लीट होते ही
+     नेक्स्ट स्लाइड आ जाए»): where the → would come (the answer right, its reward done), the lesson waits for any voice still
+     speaking (8 s at most), holds a short beat on the finished page, then moves on by itself, as the → would (D1 and G2 do
+     the same). If it could not move on, the → comes after all, so a child is never stuck. */
+  const AUTO_BEAT = 900;
+  function autoGo(key, showNext){
+    const live = ()=> state.slideStart + ":" + state.mountSeq === key;
+    const speaking = ()=> typeof isPlaying !== "undefined" && isPlaying;
+    const t0 = performance.now();
+    (function wait(){
+      if(!live()) return;
+      if(speaking() && performance.now() - t0 < 8000){ setTimeout(wait, 150); return; }
+      setTimeout(()=>{
+        if(!live()) return;
+        if(speaking() && performance.now() - t0 < 8000){ wait(); return; }
+        const b = document.getElementById("navBtn");
+        if(b && typeof b.onclick === "function") guard(()=> b.onclick());
+        setTimeout(()=>{ if(live()) showNext(); }, 2500);
+      }, AUTO_BEAT);
+    })();
+  }
+  guard(function(){
+    if(typeof setNavActive !== "function" || setNavActive.__sme3) return;
+    const _sna = setNavActive;
+    let shownKey = null, holdKey = null, autoKey = null, autoNext = null;
+    setNavActive = function(on){
+      const s = slideNow(), key = state.slideStart + ":" + state.mountSeq;
+      if(on && s && s.data && s.data.fire_sprite){       /* D1, G2: never a Next; the sprite plays, then on by itself */
+        if(shownKey !== key){ shownKey = key; guard(()=> fireThenGo(s, key)); }
+        return;
+      }
+      if(on && autoKey === key && autoNext !== key) return;   /* auto_next pages: no → while it moves on by itself */
+      if(on && s && REWARD[s.id] && shownKey !== key){
+        if(holdKey === key) return;              /* already playing: Next comes when it ends */
+        holdKey = key;
+        const args = arguments, self = this;
+        runReward(s, ()=>{ holdKey = null; if(state.slideStart + ":" + state.mountSeq !== key) return; shownKey = key;
+          if(s.data && s.data.auto_next){ autoKey = key; autoGo(key, ()=>{ autoNext = key; _sna.apply(self, args); }); return; }
+          _sna.apply(self, args); });
+        return;
+      }
+      return _sna.apply(this, arguments);
+    };
+    setNavActive.__sme3 = true;
+  });
+
+  /* ------------------------------------------------------------------ 4. G3: the ghost hand shows one drag */
+  function dragDemo(sc){
+    if(!sc || sc.__v9demo || reduce()) return;
+    sc.__v9demo = true;
+    const t0 = performance.now(), seq = state.mountSeq;
+    const ready = ()=> !sc.querySelector(".nb-wait, .nb-pop") && !document.querySelector("#phaseGate.show") && performance.now() - t0 > 1400;
+    (function wait(){
+      if(!sc.isConnected || state.mountSeq !== seq) return;
+      if(!ready()){ setTimeout(wait, 150); return; }
+      const d = slideNow().data || {}, pl = (d.planks || []).findIndex(p => p.bin);
+      const tile = sc.querySelectorAll(".cb-opts .cb-opt")[pl];
+      const car = pl >= 0 ? sc.querySelector('.cb-car[data-key="' + d.planks[pl].bin + '"]') : null;
+      const seat = car && car.querySelector(".cb-seat.is-empty");
+      if(!tile || !seat) return;
+      const z = sc.getBoundingClientRect().width / sc.offsetWidth || 1, sr = sc.getBoundingClientRect();
+      const a = tile.getBoundingClientRect(), b = seat.getBoundingClientRect();
+      const ghost = tile.cloneNode(true);
+      ghost.classList.add("v9-ghostcopy"); ghost.classList.remove("is-reading", "is-nudge", "nb-pop", "nb-wait");
+      Object.assign(ghost.style, { position:"absolute", left:((a.left - sr.left) / z) + "px", top:((a.top - sr.top) / z) + "px",
+        width:(a.width / z) + "px", height:(a.height / z) + "px", margin:"0", zIndex:"40", pointerEvents:"none" });
+      const hand = document.createElement("img");
+      hand.className = "v9-ghosthand"; hand.src = "assets/UI/nudge_hand_new.svg"; hand.alt = "";
+      Object.assign(hand.style, { left:((a.left - sr.left + a.width * .5) / z - 30) + "px", top:((a.top - sr.top + a.height * .45) / z) + "px" });
+      sc.appendChild(ghost); sc.appendChild(hand);
+      const dx = (b.left + b.width / 2 - (a.left + a.width / 2)) / z, dy = (b.top + b.height / 2 - (a.top + a.height / 2)) / z;
+      const mv = [{ translate:"0 0", opacity:0 }, { translate:"0 0", opacity:1, offset:.12 }, { translate:"0 0", opacity:1, offset:.25 },
+        { translate:dx + "px " + dy + "px", opacity:1, offset:.7 }, { translate:dx + "px " + dy + "px", opacity:1, offset:.82 }, { translate:dx + "px " + dy + "px", opacity:0 }];
+      const g = ghost.animate([{ translate:"0 0", opacity:0, scale:"1" }, { translate:"0 0", opacity:.85, scale:"1.04", offset:.25 },
+        { translate:dx + "px " + dy + "px", opacity:.85, scale:".92", offset:.7 }, { translate:dx + "px " + dy + "px", opacity:.85, scale:".92", offset:.82 },
+        { translate:dx + "px " + dy + "px", opacity:0, scale:".92" }], { duration:2600, easing:"ease-in-out", fill:"forwards" });
+      hand.animate(mv, { duration:2600, easing:"ease-in-out", fill:"forwards" });
+      seat.classList.add("v9-demo-target");
+      g.finished.catch(()=>{}).then(()=>{ ghost.remove(); hand.remove(); seat.classList.remove("v9-demo-target"); });
+    })();
+  }
+  guard(function(){
+    if(typeof SlideModules === "undefined" || !SlideModules.PAIR_BRIDGE || SlideModules.PAIR_BRIDGE.__sme3) return;
+    const M = SlideModules.PAIR_BRIDGE, _m = M.mount;
+    M.mount = function(host, slide){
+      const r = _m.apply(this, arguments);
+      if(slide && slide.data && slide.data.demo_drag) guard(()=> dragDemo(document.querySelector("#stage .cb-scene.pz:not(.nb-ghost)")));
+      return r;
+    };
+    M.__sme3 = true;
+  });
+
+  /* ------------------------------------------------------------------ the sentence split, after every mount (the notebook has
+     made its two lines by then) */
+  guard(function(){
+    if(typeof window.mountSlide !== "function" || window.mountSlide.__sme3) return;
+    const _mount = window.mountSlide;
+    window.mountSlide = function(){
+      const r = _mount.apply(this, arguments);
+      guard(()=>{ const sc = document.querySelector("#stage .cb-scene.pz.cb-swap:not(.nb-ghost)"); if(sc) splitSentence(sc); });
+      return r;
+    };
+    window.mountSlide.__sme3 = true;
+    const sc = document.querySelector("#stage .cb-scene.pz.cb-swap:not(.nb-ghost)"); if(sc) guard(()=> splitSentence(sc));
+  });
+
+  /* ------------------------------------------------------------------ the CEL screen: the SME's one takeaway line
+     (the shell clears the CEL headline and subtitle; this writes the takeaway into the subtitle after it) */
+  guard(function(){
+    if(typeof SlideModules === "undefined" || !SlideModules.CELEBRATION || SlideModules.CELEBRATION.__sme3) return;
+    const M = SlideModules.CELEBRATION, _m = M.mount;
+    /* its own line on the end screen (the look hides the shell's subtitle, and the celebration clears it) */
+    const takeaway = (slide)=>{
+      const t = slide && slide.data && slide.data.takeaway_hi, seq = state.mountSeq;
+      if(t) (function put(n){
+        if(state.mountSeq !== seq) return;
+        const es = document.getElementById("endScreen");
+        if(!es || !es.classList.contains("show")){ if(n < 200) setTimeout(()=> put(n + 1), 100); return; }
+        let el = document.getElementById("v9Takeaway");
+        if(!el){ el = document.createElement("div"); el.id = "v9Takeaway"; el.setAttribute("role", "status"); es.appendChild(el); }
+        el.textContent = t;
+      })(0);
+    };
+    M.mount = function(host, slide){ const r = _m.apply(this, arguments); guard(()=> takeaway(slide)); return r; };
+    /* a dev link straight to the CEL page mounts it before this layer runs */
+    if(slideNow().type === "CELEBRATION") takeaway(slideNow());
+    M.__sme3 = true;
+  });
+
+  /* ------------------------------------------------------------------ 5. busy: while a line plays the cards cannot be tapped
+     (the engine's vo-lock, by its owner's ruling with no look on the whole board). A tap in that time now gets a quiet
+     answer on the ONE card it touched: a small dip and three dots — "wait, the voice is talking". */
+  const busy = ()=> (typeof isPlaying !== "undefined" && isPlaying) || (typeof state !== "undefined" && (state.locked || state.revealing || state.demoRunning));
+  document.addEventListener("pointerdown", (e)=> guard(()=>{
+    if(!busy()) return;
+    const st = stageEl(); if(!st) return;
+    const hit = [...st.querySelectorAll(".cb-opts .cb-opt:not(.cb-out), .rv-pic")].find(el => {
+      const r = el.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    });
+    if(!hit || hit.classList.contains("v9-wait")) return;
+    hit.classList.add("v9-wait");
+    setTimeout(()=> hit.classList.remove("v9-wait"), 900);
+  }), { capture:true, passive:true });
+})();
+
+/* ============================================================== [v9-swr] SWFITY-RUN's QA-passed speaker triggers, for this lesson
+   The user, 2026-12-29: «SWFITY-RUN रेपो QA पास्ड है - वॉल्यूम आइकन, कवर पेज और बाकी जगह उसी के ट्रिगर यूज़ करो».
+   Copied from github.com/ys330573-boop/SWFITY-RUN @cfdef63, _build/ref_s01/ref_layer.js: [s03-wrap-keep] (lines 1-8),
+   [s03-spk-repo] (1204-1306) and [s03-spk-sure] (1308-1382), as they are, with three changes marked [v9-swr]: no
+   «इस बटन पर टैप कीजिए।» line (that clip is another voice), and nothing on the card game's page (GM). The engine half of these
+   fixes ([s03-spk-blue], [s03-vo-sure], [s03-audio-wake], [s03-net-*], [s03-stale-page], [s03-idle-bg]) is swr_qa.py. */
+/* [s03-wrap-keep] user 2026-12-23 «live पर VO ग्लिच / पूरा VO बंद; dev tool से आगे-पीछे जाने पर ग्लिच» - found: the parts below that wrap the
+   engine's play() and mountSlide() each looked for its OWN mark on the outermost function and, not seeing it, wrapped again;
+   no wrapper carried the others' marks, so two or more of them took turns for good (~38 wraps a second on play, ~21 on
+   mountSlide). The chain grew without end: ~900 layers after 5 s, ~7,200 after 2 min, and at ~4 min every play() threw
+   «Maximum call stack size exceeded» - no voice anywhere; long before that each voice restarted the read-along / cue
+   highlights hundreds of times and each page change ran every layer's work. Every wrapper now passes on the marks of the
+   function it wraps (as [s03-spk-sure] already did), so each part wraps once and the chain stays a few layers deep. */
+window.__s03Inherit = function(w, old){ try{ Object.keys(old).forEach(k => { try{ if(!(k in w)) w[k] = old[k]; }catch(e){} }); }catch(e){} return w; };
+
+/* ==== [s03-spk-repo] user 2026-12-23 «QA bugs: स्पीकर और नेक्स्ट बटन के ट्रिगर Bindu-aur-Chandrabindu रेपो जैसे करो; गेम के मैकेनिक्स कुछ
+   नहीं बदलने»: the speaker / Next / Swifty triggers of that repo (HI03H11_L01_S01), nothing else.
+   - SPEAKER GREY = DEAF (its BUG_09 / BUG_07 / BUG_16): besides the voice + 0.7 s the engine already greys it for, the speaker
+     is grey from the first frame of a page until the page's opening voice is over (something spoken, then 0.7 s of quiet;
+     a page that says nothing lets go after 8 s), after the right answer until the next page, and from the आगे tap until the
+     next page is up. body.s03-spk-hold (ref_layer.css).
+   - A SPEAKER TAP (its BUG_01 / BUG_12): आगे is grey from the tap (body.hi03-vo, above) and the hand on आगे goes away.
+     On a teach page whose आगे is already up the speaker says «इस बटन पर टैप कीजिए।» with आगे grey and no hand. Once hint 3
+     has put the hand on the answer, the speaker says that last line (hint 3) again, the hand coming back when it ends
+     (its BUG_11). Otherwise the page's own replay runs as before.
+   - SWIFTY (its BUG_06): the sad (try-again) face stays for the whole wrong-answer moment - the buzz, the hint line, any
+     read-out - and turns back to her normal face 0.25 s after it is over (after 3 s if nothing is said). ==== */
+(function(){
+  "use strict";
+  const onGame = ()=>{ try{ const s = CARD.slides[state.idx]; return !!(s && s.type === "IFRAME_GAME"); }catch(e){ return false; } };   /* [v9-swr] the card game's page: untouched */
+  const H3 = /(_hint3|^vo_rev_)/;
+  let voQuiet = 0;
+  let page = null, heard = false, openAt = 0, quietSince = 0, leaving = -1, sadAt = 0, sadHeard = false, h3 = null, h3Idx = -1;
+  window.__spkIntro = false;
+  const B = ()=> document.body;
+  const playing = ()=> (typeof isPlaying !== "undefined" && isPlaying);
+  function hold(on){ const b = B(); if(b && b.classList.contains("s03-spk-hold") !== on) b.classList.toggle("s03-spk-hold", on); }
+  function hook(){
+    if(typeof window.play === "function" && !window.play.__s03spk){
+      const op = window.play;
+      const w = function(src){
+        try{ const id = String(src || "").split("/").pop().split("?")[0].replace(/\.[a-z0-9]+$/i, "");
+             if(H3.test(id) && typeof state !== "undefined"){ h3 = src; h3Idx = state.idx; } }catch(e){}
+        return op.apply(this, arguments); };
+      window.__s03Inherit(w, op); w.__s03spk = true; window.play = w;
+    }
+    if(typeof window.mountSlide === "function" && !window.mountSlide.__s03spk){
+      const om = window.mountSlide;
+      const w = function(){ try{ window.__spkIntro = true; hold(true); }catch(e){} return om.apply(this, arguments); };
+      window.__s03Inherit(w, om); w.__s03spk = true; window.mountSlide = w;
+    }
+  }
+  hook(); setTimeout(hook, 0); setTimeout(hook, 1500);
+  setInterval(()=>{
+    try{
+      hook();
+      if(typeof state === "undefined") return;
+      const now = performance.now();
+      const seq = playing() || !!state.revealing || !!state.demoRunning;
+      const vo = playing();                                         /* [s03-spk-blue] grey = a voice, not a silent demo */
+      if(state.slideStart !== page){ page = state.slideStart; heard = false; openAt = now; quietSince = 0; voQuiet = 0; window.__spkIntro = page != null; }
+      if(seq){ quietSince = 0; } else if(!quietSince) quietSince = now;
+      if(vo){ voQuiet = 0; heard = true; } else if(!voQuiet) voQuiet = now;
+      const settled = !vo && now - voQuiet >= 700;
+      if(window.__spkIntro && ((heard && settled) || (!heard && now - openAt > 8000))) window.__spkIntro = false;
+      hold(!onGame() && !!(window.__spkIntro || state.locked || leaving === state.idx));
+      /* Swifty back to normal when the wrong-answer moment is over */
+      if(typeof swMood !== "undefined" && swMood === "tryagain"){
+        if(!sadAt){ sadAt = now; sadHeard = false; }
+        if(seq) sadHeard = true;
+        if((sadHeard && !seq && now - quietSince >= 250) || (!sadHeard && now - sadAt > 3000)){
+          sadAt = 0; if(typeof setSwMood === "function") setSwMood("point");
+        }
+      } else sadAt = 0;
+    }catch(e){}
+  }, 80);
+  const stop = e => { e.stopImmediatePropagation(); if(e.cancelable) e.preventDefault(); };
+  document.addEventListener("click", e => {
+    try{
+      const t = e.target, b = B();
+      if(!t || !t.closest || typeof state === "undefined") return;
+      if(t.closest("#navBtn")){                                   /* leaving this page: the speaker stays grey till the next one */
+        const nb = document.getElementById("navBtn");
+        if(nb && nb.classList.contains("active") && !nb.disabled) leaving = state.idx;
+        return;
+      }
+      const chip = t.closest("#audioChip, .audio-chip, .tut-audio");
+      if(!chip || chip.closest("#startGate") || onGame()) return;
+      if(b.classList.contains("spk-busy") || b.classList.contains("s03-spk-hold") || playing()){ stop(e); return; }
+      const sl = (typeof CARD !== "undefined") ? CARD.slides[state.idx] : null, nb = document.getElementById("navBtn");
+      window.__hi03ReplayAt = performance.now();
+      const nh = document.getElementById("nudgeHand");
+      /* [v9-swr] SWFITY-RUN's [s03-tspk-nav] («इस बटन पर टैप कीजिए।» on a finished teach page) is left out: its clip is another
+         voice (README: «No idle "tap →" nudge VO»); there the page's own replay runs, as before */
+      if(typeof window.__s03TapAgainSay === "function" && window.__s03TapAgainSay.idx === state.idx){
+        stop(e); window.__s03TapAgainSay(); return;                 /* [s03-spk-blue] T2 waiting for taps: its line again */
+      }
+      if(h3 && h3Idx === state.idx && nh && (nh.classList.contains("show") || document.querySelector("#stage .is-nudge")) && !state.locked){   /* [s03-g12-nohand] G1/G2 show the answer with no hand */
+        stop(e);                                                    /* the hand stays; [s03-hand-when-live] hides it while it speaks */
+        if(typeof play === "function") play(h3, ()=>{});
+        return;
+      }
+      if(typeof stopNudge === "function") stopNudge();              /* the page's own replay; the hand goes */
+      /* [s03-spk-dead] user 2026-12-23 «कभी-कभी स्पीकर दबाने पर कुछ नहीं होता»: the engine's replay silently refuses while a page is
+         still bringing its options in (state.revealing - G4, G7, G8 right after the question) or runs a silent demo, though the
+         speaker is blue there (no voice). Then the speaker says the page's question itself, so a blue speaker always speaks. */
+      if(state.revealing || state.demoRunning || (state.ownsAudio && !state.replayAudio)){
+        const src = (sl && typeof audioFor === "function") ? (audioFor(sl, "prompt") || audioFor(sl, "instruction")) : null;
+        if(src && typeof play === "function"){ stop(e); state.audioReplays = (state.audioReplays || 0) + 1; play(src, ()=>{}); }
+        return;
+      }
+    }catch(err){}
+  }, true);
+})();
+
+/* ==== [s03-spk-sure] user 2026-12-23 QA «काफ़ी देर पेज पर रहकर, VO चलते समय स्पीकर आइकन 3-4 बार दबाने के बाद उस आइकन से VO आना ही बंद
+   हो जाता है, पूरी फ़ाइल में» (video: G4, the speaker blue, taps on it, no voice, the speaker never turns grey - so no clip was even
+   started). Not reproduced here (fast taps, long idle, idle repeats, normal autoplay rules: every tap spoke), so two nets that
+   hold whatever swallowed it:
+   1. A tap on a BLUE speaker (no voice, no grey hold) that has not started a clip within 0.3 s plays the page's line itself:
+      on a finished teach page the Next line, after Hint 3 the hint-3 line still on screen, otherwise the page's question.
+   2. A stale lock: isPlaying on with no clip behind it (no Web Audio source, no <audio>, no speech) for 4 s is cleared with
+      stopAudio(), so the speaker, the answers and Next can never stay dead behind a voice that is not there. ==== */
+(function(){
+  "use strict";
+  let lastPlay = 0, lastSrc = null;
+  function hook(){
+    const op = window.play;
+    if(typeof op !== "function" || op.__s03sure) return;
+    const w = function(src){ lastPlay = performance.now(); lastSrc = src || null;
+      /* [s03-net-queue] a line that still has to download goes first: the background warm-up waits for it */
+      try{ if(src && typeof _voiceBuffers !== "undefined" && !_voiceBuffers.has(src) && typeof _loadVoiceBuffer === "function"){
+        window.__s03PlayWait = (window.__s03PlayWait || 0) + 1;
+        const back = ()=>{ window.__s03PlayWait = Math.max(0, (window.__s03PlayWait || 1) - 1); };
+        _loadVoiceBuffer(src).then(back, back); } }catch(e){}
+      return op.apply(this, arguments); };
+    Object.keys(op).forEach(k => { try{ w[k] = op[k]; }catch(e){} });     /* keep the other wrappers' marks */
+    w.__s03sure = true; window.play = w;
+  }
+  hook(); setTimeout(hook, 0); setTimeout(hook, 1600);
+  const playing = ()=> (typeof isPlaying !== "undefined" && isPlaying);
+  const onGame = ()=>{ try{ const s = CARD.slides[state.idx]; return !!(s && s.type === "IFRAME_GAME"); }catch(e){ return false; } };   /* [v9-swr] the card game's page: untouched */
+  function lineFor(){
+    try{
+      const sl = CARD.slides[state.idx], nb = document.getElementById("navBtn");
+      if(sl && sl.phase === "tutorial" && nb && nb.classList.contains("active")) return null;   /* [v9-swr] no Next line here: the page's replay */
+      if(sl && document.querySelector("#stage .is-nudge") && typeof audioFor === "function"){
+        const h = audioFor(sl, "hint3") || null; if(h) return h; }
+      return (sl && typeof audioFor === "function") ? (audioFor(sl, "prompt") || audioFor(sl, "instruction")) : null;
+    }catch(e){ return null; }
+  }
+  document.addEventListener("click", e => {
+    try{
+      hook();
+      const t = e.target, b = document.body;
+      const chip = t && t.closest && t.closest("#audioChip, .audio-chip, .tut-audio");
+      if(!chip || chip.closest("#startGate") || typeof state === "undefined" || onGame()) return;
+      if(playing() || b.classList.contains("spk-busy") || b.classList.contains("s03-spk-hold")) return;   /* grey: taps are meant to do nothing */
+      const tap = performance.now(), idx = state.idx;
+      setTimeout(()=>{
+        try{
+          if(state.idx !== idx || lastPlay >= tap || playing()) return;
+          const src = lineFor(); if(!src) return;
+          if(typeof SwiftPAL !== "undefined") SwiftPAL.emit("speaker_rescue", { slide_id: (CARD.slides[idx] || {}).id });
+          play(src, ()=>{});
+        }catch(err){}
+      }, 300);
+    }catch(err){}
+  }, true);
+  let staleSince = 0;
+  /* [s03-vo-sure] a stale lock ends the line the normal way (its onEnd runs, so the page goes on); stopAudio() only if that is gone */
+  function finish(){ try{ if(!(typeof window.__s03VoFinish === "function" && window.__s03VoFinish()) && typeof stopAudio === "function") stopAudio(); }catch(e){} }
+  /* [s03-vo-sure] a tap while the lock has had no clip behind it for 1.5 s (and nothing is downloading) frees it at once */
+  document.addEventListener("pointerdown", ()=>{ try{
+    if(!staleSince || performance.now() - staleSince < 1500) return;
+    if(lastSrc && typeof _voiceLoads !== "undefined" && _voiceLoads.has(lastSrc)) return;
+    staleSince = 0; finish(); }catch(e){} }, true);
+  setInterval(()=>{
+    try{
+      hook();
+      const none = playing() && !(typeof currentVoiceSource !== "undefined" && currentVoiceSource)
+                   && !(typeof currentAudio !== "undefined" && currentAudio)
+                   && !(window.speechSynthesis && speechSynthesis.speaking);
+      if(!none){ staleSince = 0; return; }
+      if(!staleSince){ staleSince = performance.now(); return; }
+      /* [s03-net-stall] while this line is still downloading (a slow live network) it gets 12 s, not 4 */
+      let cap = 4000; try{ if(lastSrc && typeof _voiceLoads !== "undefined" && _voiceLoads.has(lastSrc)) cap = 12000; }catch(e){}
+      if(performance.now() - staleSince > cap){ staleSince = 0; finish(); }
+    }catch(e){}
+  }, 250);
+})();
+
+/* ============================================================== [v9-cover-panda] the cover's panda (see cover_panda_v9.css).
+   One timeline like cover mockup 1 «झाँककर उठाना» (5.3 s), then an idle loop: left, middle, right, middle, each held 1.5 s,
+   a blink every 3.3 s, the word looked at a little bigger. It runs only while the cover shows (body.is-start), and with
+   reduced motion it shows its last frame at once. The picture's house is part of the panda's picture, so the panda
+   "shows" it with a hop rather than lifting it. window.V9COVER.at(ms) holds one frame (for checks), .run() restarts. */
+(function(){
+  "use strict";
+  try{
+    const body = document.body, card = document.querySelector(".start-gate .sg-card");
+    if(!card || !body.classList.contains("is-start") || document.querySelector(".cpz")) return;
+
+    const IMG = "assets/Images/";
+    const root = document.createElement("div");
+    root.className = "cpz"; root.setAttribute("aria-hidden", "true");
+    root.innerHTML =
+      '<div class="cpz-sc">' +
+        '<div class="cpz-tb"><i class="l"></i><i class="m"></i><i class="r"></i></div>' +
+        '<i class="cpz-sh h"></i><i class="cpz-sh p"></i>' +
+        '<div class="cpz-clip"><div class="cpz-p"><img src="' + IMG + 'cover_panda.webp" alt="" draggable="false">' +
+          '<div class="cpz-eyes"><i class="cpz-ir l"></i><i class="cpz-ir r"></i><i class="cpz-lid l"></i><i class="cpz-lid r"></i></div>' +
+        '</div></div>' +
+      '</div>' +
+      '<div class="cpz-w l">घर</div><div class="cpz-w r">मकान</div>';
+    card.insertBefore(root, card.firstChild);
+    const $ = (s) => root.querySelector(s);
+    const el = { clip:$(".cpz-clip"), p:$(".cpz-p"), irL:$(".cpz-ir.l"), irR:$(".cpz-ir.r"), lidL:$(".cpz-lid.l"), lidR:$(".cpz-lid.r"),
+      shH:$(".cpz-sh.h"), shP:$(".cpz-sh.p"), wL:$(".cpz-w.l"), wR:$(".cpz-w.r") };
+
+    /* ---- easing and tracks (as in the mockup) */
+    const E = {
+      lin: t => t, out: t => 1 - Math.pow(1 - t, 3), in: t => t * t * t,
+      inout: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+      back: t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
+    };
+    function at(tr, t){
+      if(t <= tr[0][0]) return tr[0][1];
+      for(let i = 1; i < tr.length; i++){
+        const [t1, v1, e] = tr[i];
+        if(t <= t1){ const [t0, v0] = tr[i - 1]; const k = t1 > t0 ? (t - t0) / (t1 - t0) : 1; return v0 + (v1 - v0) * E[e || "inout"](k); }
+      }
+      return tr[tr.length - 1][1];
+    }
+    const tri = (t, a, len) => (t >= a && t <= a + len) ? 1 - Math.abs((t - a) / len * 2 - 1) : 0;
+
+    /* ---- places, in the card's inside (stage px less 60) */
+    const LX = 210, LY = 345, RX = 1002, RY = 345;          /* «घर» left of the house, «मकान» right of the panda */
+    const HOUSE = [500, 325], PAW = [700, 480];             /* where the words come from: the house, the right paw */
+    const DUR = 5300;
+    const TR = {
+      py:   [[0, 560], [350, 560], [1050, -24, "out"], [1250, 0]],        /* picture px: up from behind the table */
+      clip: [[0, 0], [1000, 0], [1250, 50]],                              /* the paws come over the table's edge */
+      sh:   [[0, 0], [1150, 0], [1400, 1]],
+      look: [[0, 0], [1450, 0], [1700, -.7], [2950, -.7], [3150, -1], [3700, -1], [3950, 1], [4500, 1], [4800, 0]],
+      hy:   [[0, 0], [1900, 0], [2150, -24, "out"], [2400, 0, "in"], [2520, -7, "out"], [2640, 0, "in"]],   /* shows the house */
+      hr:   [[0, 0], [1900, 0], [2150, -3.5], [2640, 0]],
+      lo: [[0, 0], [3000, 0], [3040, 1]], ls: [[0, .2], [3000, .2], [3450, 1, "back"]], lr: [[0, -30], [3000, -30], [3450, 0, "out"]],
+      lx: [[0, HOUSE[0]], [3000, HOUSE[0]], [3450, LX, "out"]], ly: [[0, HOUSE[1]], [3000, HOUSE[1]], [3450, LY, "back"]],
+      ro: [[0, 0], [3800, 0], [3840, 1]], rs: [[0, .2], [3800, .2], [4250, 1, "back"]], rr: [[0, 20], [3800, 20], [4250, 0, "out"]],
+      rx: [[0, PAW[0]], [3800, PAW[0]], [4250, RX, "out"]], ry: [[0, PAW[1]], [3800, PAW[1]], [4250, RY, "back"]]
+    };
+    const FX = [[2150, 500, 300], [3450, LX, LY], [4250, RX, RY]];
+
+    function state(t){
+      const S = {};
+      for(const k in TR) S[k] = at(TR[k], t);
+      S.blink = tri(t, 1300, 160);
+      S.breath = 0;
+      return S;
+    }
+    function idle(S, t2){
+      const seq = [-1, 0, 1, 0], p = t2 % 6000, i = Math.floor(p / 1500), f = E.inout(Math.min(1, (p % 1500) / 350));
+      const prev = seq[(i + 3) % 4], cur = seq[i];
+      S.look = prev + (cur - prev) * f;
+      S.blink = Math.max(S.blink, tri(t2 % 3300, 2100, 160));
+      S.breath = Math.sin(t2 / 600);
+      S.ls *= 1 + .07 * Math.max(0, -S.look); S.rs *= 1 + .07 * Math.max(0, S.look);
+    }
+    const f1 = n => n.toFixed(1), f3 = n => n.toFixed(3);
+    function draw(S){
+      el.clip.style.height = f1(925 + S.clip) + "px";
+      el.p.style.transform = "translate(" + f1(S.look * 8) + "px," + f1(S.py + S.hy + S.breath * 3) + "px) rotate(" + f1(S.look * 3 + S.hr) + "deg)";
+      const ir = "translate(" + f1(S.look * 7) + "px,0)";
+      el.irL.style.transform = ir; el.irR.style.transform = ir;
+      const lid = "scaleY(" + f3(Math.min(1, S.blink)) + ")";
+      el.lidL.style.transform = lid; el.lidR.style.transform = lid;
+      const sh = Math.max(0, Math.min(1, S.sh)) * (1 - Math.max(0, -S.hy) / 40);
+      el.shH.style.opacity = f3(sh); el.shP.style.opacity = f3(Math.max(0, Math.min(1, S.sh)));
+      el.wL.style.transform = "translate(" + f1(S.lx) + "px," + f1(S.ly) + "px) translate(-50%,-50%) rotate(" + f1(S.lr) + "deg) scale(" + f3(S.ls) + ")";
+      el.wL.style.opacity = f3(Math.max(0, Math.min(1, S.lo)));
+      el.wR.style.transform = "translate(" + f1(S.rx) + "px," + f1(S.ry) + "px) translate(-50%,-50%) rotate(" + f1(S.rr) + "deg) scale(" + f3(S.rs) + ")";
+      el.wR.style.opacity = f3(Math.max(0, Math.min(1, S.ro)));
+    }
+    function sparkle(x, y){
+      if(!Element.prototype.animate) return;
+      for(let i = 0; i < 10; i++){
+        const s = document.createElement("i"); s.className = "cpz-spk"; s.style.left = x + "px"; s.style.top = y + "px"; root.appendChild(s);
+        const a = i / 10 * Math.PI * 2 + Math.random() * .4, d = 110 + Math.random() * 60;
+        const an = s.animate([{ transform:"translate(0,0) scale(.2)", opacity:0 },
+          { transform:"translate(" + Math.cos(a) * d * .6 + "px," + Math.sin(a) * d * .6 + "px) scale(1.1)", opacity:1, offset:.4 },
+          { transform:"translate(" + Math.cos(a) * d + "px," + Math.sin(a) * d + "px) scale(.4) rotate(160deg)", opacity:0 }], { duration:800, easing:"ease-out" });
+        an.onfinish = () => s.remove();
+      }
+    }
+
+    const REDUCED = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    let t0 = 0, fired = 0, frozen = null, live = false, started = false;
+    const onCover = () => body.classList.contains("is-start") && document.contains(root);
+    function frame(now){
+      if(!onCover()){ live = false; return; }
+      const t = frozen != null ? frozen : (REDUCED ? DUR : now - t0);
+      const S = state(Math.min(t, DUR));
+      if(t > DUR && !REDUCED) idle(S, t - DUR);
+      if(frozen == null && !REDUCED){ while(fired < FX.length && FX[fired][0] <= t){ sparkle(FX[fired][1], FX[fired][2]); fired++; } }
+      else fired = FX.filter(f => f[0] <= t).length;
+      draw(S);
+      if(REDUCED && frozen == null){ live = false; return; }
+      requestAnimationFrame(frame);
+    }
+    function loop(){ if(!live){ live = true; requestAnimationFrame(frame); } }
+    function run(){ started = true; frozen = null; t0 = performance.now(); fired = 0; loop(); }
+    draw(state(0));
+    window.V9COVER = { run, at(ms){ frozen = ms; loop(); }, play(){ frozen = null; loop(); } };
+
+    /* [v9-cover-rise] the user: «पांडा नीचे से ऊपर की तरफ आए, होम लेके». It did rise, but unseen: it started 2.5 s after this
+       script whatever was in, while the loading screen was still fading and before the table's pictures (queued behind
+       Swiftee's big animations, in at ~5.6 s) — so it came up on an empty card. Now: the table's pictures are asked for
+       first (high priority), and the panda starts only when the loading screen has gone (body.loaded + its 450 ms fade)
+       AND the panda and the table are in; on a slow network it starts anyway 4 s after the loading screen. */
+    const imgs = [root.querySelector(".cpz-p img")].concat(["cover_table_l.webp", "cover_table_m.webp", "cover_table_r.webp", "cover_panda_eye.webp"]
+      .map(f => { const im = new Image(); try{ im.fetchPriority = "high"; }catch(e){} im.src = IMG + f; return im; }));
+    const pics = Promise.all(imgs.map(im => im.decode ? im.decode().catch(() => {}) : Promise.resolve()));
+    const shown = new Promise(r => {
+      const ok = () => body.classList.contains("loaded") && !document.querySelector("#bootLoader:not(.done)");
+      if(ok()) return r();
+      const mo = new MutationObserver(() => { if(ok()){ mo.disconnect(); r(); } });
+      mo.observe(body, { attributes:true, attributeFilter:["class"] });
+    }).then(() => new Promise(r => setTimeout(r, 500)));
+    shown.then(() => Promise.race([pics, new Promise(r => setTimeout(r, 4000))]))
+      .then(() => { if(!started && frozen == null && onCover()) run(); });
+  }catch(e){ try{ console.warn("[v9-cover-panda]", e && e.message); }catch(_){} }
 })();
 
 

@@ -7,9 +7,14 @@
    2. When the whole board is right: the answers fade down and away, and the board glides down to the middle of the
       notebook page and grows a little (at most 1.12x, never past the page or the → button). */
 body:not(.lk) .cb-scene.pz .cb-opts .cb-opt .cb-ow.ans-base{ transform:translateY(var(--ans-ty, 0px)) !important; }
+/* 2026-12-29: a word stays hidden until it has its place (ans-ready, set by answers_v9.js; 3 s at the latest), so it is never
+   seen jumping up or down onto the line */
+body:not(.lk) .cb-scene.pz:not(.ans-ready) .cb-opts .cb-opt .cb-ow{ visibility:hidden !important; }
 
 /* ---- 2. the solved board */
 body:not(.lk) .cb-scene.pz.ans-solved .cb-station{ pointer-events:none !important; }
+/* [v9-keep-go] the pages after T3 (G5, T5, G4, G9): the options stay as they are, just no longer tappable */
+body:not(.lk) .cb-scene.pz.ans-kept .cb-station, body:not(.lk) .cb-scene.pz.ans-kept .cb-opts .cb-opt{ pointer-events:none !important; }
 body:not(.lk) .cb-scene.pz.ans-solved .cb-opts .cb-opt{ opacity:0 !important; translate:0 26px; scale:.86;
   transition:opacity .38s ease, translate .45s cubic-bezier(.5,0,.75,0), scale .45s ease !important; }
 body:not(.lk) .cb-scene.pz.ans-solved .cb-opts .cb-opt:nth-child(2){ transition-delay:.07s !important; }

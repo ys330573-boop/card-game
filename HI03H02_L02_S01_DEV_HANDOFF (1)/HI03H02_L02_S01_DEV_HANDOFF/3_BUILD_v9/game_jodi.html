@@ -167,12 +167,54 @@ html.v9-solo, html.v9-solo body{ background:#FEDABD url("assets/Images/bg_peach_
 /* the shadow on the table under a card as it turns */
 .card .v9sh{ position:absolute; left:6%; right:6%; top:10%; bottom:-2%; border-radius:30px; background:rgba(110,60,20,.38);
   filter:blur(16px); opacity:0; pointer-events:none; }
+
+/* [sme-r3] the card game: the header (instruction + progress) — hidden again on page 16 (the user, 2026-12-29: «remove this
+   in 16 slide no need»); its rules stay so the progress helpers keep working, nothing of it shows */
+#hdr{ display:none !important; z-index:5; }
+#hdr #dots{ display:none; }
+#bub{ right:330px; }
+#bub span{ font-size:30px; }
+#prog{ position:absolute; right:0; top:14px; height:68px; display:flex; align-items:center; gap:10px; }
+#prog > span{ height:58px; border-radius:29px; background:#fff; box-shadow:0 4px 12px rgba(30,60,110,.14); display:flex; align-items:center; gap:8px;
+  padding:6px 18px 0; font-size:26px; font-weight:800; color:var(--ink); white-space:nowrap; }
+#prog .pg-st{ background:#1F3B63; color:#fff; }
+#prog .pg-pr{ padding-right:14px; }
+#prog .pg-stars{ display:flex; gap:4px; margin-top:-5px; }
+#prog .pg-stars i{ width:22px; height:22px; display:block; background:no-repeat center/contain
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l2.6 7.1 7.4.3-5.8 4.6 2 7.2L12 16.6 5.8 20.7l2-7.2L2 8.9l7.4-.3z' fill='%23DCE6F2' stroke='%23B8C7DA' stroke-width='1.2'/%3E%3C/svg%3E"); }
+#prog .pg-stars i.on{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l2.6 7.1 7.4.3-5.8 4.6 2 7.2L12 16.6 5.8 20.7l2-7.2L2 8.9l7.4-.3z' fill='%23FFD54A' stroke='%23E0A10E' stroke-width='1.2'/%3E%3C/svg%3E");
+  animation:pgStar .45s cubic-bezier(.3,1.8,.5,1); }
+@keyframes pgStar{ from{ transform:scale(0); } }
+
+/* no header: the cards have the whole table again, at the game's own sizes and word size */
+
+/* a found pair stays readable: no fading of its words */
+.card.gone{ opacity:.8 !important; filter:none !important; }
+.card.gone .front b{ color:#1E7A3C; }
+.card b.v9-say{ color:#F57C00 !important; -webkit-text-fill-color:#F57C00 !important; }   /* orange only, no pulse (the user 2026-12-29) */
+
+/* the wrong-pair message */
+#v9toast{ position:absolute; left:50%; bottom:30px; transform:translate(-50%, 30px); z-index:12; opacity:0; pointer-events:none;
+  padding:14px 34px 8px; border-radius:30px; background:#FFF4E5; border:3px solid #F0A04B; box-shadow:0 8px 20px rgba(120,60,0,.18);
+  font-size:32px; font-weight:800; color:#8A4300; white-space:nowrap; transition:opacity .25s, transform .3s cubic-bezier(.3,1.4,.5,1); }
+#v9toast.show{ opacity:1; transform:translate(-50%, 0); }
+
+/* sparkles and the flying star */
+.v9spark{ position:absolute; width:26px; height:26px; z-index:14; pointer-events:none; display:block; }
+.v9spark.v9fly{ width:52px; height:52px; }
+.v9spark svg{ width:100%; height:100%; display:block; }
+
+/* the end: «आगे बढ़ें» (to the celebration) and «फिर खेलें» */
+#ov .btn{ display:flex; gap:22px; justify-content:center; }
+#ov button.v9-again{ background:#fff; color:#1F3B63; box-shadow:0 6px 0 #B8C7DA, 0 10px 18px rgba(30,60,110,.15); border:3px solid #CFDDF0; }
+
+@media (prefers-reduced-motion:reduce){ .card b.v9-say, #prog .pg-stars i.on{ animation:none; } #v9toast{ transition:none; } }
 </style>
 <script>try{ if(window.parent === window) document.documentElement.classList.add("v9-solo"); }catch(e){ }</script>
 </head>
 <body>
 <div id="stage">
-  <div id="hdr"><div id="av"><img src="assets/UI/sw_head_neutral.webp" alt=""></div><div id="bub"><span></span></div><div id="dots"><i></i><i></i></div></div>
+  <div id="hdr"><div id="av"><img src="assets/UI/sw_head_neutral.webp" alt=""></div><div id="bub"><span></span></div><div id="dots"><i></i><i></i></div><div id="prog"><span class="pg-st"></span><span class="pg-pr"></span></div></div>
   <div id="board"></div>
   <img id="hand" src="assets/UI/nudge_hand_new.svg" alt="">
   <div id="ov"><div class="box"><div class="stars"></div><h2></h2><p></p><div class="btn"></div></div></div>
@@ -189,20 +231,22 @@ const post = (event, extra) => { try{ if(parent !== window) parent.postMessage(O
 /* ---------------- content (slug -> word; every word is the lesson's own vo_w_<slug> clip) */
 const W = { maa:"माँ", maata:"माता", dharti:"धरती", prithvi:"पृथ्वी", pahaad:"पहाड़", parvat:"पर्वत", khaana:"खाना", bhojan:"भोजन",
   subah:"सुबह", savera:"सवेरा", samudra:"समुद्र", saagar:"सागर", bachcha:"बच्चा", baalak:"बालक",
-  chidiya:"चिड़िया", pakshi:"पक्षी", gaanv:"गाँव", graam:"ग्राम", kapda:"कपड़ा", vastra:"वस्त्र", darwaza:"दरवाज़ा", dwaar:"द्वार" };
+  chidiya:"चिड़िया", pakshi:"पक्षी", gaanv:"गाँव", graam:"ग्राम", kapda:"कपड़ा", vastra:"वस्त्र", darwaza:"दरवाज़ा", dwaar:"द्वार",
+  phool:"फूल", pushp:"पुष्प", chaand:"चाँद", chandrama:"चंद्रमा", kitaab:"किताब", pustak:"पुस्तक" };
 const PAIR = { maa:"maata", dharti:"prithvi", pahaad:"parvat", khaana:"bhojan", subah:"savera", samudra:"saagar", bachcha:"baalak",
-  chidiya:"pakshi", gaanv:"graam", kapda:"vastra", darwaza:"dwaar" };
+  chidiya:"pakshi", gaanv:"graam", kapda:"vastra", darwaza:"dwaar", phool:"pushp", chaand:"chandrama", kitaab:"pustak" };
 Object.keys(PAIR).forEach(k => { PAIR[PAIR[k]] = k; });
 /* one picture per MEANING: both words of a pair show the same picture (the picture is the meaning) */
 const PIC = { maa:"obj_maa", dharti:"obj_dharti", pahaad:"obj_parvat", khaana:"obj_khaana", subah:"obj_subah", samudra:"obj_samudra",
-  bachcha:"obj_bachcha", chidiya:"obj_chidiya", gaanv:"obj_gaanv", kapda:"obj_kapda", darwaza:"obj_darwaza" };
+  bachcha:"obj_bachcha", chidiya:"obj_chidiya", gaanv:"obj_gaanv", kapda:"obj_kapda", darwaza:"obj_darwaza", phool:"obj_phool", chaand:"obj_chaand", kitaab:"obj_kitab" };
 const IMG = {}; Object.keys(PIC).forEach(k => { IMG[k] = PIC[k]; IMG[PAIR[k]] = PIC[k]; });
 const head = s => PAIR[s] && Object.keys(W).indexOf(s) < Object.keys(W).indexOf(PAIR[s]) ? s : PAIR[s];   /* the pair's first word = its clip key */
 /* v5 (the user: no example twice) — none of these pairs appears anywhere else in the lesson */
 const DEMO   = ["maa", "dharti", "maata", "prithvi"];
 const GUIDED = ["pahaad", "khaana", "parvat", "bhojan"];
-const STAGES = [ ["subah", "saagar", "bachcha", "savera", "baalak", "samudra"],
-                 ["kapda", "chidiya", "dwaar", "gaanv", "vastra", "darwaza", "pakshi", "graam"] ];   /* v8: 4 → 6 → 8 cards */
+/* [sme-r3] the SME: reuse the pairs the child learned; चिड़िया-पक्षी is out */
+const STAGES = [ ["phool", "chandrama", "subah", "pushp", "savera", "chaand"],
+                 ["kitaab", "vastra", "dwaar", "gaanv", "pustak", "darwaza", "kapda", "graam"] ];   /* v8: 4 → 6 → 8 cards */
 const TXT = {
   vo_gm_howto:"देखिए, यह जोड़ी वाला खेल है। एक कार्ड खोलिए, फिर उसका समान अर्थ वाला कार्ड ढूँढिए।",
   vo_gm_demo_miss:"माँ और धरती का मतलब एक नहीं है। इसलिए कार्ड फिर से बंद हो गए।",
@@ -214,6 +258,8 @@ const TXT = {
   vo_gm_stage1:"पहला पड़ाव! इन कार्डों में तीन जोड़ियाँ छिपी हैं। सारी जोड़ियाँ ढूँढिए।",
   vo_gm_stage2:"शाबाश! अब दूसरा पड़ाव। इस बार चार जोड़ियाँ ढूँढिए।",
   vo_gm_final:"वाह! आपने सारी जोड़ियाँ ढूँढ लीं।" };
+/* [sme-r3] the learned pairs speak the lesson's own line («फूल और पुष्प, मतलब एक ही!») */
+const OKID = { phool:"vo_ok_g8_pushp", chaand:"vo_ok_g3_chandrama", kitaab:"vo_ok_g8_pustak" };
 const okText = (s, praise) => `${praise ? "शाबाश! " : ""}${W[head(s)]} और ${W[PAIR[head(s)]]} का मतलब एक ही है।`;
 
 /* ---------------- audio */
@@ -229,6 +275,7 @@ function say(id){
     a.__fin = fin; a.onended = fin; a.onerror = () => setTimeout(fin, 600);
     try{ a.currentTime = 0; }catch(e){}
     const p = a.play(); if(p && p.catch) p.catch(() => setTimeout(fin, 800));
+    cueWords(id, a);
     setTimeout(fin, 12000);
   });
 }
@@ -243,7 +290,9 @@ function tone(f0, f1, type, dur, vol, delay=0){
 const sfx = { flip(){ tone(500, 760, "sine", .12, .08); }, ok(){ tone(880, 880, "triangle", .16, .12); tone(1320, 1320, "triangle", .28, .1, .12); },
   miss(){ tone(300, 220, "sine", .25, .07); }, star(i){ tone(700 + i*200, 1000 + i*220, "triangle", .25, .1); } };
 const bub = $("#bub span");
-function line(id, text){ bub.textContent = text != null ? text : TXT[id]; curVO = id; return say(id); }
+function line(id, text){ bub.textContent = HDR; curVO = id;
+  if(id === "vo_gm_miss"){ toast(true); return say(id).then(() => toast(false)); }
+  return say(id); }
 $("#av").addEventListener("click", () => { if(curVO && !busy) say(curVO); });
 let busy = false;
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -265,11 +314,15 @@ const partner = (cards, c) => cards.find(x => x.dataset.s === PAIR[c.dataset.s])
 /* one round: resolves when every pair is found. mode: "guided" (partner glows after a miss) | "play" */
 function round(cards, mode){
   return new Promise(resolve => {
-    let first = null, helped = false, needHint = false, found = 0;
+    let first = null, helped = false, needHint = false, found = 0, misses = 0, idleT = null;
     const total = cards.length / 2;
+    prog(null, 0, total);
+    const idle = () => { clearTimeout(idleT); if(mode !== "play") return;
+      idleT = setTimeout(() => { if(!busy && !ov.classList.contains("show")) hintPlay(cards, first); }, 15000); };
+    idle();
     cards.forEach(c => c.addEventListener("click", async () => {
       if(busy || c.classList.contains("open") || c.classList.contains("done")) return;
-      busy = true; board.classList.add("lock");
+      busy = true; board.classList.add("lock"); clearTimeout(idleT);
       await open(c);
       if(!first){
         first = c;
@@ -277,23 +330,25 @@ function round(cards, mode){
           if(needHint){ const p = partner(cards, c); p.classList.add("glow"); helped = true; await line("vo_gm_hint"); }
           else await line("vo_gm_find");
         }
-        busy = false; board.classList.remove("lock"); return;
+        busy = false; board.classList.remove("lock"); idle(); return;
       }
       const a = first, b = c; first = null;
       cards.forEach(x => x.classList.remove("glow"));
       if(PAIR[a.dataset.s] === b.dataset.s){
         a.classList.add("done"); b.classList.add("done"); sfx.ok(); found++; post("pair", { pair: head(a.dataset.s), helped });
+        misses = 0; burst(a); burst(b); { const f = found; flyStar(a, b, () => prog(null, f, total)); }
         const k = head(a.dataset.s), praise = !helped;
-        await line((praise ? "vo_gm_ok_" : "vo_gm_rv_") + k, okText(k, praise));
+        await line(OKID[k] || ((praise ? "vo_gm_ok_" : "vo_gm_rv_") + k), okText(k, praise));
         a.classList.add("gone"); b.classList.add("gone"); await wait(450);
         helped = false; needHint = false;
-        if(found === total){ busy = false; board.classList.remove("lock"); resolve(); return; }
+        if(found === total){ clearTimeout(idleT); busy = false; board.classList.remove("lock"); resolve(); return; }
       } else {
         a.classList.add("miss"); b.classList.add("miss"); sfx.miss();
         await line("vo_gm_miss"); await wait(250); close(a, b);
         if(mode === "guided") needHint = true;
+        else if(++misses >= 2){ misses = 0; setTimeout(() => hintPlay(cards, first), 400); }
       }
-      await wait(350); busy = false; board.classList.remove("lock");
+      await wait(350); busy = false; board.classList.remove("lock"); idle();
     }));
   });
 }
@@ -350,8 +405,93 @@ function userPair(cards, a, b){
     board.addEventListener("click", tapped);
   });
 }
+/* [sme-r3] the card game (game_jodi.html), the SME's third review: put into the game's own script (before howTo()) by
+   sme3_patches.py, which also edits the few game lines that call these helpers.
+   - the instruction stays on screen in the header: «कार्ड खोलिए। समान अर्थ वाली जोड़ी ढूँढिए।»
+   - progress: «पड़ाव 1/2» and «जोड़ियाँ 1/3» (+ one star per pair found), above the cards
+   - a wrong pair says it in writing too: «इनका अर्थ अलग है। फिर कोशिश करें।», then the cards close
+   - a found pair: both words pulse as the voice says them, a sparkle on each card and a star flies to the progress chip
+   - a small hint (the two cards of one pair glow) after two misses in a row or 15 s without a tap; no timer is shown */
+const HDR = "कार्ड खोलिए। समान अर्थ वाली जोड़ी ढूँढिए।";
+const CUES = {"vo_gm_howto": [["देखिए", 260, 700], ["यह", 1030, 1307], ["जोड़ी", 1307, 1584], ["वाला", 1584, 1840], ["खेल", 1910, 2137], ["है", 2137, 2260], ["एक", 2690, 2754], ["कार्ड", 2754, 2810], ["खोलिए", 2940, 3570], ["फिर", 3890, 4006], ["उसका", 4006, 4120], ["समान", 4180, 4330], ["अर्थ", 4460, 4782], ["वाला", 4782, 5105], ["कार्ड", 5105, 5427], ["ढूँढिए", 5427, 5900]], "vo_gm_demo_miss": [["माँ", 170, 353], ["और", 353, 590], ["धरती", 700, 1100], ["का", 1190, 1288], ["मतलब", 1288, 1840], ["एक", 1930, 2070], ["नहीं", 2130, 2469], ["है", 2469, 2600], ["इसलिए", 2950, 3030], ["कार्ड", 3150, 3380], ["फिर", 3450, 3740], ["से", 3820, 4000], ["बंद", 4110, 4383], ["हो", 4383, 4516], ["गए", 4516, 4730]], "vo_gm_demo_hit": [["माँ", 130, 322], ["और", 322, 601], ["माता", 601, 880], ["का", 880, 1034], ["मतलब", 1034, 1530], ["एक", 1690, 1800], ["ही", 1860, 2079], ["है", 2079, 2190], ["जोड़ी", 2520, 2800], ["बन", 2800, 3081], ["गई", 3081, 3330]], "vo_gm_guided": [["चलिए", 270, 610], ["साथ", 880, 1138], ["में", 1138, 1316], ["खेलें", 1316, 1580], ["किसी", 1920, 2010], ["एक", 2100, 2300], ["कार्ड", 2420, 2640], ["पर", 2740, 2835], ["टैप", 2835, 3020], ["कीजिए", 3130, 3500]], "vo_gm_find": [["अब", 270, 520], ["इसका", 660, 790], ["समान", 930, 1264], ["अर्थ", 1264, 1470], ["वाला", 1630, 1918], ["कार्ड", 1918, 2207], ["ढूँढिए", 2207, 2630]], "vo_gm_miss": [["इन", 270, 510], ["दोनों", 510, 783], ["का", 783, 1000], ["मतलब", 1060, 1240], ["एक", 1310, 1611], ["नहीं", 1611, 1883], ["है", 1883, 1990], ["फिर", 2380, 2500], ["से", 2580, 2739], ["कोशिश", 2739, 3010], ["कीजिए", 3080, 3380]], "vo_gm_hint": [["चमकता", 50, 280], ["हुआ", 410, 750], ["कार्ड", 820, 1110], ["खोलकर", 1180, 1740], ["देखिए", 1890, 2020]], "vo_gm_stage1": [["पहला", 250, 610], ["पड़ाव", 690, 1040], ["इन", 1420, 1675], ["कार्डों", 1675, 1963], ["में", 1963, 2110], ["तीन", 2230, 2485], ["जोड़ियाँ", 2485, 2960], ["छिपी", 3030, 3143], ["हैं", 3143, 3290], ["सारी", 3690, 3940], ["जोड़ियाँ", 3940, 4334], ["ढूँढिए", 4334, 4700]], "vo_gm_stage2": [["शाबाश", 450, 1050], ["अब", 1380, 1517], ["दूसरा", 1517, 1700], ["पड़ाव", 1820, 2240], ["इस", 2610, 2730], ["बार", 2800, 3040], ["चार", 3220, 3467], ["जोड़ियाँ", 3467, 3857], ["ढूँढिए", 3857, 4220]], "vo_gm_final": [["वाह", 260, 730], ["आपने", 1030, 1160], ["सारी", 1230, 1350], ["जोड़ियाँ", 1460, 1978], ["ढूँढ", 1978, 2350], ["लीं", 2350, 2540]], "vo_gm_ok_pahaad": [["शाबाश", 220, 890], ["पहाड़", 1310, 1628], ["और", 1628, 1800], ["पर्वत", 1890, 2140], ["का", 2240, 2289], ["मतलब", 2289, 2680], ["एक", 2910, 3150], ["ही", 3210, 3322], ["है", 3322, 3440]], "vo_gm_ok_khaana": [["शाबाश", 270, 890], ["खाना", 1350, 1604], ["और", 1604, 1858], ["भोजन", 1858, 2224], ["का", 2224, 2365], ["मतलब", 2365, 2830], ["एक", 2930, 3070], ["ही", 3220, 3353], ["है", 3353, 3460]], "vo_gm_ok_subah": [["शाबाश", 200, 980], ["सुबह", 1370, 1574], ["और", 1574, 1700], ["सवेरा", 1850, 1980], ["का", 2100, 2520], ["मतलब", 2750, 3250], ["एक", 3340, 3470], ["ही", 3620, 3781], ["है", 3781, 3910]], "vo_gm_ok_samudra": [["शाबाश", 380, 1000], ["समुद्र", 1500, 1756], ["और", 1756, 1980], ["सागर", 2040, 2170], ["का", 2300, 2495], ["मतलब", 2495, 3120], ["एक", 3230, 3370], ["ही", 3450, 3650], ["है", 3650, 3770]], "vo_gm_ok_bachcha": [["शाबाश", 390, 1150], ["बच्चा", 1480, 1670], ["और", 1840, 2040], ["बालक", 2250, 2506], ["का", 2506, 2605], ["मतलब", 2605, 2920], ["एक", 3120, 3615], ["ही", 3615, 3890], ["है", 3890, 4110]], "vo_gm_ok_chidiya": [["शाबाश", 140, 950], ["चिड़िया", 1340, 1702], ["और", 1702, 1910], ["पक्षी", 1990, 2070], ["का", 2150, 2344], ["मतलब", 2344, 2790], ["एक", 3040, 3310], ["ही", 3310, 3460], ["है", 3460, 3580]], "vo_gm_ok_gaanv": [["शाबाश", 170, 990], ["गाँव", 1210, 1572], ["और", 1572, 1891], ["ग्राम", 1891, 2211], ["का", 2211, 2388], ["मतलब", 2388, 3030], ["एक", 3110, 3311], ["ही", 3311, 3488], ["है", 3488, 3630]], "vo_gm_ok_kapda": [["शाबाश", 110, 950], ["कपड़ा", 1350, 1641], ["और", 1641, 1820], ["वस्त्र", 1950, 2185], ["का", 2185, 2290], ["मतलब", 2450, 3060], ["एक", 3270, 3420], ["ही", 3480, 3721], ["है", 3721, 3850]], "vo_gm_ok_darwaza": [["शाबाश", 50, 690], ["दरवाज़ा", 1040, 1489], ["और", 1489, 1726], ["द्वार", 1726, 1964], ["का", 1964, 2096], ["मतलब", 2096, 2510], ["एक", 2580, 2750], ["ही", 2810, 2914], ["है", 2914, 3020]], "vo_gm_rv_pahaad": [["पहाड़", 200, 561], ["और", 561, 720], ["पर्वत", 820, 1090], ["का", 1170, 1309], ["मतलब", 1309, 1670], ["एक", 1740, 2030], ["ही", 2030, 2169], ["है", 2169, 2280]], "vo_gm_rv_khaana": [["खाना", 40, 272], ["और", 272, 504], ["भोजन", 504, 839], ["का", 839, 968], ["मतलब", 968, 1406], ["एक", 1406, 1638], ["ही", 1638, 1767], ["है", 1767, 1870]], "vo_ok_g3_megh": [["बादल", 280, 713], ["और", 713, 1013], ["मेघ", 1013, 1280], ["मतलब", 1550, 1981], ["एक", 1981, 2209], ["ही", 2209, 2310]], "vo_ok_g3_chandrama": [["चाँद", 300, 636], ["और", 636, 900], ["चंद्रमा", 1020, 1500], ["मतलब", 1920, 2334], ["एक", 2334, 2440], ["ही", 2510, 2650]], "vo_ok_g3_pawan": [["हवा", 210, 486], ["और", 486, 760], ["पवन", 830, 1130], ["मतलब", 1460, 1874], ["एक", 1874, 2093], ["ही", 2093, 2190]], "vo_ok_g8_pustak": [["किताब", 130, 625], ["और", 625, 930], ["पुस्तक", 1050, 1160], ["मतलब", 1470, 1861], ["एक", 1861, 2068], ["ही", 2068, 2160]], "vo_ok_g8_maarg": [["रास्ता", 260, 520], ["और", 700, 1055], ["मार्ग", 1055, 1370], ["मतलब", 1600, 1980], ["एक", 1980, 2181], ["ही", 2181, 2270]], "vo_ok_g8_pushp": [["फूल", 230, 530], ["और", 590, 740], ["पुष्प", 840, 1060], ["मतलब", 1500, 1948], ["एक", 1948, 2090], ["ही", 2190, 2290]]};
+const REDUCED = (()=>{ try{ return matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; } })();
+let PROG_LABEL = "", PROG_T = 0, PROG_F = 0;
+function prog(label, f, t){
+  if(label != null) PROG_LABEL = label;
+  if(t != null) PROG_T = t;
+  if(f != null) PROG_F = f;
+  const el = document.getElementById("prog"); if(!el) return;
+  el.querySelector(".pg-st").textContent = PROG_LABEL;
+  el.querySelector(".pg-st").style.display = PROG_LABEL ? "" : "none";
+  const pr = el.querySelector(".pg-pr");
+  pr.style.display = PROG_T ? "" : "none";
+  if(PROG_T){
+    let s = '<span class="pg-t">जोड़ियाँ ' + PROG_F + "/" + PROG_T + '</span><span class="pg-stars">';
+    for(let i = 0; i < PROG_T; i++) s += '<i class="' + (i < PROG_F ? "on" : "") + '"></i>';
+    pr.innerHTML = s + "</span>";
+  }
+}
+/* the wrong-pair line, in writing, while the voice says it */
+function toast(on){
+  let t = document.getElementById("v9toast");
+  if(!t){ t = document.createElement("div"); t.id = "v9toast"; t.setAttribute("role", "status"); stage.appendChild(t); }
+  if(on){ t.textContent = "इनका अर्थ अलग है। फिर कोशिश करें।"; t.classList.add("show"); }
+  else t.classList.remove("show");
+}
+/* the words of a line pulse as they are said (timings from the lesson's own clips, vo_cues.py) */
+function cueWords(id, a){
+  const list = CUES[id]; if(!list || !list.length) return;
+  let k = 0;
+  const words = () => [...document.querySelectorAll(".card.open b, .card.done b")];
+  (function tick(){
+    if(cur !== a) return;
+    const ms = (a.currentTime || 0) * 1000;
+    while(k < list.length && list[k][1] <= ms + 40){
+      const w = list[k++][0];
+      words().filter(b => b.textContent.replace(/\s/g, "") === w).forEach(b => {
+        b.classList.remove("v9-say"); void b.offsetWidth; b.classList.add("v9-say");
+        setTimeout(() => b.classList.remove("v9-say"), 650);
+      });
+    }
+    if(k < list.length && !a.ended) requestAnimationFrame(tick);
+  })();
+}
+/* a found pair: a sparkle on each card, then a star flies up into the progress chip */
+const STAR_SVG = '<svg viewBox="0 0 24 24"><path d="M12 1.5l2.6 7.1 7.4.3-5.8 4.6 2 7.2L12 16.6 5.8 20.7l2-7.2L2 8.9l7.4-.3z" fill="#FFD54A" stroke="#E0A10E" stroke-width="1.2"/></svg>';
+function at(el){ const r = el.getBoundingClientRect(), sr = stage.getBoundingClientRect(), z = sr.width / 1333;
+  return { x:(r.left - sr.left + r.width / 2) / z, y:(r.top - sr.top + r.height / 2) / z }; }
+function burst(c){
+  if(REDUCED || !Element.prototype.animate) return;
+  const p = at(c);
+  for(let i = 0; i < 8; i++){
+    const s = document.createElement("i"); s.className = "v9spark"; s.innerHTML = STAR_SVG;
+    s.style.left = (p.x - 13) + "px"; s.style.top = (p.y - 13) + "px"; stage.appendChild(s);
+    const ang = i / 8 * Math.PI * 2 + Math.random() * .4, d = 110 + Math.random() * 50;
+    s.animate([{ transform:"translate(0,0) scale(.2)", opacity:0 }, { transform:`translate(${Math.cos(ang) * d * .6}px,${Math.sin(ang) * d * .6}px) scale(1.1)`, opacity:1, offset:.4 },
+      { transform:`translate(${Math.cos(ang) * d}px,${Math.sin(ang) * d}px) scale(.5) rotate(140deg)`, opacity:0 }], { duration:850, easing:"ease-out" }).onfinish = () => s.remove();
+  }
+}
+function flyStar(a, b, then){
+  const chip = document.querySelector("#prog .pg-stars i:not(.on)") || document.querySelector("#prog .pg-pr");
+  if(REDUCED || !chip || !chip.getClientRects().length || !Element.prototype.animate){ then(); return; }   /* no header shown: no flight */
+  const p = at(a), q = at(b), from = { x:(p.x + q.x) / 2, y:(p.y + q.y) / 2 }, to = at(chip);
+  const s = document.createElement("i"); s.className = "v9spark v9fly"; s.innerHTML = STAR_SVG;
+  s.style.left = (from.x - 26) + "px"; s.style.top = (from.y - 26) + "px"; stage.appendChild(s);
+  s.animate([{ transform:"translate(0,0) scale(0)", opacity:0 }, { transform:"translate(0,-30px) scale(1.5)", opacity:1, offset:.3 },
+    { transform:`translate(${to.x - from.x}px,${to.y - from.y}px) scale(.45) rotate(220deg)`, opacity:1 }], { duration:900, easing:"cubic-bezier(.5,0,.4,1)" })
+    .onfinish = () => { s.remove(); sfx.star(1); then(); };
+}
+/* play-mode hint: the two cards of a pair glow (or, with one card open, its partner) */
+function hintPlay(cards, first){
+  const left = cards.filter(x => !x.classList.contains("done"));
+  if(!left.length) return;
+  if(first){ const p = partner(cards, first); if(p) p.classList.add("glow"); return; }
+  const a = left[0], b = partner(cards, a);
+  a.classList.add("glow"); if(b) b.classList.add("glow");
+}
+
 async function howTo(){
-  $("#dots").style.visibility = "hidden";
+  $("#dots").style.visibility = "hidden"; bub.textContent = HDR; prog("कैसे खेलें", 0, 0);
   const cards = deal(DEMO); board.classList.add("lock");
   hand.style.transition = "none"; hand.style.left = "620px"; hand.style.top = "760px"; void hand.offsetWidth; hand.style.transition = "";
   await wait(700); await line("vo_gm_howto"); if(window.V9FX) await window.V9FX.dealt();
@@ -384,25 +524,36 @@ async function run(){
   await howTo();
   /* guided round */
   await wait(400); deal([]); await wait(200);
+  prog("साथ में", 0, 0);
   const g = deal(GUIDED); board.classList.add("lock"); const gr = round(g, "guided"); await wait(500);
   await line("vo_gm_guided"); board.classList.remove("lock"); await gr;
   await wait(700);
-  /* the two stages */
-  $("#dots").style.visibility = "visible";
+  await stages(); await finale();
+}
+/* [sme-r3] the two stages, then the end card with «आगे बढ़ें» and «फिर खेलें» */
+async function stages(){
   for(let n = 0; n < STAGES.length; n++){
-    board.innerHTML = "";
+    board.innerHTML = ""; prog("पड़ाव " + (n + 1) + "/" + STAGES.length, 0, STAGES[n].length / 2);
     overlay(n === 0 ? "पहला पड़ाव" : "दूसरा पड़ाव", "");
     await line(n === 0 ? "vo_gm_stage1" : "vo_gm_stage2"); await wait(300);
     ov.classList.remove("show"); await wait(350);
     const cards = deal(STAGES[n]); await round(cards, "play");
-    $("#dots").children[n].classList.add("on"); post("stage_done", { stage: n + 1 }); await wait(700);
+    post("stage_done", { stage: n + 1 }); await wait(900);
   }
+}
+async function finale(){
   board.innerHTML = "";
-  overlay("वाह!", "आपने सारी जोड़ियाँ ढूँढ लीं।", true); confetti(36);
+  overlay("वाह!", "आपने सारी जोड़ियाँ ढूँढ लीं।", true); confetti(90);
   [...ov.querySelectorAll(".stars svg")].forEach((s, i) => { s.style.transform = "scale(0)"; setTimeout(() => { s.style.transition = "transform .45s cubic-bezier(.3,1.8,.5,1)"; s.style.transform = "none"; sfx.star(i); }, 250 + i * 260); });
+  setTimeout(() => confetti(60), 1300);
   await line("vo_gm_final");
   post("complete", { stages: STAGES.length });
-  if(!EMBED){ ov.querySelector(".btn").innerHTML = '<button class="go">फिर से खेलिए</button>'; ov.querySelector(".go").onclick = () => location.reload(); }
+  const box = ov.querySelector(".btn");
+  box.innerHTML = (EMBED ? '<button class="go v9-next">आगे बढ़ें →</button>' : "") + '<button class="go v9-again">फिर खेलें</button>';
+  const nx = box.querySelector(".v9-next"), ag = box.querySelector(".v9-again");
+  if(nx) nx.onclick = () => { nx.disabled = true; ag.disabled = true; stopVO(); post("continue"); };
+  ag.onclick = async () => { box.innerHTML = ""; stopVO(); ov.classList.remove("show"); post("replay"); await wait(350);
+    await stages(); await finale(); };
 }
 window.JODI = { W, PAIR, STAGES, GUIDED, DEMO, state: () => ({ busy, open: [...document.querySelectorAll(".card.open")].map(c => c.dataset.s), done: document.querySelectorAll(".card.done").length }) };
 addEventListener("message", e => { /* the lesson sends its config; this game carries its own content, so nothing to read */ });

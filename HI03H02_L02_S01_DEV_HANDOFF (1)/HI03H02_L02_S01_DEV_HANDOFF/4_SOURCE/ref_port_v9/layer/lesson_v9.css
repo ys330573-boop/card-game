@@ -22,6 +22,14 @@ html.look-cable body.is-end .stage:not(.tut) .stage-inner{ background:transparen
 .start-gate .sg-content.lr-content{ position:absolute; left:0; right:0; top:58px; margin:0; max-width:none; width:auto; gap:0; }
 .start-gate .sg-title.lr-title{ font-size:96px !important; line-height:1.2; color:#1B3F96; -webkit-text-stroke:14px #fff; paint-order:stroke fill;
   text-shadow:0 8px 16px rgba(10,50,110,.25); }
+/* [v9-title-pink] the user: "font like solid 3d shading pink" — pink letters on a solid deep-pink 3D block (stacked 1 px
+   shadows, darker toward the bottom). The white outline goes round the letters AND their block together (four 1-direction
+   drop-shadows, which add up to a ring), then a soft shadow under it all; the text-stroke is off, else the block covers it. */
+.start-gate .sg-title.lr-title{ color:#FF4F9E; -webkit-text-stroke:0; paint-order:normal;
+  text-shadow:0 1px 0 #F0347F, 0 2px 0 #E92E79, 0 3px 0 #E02873, 0 4px 0 #D6226C, 0 5px 0 #CC1D66, 0 6px 0 #C2185F,
+    0 7px 0 #B71459, 0 8px 0 #AC1053, 0 9px 0 #A00C4C, 0 10px 0 #940946;
+  filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff)
+    drop-shadow(0 10px 12px rgba(120,10,60,.30)); }
 .start-gate .sg-title.lr-title::before, .start-gate .sg-title.lr-title::after{ content:none !important; }
 .look-cable .start-gate .sg-art.lt-show{ margin-top:22px; }
 .start-gate .lt-box{ scale:1.15; transform-origin:50% 0; }
@@ -68,6 +76,9 @@ html.look-cable body.is-end .stage:not(.tut) .stage-inner{ background:transparen
 .rv-r{ left:calc(50% + 200px); --fx:-380px; }
 .rv-up{ top:calc(50% - 100px); --fy:100px; } .rv-down{ top:calc(50% + 100px); --fy:-100px; }
 .rv-hand{ right:-40px; bottom:-64px; width:96px; }
+/* the user 2026-12-29: the hand sits in the middle, just under the picture, and taps straight up */
+.rv-pic .rv-hand{ left:50%; right:auto; bottom:-70px; margin-left:-42px; animation-name:rvTapUp; }
+@keyframes rvTapUp{ 50%{ transform:translateY(-12px) scale(.94); } }
 
 /* ---- the bands outside the 16:9 stage (a 4:3 tablet, a tall phone) take the screen's own page, as in the reference:
    the garden behind the practice screens, white behind the teach screens; the cover keeps its sky (.start-bg) and the

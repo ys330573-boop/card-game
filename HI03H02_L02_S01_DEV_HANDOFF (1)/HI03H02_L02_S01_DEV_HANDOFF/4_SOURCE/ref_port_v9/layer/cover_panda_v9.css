@@ -1,0 +1,52 @@
+/* ============================================================== [v9-cover-panda] the cover: the user's picture «Smiling
+   Panda in a Cozy Toy House» (art_src/cover_panda_src.png, cut into layers by art_src/make_cover_panda.py), animated like
+   cover mockup 1 «झाँककर उठाना»: the panda peeks up from behind the blue table, blinks, shows its house, looks left and
+   «घर» pops up, looks right and «मकान» pops up, then keeps looking left and right. The title, Swiftee, the speaker and the
+   Play button stay as they are; the old two-card hero (#sgHero) is hidden but keeps its room, so nothing else moves.
+   Geometry (stage px, 1333 x 750): the card's inside is 60 .. 1273 x 60 .. 690; the picture is drawn at 0.58 of its size
+   with its (0,0) at (198,152.5), so the table's top edge (picture y 625) sits at y 515, just above Play (528 .. 668). */
+
+/* the wall of the picture instead of the garden */
+.start-gate .sg-card{ background:#FAE6BC radial-gradient(ellipse 62% 58% at 50% 40%, #FDF1D6 0%, #FBE9C3 55%, #F7DFAF 100%) !important; }
+.start-gate .sg-card #sgHero{ visibility:hidden !important; }
+
+.cpz{ position:absolute; inset:8px; border-radius:32px; overflow:hidden; z-index:1; pointer-events:none; }
+.cpz-sc{ position:absolute; left:138px; top:92.5px; width:1672px; height:941px; transform:scale(.58); transform-origin:0 0; }
+
+/* the table, in three parts: its ends as drawn, its middle stretched; 1952 picture px wide = stage x 100 .. 1232 */
+.cpz-tb{ position:absolute; left:-169px; top:600px; width:1952px; height:341px; display:flex; }
+.cpz-tb i{ display:block; height:100%; background:center / 100% 100% no-repeat; }
+.cpz-tb .l{ flex:0 0 260px; background-image:url("assets/Images/cover_table_l.webp"); }
+.cpz-tb .m{ flex:1 1 auto; background-image:url("assets/Images/cover_table_m.webp"); margin:0 -1px; }
+.cpz-tb .r{ flex:0 0 260px; background-image:url("assets/Images/cover_table_r.webp"); }
+
+/* the house's and the paw's shadows on the table (the cut table has none) */
+.cpz-sh{ position:absolute; border-radius:50%; background:rgba(28,96,170,.30); filter:blur(7px); opacity:0; }
+.cpz-sh.h{ left:470px; top:636px; width:310px; height:30px; }
+.cpz-sh.p{ left:890px; top:628px; width:200px; height:26px; }
+
+/* the panda, cut off at the table's top edge while it comes up from behind it */
+.cpz-clip{ position:absolute; left:-400px; top:-300px; width:2500px; height:925px; overflow:hidden; }
+.cpz-p{ position:absolute; left:855px; top:435px; width:705px; height:533px; transform-origin:435px 533px; will-change:transform; }
+.cpz-p > img{ position:absolute; left:0; top:0; width:100%; height:100%; }
+/* the eyes: the irises and the lids are drawn only inside the two dark patches */
+.cpz-eyes{ position:absolute; inset:0; -webkit-mask:url("assets/Images/cover_panda_patch.png") 0 0 / 100% 100% no-repeat;
+  mask:url("assets/Images/cover_panda_patch.png") 0 0 / 100% 100% no-repeat; }
+.cpz-ir{ position:absolute; width:83px; height:83px; background:url("assets/Images/cover_panda_eye.webp") center / 100% 100% no-repeat; }
+.cpz-ir.l{ left:313.5px; top:155.5px; }
+.cpz-ir.r{ left:478.5px; top:184.5px; scale:1.03 1.06; }
+.cpz-lid{ position:absolute; width:130px; height:120px; background:rgb(57,52,56); border-radius:0 0 50% 50% / 0 0 34% 34%;
+  transform:scaleY(0); transform-origin:50% 0; }
+.cpz-lid.l{ left:290px; top:136px; }
+.cpz-lid.r{ left:455px; top:164px; height:126px; }
+
+/* the two words, in stage px less the card's inside (60) */
+.cpz-w{ position:absolute; left:0; top:0; box-sizing:border-box; height:124px; min-width:250px; padding:10px 34px 0;
+  display:flex; align-items:center; justify-content:center; background:#fff; border:7px solid var(--wc); border-radius:28px;
+  font-family:'Baloo 2', system-ui, sans-serif; font-weight:800; font-size:80px; line-height:1; color:#1B3F96; white-space:nowrap;
+  box-shadow:0 7px 0 var(--wd), 0 16px 26px rgba(120,80,20,.22); opacity:0; will-change:transform, opacity; }
+.cpz-w.l{ --wc:#64B4EE; --wd:#2B78C4; }
+.cpz-w.r{ --wc:#FBAA48; --wd:#C2640F; }
+
+.cpz-spk{ position:absolute; width:26px; height:26px; margin:-13px 0 0 -13px; background:#FFC93C;
+  clip-path:polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }

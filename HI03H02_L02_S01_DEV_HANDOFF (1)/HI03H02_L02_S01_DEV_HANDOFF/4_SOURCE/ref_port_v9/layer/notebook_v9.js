@@ -119,11 +119,14 @@
           const old = document.querySelector("#stage .cb-scene.pz:not(.nb-ghost)");
           if(on() && !reduce() && old && old.querySelector(".nb-page")) g = ghostOf(old);
         });
-        const r = _mount.apply(this, arguments);
+        window.__v9turnPending = !!g;                    /* the voice waits for the turn (sme3_v9.js, play) */
+        let r;
+        try{ r = _mount.apply(this, arguments); } finally { window.__v9turnPending = false; }
         /* only when the new page is a board page too */
         const next = document.querySelector("#stage .cb-scene.pz:not(.nb-ghost)");
         turning = !!(g && on() && next);
         guard(scan);
+        window.__v9turnEnd = turning ? performance.now() + TURN_MS : 0;
         if(turning) guard(()=> turn(g));
         turning = false;
         return r;

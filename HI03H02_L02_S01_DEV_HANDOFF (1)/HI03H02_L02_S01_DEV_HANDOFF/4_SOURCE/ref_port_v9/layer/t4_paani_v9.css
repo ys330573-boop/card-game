@@ -9,7 +9,7 @@
 .glass-t4 .rv-pic{ top:calc(50% + 86px); background:transparent; box-shadow:none; }
 .glass-t4 .rv-pic.can-tap{ box-shadow:none; }
 .glass-t4 .rv-ring{ display:none; }
-.glass-t4 .rv-hand{ right:20px; bottom:-6px; }
+.glass-t4 .rv-pic .rv-hand{ left:50%; right:auto; bottom:-40px; margin-left:-42px; }
 
 /* the three words: left / right on the glass's middle, the third above it */
 .glass-t4 .rv-l, .glass-t4 .rv-r{ top:calc(50% + 76px); --fy:0px; }

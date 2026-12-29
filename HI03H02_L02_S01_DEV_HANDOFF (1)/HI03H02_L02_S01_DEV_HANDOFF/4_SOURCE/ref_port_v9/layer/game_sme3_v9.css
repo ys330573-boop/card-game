@@ -1,0 +1,41 @@
+/* [sme-r3] the card game: the header (instruction + progress) — hidden again on page 16 (the user, 2026-12-29: «remove this
+   in 16 slide no need»); its rules stay so the progress helpers keep working, nothing of it shows */
+#hdr{ display:none !important; z-index:5; }
+#hdr #dots{ display:none; }
+#bub{ right:330px; }
+#bub span{ font-size:30px; }
+#prog{ position:absolute; right:0; top:14px; height:68px; display:flex; align-items:center; gap:10px; }
+#prog > span{ height:58px; border-radius:29px; background:#fff; box-shadow:0 4px 12px rgba(30,60,110,.14); display:flex; align-items:center; gap:8px;
+  padding:6px 18px 0; font-size:26px; font-weight:800; color:var(--ink); white-space:nowrap; }
+#prog .pg-st{ background:#1F3B63; color:#fff; }
+#prog .pg-pr{ padding-right:14px; }
+#prog .pg-stars{ display:flex; gap:4px; margin-top:-5px; }
+#prog .pg-stars i{ width:22px; height:22px; display:block; background:no-repeat center/contain
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l2.6 7.1 7.4.3-5.8 4.6 2 7.2L12 16.6 5.8 20.7l2-7.2L2 8.9l7.4-.3z' fill='%23DCE6F2' stroke='%23B8C7DA' stroke-width='1.2'/%3E%3C/svg%3E"); }
+#prog .pg-stars i.on{ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l2.6 7.1 7.4.3-5.8 4.6 2 7.2L12 16.6 5.8 20.7l2-7.2L2 8.9l7.4-.3z' fill='%23FFD54A' stroke='%23E0A10E' stroke-width='1.2'/%3E%3C/svg%3E");
+  animation:pgStar .45s cubic-bezier(.3,1.8,.5,1); }
+@keyframes pgStar{ from{ transform:scale(0); } }
+
+/* no header: the cards have the whole table again, at the game's own sizes and word size */
+
+/* a found pair stays readable: no fading of its words */
+.card.gone{ opacity:.8 !important; filter:none !important; }
+.card.gone .front b{ color:#1E7A3C; }
+.card b.v9-say{ color:#F57C00 !important; -webkit-text-fill-color:#F57C00 !important; }   /* orange only, no pulse (the user 2026-12-29) */
+
+/* the wrong-pair message */
+#v9toast{ position:absolute; left:50%; bottom:30px; transform:translate(-50%, 30px); z-index:12; opacity:0; pointer-events:none;
+  padding:14px 34px 8px; border-radius:30px; background:#FFF4E5; border:3px solid #F0A04B; box-shadow:0 8px 20px rgba(120,60,0,.18);
+  font-size:32px; font-weight:800; color:#8A4300; white-space:nowrap; transition:opacity .25s, transform .3s cubic-bezier(.3,1.4,.5,1); }
+#v9toast.show{ opacity:1; transform:translate(-50%, 0); }
+
+/* sparkles and the flying star */
+.v9spark{ position:absolute; width:26px; height:26px; z-index:14; pointer-events:none; display:block; }
+.v9spark.v9fly{ width:52px; height:52px; }
+.v9spark svg{ width:100%; height:100%; display:block; }
+
+/* the end: «आगे बढ़ें» (to the celebration) and «फिर खेलें» */
+#ov .btn{ display:flex; gap:22px; justify-content:center; }
+#ov button.v9-again{ background:#fff; color:#1F3B63; box-shadow:0 6px 0 #B8C7DA, 0 10px 18px rgba(30,60,110,.15); border:3px solid #CFDDF0; }
+
+@media (prefers-reduced-motion:reduce){ .card b.v9-say, #prog .pg-stars i.on{ animation:none; } #v9toast{ transition:none; } }

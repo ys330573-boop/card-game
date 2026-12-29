@@ -98,6 +98,9 @@ def main():
         raise SystemExit("port_v9: the v8 build is missing: " + SRC)
     # refreshed in place (a local server may hold the folder open on Windows)
     shutil.copytree(SRC, DST, dirs_exist_ok=True)
+    # [sme-r3] when each word is said in each clip (for the spoken-word pulse in the lesson and the game), see vo_cues.py
+    import vo_cues, sme3_patches
+    cues = vo_cues.build(os.path.join(SRC, "assets", "Audio"), os.path.join(ROOT, "4_SOURCE", "_vo_script.json"))
     # the reference's shell art and sounds (vendored in assets_ref/, see README)
     for base, _, files in os.walk(os.path.join(HERE, "assets_ref")):
         rel = os.path.relpath(base, os.path.join(HERE, "assets_ref"))
@@ -122,6 +125,8 @@ def main():
         g = g.replace("</head>", '<style id="v9-game-bg">\n' + read("layer", "game_bg_v9.css") + "\n" + read("layer", "game_cards_v9.css") + "\n" + read("layer", "game_fx_v9.css") + "</style>\n"
                       '<script>try{ if(window.parent === window) document.documentElement.classList.add("v9-solo"); }'
                       'catch(e){ }</script>\n</head>')
+        # [sme-r3] the SME's game changes (sme3_patches.game)
+        g = sme3_patches.game(g, cues)
         open(gp, "w", encoding="utf-8", newline="\n").write(g)
 
     h = Html(open(os.path.join(SRC, LESSON), encoding="utf-8").read())
@@ -154,6 +159,8 @@ def main():
     tr = mouth_track(os.path.join(SRC, "assets", "Audio", "vo_cel_prompt.ogg"))
     ea["track"] = tr or {"bits": "0" * 8 + "1" * 120 + "0" * 12, "step_ms": 25, "ms": 3500}
     card["end_anim"] = ea
+    # [sme-r3] the order, the shorter texts, Next after each guided page, the voice timings (sme3_patches.card)
+    card = sme3_patches.card(card, cues)
     body = json.dumps(card, ensure_ascii=False, indent=2).replace("</", "<\\/")
     h.t = h.t[:m.start(2)] + "\n" + body + "\n" + h.t[m.end(2):]
     json.dump(card, open(os.path.join(DST, "card.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
@@ -201,23 +208,29 @@ def main():
     # ---- 5. this lesson's own patches (module sizes, the game, the end screen): lesson_patches.py
     import lesson_patches
     lesson_patches.apply(h, card)
+    sme3_patches.lesson(h)
+    # [v9-swr] SWFITY-RUN's QA-passed engine fixes for the speaker, the voice and the sounds (swr_qa.py, copied from its build.py)
+    import swr_qa
+    swr_qa.lesson(h)
 
     # ---- 6. CSS and JS, after everything else
     css = (read("shell", "shell_head.css") + "\n" + read("ref_s01", "fln_kit.css") + "\n"
            + read("layer", "ref_layer_v9.css") + "\n" + read("layer", "lesson_v9.css") + "\n" + read("layer", "looks_v9.css") + "\n" + read("layer", "t1_sun_v9.css")
            + "\n" + read("layer", "t2_ghar_v9.css") + "\n" + read("layer", "t4_paani_v9.css")
-           + "\n" + read("layer", "boards_bg_v9.css") + "\n" + read("layer", "notebook_v9.css") + "\n" + read("layer", "dragfx_v9.css") + "\n" + read("layer", "answers_v9.css"))
+           + "\n" + read("layer", "boards_bg_v9.css") + "\n" + read("layer", "notebook_v9.css") + "\n" + read("layer", "dragfx_v9.css") + "\n" + read("layer", "answers_v9.css") + "\n" + read("layer", "sme3_v9.css") + "\n" + read("layer", "swr_qa_v9.css")
+           + "\n" + read("layer", "cover_panda_v9.css"))   # [v9-cover-panda] the cover's panda (art_src/make_cover_panda.py)
     h.patch("</head>", '<style id="v9-ref">\n' + css + "\n</style>\n</head>", why="css")
     h.patch("\nboot();\n", "\nboot();\n" + read("ref_s01", "fln_kit.js") + "\n" + read("layer", "ref_layer_v9.js") + "\n"
             + read("layer", "lesson_v9.js") + "\n" + read("layer", "t1_sun_v9.js") + "\n" + read("layer", "t2_ghar_v9.js") + "\n"
             + read("layer", "t4_paani_v9.js") + "\n" + read("layer", "boards_bg_v9.js") + "\n"
-            + read("layer", "notebook_v9.js") + "\n" + read("layer", "dragfx_v9.js") + "\n" + read("layer", "answers_v9.js") + "\n", why="js")
+            + read("layer", "notebook_v9.js") + "\n" + read("layer", "dragfx_v9.js") + "\n" + read("layer", "answers_v9.js") + "\n" + read("layer", "sme3_v9.js") + "\n" + read("layer", "swr_qa_v9.js") + "\n"
+            + read("layer", "cover_panda_v9.js") + "\n", why="js")
     # the board look switch (?look=1..5) must be on <body> before the first board is drawn
     h.patch('<body class="is-start">', '<body class="is-start">\n<script>\n' + read("layer", "looks_v9.js") + '\n</script>', why="looks")
 
     open(os.path.join(DST, LESSON), "w", encoding="utf-8", newline="\n").write(h.t)
     print("port_v9: %d patches -> %s" % (h.n, os.path.join(DST, LESSON)))
-    print("  gate cues (ms):", cue, " cel track:", (tr or {}).get("ms"), "ms")
+    print("  gate cues (ms):", cue, " cel track:", (tr or {}).get("ms"), "ms", " vo cues:", len(cues), "clips")
 
 
 if __name__ == "__main__":

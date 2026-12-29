@@ -7,7 +7,8 @@
 .sun-t1 .rv-pic.can-tap{ box-shadow:none; }
 /* the module's pop-in is replaced by the sunrise below (only while no other animation of the picture runs) */
 .sun-t1 .rv-pic.rv-in:not(.can-tap):not(.rv-squash){ animation:none; }
-.sun-t1 .rv-ring{ inset:auto; left:50%; top:50%; width:214px; height:214px; margin:-107px 0 0 -107px; border-radius:50%; }
+/* the user 2026-12-29: no pulsing circle around the sun (its own glow still pulses) */
+.sun-t1 .rv-ring{ display:none; }
 
 .sun-body{ position:absolute; left:50%; top:50%; width:360px; height:360px; margin:-180px 0 0 -180px; pointer-events:none;
   animation:sunRise 1.25s ease-in-out backwards; }

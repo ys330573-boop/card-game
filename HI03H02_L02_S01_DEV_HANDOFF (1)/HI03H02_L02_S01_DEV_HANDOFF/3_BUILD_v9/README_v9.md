@@ -96,3 +96,190 @@ Files: `layer/answers_v9.css` and `layer/answers_v9.js` (wired in `port_v9.py`, 
 
 The taps, drops, voice-over and timing are unchanged. Checked on D1, G1, G5, G6, G8 and T3: the board stays inside
 the page; T3's line sits 18 px under the board.
+
+## SME review 3 (Synonyms_Developer_Handoff, 2026-12-28)
+
+Files: `sme3_patches.py` (card, engine and game edits), `vo_cues.py` (word timings), `layer/sme3_v9.css/.js` (lesson),
+`layer/game_sme3_v9.css/.js` (card game). All are wired in `port_v9.py`.
+
+**P1**
+- **Next.** It is fully hidden until the page is done; there is no grey placeholder on T1, T2 or T4. Every guided page
+  now shows Next (`scaffold_rules.guided_next_button`) after the voice, the answer and the reward, instead of moving
+  on by itself.
+- **Spoken words light up.** `vo_cues.py` estimates when each word is said in each clip (123 clips; from the audio's
+  pauses and the syllables of the script text). While a clip plays, the matching word on screen pulses once and
+  returns to rest. This covers:
+  - T1, T2 and T4: each word as its picture tap reveals it, and again in the summary line.
+  - Answer pairs, such as पेड़ and वृक्ष.
+  - Sentences: word by word. When the replacement word is said, the original word on line 1 lights up with it.
+
+  A word that is in the sentence pulses only there, not on an answer card with the same word. Replay keeps the sync,
+  and leaving the page stops it.
+- **Picture pages.** No «चित्र पर टैप कीजिए।» pill (removed 2026-12-29, the user); the engine's own hand now comes the moment the voice ends «… टैप कीजिए» (was 5 s later), at the bottom centre over the picture, tapping straight up (layer/lesson_v9.css, t4_paani_v9.css).
+- **The game.**
+  - The header is back, showing «कार्ड खोलिए। समान अर्थ वाली जोड़ी ढूँढिए।».
+  - Progress chips: «कैसे खेलें», «साथ में», «पड़ाव 1/2», plus «जोड़ियाँ n/N» with one star per pair.
+  - The end card has «आगे बढ़ें →» (to the celebration) and «फिर खेलें» (plays both stages again). The lesson now
+    waits for «आगे बढ़ें» instead of a 4.2 s timer.
+
+**P2**
+- **Shorter on-screen texts**, as listed in the handoff. The VO is unchanged.
+- **New order:** T1 T2 T4 D1 G1 G2 G7 **G3 G8 G6** T3 **G5 T5** G4 G9 GM CEL.
+- **G6.** Its reward plays only after both words are placed.
+- **G3.** At the start, a ghost hand drags one word to its row once.
+- **Busy cue.** A tap while the voice plays gives that one card a small dip (the «• • •» dots were removed 2026-12-29, the user). The engine's owner ruled out
+  dimming the whole board.
+- **Game pairs.**
+  - Learned pairs are reused: फूल-पुष्प, चाँद-चंद्रमा and किताब-पुस्तक, each with its own lesson line.
+  - चिड़िया-पक्षी, समुद्र-सागर and बच्चा-बालक are removed.
+  - Stage 1 is फूल, चाँद, सुबह. Stage 2 is किताब, गाँव, कपड़ा, दरवाज़ा.
+- **Game feedback.**
+  - Wrong pair: the message «इनका अर्थ अलग है। फिर कोशिश करें।» shows, then the cards close.
+  - Found pair: it stays readable, its two words pulse with the voice, and a sparkle plus a star flies to the
+    progress chip.
+  - Hint: a pair glows after 2 misses or 15 s idle. No timer is shown.
+  - The finale has more confetti.
+- **CEL.** The takeaway «आपने समान अर्थ वाले शब्दों की जोड़ियाँ बनाईं!» shows at the top. Note: the shell's rule is
+  "no text on the last page"; the SME asked for this line.
+
+**P3 rewards.** Each takes about 1–2 s and plays once, after the correct line and before Next appears. A replay does
+not trigger it again. The soft sound is skipped when muted; with reduced motion, only the chime plays.
+- G1: new leaves on the tree.
+- G2: the friends squeeze together, with a heart.
+- G7: a zoom into the forest and a butterfly.
+- G6: the eye blinks.
+- G3: the moon twinkles, the wind blows, the cloud drifts.
+- G8: the flower blooms, the book opens, sparkles along the path.
+- G5: Sonu hops.
+- G9: the lion huffs.
+- T5 and G4: chime only.
+
+These use the current single pictures. With layered art (below) they can be made properly.
+
+**Pictures to ask for** (transparent PNG, same size and position as the current picture, so the frames line up):
+
+| Page | Current | Needed |
+|---|---|---|
+| G1 | obj_ped | the tree without its crown, plus 4–6 separate leaf clusters |
+| G2 | obj_dost | a second frame: the two friends hugging or giving a high-five |
+| G7 | scn_jangal | a wider forest picture (for the zoom) and a butterfly, 2 wing frames |
+| G6 | obj_aankh | the eye closed (half-closed is optional) |
+| G3 | obj_chaand, obj_hawa, obj_baadal | moon with a separate glow; wind lines on their own; cloud on its own |
+| G8 | obj_phool, obj_kitab, scn_rasta | flower as a bud, and open; book closed, and open; the path without sparkles |
+| G5 | scn_sonu_khush | Sonu smiling wider or jumping (second frame) |
+| G9 | scn_sher_gussa | the lion's angry face, and a calm or relieved face |
+
+**For the SME or content QA (not done; these need new recordings):**
+- Better distractors: G5 पेंसिल → उदास, G4 दूध → अच्छा, G9 कटोरी → मज़ा.
+- The learned-pair game lines say «फूल और पुष्प, मतलब एक ही!» (the G3/G8 voice). A «शाबाश! …» version would need
+  new VO.
+
+**Checks run (headless Chromium, the full lesson twice, Play → CEL)**
+- No page errors.
+- No grey Next on any page.
+- The new order holds.
+- On all 10 reward pages, Next appeared only after the reward.
+- Pulses landed on the spoken words, including both words of each pair.
+- Game:
+  - wrong pair: the message shows, then the cards close
+  - hint: shows after 2 misses and after 15 s idle
+  - progress: 1/3 → 3/3, then 1/4 → 4/4
+  - «आगे बढ़ें» goes to CEL
+
+**D1 campfire (the user, 2026-12-29)**
+- The fire picture is the user's campfire sprite sheet (`art_src/campfire_sprite_sheet.png`). `art_src/make_fire.py`
+  cleans the faint red specks, lines the 16 frames up on the logs, puts them in the smoothest loop order and writes one
+  strip, `assets_ref/Images/obj_aag_fire_strip.png`. Its frame 0 is D1's picture from the start (`data.img = obj_aag_campfire`).
+- D1 has no Next. Once the page is done, a canvas over the picture plays the strip with a soft cross-fade between frames
+  (no image swaps, so no flicker) for 4.2 s, then the lesson moves on to G1 by itself through the page's own exit
+  (`data.fire_sprite`, `fireThenGo` in `layer/sme3_v9.js`). With reduced motion the fire stays still and the page moves on after 1.2 s.
+
+**Reading highlight and page-turn voice (the user, 2026-12-29)**
+- The word or option being read is highlighted in orange (`#F57C00`) only: text and border. Nothing lifts, scales,
+  glows or pulses, so the words stay still (lesson: `layer/sme3_v9.css`; game: `layer/game_sme3_v9.css`).
+- After a notebook page turn, the new page's voice starts 0.5 s after the turn ends (`play` in `layer/sme3_v9.js`,
+  told by `layer/notebook_v9.js` when a turn is under way). Pages reached without a turn speak at once, as before.
+
+**Options stay still on load; highlight with no glow (the user, 2026-12-29, 2nd round)**
+- The answer cards' words no longer jump up or down after they appear. answers_v9.js used to wait for each card's pop-in to
+  end before moving its word onto the shared line (a 3-12 px jump about 2 s in). It now measures in layout px (offsets,
+  untouched by the pop's scale), so every word has its place before its card pops in; answers_v9.css keeps the words
+  hidden until then (`.ans-ready` on the scene, set after the first full alignment with the font loaded; 3 s at the latest).
+- A card being read or nudged: orange rim (and orange word while read) only. The yellow ring / glow around it is gone (it
+  keeps its own shadow), the engine's yellow outline is off, and a nudged empty slot no longer grows (sme3_v9.css).
+
+**T1: no ring (the user, 2026-12-29)**
+- The pulsing yellow tap ring around the sun is hidden (`.sun-t1 .rv-ring{ display:none }`, t1_sun_v9.css), as on T2 and T4. The sun's own warm glow still pulses while it waits for a tap.
+
+**G2 «दोस्त»: the high-five, like D1 (the user, 2026-12-29)**
+- The picture is now the user's two schoolboys (`assets/Images/obj_dost_highfive.png`, frame 0 of their sprite sheet), from
+  the start. Once «मित्र» is right (after the praise voice and the board's glide), they high-five twice with a soft chime
+  (`obj_dost_highfive_strip.png`, 8 frames, played 0-7 twice, 190 ms a frame, a short blend between poses) and the lesson
+  moves on by itself after about 4 s: no Next on G2. This replaces G2's old reward (the squeeze and the heart).
+- Art: `art_src/highfive_sprite_sheet.png` (the user's sheet) -> `art_src/make_highfive.py` removes the red/yellow haze in
+  the sheet, aligns every frame on the boys' feet, and saves a 256-colour strip (about 230 KB).
+- The D1 sprite code is shared: `data.fire_sprite` may now carry `seq`, `step`, `fade`, `loop`, `ms` and `sfx`
+  (sme3_v9.js; set in sme3_patches.py `card()`).
+
+**Right / wrong sounds from SWFITY-RUN (the user, 2026-12-29)**
+- The engine's right and wrong sounds (`sfxCorrect()` / `sfxWrongSoft()`) were synthesized tones. They now play the two files
+  SWFITY-RUN (HI03H11_L01_S03) uses, `assets/Audio/sfx_fb_correct.ogg` / `sfx_fb_incorrect.ogg` (copied byte for byte from that
+  repo), at its volume .55, through that repo's own engine patch `[s03-fb-sfx]` (sme3_patches.py `lesson()`); the tone stays as
+  the fallback if a file cannot play. Both files are fetched and decoded 1.5 s after load (`[v9-fb-warm]`).
+- Every lesson page that answers right or wrong uses them (D1 ... G9, T3 / T5 included). The card game (GM, `game_jodi.html`,
+  the bubble-pop game in its own frame) has its own sounds and is not changed.
+- Already the same as SWFITY-RUN, so not changed: the confetti cannon and its sound (`sfx_confetti.ogg`, identical file), the
+  tap / pop / sparkle tones, the Play / whoosh / Next sounds. SWFITY-RUN's hand nudge and option highlight make no sound of
+  their own (the voice reads the option), the same as here.
+
+**SWFITY-RUN's QA-passed triggers: speaker, cover, voice (the user, 2026-12-29)**
+The user: "the repo file is qa passed so use trigger on the volume icon, cover page and other side". SWFITY-RUN (@cfdef63) runs the
+same engine; its QA fixes are copied as they are, not retyped:
+- `swr_qa.py`: 23 engine patches, generated from SWFITY-RUN `_build/build.py` (old / new text and its comments, with the
+  line each came from): `[s03-spk-blue]` the speaker is grey only while a voice plays (a teach page waiting for taps turns it
+  blue 2.5 s after its voice); `[s03-audio-wake]` a tablet waking from sleep / an interrupted audio context resumes on the
+  next tap; `[s03-net-stall]` a stalled download gets 10 s + one retry and never holds the page; `[s03-net-queue]` the line
+  about to be spoken downloads first; `[s03-vo-sure]` a stuck line ends the normal way; `[s03-stale-page]` a timer from a page
+  you left can no longer speak or switch on Next on the new page; `[s03-idle-bg]` idle voices only while the page is in front.
+- `layer/swr_qa_v9.js` (its ref_layer.js `[s03-wrap-keep]`, `[s03-spk-repo]`, `[s03-spk-sure]`): the speaker is grey while a
+  page opens (until its first voice is over), after the right answer and after Next; a tap on a blue speaker always speaks
+  (the question; after Hint 3 the Hint-3 line); a stuck voice lock frees itself after 4 s; the mascot's sad face ends with the
+  wrong-answer moment. Left out on purpose ([v9-swr]): its «इस बटन पर टैप कीजिए।» line (another voice, see above), and all of
+  it on the card game's page (GM).
+- `layer/swr_qa_v9.css` (its ref_layer.css): the speaker hold look; the cover's speaker grey until the greeting is over; Play
+  grey (in place, no taps) while the cover's speaker replays the greeting.
+- Checked: T1 (speaker blue while waiting, a tap says the line), G1 (question, then the Hint-3 line; grey after the right
+  answer and after Next), the cover (speaker grey during the greeting, replay greys Play, Play sound + whoosh), `play` /
+  `mountSlide` wrapped once (2 min, no re-wrapping), and a full playthrough.
+- `[v9-fb-warm]` (the right / wrong sound warm-up) now starts after `load`: a timer started while the engine is still being read
+  would meet `[s03-stale-page]` before `state` exists.
+
+## [v9-cover-panda] the cover's panda
+The cover shows the user's picture «Smiling Panda in a Cozy Toy House» (`art_src/cover_panda_src.png`), animated like
+cover mockup 1 «झाँककर उठाना»: the panda peeks up from behind the table, blinks, shows its house with a hop, looks left
+(«घर» pops up) and right («मकान» pops up), then keeps looking left and right. `art_src/make_cover_panda.py` cuts the
+picture into `assets_ref/Images/cover_panda*.{webp,png}` and `cover_table_{l,m,r}.webp` (rerun it with `python -I` if the
+picture changes); `layer/cover_panda_v9.css/js` draw and move them. The old two-card hero (#sgHero) is hidden; title,
+Swiftee, speaker and Play are unchanged. The house is part of the panda's picture, so it cannot be lifted on its own.
+`[v9-cover-rise]` (the user: «पांडा नीचे से ऊपर की तरफ आए, होम लेके»): the panda did rise, but nobody saw it. It started
+2.5 s after its script whatever had loaded, so it came up while the loading screen was still fading, and before the table's
+pictures (queued behind Swiftee's big animations, in only at ~5.6 s): the child saw it already sitting on an empty card. Now
+the table's pictures are asked for first (in by ~1 s), and the panda waits until the loading screen has gone (+0.5 s) and its
+pictures are in, then comes up from behind the blue table with its house; on a slow network it starts anyway 4 s later.
+
+**`[v9-title-pink]` the cover's title (the user: "font like solid 3d shading pink")**: `layer/lesson_v9.css`. The title is
+pink (#FF4F9E) on a solid 10 px deep-pink 3D block (stacked text-shadows, darker toward the bottom), with one white outline
+round the letters and their block together (four drop-shadows) and a soft shadow under it. Before: navy with a white stroke.
+
+**`[v9-keep-go]` the pages after T3 keep their options and move on by themselves (the user, 2026-12-30: «T3 के बाद … सही
+होने पर इमेज गायब हो जा रही है … गायब ना हो … स्लाइड का व्यू कंप्लीट होते ही नेक्स्ट स्लाइड आ जाए»)**: G5, T5, G4, G9 get
+`data.keep_opts` and `data.auto_next` (`sme3_patches.card()`).
+- `keep_opts` (`answers_v9.js/css`): once the answer is right, the option cards stay (the solved board's fade-away and its
+  glide/zoom, asked for on 2026-12-27, no longer run on these four pages; D1 ... T3 keep them); only taps on them are
+  switched off (`.ans-kept`). The wrong ones keep the engine's own grey "done" look (`.cb-opt.is-frozen`, as before).
+- `auto_next` (`sme3_v9.js`, the setNavActive wrapper): where the → would have come (the answer right, its reward and the
+  engine's voice done), the lesson waits for any voice still speaking (8 s at most), 0.9 s on the finished page, then moves
+  on as the → would (G9 goes on to «अब आपकी बारी!» and the game). If it could not, the → comes after all (2.5 s later).
+  This overrides "Next appears on every guided page" (SME r3) for these four pages only.
+- Checked: G5 → T5 → G4 → G9 → the game, each moving on ~8 s after the right answer, options still on screen; G4 with three
+  wrong taps (Hint 3) then the right one moves on too; no Next shown; no errors; `game_jodi.html` unchanged.
