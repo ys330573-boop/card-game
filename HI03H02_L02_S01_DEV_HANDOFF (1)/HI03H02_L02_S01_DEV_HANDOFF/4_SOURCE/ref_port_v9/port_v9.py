@@ -161,6 +161,8 @@ def main():
     card["end_anim"] = ea
     # [sme-r3] the order, the shorter texts, Next after each guided page, the voice timings (sme3_patches.card)
     card = sme3_patches.card(card, cues)
+    # [v9-hl-sync] the one-word clips' own timings (vo_cues.build_spans), for lighting a card exactly while its word sounds
+    card["vo_word_span"] = vo_cues.build_spans(os.path.join(SRC, "assets", "Audio"), os.path.join(ROOT, "4_SOURCE", "_vo_script.json"))
     body = json.dumps(card, ensure_ascii=False, indent=2).replace("</", "<\\/")
     h.t = h.t[:m.start(2)] + "\n" + body + "\n" + h.t[m.end(2):]
     json.dump(card, open(os.path.join(DST, "card.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
@@ -217,14 +219,16 @@ def main():
     css = (read("shell", "shell_head.css") + "\n" + read("ref_s01", "fln_kit.css") + "\n"
            + read("layer", "ref_layer_v9.css") + "\n" + read("layer", "lesson_v9.css") + "\n" + read("layer", "looks_v9.css") + "\n" + read("layer", "t1_sun_v9.css")
            + "\n" + read("layer", "t2_ghar_v9.css") + "\n" + read("layer", "t4_paani_v9.css")
-           + "\n" + read("layer", "boards_bg_v9.css") + "\n" + read("layer", "notebook_v9.css") + "\n" + read("layer", "dragfx_v9.css") + "\n" + read("layer", "answers_v9.css") + "\n" + read("layer", "sme3_v9.css") + "\n" + read("layer", "swr_qa_v9.css")
-           + "\n" + read("layer", "cover_panda_v9.css"))   # [v9-cover-panda] the cover's panda (art_src/make_cover_panda.py)
+           + "\n" + read("layer", "boards_bg_v9.css") + "\n" + read("layer", "notebook_v9.css") + "\n" + read("layer", "dragfx_v9.css") + "\n" + read("layer", "ghost_v9.css") + "\n" + read("layer", "answers_v9.css") + "\n" + read("layer", "sme3_v9.css") + "\n" + read("layer", "swr_qa_v9.css")
+           + "\n" + read("layer", "cover_panda_v9.css")    # [v9-cover-panda] the cover's panda (art_src/make_cover_panda.py)
+           + "\n" + read("layer", "teach_words_v9.css"))   # [v9-teach-words] the teaching pages' word bubbles
     h.patch("</head>", '<style id="v9-ref">\n' + css + "\n</style>\n</head>", why="css")
     h.patch("\nboot();\n", "\nboot();\n" + read("ref_s01", "fln_kit.js") + "\n" + read("layer", "ref_layer_v9.js") + "\n"
             + read("layer", "lesson_v9.js") + "\n" + read("layer", "t1_sun_v9.js") + "\n" + read("layer", "t2_ghar_v9.js") + "\n"
             + read("layer", "t4_paani_v9.js") + "\n" + read("layer", "boards_bg_v9.js") + "\n"
-            + read("layer", "notebook_v9.js") + "\n" + read("layer", "dragfx_v9.js") + "\n" + read("layer", "answers_v9.js") + "\n" + read("layer", "sme3_v9.js") + "\n" + read("layer", "swr_qa_v9.js") + "\n"
-            + read("layer", "cover_panda_v9.js") + "\n", why="js")
+            + read("layer", "notebook_v9.js") + "\n" + read("layer", "dragfx_v9.js") + "\n" + read("layer", "ghost_v9.js") + "\n" + read("layer", "answers_v9.js") + "\n" + read("layer", "sme3_v9.js") + "\n" + read("layer", "swr_qa_v9.js") + "\n"
+            + read("layer", "cover_panda_v9.js") + "\n"
+            + read("layer", "bgm_v9.js") + "\n", why="js")   # [v9-bgm2] the cover's and the card game's music
     # the board look switch (?look=1..5) must be on <body> before the first board is drawn
     h.patch('<body class="is-start">', '<body class="is-start">\n<script>\n' + read("layer", "looks_v9.js") + '\n</script>', why="looks")
 

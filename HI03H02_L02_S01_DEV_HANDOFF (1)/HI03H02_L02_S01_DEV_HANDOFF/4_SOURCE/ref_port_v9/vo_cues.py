@@ -160,6 +160,22 @@ def build(audio_dir, script_path):
     return out
 
 
+def build_spans(audio_dir, script_path):
+    """[v9-hl-sync] the one-word clips (a card's own word, «लकड़ी»): when the word starts and ends in its clip, {clip: [start_ms,
+    end_ms]}. build() leaves them out (its timings are for lines of two words or more, and the game uses them), so the lesson
+    gets these apart, as CARD.vo_word_span: a card read aloud is lit exactly while its word sounds."""
+    script = json.load(open(script_path, encoding="utf-8"))
+    out = {}
+    for cid, text in script.items():
+        p = os.path.join(audio_dir, cid + ".ogg")
+        if not os.path.exists(p) or not isinstance(text, str):
+            continue
+        c = cues(p, text)
+        if c and len(c) == 1:
+            out[cid] = [c[0][1], c[0][2]]
+    return out
+
+
 if __name__ == "__main__":
     import sys
     sys.stdout.reconfigure(encoding="utf-8")

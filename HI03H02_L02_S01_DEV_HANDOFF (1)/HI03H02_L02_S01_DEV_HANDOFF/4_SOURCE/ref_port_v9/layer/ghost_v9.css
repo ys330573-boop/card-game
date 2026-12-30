@@ -1,0 +1,26 @@
+/* ============================================================== [v9-ghost] the drag shown as a ghost (ghost_v9.js), 2026-12-30
+   The ghost: the card's own look, see-through, lifted (a soft deep shadow), the user's hand pressed on it under the word.
+   It never takes a pointer and is never read aloud. */
+#stage .cb-scene.pz .gh-copy.gh-copy{ position:absolute !important; margin:0 !important; box-sizing:border-box; z-index:70 !important;
+  pointer-events:none !important; transition:none !important; animation:none !important; translate:none !important;
+  rotate:none !important; scale:none !important; transform-origin:50% 50%; will-change:transform, opacity;
+  box-shadow:0 0 0 3px rgba(255,255,255,.65), 0 18px 30px rgba(90,50,150,.30) !important; }
+#stage .cb-scene.pz .gh-copy *{ pointer-events:none !important; }
+/* the hand: fingertip on the card under the word (as the demo hand, dragfx_v9.css) */
+#stage .cb-scene.pz .gh-copy img.gh-hand{ position:absolute; left:50%; top:calc(77% - 7px); width:96px; height:auto;
+  margin-left:-42px; z-index:8; transform-origin:44% 8%; filter:drop-shadow(0 7px 8px rgba(40,20,80,.30)); }
+
+/* the demo's real card stays home while its ghost travels: no slide, a little faded, the hand gone with the ghost */
+body.v9-pastel:not(.lk) #stage .cb-scene.pz .cb-opt.gh-src.gh-src{ transform:none !important; rotate:none !important; z-index:auto !important;
+  opacity:.5; box-shadow:none !important; transition:opacity .25s ease !important; }
+body.v9-pastel:not(.lk) #stage .cb-scene.pz .cb-opt.gh-src img.df-hand{ display:none !important; }
+
+/* the place the ghost goes: a soft gold ring while it travels */
+#stage .cb-scene.pz .gh-target:not(.cb-opt){ box-shadow:0 0 0 6px rgba(255,200,40,.45), 0 0 20px rgba(255,200,40,.45) !important; }
+
+/* hint 3: while the hand travels with the ghost, the engine's own still hand is hidden (it is still "up", for its logic) */
+body.gh-loop #nudgeHand.show{ visibility:hidden !important; }
+
+@media (prefers-reduced-motion:reduce){
+  #stage .cb-scene.pz .gh-copy{ display:none !important; }
+}

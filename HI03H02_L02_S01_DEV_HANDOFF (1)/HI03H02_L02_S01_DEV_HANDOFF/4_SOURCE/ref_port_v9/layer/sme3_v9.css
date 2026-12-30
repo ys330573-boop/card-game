@@ -8,13 +8,13 @@
 
 /* P1 · the word the voice is saying: a short warm glow + lift, then back to rest (no endless pulse) */
 .v9-say{ color:#F57C00 !important; -webkit-text-fill-color:#F57C00 !important; }   /* the user 2026-12-29: orange only, no pulse */
+/* [v9-hl-sync] a word the voice is saying that the page is about (sme3_v9.js 1b): the same orange */
+.v9-hl{ color:#F57C00 !important; -webkit-text-fill-color:#F57C00 !important; }
 .v9w{ display:inline-block; }
 
 .rv-stage{ position:relative; }
 
-/* P2 · busy: a tap while the voice talks gets a small dip on that one card (the three dots removed, the user 2026-12-29) */
-.v9-wait{ animation:v9Wait .5s ease-out; position:relative; }
-@keyframes v9Wait{ 0%{ transform:scale(1); } 40%{ transform:scale(.95); } 100%{ transform:scale(1); } }
+/* P2 · busy: (removed 2026-12-30, [v9-ready]: a tap on a card that cannot be answered yet shows nothing at all) */
 
 /* P3 · the reward bits (sit inside the picture piece) */
 .pz-pic{ overflow:visible; }
@@ -53,7 +53,6 @@
 
 @media (prefers-reduced-motion:reduce){
   .v9-say{ animation:none; }
-  .v9-wait{ animation:none; }
   .v9rw{ display:none; }
 }
 
@@ -63,7 +62,9 @@
 /* the user 2026-12-29: a word (or option) being read is highlighted in orange only: no lift, no scale, no glow,
    the words stay still */
 .cb-scene.pz .cb-opt.is-reading, .cb-scene.pz .pz-piece.is-reading, .cb-scene.pz .cb-opt.is-nudge, .cb-scene.pz .pz-piece.is-nudge,
-.rv-bub.is-reading, .cb-slot.is-reading, .cb-glass.is-reading{ transform:none !important; translate:none !important; scale:none !important; animation:none !important; }
+.cb-slot.is-reading, .cb-glass.is-reading{ transform:none !important; translate:none !important; scale:none !important; animation:none !important; }
+/* [v9-teach-words] (the user 2026-12-30) not on the teaching pages' word bubbles: a bubble comes out (rvOut) while its word is
+   read, so «animation:none» there held it back and it popped out a second time when the reading ended («ग्लिच से दोबारा आ जाता है») */
 .cb-scene.pz .cb-opt.is-reading, .cb-scene.pz .pz-piece.is-reading, .cb-scene.pz .cb-opt.is-reading *, .cb-scene.pz .pz-piece.is-reading *,
 .rv-bub.is-reading b, .cb-slot.is-reading .cb-slot-w, .cb-glass.is-reading *{ color:#F57C00 !important; -webkit-text-fill-color:#F57C00 !important; }
 html body .cb-scene.pz .cb-opt.is-reading.is-reading.is-reading, html body .cb-scene.pz .pz-piece.is-reading.is-reading.is-reading{ border-color:#F57C00 !important; }
@@ -75,5 +76,5 @@ html body .cb-scene.pz .cb-opt:is(.is-reading, .is-nudge), html body .cb-scene.p
 html body.v9-pastel .cb-scene.pz .pz-piece.pz-opt:is(.is-reading, .is-nudge).pz-opt{ border-color:#F57C00 !important;
   box-shadow:inset 0 -7px 0 rgba(205,175,245,.45), 0 0 0 1.5px #C597EC, 0 5px 0 #AC66D2, 0 12px 20px rgba(140,90,200,.16) !important; }
 html body.v9-pastel .cb-scene.pz .pz-piece.pz-piece:is(.pz-word, .pz-slot, .pz-sent, .pz-pic):is(.is-reading, .is-nudge){ border-color:#F57C00 !important;
-  box-shadow:inset 0 -7px 0 rgba(110,185,248,.55), 0 0 0 1.5px #B886E8, 0 5px 0 #AC69DC, 0 12px 20px rgba(140,90,200,.16) !important; }
+  box-shadow:inset 0 -7px 0 rgba(205,175,245,.35), 0 0 0 1.5px #B886E8, 0 5px 0 #AC69DC, 0 12px 20px rgba(140,90,200,.16) !important; }
 html body.v9-pastel .cb-scene.pz .pz-slot.is-nudge.is-empty.is-empty{ scale:none !important; }

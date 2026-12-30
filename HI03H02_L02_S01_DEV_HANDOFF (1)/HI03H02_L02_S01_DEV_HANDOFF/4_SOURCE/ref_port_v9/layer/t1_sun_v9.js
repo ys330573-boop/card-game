@@ -1,27 +1,19 @@
-/* ============================================================== [v9-sun] T1 «सूरज और सूर्य»: the user's sun with a face (2026-12-26)
-   Wraps SlideModules.SETU_MEET.mount: on T1 only, the picture becomes the user's sun with a drawn face, the clouds' intro
-   plays, and the sun's eyes follow the word bubbles (data-look = l / r). The module's own taps, audio and timing are untouched.
-   The look lives in t1_sun_v9.css. */
+/* ============================================================== [v9-sun] T1 «सूरज और सूर्य»: the sun with a face
+   [v9-sun2] 2026-12-30: the SME's new sun («Cool Sun with Friendly Cartoon Eyes», art_src/make_sun_t1.py cuts it into a base
+   with its irises painted over + the two irises + the two eye openings as masks), animated as the old one: it rises, it
+   opens its eyes and blinks (no clouds since [v9-no-cloud]), its eyes (and head) follow the word bubbles (data-look = l / r), and it hops
+   when both words are said. (Was the user's faceless sun obj_suraj_face.webp with a drawn SVG face, 2026-12-26.)
+   Wraps SlideModules.SETU_MEET.mount: on the sun page only (id T1; since [v9-t2-first] the 2nd teaching page). The
+   module's own taps, audio and timing are untouched. The look lives in t1_sun_v9.css. */
 (function(){
   "use strict";
   const guard = (fn)=>{ try{ fn(); }catch(e){ try{ console.warn("[v9-sun]", e && e.message); }catch(_){} } };
-  const SRC = "assets/Images/obj_suraj_face.webp";
+  const IMG = "assets/Images/obj_sun_t1";
   const reduce = ()=>{ try{ return matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; } };
-
-  const eye = (x)=> '<g class="sun-eye"><ellipse cx="' + x + '" cy="46.5" rx="4.2" ry="5.3" fill="#fff"/>' +
-    '<g class="sun-pupil"><circle cx="' + x + '" cy="47.2" r="2.75" fill="#3D2200"/><circle cx="' + (x - 0.95) + '" cy="45.9" r=".95" fill="#fff"/></g></g>' +
-    '<path class="sun-lash" d="M' + (x - 4) + ' 47 Q' + x + ' 50.2 ' + (x + 4) + ' 47"/>';
-  const FACE = '<svg class="sun-face" viewBox="0 0 100 100" aria-hidden="true">' +
-    '<ellipse class="sun-cheek" cx="37" cy="55.5" rx="3.6" ry="2.1"/><ellipse class="sun-cheek" cx="63" cy="55.5" rx="3.6" ry="2.1"/>' +
-    eye(42.6) + eye(57.4) +
-    '<path class="sun-smile" d="M43 56.6 Q50 63.2 57 56.6"/>' +
-    '<g class="sun-grin"><path d="M41.8 55.6 Q50 67.5 58.2 55.6 Z"/><path class="sun-tongue" d="M46 61.6 Q50 59.4 54 61.6 Q50 64.6 46 61.6 Z"/></g>' +
-    '</svg>';
-  const CLOUD = '<svg viewBox="0 0 240 140">' +
-    '<path d="M52 124 Q16 124 16 96 Q16 68 46 66 Q48 34 84 30 Q106 8 138 22 Q168 10 184 40 Q220 40 226 74 Q240 86 234 104 Q228 124 202 124 Z" fill="#D6E4F3"/>' +
-    '<path d="M52 116 Q16 116 16 88 Q16 60 46 58 Q48 26 84 22 Q106 0 138 14 Q168 2 184 32 Q220 32 226 66 Q240 78 234 96 Q228 116 202 116 Z" fill="#FFFFFF"/>' +
-    '<path d="M60 52 Q66 34 88 34" fill="none" stroke="#EAF3FC" stroke-width="7" stroke-linecap="round"/>' +
-    '</svg>';
+  guard(()=>{ [IMG + ".webp", IMG + "_irisL.webp", IMG + "_irisR.webp", IMG + "_eyeL.png", IMG + "_eyeR.png"].forEach(u => { const i = new Image(); i.src = u; }); });
+  /* an eye: its opening (a mask, t1_sun_v9.css), the iris that moves inside it, the lid that closes over it */
+  const EYE = (k)=> '<div class="sun-eye2 ' + k + '"><img class="sun-iris" alt="" draggable="false" src="' + IMG + '_iris' + k.toUpperCase() + '.webp"><i class="sun-lid"></i></div>';
+  /* (the clouds' SVG was here; removed with them, [v9-no-cloud]) */
 
   function dress(wrap){
     if(!wrap || wrap.classList.contains("sun-t1")) return;
@@ -29,21 +21,14 @@
     wrap.classList.add("sun-t1");
     const body = document.createElement("div");
     body.className = "sun-body";
-    body.innerHTML = '<span class="sun-glow"></span><div class="sun-head"><img class="sun-img" alt="सूरज" draggable="false" src="' + SRC + '">' + FACE + "</div>";
+    body.innerHTML = '<span class="sun-glow"></span><div class="sun-head"><img class="sun-img" alt="सूरज" draggable="false" src="' + IMG + '.webp">' + EYE("l") + EYE("r") + "</div>";
     const old = pic.querySelector(".rv-img, .rv-emoji");
     if(old) old.replaceWith(body); else pic.prepend(body);
 
-    /* the intro: clouds in and out, then the eyes open */
+    /* the intro: the sun rises with its eyes shut, then opens them ([v9-no-cloud] the user 2026-12-30 «remove the cloude in
+       t1»: the two clouds that passed over it are gone; the eyes open once it has risen, 1.4 s, instead of after them) */
     if(reduce()) wrap.classList.add("sun-awake");
-    else {
-      const sky = document.createElement("div");
-      sky.className = "sun-sky"; sky.setAttribute("aria-hidden", "true");
-      sky.innerHTML = '<div class="sun-cloud sun-cl">' + CLOUD + '</div><div class="sun-cloud sun-cr">' + CLOUD + "</div>";
-      wrap.appendChild(sky);
-      wrap.classList.add("sun-intro");
-      setTimeout(()=> wrap.classList.add("sun-awake"), 2400);
-      setTimeout(()=>{ wrap.classList.remove("sun-intro"); sky.remove(); }, 3900);
-    }
+    else setTimeout(()=> wrap.classList.add("sun-awake"), 1400);
 
     /* the eyes follow the newest word bubble; ahead again once the page is done */
     const bubs = [...wrap.querySelectorAll(".rv-bub")];
@@ -56,6 +41,28 @@
       }
       if((wrap.dataset.look || "") !== dir) wrap.dataset.look = dir;
     };
+    /* [v9-sun-shine] the user 2026-12-30: once the page is done and all its voice is over, the sun's rays (the ring outside
+       its face) start turning, and a few soft light beams come out and turn round it too. The rays are a second copy of the
+       picture under it, turning; the picture on top is then cut to its face (t1_sun_v9.css). "All its voice is over": the
+       → is lit, or no voice for 1.2 s after the page is done. */
+    const head = body.querySelector(".sun-head"), img = body.querySelector(".sun-img");
+    if(head && img){
+      const rays = document.createElement("img");
+      rays.className = "sun-rays"; rays.alt = ""; rays.draggable = false; rays.src = img.src; rays.setAttribute("aria-hidden", "true");
+      head.insertBefore(rays, img);
+      const beams = document.createElement("span"); beams.className = "sun-beams"; beams.setAttribute("aria-hidden", "true");
+      body.insertBefore(beams, body.firstChild);
+      let quiet = 0;
+      const iv = setInterval(()=>{
+        if(!wrap.isConnected){ clearInterval(iv); return; }
+        if(!wrap.classList.contains("is-good")){ quiet = 0; return; }
+        const nav = document.getElementById("navBtn");
+        const speaking = typeof isPlaying !== "undefined" && isPlaying;
+        quiet = speaking ? 0 : quiet + 200;
+        if((nav && nav.classList.contains("active")) || quiet >= 1200){ wrap.classList.add("sun-shine"); clearInterval(iv); }
+      }, 200);
+    }
+
     const mo = new MutationObserver(()=>{ if(!wrap.isConnected){ mo.disconnect(); return; } look(); });
     bubs.forEach(b => mo.observe(b, { attributes:true, attributeFilter:["class"] }));
     mo.observe(wrap, { attributes:true, attributeFilter:["class"] });

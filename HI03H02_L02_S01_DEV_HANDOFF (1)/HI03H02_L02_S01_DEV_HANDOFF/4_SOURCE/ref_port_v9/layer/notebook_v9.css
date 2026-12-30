@@ -9,16 +9,20 @@
 /* ---- the page (4th round, the user 2026-12-26: «लाइनें हटा दो … 3D में दिखे», both sides even): drawn in CSS, plain
    cream paper with no ruled lines and no margin line. It lies on a purple hard cover (.nb-cover, notebook_v9.js), with a
    few sheet edges under it at the right and the bottom, light from the top left, a soft fold shadow along the spiral and
-   a deep shadow under the whole book. Box: page x 110..1230, y 150..716; the rings start at x 84 and the cover ends
-   at x 1248, so the book is centred on the 1333 px stage (84 px either side). */
-body.v9-pastel:not(.lk) .cb-scene.pz .nb-cover{ position:absolute; left:98px; top:140px; width:1150px; height:592px; z-index:0;
+   a deep shadow under the whole book. Box: page x 60..1281, y 174..722; the rings start at x 34 and the cover ends
+   at x 1299, so the book is centred on the 1333 px stage (34 px either side).
+   [v9-nb-wide] the user 2026-12-30 «ऊपर … टेक्स्ट बॉक्स से थोड़ी सी ओवरलैप … बहुत ही थोड़ा सा नीचे … लेफ्ट और राइट … पूरा कवर कर
+   ले … टेक्स्ट बॉक्स से थोड़ा सा बड़ा दिखे … सेंटर अलाइन»: 12 px lower (clear of the question band and the mascot) and wider
+   (it was page 110..1230, y 150..716, 84 px either side). Later the same day «थोड़ी सी और … नीचे»: the top 12 px lower again
+   (page y 162 -> 174), the foot where it was. */
+body.v9-pastel:not(.lk) .cb-scene.pz .nb-cover{ position:absolute; left:48px; top:164px; width:1251px; height:572px; z-index:0;
   pointer-events:none; box-sizing:border-box; border-radius:30px;
   background:
     radial-gradient(120% 90% at 18% 0%, rgba(255,255,255,.28), rgba(255,255,255,0) 60%),
     linear-gradient(160deg, #B993F0 0%, #9C6EDC 55%, #8558C8 100%);
   box-shadow: inset 0 2px 0 rgba(255,255,255,.45), inset 0 -4px 0 rgba(60,20,110,.28), inset 0 0 0 2px rgba(90,50,150,.35),
     0 6px 0 #6E45AE, 0 26px 40px rgba(90,50,150,.32), 0 8px 14px rgba(90,50,150,.22); }
-body.v9-pastel:not(.lk) .cb-scene.pz .nb-page{ position:absolute; left:110px; top:150px; width:1120px; height:566px; z-index:0;
+body.v9-pastel:not(.lk) .cb-scene.pz .nb-page{ position:absolute; left:60px; top:174px; width:1221px; height:548px; z-index:0;
   pointer-events:none; box-sizing:border-box; border-radius:22px; border:1.5px solid #E9D9BD;
   background:
     linear-gradient(90deg, rgba(120,90,60,.16) 0, rgba(120,90,60,.05) 34px, rgba(120,90,60,0) 70px),
@@ -38,8 +42,8 @@ body.v9-pastel:not(.lk) .cb-scene.pz .nb-ring{ position:absolute; left:-26px; wi
    spiral and swings up to edge-on at the spine (0 -> -90deg), fading as it goes; it never passes left of the spine,
    so it never leaves the stage. The eye sits on the spine near the page's foot, so the lifting sheet grows upward
    (into the header area) and not off the bottom. The sheet's shadow falls on the new page under it. */
-.nb-turn{ position:absolute; inset:0; z-index:30; pointer-events:none; perspective:6000px; perspective-origin:110px 600px; }
-.nb-flip{ position:absolute; inset:0; transform-style:preserve-3d; transform-origin:110px 50%;
+.nb-turn{ position:absolute; inset:0; z-index:30; pointer-events:none; perspective:6000px; perspective-origin:60px 610px; }
+.nb-flip{ position:absolute; inset:0; transform-style:preserve-3d; transform-origin:60px 50%;
   animation:nbTurn 1.15s cubic-bezier(.5,0,.35,1) forwards; will-change:transform, opacity; }
 /* the corner lifts first, then the sheet swings over to the spiral and is gone as it stands edge-on */
 @keyframes nbTurn{ 0%{ transform:rotateY(0deg); opacity:1; } 14%{ transform:rotateY(-7deg); opacity:1; }
@@ -57,7 +61,7 @@ body.v9-pastel:not(.lk) .cb-scene.pz .nb-ring{ position:absolute; left:-26px; wi
 @keyframes nbShade{ from{ opacity:0; } 60%{ opacity:1; } to{ opacity:1; } }
 @keyframes nbGloss{ from{ transform:translateX(100%); opacity:0; } 25%{ opacity:1; } to{ transform:translateX(-60%); opacity:.4; } }
 /* the lifting sheet's shadow on the new page, darkest at the spine */
-.nb-cast{ position:absolute; left:110px; top:150px; width:1120px; height:566px; border-radius:22px; pointer-events:none;
+.nb-cast{ position:absolute; left:60px; top:174px; width:1221px; height:548px; border-radius:22px; pointer-events:none;
   background:linear-gradient(90deg, rgba(70,40,110,.24), rgba(70,40,110,.08) 35%, rgba(70,40,110,0) 70%);
   animation:nbCast 1.15s ease-out forwards; }
 @keyframes nbCast{ 0%{ opacity:0; } 40%{ opacity:1; } 100%{ opacity:0; } }
@@ -80,11 +84,13 @@ body.v9-pastel:not(.lk) .cb-scene.pz .cb-cars.cb-arrive{ animation:none !importa
 body.v9-pastel:not(.lk) .cb-scene.pz :is(.pz-pic, .pz-word, .pz-slot, .pz-opt, .pz-sent){
   border:5px solid #D6A3FA !important; border-radius:28px !important;
   transition:background-color .25s, border-color .25s, box-shadow .25s, scale .22s cubic-bezier(.3,1.6,.5,1); }
-body.v9-pastel:not(.lk) .cb-scene.pz .pz-pic{ background:linear-gradient(180deg, #CDEFFE, #C5ECFE) !important;
-  box-shadow:inset 0 -7px 0 rgba(110,185,248,.55), 0 0 0 1.5px #B886E8, 0 5px 0 #AC69DC, 0 12px 20px rgba(140,90,200,.16) !important; }
-/* the user (2026-12-26, 2nd round): the picture, the word and the empty slots are ONE card — same size, same colour */
-body.v9-pastel:not(.lk) .cb-scene.pz :is(.pz-word, .pz-slot, .pz-sent){ background:linear-gradient(180deg, #CDEFFE, #C5ECFE) !important; border-color:#D6A3FA !important;
-  box-shadow:inset 0 -7px 0 rgba(110,185,248,.55), 0 0 0 1.5px #B886E8, 0 5px 0 #AC69DC, 0 12px 20px rgba(140,90,200,.16) !important; }
+/* the picture's card is white (the user 2026-12-30 «इमेज के अंदर … सॉलिड ब्लू … वाइट कर दो»; it was light blue) */
+body.v9-pastel:not(.lk) .cb-scene.pz .pz-pic{ background:linear-gradient(180deg, #FFFFFF, #FCFAFF) !important;
+  box-shadow:inset 0 -7px 0 rgba(205,175,245,.35), 0 0 0 1.5px #B886E8, 0 5px 0 #AC69DC, 0 12px 20px rgba(140,90,200,.16) !important; }
+/* the user (2026-12-26, 2nd round): the picture, the word and the empty slots are ONE card — same size, same colour;
+   white like the picture's card (the user 2026-12-30 «ये भी जो अंदर ब्लू कलर है ये भी व्हाइट कलर के रहे»; was light blue) */
+body.v9-pastel:not(.lk) .cb-scene.pz :is(.pz-word, .pz-slot, .pz-sent){ background:linear-gradient(180deg, #FFFFFF, #FCFAFF) !important; border-color:#D6A3FA !important;
+  box-shadow:inset 0 -7px 0 rgba(205,175,245,.35), 0 0 0 1.5px #B886E8, 0 5px 0 #AC69DC, 0 12px 20px rgba(140,90,200,.16) !important; }
 body.v9-pastel:not(.lk) .cb-scene.pz .pz-slot.is-good{ translate:none; }   /* no jigsaw tab to click into */
 body.v9-pastel:not(.lk) .cb-scene.pz .cb-seat:is(.is-empty, .is-pending, .cb-seat-seq-hidden) .cb-socket{ color:#7A55A8 !important; }
 body.v9-pastel:not(.lk) .cb-scene.pz .pz-opt{ background:linear-gradient(180deg, #FCFAFF, #F8F4FE) !important; border-color:#DFB1FC !important;
@@ -150,3 +156,14 @@ body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .nb-line2 .cb-slot:not(.is-same):no
 body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .nb-line2 .cb-slot:not(.is-same):not(.is-diff) .cb-slot-w{ visibility:hidden; }
 body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .nb-line2 .cb-slot:not(.is-same):not(.is-diff)::after{ content:"?"; position:absolute; inset:0;
   display:grid; place-items:center; color:#7A55A8; }
+/* [v9-swap-orange] the swap pages' two words (T3, G5, T5, G4, G9) in the lesson's orange (a light orange fill and a deep orange
+   rim, #FFE9C7 / #F57C00, as the teaching bubbles): the user 2026-12-30 first asked for both in orange in the end view; then
+   («… रह ही जा रहे हैं … हाईलाइट तब हो जब बिल्कुल एकदम वीओ के साथ … ना आगे ना पीछे», [v9-hl-sync]) only while the voice says
+   that word: the sentence read aloud («बगीचा बहुत खूबसूरत है», .v9-say) and, once the swap is made, the words named
+   («सुंदर और खूबसूरत …», .v9-hl, sme3_v9.js 1b). Otherwise each keeps its own colour (lavender; green once right). */
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .cb-cap.nb-two .cb-slot:has(.cb-slot-w:is(.v9-say, .v9-hl)){
+  background:#FFE9C7 !important; border-color:#F57C00 !important; border-style:solid !important;
+  box-shadow:0 0 0 5px rgba(245,124,0,.16) !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .cb-cap.nb-two .cb-slot{ transition:background-color .1s, border-color .1s, box-shadow .1s; }   /* on and off with the word */
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .cb-cap.nb-two .cb-slot .cb-slot-w:is(.v9-say, .v9-hl){
+  color:#C2570C !important; -webkit-text-fill-color:#C2570C !important; }

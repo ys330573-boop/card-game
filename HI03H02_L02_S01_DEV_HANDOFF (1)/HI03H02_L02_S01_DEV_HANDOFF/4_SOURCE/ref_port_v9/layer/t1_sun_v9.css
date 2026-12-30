@@ -1,8 +1,8 @@
-/* ============================================================== [v9-sun] T1 «सूरज और सूर्य»: the user's sun (2026-12-26)
-   The picture is the user's own sun (assets/Images/obj_suraj_face.webp), with no white card. It gets a drawn face (eyes that
-   blink, a smile, cheeks). The intro: the sun rises, one cloud from each side drifts over its edges, the clouds drift off the
-   board, and the sun opens its eyes. When the left word pops out the sun looks left; when the right word pops out it looks
-   right; once both are said it looks ahead with a wide smile. t1_sun_v9.js builds it; nothing else in the module changes. */
+/* ============================================================== [v9-sun] T1 «सूरज और सूर्य»: the sun (2026-12-26; [v9-sun2] 2026-12-30)
+   The picture is the SME's sun with its own face (assets/Images/obj_sun_t1*.webp/png, art_src/make_sun_t1.py), with no white
+   card. Its eyes blink and look; its irises move inside the eye openings (was the user's faceless sun with a drawn face). The intro: the sun rises with its eyes shut and opens them (no clouds
+   since [v9-no-cloud]). When the left word pops out the sun looks left; when the right word pops out it looks
+   right; once both are said it looks ahead and hops. t1_sun_v9.js builds it; nothing else in the module changes. */
 .sun-t1 .rv-pic{ background:transparent; box-shadow:none; border-radius:50%; }
 .sun-t1 .rv-pic.can-tap{ box-shadow:none; }
 /* the module's pop-in is replaced by the sunrise below (only while no other animation of the picture runs) */
@@ -21,48 +21,56 @@
 .sun-t1 .rv-pic.can-tap .sun-glow{ animation:sunGlow 1.3s ease-in-out infinite; }
 @keyframes sunGlow{ 50%{ transform:scale(1.14); opacity:.75; } }
 
-/* ---- the face (an SVG over the disc; the disc's centre is 50,50 in its 100 x 100 box) */
-.sun-face{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
-.sun-eye{ transform-box:fill-box; transform-origin:50% 50%; transform:scaleY(.08); transition:transform .3s cubic-bezier(.3,1.6,.5,1); }
-.sun-pupil{ transition:transform .4s cubic-bezier(.3,1.3,.5,1); }
-.sun-lash{ fill:none; stroke:#7A3300; stroke-width:1.3; stroke-linecap:round; opacity:1; transition:opacity .2s; }
-.sun-smile{ fill:none; stroke:#8A3A00; stroke-width:1.6; stroke-linecap:round; transition:opacity .3s; }
-.sun-grin{ fill:#9B3412; opacity:0; transform-box:fill-box; transform-origin:50% 0; transform:scaleY(.3); transition:opacity .3s, transform .4s cubic-bezier(.3,1.6,.5,1); }
-.sun-tongue{ fill:#FF7F6B; }
-.sun-cheek{ fill:#FF6B4A; opacity:.32; transition:opacity .4s; }
+/* ---- the face [v9-sun2]: the picture's own face. Each eye is a box at its opening (in % of the 720 px square the art is
+   drawn on; the numbers are the ones art_src/make_sun_t1.py prints), masked to the opening's shape, holding the iris
+   (which moves) and the lid (which closes). The base picture has white where the irises were. */
+.sun-eye2{ position:absolute; -webkit-mask:var(--m) 0 0 / 100% 100% no-repeat; mask:var(--m) 0 0 / 100% 100% no-repeat; }
+.sun-eye2.l{ left:31.869%; top:44.766%; width:12.617%; height:10.841%; --m:url("assets/Images/obj_sun_t1_eyeL.png"); }
+.sun-eye2.r{ left:54.579%; top:44.579%; width:13.084%; height:11.028%; --m:url("assets/Images/obj_sun_t1_eyeR.png"); }
+.sun-iris{ position:absolute; top:0; -webkit-user-drag:none; user-select:none; transition:transform .4s cubic-bezier(.3,1.3,.5,1); }
+.sun-eye2.l .sun-iris{ left:25.19%; width:71.11%; height:87.93%; }
+.sun-eye2.r .sun-iris{ left:7.146%; width:67.86%; height:87.29%; }
+/* the lid: the sun's own yellow coming down from the top with a dark lash at its edge (closed = .94) */
+.sun-lid{ position:absolute; left:-4%; right:-4%; top:0; height:100%; transform-origin:50% 0; transform:scaleY(.94);
+  background:linear-gradient(180deg, #FFD21A 0%, #FDCB0E 82%, #E9A40A 88%, #4A2208 89%, #3A1804 100%);
+  transition:transform .3s cubic-bezier(.3,1.6,.5,1); }
 
-/* asleep -> awake (the JS adds .sun-awake once the clouds start to leave) */
-.sun-awake .sun-lash{ opacity:0; }
-.sun-awake .sun-eye{ transform:none; animation:sunBlink 4.2s ease-in-out 1.2s infinite; }
-@keyframes sunBlink{ 0%, 88%, 100%{ transform:none; } 91%{ transform:scaleY(.08); } 94%{ transform:none; } }
+/* asleep -> awake (the JS adds .sun-awake 1.4 s in, once the sun has risen); then it blinks now and then */
+.sun-awake .sun-lid{ transform:scaleY(0); animation:sunBlink 4.2s ease-in-out 1.2s infinite; }
+@keyframes sunBlink{ 0%, 88%, 100%{ transform:scaleY(0); } 91%{ transform:scaleY(.94); } 94%{ transform:scaleY(0); } }
 
 /* looking at the word that just popped out (data-look on the stage, set by the JS) */
-.sun-t1[data-look="l"] .sun-pupil{ transform:translate(-1.6px, .3px); }
-.sun-t1[data-look="r"] .sun-pupil{ transform:translate(1.6px, .3px); }
+.sun-t1[data-look="l"] .sun-iris{ transform:translateX(-4px); }
+.sun-t1[data-look="r"] .sun-iris{ transform:translateX(4px); }
 .sun-t1[data-look="l"] .sun-head{ transform:rotate(-6deg) translateX(-4px); }
 .sun-t1[data-look="r"] .sun-head{ transform:rotate(6deg) translateX(4px); }
 
-/* both words said: looks ahead, wide smile, rosy cheeks, two little hops */
-.sun-t1.is-good .sun-smile{ opacity:0; }
-.sun-t1.is-good .sun-grin{ opacity:1; transform:none; }
-.sun-t1.is-good .sun-cheek{ opacity:.55; }
+/* both words said: looks ahead and hops twice (its eyes stay open: this sun's lids already sit low, a half-closed lid
+   looked sleepy) */
 .sun-t1.is-good .sun-head{ animation:sunHop .6s ease-in-out 2; }
 @keyframes sunHop{ 50%{ transform:translateY(-16px); } }
 
-/* ---- the clouds: in from both sides over the sun's edges, a short hover, then off the board */
-.sun-sky{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:4; }
-.sun-cloud{ position:absolute; top:50%; width:300px; height:175px; opacity:0; }
-.sun-cloud svg{ width:100%; height:100%; display:block; overflow:visible; }
-.sun-cl{ left:calc(50% - 345px); margin-top:-30px; }
-.sun-cr{ left:calc(50% + 45px); margin-top:-150px; }
-.sun-intro .sun-cl{ animation:sunCloudL 3s cubic-bezier(.45,0,.4,1) .45s both; }
-.sun-intro .sun-cr{ animation:sunCloudR 3s cubic-bezier(.45,0,.4,1) .6s both; }
-@keyframes sunCloudL{ 0%{ transform:translateX(-640px); opacity:0; } 12%{ opacity:1; } 34%{ transform:translateX(0); }
-  52%{ transform:translateX(12px) translateY(-4px); opacity:1; } 90%{ opacity:1; } 100%{ transform:translateX(-720px); opacity:0; } }
-@keyframes sunCloudR{ 0%{ transform:translateX(640px); opacity:0; } 12%{ opacity:1; } 34%{ transform:translateX(0); }
-  52%{ transform:translateX(-12px) translateY(4px); opacity:1; } 90%{ opacity:1; } 100%{ transform:translateX(720px); opacity:0; } }
+/* ---- the clouds: removed ([v9-no-cloud], the user 2026-12-30 «remove the cloude in t1») */
+
+/* ---- [v9-sun-shine] the page done and its voice over (.sun-shine, t1_sun_v9.js): the rays turn round the face, slowly, and
+   a few soft beams of light come out and turn the other way, slower. The face is the picture cut to its disc (centre 355, 364
+   and half-sizes 202 x 206 of the 720 px art, its rim included); the turning copy under it shows only its rays. */
+.sun-rays{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:none; pointer-events:none;
+  transform-origin:49.31% 50.56%; -webkit-user-drag:none; user-select:none; }
+.sun-t1.sun-shine .sun-rays{ display:block; animation:sunSpin 18s linear infinite; }
+.sun-t1.sun-shine .sun-img{ -webkit-mask:radial-gradient(ellipse 28.06% 28.61% at 49.31% 50.56%, #000 96%, transparent 100%);
+  mask:radial-gradient(ellipse 28.06% 28.61% at 49.31% 50.56%, #000 96%, transparent 100%); }
+@keyframes sunSpin{ to{ transform:rotate(360deg); } }
+.sun-beams{ position:absolute; left:50%; top:50%; width:640px; height:640px; margin:-320px 0 0 -320px; border-radius:50%; opacity:0; pointer-events:none;
+  background:repeating-conic-gradient(from 0deg, rgba(255,222,110,0) 0deg 10deg, rgba(255,222,110,.5) 14deg, rgba(255,222,110,0) 18deg 30deg);
+  -webkit-mask:radial-gradient(circle, transparent 27%, #000 34%, rgba(0,0,0,.55) 52%, transparent 70%);
+  mask:radial-gradient(circle, transparent 27%, #000 34%, rgba(0,0,0,.55) 52%, transparent 70%); }
+.sun-t1.sun-shine .sun-beams{ animation:sunBeamsIn 1.4s ease-out forwards, sunSpinBack 40s linear infinite; }
+@keyframes sunBeamsIn{ to{ opacity:.8; } }
+@keyframes sunSpinBack{ to{ transform:rotate(-360deg); } }
 
 @media (prefers-reduced-motion:reduce){
-  .sun-body, .sun-head, .sun-eye, .sun-glow, .sun-t1.is-good .sun-head{ animation:none !important; transition:none !important; }
-  .sun-sky{ display:none; }
+  .sun-body, .sun-head, .sun-lid, .sun-iris, .sun-glow, .sun-t1.is-good .sun-head{ animation:none !important; transition:none !important; }
+  .sun-t1.sun-shine .sun-rays, .sun-t1.sun-shine .sun-beams{ animation:none !important; }
+  .sun-t1.sun-shine .sun-beams{ opacity:.6; }
 }

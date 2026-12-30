@@ -6,8 +6,9 @@
    Geometry (stage px, 1333 x 750): the card's inside is 60 .. 1273 x 60 .. 690; the picture is drawn at 0.58 of its size
    with its (0,0) at (198,152.5), so the table's top edge (picture y 625) sits at y 515, just above Play (528 .. 668). */
 
-/* the wall of the picture instead of the garden */
-.start-gate .sg-card{ background:#FAE6BC radial-gradient(ellipse 62% 58% at 50% 40%, #FDF1D6 0%, #FBE9C3 55%, #F7DFAF 100%) !important; }
+/* the wall behind the panda: plain white (the user 2026-12-30 «पीछे वाला जो वो है वॉल उसको वाइट कर दो»; it was the picture's
+   cream wall) */
+.start-gate .sg-card{ background:#fff !important; }
 .start-gate .sg-card #sgHero{ visibility:hidden !important; }
 
 .cpz{ position:absolute; inset:8px; border-radius:32px; overflow:hidden; z-index:1; pointer-events:none; }
@@ -41,11 +42,14 @@
 .cpz-lid.r{ left:455px; top:164px; height:126px; }
 
 /* the two words, in stage px less the card's inside (60) */
-.cpz-w{ position:absolute; left:0; top:0; box-sizing:border-box; height:124px; min-width:250px; padding:10px 34px 0;
+/* [v9-cover-words] the user 2026-12-30: «मकान … और … घर का … बॉक्स दोनों सेम ही रहे … थोड़ा सा छोटा … बॉक्स का साइज सेम ही रहेगा,
+   टेक्स्ट … उस हिसाब से»: both boxes the same size (fixed 230 x 108, a little smaller than before) and the same colour (मकान's
+   orange); both words the same, smaller size, so neither box looks bigger than the other. */
+.cpz-w{ position:absolute; left:0; top:0; box-sizing:border-box; height:108px; width:230px; padding:8px 0 0;
   display:flex; align-items:center; justify-content:center; background:#fff; border:7px solid var(--wc); border-radius:28px;
-  font-family:'Baloo 2', system-ui, sans-serif; font-weight:800; font-size:80px; line-height:1; color:#1B3F96; white-space:nowrap;
+  font-family:'Baloo 2', system-ui, sans-serif; font-weight:800; font-size:62px; line-height:1; color:#1B3F96; white-space:nowrap;
   box-shadow:0 7px 0 var(--wd), 0 16px 26px rgba(120,80,20,.22); opacity:0; will-change:transform, opacity; }
-.cpz-w.l{ --wc:#64B4EE; --wd:#2B78C4; }
+.cpz-w.l{ --wc:#FBAA48; --wd:#C2640F; }
 .cpz-w.r{ --wc:#FBAA48; --wd:#C2640F; }
 
 .cpz-spk{ position:absolute; width:26px; height:26px; margin:-13px 0 0 -13px; background:#FFC93C;

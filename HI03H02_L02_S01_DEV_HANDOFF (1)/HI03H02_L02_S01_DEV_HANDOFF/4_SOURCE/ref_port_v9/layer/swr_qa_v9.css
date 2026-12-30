@@ -26,3 +26,10 @@ body.is-start:has(#sgBtn:not(.lt-play-shown)) .sg-vo{ pointer-events:none !impor
    ONLY, as the repo rules: they look exactly the same. A card being dragged keeps going. The speaker and Next keep their own
    grey (spk-busy / hi03-vo); the mascot stays tappable, as in the repo. */
 body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer-events:none !important; }
+
+/* [v9-ready] (swr_qa_v9.js): whenever the engine would not take an answer - a voice, the gaps of a voice chain, the page opening,
+   a wrong card flying back, a demo, after the right answer - the answer cards take no pointer: no hover, no press, no pick-up,
+   the arrow cursor. Their look does not change. A card already being dragged keeps going. The teaching pages' picture takes a
+   tap only while it glows (.can-tap), exactly when the engine listens to it. */
+body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !important; cursor:default !important; }
+#stage .rv-pic:not(.can-tap){ pointer-events:none !important; cursor:default !important; }

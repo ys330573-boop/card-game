@@ -227,3 +227,46 @@ window.__s03Inherit = function(w, old){ try{ Object.keys(old).forEach(k => { try
   ["pointerdown","mousedown","click"].forEach(t => document.addEventListener(t, gate, true));
   document.addEventListener("touchstart", gate, {capture:true, passive:false});
 })();
+
+/* ==== [v9-ready] the user 2026-12-30 «जब मेरा वॉइस ओवर चल रहा है तो किसी भी आइटम … ऑप्शन पे मैं क्लिक करूँ … माउस ओवर वगैरह कुछ भी
+   करूँ जब तक वो … क्लिकेबल नहीं है तब तक वो ऐसे बिहेव ना करे कि वो क्लिकेबल है … वॉइस ओवर ख़त्म होता है तो … जैसा वो चल रहा है वैसा
+   चले». body.vo-lock ([s03-vo-lock-all]) covers only the moments a clip is actually sounding. But the engine also refuses an answer
+   between the clips of a chain (prompt → its word → each card read, 220 ms apart), while the page opens, while a wrong card flies
+   back (state.revealing), during a demo (state.demoRunning) and after the right answer (state.locked). In those moments a card
+   could still be PICKED UP (makeDraggable lifts it and lets it follow the mouse, then drops it back: it looked clickable and did
+   nothing). Now body.v9-busy is on for every one of them, and the answer cards then take no pointer at all (swr_qa_v9.css): no
+   hover, no press, no pick-up, the arrow cursor. It goes off 0.4 s after the last voice of the page went quiet (the chain's own
+   gaps are shorter), when the engine is taking answers again. The teaching pages' picture reacts only while it glows (.can-tap).
+   Never on the card game's page (GM). A card already in the child's hand (.dragging) is never dropped by this. ==== */
+(function(){
+  "use strict";
+  const QUIET = 400, NOVOICE = 6000;
+  let seq = -1, heard = false, quietAt = 0, mountAt = 0, was = null;
+  const loud = ()=>{
+    if(typeof isPlaying === "undefined" || !isPlaying) return false;
+    let dur = 0;
+    try{ if(currentVoiceSource && currentVoiceSource.buffer) dur = currentVoiceSource.buffer.duration;
+         else if(currentAudio && isFinite(currentAudio.duration)) dur = currentAudio.duration; }catch(e){}
+    return (typeof _voStart === "undefined") || (Date.now() - _voStart) < (dur ? dur * 1000 + 1500 : 20000);
+  };
+  function busyNow(){
+    if(typeof state === "undefined" || typeof CARD === "undefined") return false;
+    const s = CARD.slides[state.idx];
+    if(!s || s.type === "IFRAME_GAME") return false;
+    const sc = document.querySelector("#stage .cb-scene.pz:not(.nb-ghost)");
+    if(!sc) return false;
+    const now = Date.now();
+    if(state.mountSeq !== seq){ seq = state.mountSeq; heard = false; quietAt = 0; mountAt = now; }
+    const l = loud();
+    if(l){ heard = true; quietAt = 0; } else if(!quietAt) quietAt = now;
+    if(l || state.locked || state.revealing || state.demoRunning) return true;
+    if(sc.querySelector(".nb-wait, .nb-pop") || document.querySelector("#phaseGate.show")) return true;
+    return heard ? (now - quietAt < QUIET) : (now - mountAt < NOVOICE);
+  }
+  function tick(){
+    let b = false;
+    try{ b = busyNow(); }catch(e){}
+    if(b !== was){ was = b; document.body.classList.toggle("v9-busy", b); }
+  }
+  setInterval(tick, 60);
+})();

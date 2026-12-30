@@ -11,7 +11,7 @@
   const guard = (fn)=>{ try{ fn(); }catch(e){ try{ console.warn("[v9-nb]", e && e.message); }catch(_){} } };
   const reduce = ()=>{ try{ return matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; } };
   const on = ()=> document.body.classList.contains("v9-pastel") && !document.body.classList.contains("lk");
-  const PAGE_H = 566, RING_GAP = 44, RING_PAD = 34;   /* = .nb-page height in notebook_v9.css */
+  const PAGE_H = 548, RING_GAP = 44, RING_PAD = 34;   /* = .nb-page height in notebook_v9.css */
   const TURN_MS = 1150, POP_AFTER_TURN = 620;
   let turning = false;
 

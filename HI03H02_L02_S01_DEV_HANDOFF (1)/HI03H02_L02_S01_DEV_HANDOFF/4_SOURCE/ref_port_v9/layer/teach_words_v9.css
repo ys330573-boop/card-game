@@ -1,0 +1,22 @@
+/* ============================================================== [v9-teach-words] the teaching pages' word bubbles (T2, T1, T4)
+   The user 2026-12-30: «हाईलाइट में सिर्फ ऑरेंज कलर से हाईलाइट हो … अलग अलग कलर से ना हो, और दोनों जो वो लिखा हुआ है टेक्स्ट वो
+   सेम ही … ग्रीन कलर से, और हाईलाइट ऑरेंज से हो, पल्स ना हो, केवल हाईलाइट ही हो».
+   - every bubble has the same orange rim (was blue on the left, orange on the right, green once the page was done);
+   - the words are green all the time (were navy, orange while read, green at the end);
+   - a highlight is the bubble filled light orange with a deeper orange rim, only while the voice says its word (.v9-hl /
+     .v9-say on the word, .is-reading). No pulse, no grow, no glow. [v9-hl-sync] (the user 2026-12-30, «हाईलाइट … रह ही जा रहे
+     हैं … वीओ के साथ»): no longer on both bubbles for good once the page is done (.is-good); the page's last line lights
+     them one after the other as it says them («घर और मकान …»).
+   Loaded after sme3_v9.css; sme3_v9.css no longer stops the bubble's pop-out while it is read (the "comes again" glitch). */
+.rv-stage .rv-bub{ border-color:#F5A623 !important; background:#fff !important; box-shadow:0 10px 22px rgba(30,60,110,.14) !important;
+  transition:background-color .1s ease, border-color .1s ease; }   /* [v9-hl-sync] quick, so a short word («जल») lights fully while it is said */
+.rv-stage .rv-l::after{ border-left-color:#F5A623 !important; }
+.rv-stage .rv-r::after{ border-right-color:#F5A623 !important; }
+.rv-stage .rv-top::after{ border-top-color:#F5A623 !important; }
+.rv-stage .rv-bub b, .rv-stage .rv-bub b.v9-say, .rv-stage .rv-bub b.v9-hl, .rv-stage .rv-bub.is-reading b, .rv-stage.is-good .rv-bub b{
+  color:#1E7A3C !important; -webkit-text-fill-color:#1E7A3C !important; }
+
+.rv-stage .rv-bub.rv-bub:is(.is-reading, :has(.v9-say), :has(.v9-hl)){ border-color:#F57C00 !important; background:#FFE9C7 !important; }
+.rv-stage .rv-l.rv-l:is(.is-reading, :has(.v9-say), :has(.v9-hl))::after{ border-left-color:#F57C00 !important; }
+.rv-stage .rv-r.rv-r:is(.is-reading, :has(.v9-say), :has(.v9-hl))::after{ border-right-color:#F57C00 !important; }
+.rv-stage .rv-top.rv-top:is(.is-reading, :has(.v9-say), :has(.v9-hl))::after{ border-top-color:#F57C00 !important; }

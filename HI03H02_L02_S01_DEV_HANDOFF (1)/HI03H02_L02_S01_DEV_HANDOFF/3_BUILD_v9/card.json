@@ -141,7 +141,10 @@
     "scn_chooha_dar": "🐭",
     "scn_sher_gussa": "🦁",
     "obj_aag_campfire": "🔥",
-    "obj_dost_highfive": "🧑‍🤝‍🧑"
+    "obj_dost_highfive": "🧑‍🤝‍🧑",
+    "obj_sonu_khush": "😄",
+    "obj_sher_gussa": "🦁",
+    "obj_chooha_dar": "🐭"
   },
   "assets": {
     "audio": {
@@ -566,7 +569,10 @@
       "scn_sher_gussa": "assets/Images/scn_sher_gussa.png",
       "scn_sonu_khush": "assets/Images/scn_sonu_khush.png",
       "obj_aag_campfire": "assets/Images/obj_aag_campfire.png",
-      "obj_dost_highfive": "assets/Images/obj_dost_highfive.png"
+      "obj_dost_highfive": "assets/Images/obj_dost_highfive.png",
+      "obj_sonu_khush": "assets/Images/obj_sonu_khush.png",
+      "obj_sher_gussa": "assets/Images/obj_sher_gussa.png",
+      "obj_chooha_dar": "assets/Images/obj_chooha_dar.png"
     },
     "audio_ext": "ogg",
     "img_ext": "png",
@@ -579,13 +585,38 @@
   },
   "slides": [
     {
+      "id": "T2",
+      "phase": "tutorial",
+      "eis": "iconic",
+      "type": "SETU_MEET",
+      "prompt_hi": "चित्र पर टैप कीजिए।",
+      "audio": {
+        "prompt": "vo_t1_prompt"
+      },
+      "data": {
+        "a": "घर",
+        "b": [
+          "मकान"
+        ],
+        "img": "obj_ghar",
+        "emoji": "🏠",
+        "audio_a": "vo_t2_a",
+        "audio_b": [
+          "vo_t2_b1"
+        ],
+        "line": "vo_t2_line",
+        "no_heading": true,
+        "tap_again": "vo_tap_again"
+      }
+    },
+    {
       "id": "T1",
       "phase": "tutorial",
       "eis": "iconic",
       "type": "SETU_MEET",
       "prompt_hi": "सूरज और सूर्य",
       "audio": {
-        "prompt": "vo_t1_prompt",
+        "prompt": "vo_t2_prompt",
         "rule": "vo_t1_rule"
       },
       "data": {
@@ -600,31 +631,6 @@
           "vo_t1_b1"
         ],
         "line": "vo_t1_line",
-        "no_heading": true,
-        "tap_again": "vo_tap_again"
-      }
-    },
-    {
-      "id": "T2",
-      "phase": "tutorial",
-      "eis": "iconic",
-      "type": "SETU_MEET",
-      "prompt_hi": "चित्र पर टैप कीजिए।",
-      "audio": {
-        "prompt": "vo_t2_prompt"
-      },
-      "data": {
-        "a": "घर",
-        "b": [
-          "मकान"
-        ],
-        "img": "obj_ghar",
-        "emoji": "🏠",
-        "audio_a": "vo_t2_a",
-        "audio_b": [
-          "vo_t2_b1"
-        ],
-        "line": "vo_t2_line",
         "no_heading": true,
         "tap_again": "vo_tap_again"
       }
@@ -693,7 +699,10 @@
         ],
         "fire_sprite": {
           "strip": "assets/Images/obj_aag_fire_strip.png",
-          "frames": 16
+          "frames": 6,
+          "step": 140,
+          "fade": 0.3,
+          "end": "assets/Images/obj_aag_fire_end.png"
         }
       },
       "_banner": true,
@@ -737,7 +746,8 @@
             "audio": "vo_w_topi",
             "why": "vo_why_g1_topi"
           }
-        ]
+        ],
+        "auto_next": true
       },
       "_banner": true
     },
@@ -807,7 +817,8 @@
           "fade": 0.45,
           "loop": false,
           "ms": 4200,
-          "sfx": "chime"
+          "sfx": "chime",
+          "end": "assets/Images/obj_dost_highfive_end.png"
         }
       },
       "_banner": true
@@ -850,7 +861,8 @@
             "ok": true,
             "audio": "vo_w_van"
           }
-        ]
+        ],
+        "auto_next": true
       },
       "_banner": true
     },
@@ -917,6 +929,7 @@
         ],
         "no_heading": false,
         "hint3_hand": true,
+        "auto_next": true,
         "demo_drag": true
       },
       "_banner": true
@@ -983,7 +996,8 @@
           }
         ],
         "no_heading": false,
-        "hint3_hand": true
+        "hint3_hand": true,
+        "auto_next": true
       },
       "_banner": true
     },
@@ -1033,7 +1047,8 @@
           }
         ],
         "no_heading": false,
-        "hint3_hand": true
+        "hint3_hand": true,
+        "auto_next": true
       },
       "_banner": true
     },
@@ -1069,7 +1084,7 @@
           }
         ],
         "ghost": "vo_t3_ghost",
-        "feedback": "मतलब वही रहे, तो वह समान अर्थ वाला शब्द है।"
+        "auto_next": true
       },
       "_banner": true
     },
@@ -1091,7 +1106,7 @@
         "pre": "आज सोनू बहुत",
         "word": "खुश",
         "post": "है।",
-        "img": "scn_sonu_khush",
+        "img": "obj_sonu_khush",
         "emoji": "😄",
         "no_heading": false,
         "hint3_hand": true,
@@ -1114,7 +1129,26 @@
             "why": "vo_why_g5_pencil"
           }
         ],
-        "keep_opts": true,
+        "fire_sprite": {
+          "strip": "assets/Images/obj_sonu_khush_strip.png",
+          "frames": 4,
+          "seq": [
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2,
+            3
+          ],
+          "step": 380,
+          "fade": 0.25,
+          "loop": false,
+          "ms": 3200,
+          "sfx": "chime",
+          "end": "assets/Images/obj_sonu_khush_end.png"
+        },
         "auto_next": true
       },
       "_banner": true
@@ -1160,7 +1194,6 @@
             "why": "vo_why_t5_chammach"
           }
         ],
-        "keep_opts": true,
         "auto_next": true
       },
       "_banner": true
@@ -1183,7 +1216,7 @@
         "pre": "बिल्ली को देखकर चूहे को",
         "word": "डर",
         "post": "लगा।",
-        "img": "scn_chooha_dar",
+        "img": "obj_chooha_dar",
         "emoji": "🐭",
         "no_heading": false,
         "hint3_hand": true,
@@ -1206,7 +1239,26 @@
             "audio": "vo_w_bhay"
           }
         ],
-        "keep_opts": true,
+        "fire_sprite": {
+          "strip": "assets/Images/obj_chooha_dar_strip.png",
+          "frames": 4,
+          "seq": [
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2,
+            3
+          ],
+          "step": 380,
+          "fade": 0.25,
+          "loop": false,
+          "ms": 3200,
+          "sfx": "chime",
+          "end": "assets/Images/obj_chooha_dar_end.png"
+        },
         "auto_next": true
       },
       "_banner": true
@@ -1229,7 +1281,7 @@
         "pre": "शेर को बहुत",
         "word": "गुस्सा",
         "post": "आया।",
-        "img": "scn_sher_gussa",
+        "img": "obj_sher_gussa",
         "emoji": "🦁",
         "no_heading": false,
         "hint3_hand": true,
@@ -1252,7 +1304,26 @@
             "why": "vo_why_g9_katori"
           }
         ],
-        "keep_opts": true,
+        "fire_sprite": {
+          "strip": "assets/Images/obj_sher_gussa_strip.png",
+          "frames": 4,
+          "seq": [
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2,
+            3
+          ],
+          "step": 380,
+          "fade": 0.25,
+          "loop": false,
+          "ms": 3200,
+          "sfx": "puff",
+          "end": "assets/Images/obj_sher_gussa_end.png"
+        },
         "auto_next": true
       },
       "_banner": true
@@ -7715,6 +7786,276 @@
         1070,
         1270
       ]
+    ]
+  },
+  "vo_word_span": {
+    "vo_w_aag": [
+      230,
+      600
+    ],
+    "vo_w_lakdi": [
+      180,
+      680
+    ],
+    "vo_w_agni": [
+      240,
+      720
+    ],
+    "vo_w_kursi": [
+      240,
+      640
+    ],
+    "vo_w_pahaad": [
+      200,
+      650
+    ],
+    "vo_w_parvat": [
+      240,
+      570
+    ],
+    "vo_w_khaana": [
+      110,
+      520
+    ],
+    "vo_w_bhojan": [
+      130,
+      690
+    ],
+    "vo_w_subah": [
+      450,
+      790
+    ],
+    "vo_w_savera": [
+      420,
+      1020
+    ],
+    "vo_w_samudra": [
+      430,
+      1040
+    ],
+    "vo_w_saagar": [
+      290,
+      790
+    ],
+    "vo_w_bachcha": [
+      250,
+      870
+    ],
+    "vo_w_baalak": [
+      230,
+      710
+    ],
+    "vo_w_chidiya": [
+      250,
+      740
+    ],
+    "vo_w_pakshi": [
+      120,
+      530
+    ],
+    "vo_w_gaanv": [
+      180,
+      740
+    ],
+    "vo_w_graam": [
+      140,
+      670
+    ],
+    "vo_w_kapda": [
+      280,
+      640
+    ],
+    "vo_w_vastra": [
+      170,
+      660
+    ],
+    "vo_w_darwaza": [
+      290,
+      960
+    ],
+    "vo_w_dwaar": [
+      250,
+      780
+    ],
+    "vo_w_maa": [
+      250,
+      700
+    ],
+    "vo_w_maata": [
+      280,
+      850
+    ],
+    "vo_w_dharti": [
+      260,
+      780
+    ],
+    "vo_w_prithvi": [
+      210,
+      610
+    ],
+    "vo_w_ped": [
+      270,
+      690
+    ],
+    "vo_w_patta": [
+      260,
+      710
+    ],
+    "vo_w_vriksh": [
+      150,
+      720
+    ],
+    "vo_w_topi": [
+      250,
+      660
+    ],
+    "vo_w_dost": [
+      170,
+      450
+    ],
+    "vo_w_mitra": [
+      260,
+      700
+    ],
+    "vo_w_khel": [
+      130,
+      660
+    ],
+    "vo_w_bas": [
+      140,
+      350
+    ],
+    "vo_w_jangal": [
+      230,
+      830
+    ],
+    "vo_w_haathi": [
+      250,
+      650
+    ],
+    "vo_w_ghadi": [
+      270,
+      680
+    ],
+    "vo_w_van": [
+      170,
+      610
+    ],
+    "vo_w_aankh": [
+      290,
+      830
+    ],
+    "vo_w_netra": [
+      140,
+      730
+    ],
+    "vo_w_chashma": [
+      320,
+      700
+    ],
+    "vo_w_nayan": [
+      250,
+      760
+    ],
+    "vo_w_chaand": [
+      310,
+      760
+    ],
+    "vo_w_hawa": [
+      300,
+      640
+    ],
+    "vo_w_baadal": [
+      220,
+      960
+    ],
+    "vo_w_megh": [
+      230,
+      670
+    ],
+    "vo_w_chandrama": [
+      230,
+      750
+    ],
+    "vo_w_pawan": [
+      250,
+      700
+    ],
+    "vo_w_phool": [
+      380,
+      820
+    ],
+    "vo_w_kitaab": [
+      270,
+      680
+    ],
+    "vo_w_raasta": [
+      260,
+      830
+    ],
+    "vo_w_pustak": [
+      240,
+      880
+    ],
+    "vo_w_maarg": [
+      210,
+      690
+    ],
+    "vo_w_pushp": [
+      220,
+      610
+    ],
+    "vo_w_khoobsurat": [
+      250,
+      1170
+    ],
+    "vo_w_taare": [
+      250,
+      610
+    ],
+    "vo_w_aakash": [
+      250,
+      880
+    ],
+    "vo_w_chammach": [
+      270,
+      650
+    ],
+    "vo_w_prasann": [
+      170,
+      920
+    ],
+    "vo_w_tohfa": [
+      240,
+      740
+    ],
+    "vo_w_pencil": [
+      200,
+      700
+    ],
+    "vo_w_billi": [
+      200,
+      690
+    ],
+    "vo_w_doodh": [
+      170,
+      630
+    ],
+    "vo_w_bhay": [
+      200,
+      640
+    ],
+    "vo_w_dahaad": [
+      160,
+      880
+    ],
+    "vo_w_krodh": [
+      300,
+      720
+    ],
+    "vo_w_katori": [
+      240,
+      740
     ]
   }
 }

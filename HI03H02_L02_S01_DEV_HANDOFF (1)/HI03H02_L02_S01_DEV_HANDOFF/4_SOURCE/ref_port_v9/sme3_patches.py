@@ -12,8 +12,10 @@ import json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# T1 → T2 → T4 → D1 → G1 → G2 → G7 → G3 → G8 → G6 → T3 → G5 → T5 → G4 → G9 → GM → CEL
-ORDER = ["T1", "T2", "T4", "D1", "G1", "G2", "G7", "G3", "G8", "G6", "T3", "G5", "T5", "G4", "G9", "GM", "CEL"]
+# T2 → T1 → T4 → D1 → G1 → G2 → G7 → G3 → G8 → G6 → T3 → G5 → T5 → G4 → G9 → GM → CEL
+# [v9-t2-first] the SME (via the user, 2026-12-30): «जो मेरी T1 है वो T2 में चले जाए और जो मेरी T2 है वो T1 में आ जाए» — the
+# house page («घर / मकान») is now the first teaching page and the sun page («सूरज / सूर्य») the second (ids unchanged)
+ORDER = ["T2", "T1", "T4", "D1", "G1", "G2", "G7", "G3", "G8", "G6", "T3", "G5", "T5", "G4", "G9", "GM", "CEL"]
 
 TEXT = {
     "T2": "चित्र पर टैप कीजिए।",
@@ -50,12 +52,20 @@ def card(c, cues):
     by = {s["id"]: s for s in c["slides"]}
     assert sorted(by) == sorted(ORDER), "sme3: the card's screens are not the expected 17: %s" % sorted(by)
     c["slides"] = [by[i] for i in ORDER]
+    # [v9-t2-first] the two opening lines keep their places in the lesson: the first page opens with «देखिए यह क्या है, चित्र पर
+    # टैप कीजिए» (was T1's) and the second with «अब इस चित्र पर टैप कीजिए» (was T2's); every other line stays with its page
+    # (the sun page keeps its words, its «… एक ही है» and its rule «जिन शब्दों का मतलब एक जैसा होता है …»)
+    by["T1"]["audio"]["prompt"], by["T2"]["audio"]["prompt"] = by["T2"]["audio"]["prompt"], by["T1"]["audio"]["prompt"]
     # D1 (the user 2026-12-29): the campfire from the user's sprite sheet; no Next, the fire burns once the page is done
     # (the page's picture file is assets/Images/<data.img>.png, so D1 names the campfire directly)
     by["D1"]["data"]["img"] = "obj_aag_campfire"
     c["assets"]["image"]["obj_aag_campfire"] = "assets/Images/obj_aag_campfire.png"
     c.setdefault("_emoji_fallback", {})["obj_aag_campfire"] = "🔥"
-    by["D1"]["data"]["fire_sprite"] = {"strip": "assets/Images/obj_aag_fire_strip.png", "frames": 16}
+    # [v9-fire6] (the user 2026-12-30): the fire is now the user's «Six-Frame Looping Campfire Sprite Sheet» (art_src/make_fire6.py;
+    # was the 16-frame sheet): 6 frames, 140 ms a frame (one loop in 0.84 s), the same 4.2 s. Its six poses differ more than
+    # the old 16, so each frame is held clear and only the last 30 % of its time blends into the next (a full cross-fade
+    # showed two pale flames at once)
+    by["D1"]["data"]["fire_sprite"] = {"strip": "assets/Images/obj_aag_fire_strip.png", "frames": 6, "step": 140, "fade": 0.3}
     # G2 (the user 2026-12-29, «like D1»): the two schoolboys from the user's high-five sprite sheet (frame 0 is the page's
     # picture from the start); once «मित्र» is right they high-five twice, then the lesson moves on by itself (no Next)
     by["G2"]["data"]["img"] = "obj_dost_highfive"
@@ -64,12 +74,37 @@ def card(c, cues):
     by["G2"]["data"]["fire_sprite"] = {"strip": "assets/Images/obj_dost_highfive_strip.png", "frames": 8,
         "seq": [0, 1, 2, 3, 4, 4, 5, 6, 7, 0, 1, 2, 3, 4, 4, 5, 6, 7], "step": 190, "fade": 0.45, "loop": False,
         "ms": 4200, "sfx": "chime"}
+    # [v9-pose4] the user 2026-12-30 («इन सबको एनिमेशन में डाल दो, और … लास्ट वाले फ्रेम पे रुक जाए … ताकि वो इमेजेस गायब ना हो»):
+    # G5, G9 and G4 get the user's 4-pose sheets (art_src/make_pose4.py) the way D1 and G2 have theirs: frame 0 is the
+    # page's picture from the start; once the page is done the poses play twice; then, like every sprite (D1, G2 too),
+    # the picture stays on the LAST frame (data.fire_sprite.end, that frame as a picture of its own), also through the
+    # page turn. These three still wait for any voice before moving on (auto_next, as before)
+    by["D1"]["data"]["fire_sprite"]["end"] = "assets/Images/obj_aag_fire_end.png"
+    by["G2"]["data"]["fire_sprite"]["end"] = "assets/Images/obj_dost_highfive_end.png"
+    for sid, nm, emo, sfx in (("G5", "sonu_khush", "😄", "chime"), ("G9", "sher_gussa", "🦁", "puff"), ("G4", "chooha_dar", "🐭", "chime")):
+        by[sid]["data"]["img"] = "obj_" + nm
+        c["assets"]["image"]["obj_" + nm] = "assets/Images/obj_" + nm + ".png"
+        c.setdefault("_emoji_fallback", {})["obj_" + nm] = emo
+        by[sid]["data"]["fire_sprite"] = {"strip": "assets/Images/obj_" + nm + "_strip.png", "frames": 4,
+            "seq": [0, 1, 2, 3, 0, 1, 2, 3], "step": 380, "fade": 0.25, "loop": False, "ms": 3200, "sfx": sfx,
+            "end": "assets/Images/obj_" + nm + "_end.png"}
     # [v9-keep-go] the pages after T3 (the user 2026-12-30: «सही होने पर इमेज गायब ना हो … स्लाइड का व्यू कंप्लीट होते ही नेक्स्ट
     # स्लाइड आ जाए»): once the answer is right the option cards stay where they are (no fade, no board glide), and when the
     # page is done (where its → would have come, after the reward and the voice) the lesson moves on by itself
+    # [v9-swap-zoom] the user 2026-12-30 (later: «जैसे ही सही ऑप्शन … लग जाए, तो इमेज और साइड में बॉक्स पैनल नीचे आ जाए और थोड़ा सा
+    # जूम हो जाए, जैसे मेरे पिछली स्लाइडों में हो रहा है … G5 की तरह और भी स्क्रीन»): keep_opts is off again on these four SWAP
+    # pages: once the word is in place the other options fade away and the board (picture + sentences) glides down to the
+    # middle of the page and grows a little (answers_v9.js grow), as on the earlier pages and T3. auto_next stays
     for sid in ("G5", "T5", "G4", "G9"):
-        by[sid]["data"]["keep_opts"] = True
         by[sid]["data"]["auto_next"] = True
+    # [v9-next-teach] the user 2026-12-30: «नेक्स्ट बटन सिर्फ मेरी टीचिंग स्लाइड में ही आए … उसके बाद नेक्स्ट बटन को मेरी पूरी फाइल
+    # से रिमूव कर दो»: the → stays on the three teaching pages at the start (T2, T1, T4); every guided page that still had one
+    # moves on by itself once it is done, like the pages above (the option cards behave as before: no keep_opts here)
+    for sid in ("G1", "G7", "G3", "G8", "G6", "T3"):
+        by[sid]["data"]["auto_next"] = True
+    # [v9-t3-nofb] the user 2026-12-30 («remove this text only»): T3's line under the board «मतलब वही रहे, तो वह समान अर्थ वाला
+    # शब्द है।» is not shown any more (its voice, vo_t3_summary, is unchanged)
+    by["T3"]["data"].pop("feedback", None)
     for sid, t in TEXT.items():
         by[sid]["prompt_hi"] = t
     # the CEL screen's one line (the shell clears the CEL headline; sme3_v9.js writes this takeaway under it)
@@ -78,7 +113,7 @@ def card(c, cues):
         c["landing_hero"]["end_msg"] = TEXT["CEL"]
     # G3 is now the first matching page: a ghost hand shows one drag while the prompt is read
     by["G3"].setdefault("data", {})["demo_drag"] = True
-    # Next appears on every guided page, after its voice and its reward (no auto-advance any more)
+    # the guided pages' end goes through setNavActive (after its voice and its reward); auto_next turns that into moving on
     c.setdefault("scaffold_rules", {})["guided_next_button"] = True
     # word timings for the spoken-word pulse
     c["vo_cues"] = cues

@@ -22,14 +22,15 @@ html.look-cable body.is-end .stage:not(.tut) .stage-inner{ background:transparen
 .start-gate .sg-content.lr-content{ position:absolute; left:0; right:0; top:58px; margin:0; max-width:none; width:auto; gap:0; }
 .start-gate .sg-title.lr-title{ font-size:96px !important; line-height:1.2; color:#1B3F96; -webkit-text-stroke:14px #fff; paint-order:stroke fill;
   text-shadow:0 8px 16px rgba(10,50,110,.25); }
-/* [v9-title-pink] the user: "font like solid 3d shading pink" — pink letters on a solid deep-pink 3D block (stacked 1 px
-   shadows, darker toward the bottom). The white outline goes round the letters AND their block together (four 1-direction
-   drop-shadows, which add up to a ring), then a soft shadow under it all; the text-stroke is off, else the block covers it. */
-.start-gate .sg-title.lr-title{ color:#FF4F9E; -webkit-text-stroke:0; paint-order:normal;
-  text-shadow:0 1px 0 #F0347F, 0 2px 0 #E92E79, 0 3px 0 #E02873, 0 4px 0 #D6226C, 0 5px 0 #CC1D66, 0 6px 0 #C2185F,
-    0 7px 0 #B71459, 0 8px 0 #AC1053, 0 9px 0 #A00C4C, 0 10px 0 #940946;
+/* [v9-title-teal] the user 2026-12-30 (a picture of the cover: «Title Screen ka style esa chahiye is design ka simple»):
+   plain teal-green letters, a thick white outline and a soft shadow under them (no 3D block, replacing [v9-title-pink]),
+   (2026-12-30, later: no sparkles, the user asked them off). The outline is four 1-direction white drop-shadows
+   (they add up to a ring round the letters); the text-stroke is off. */
+.start-gate .sg-title.lr-title{ color:#12705F; -webkit-text-stroke:0; paint-order:normal; text-shadow:none;
+  background:none; -webkit-text-fill-color:#12705F;
   filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff)
-    drop-shadow(0 10px 12px rgba(120,10,60,.30)); }
+    drop-shadow(0 8px 10px rgba(20,70,60,.28)); }
+/* the sparkles are gone (the user 2026-12-30 «साइडों में … स्टार्स … उन सबको हटा दो») */
 .start-gate .sg-title.lr-title::before, .start-gate .sg-title.lr-title::after{ content:none !important; }
 .look-cable .start-gate .sg-art.lt-show{ margin-top:22px; }
 .start-gate .lt-box{ scale:1.15; transform-origin:50% 0; }
@@ -39,27 +40,29 @@ html.look-cable body.is-end .stage:not(.tut) .stage-inner{ background:transparen
 .start-gate .lt-car .cb-row .cb-w{ font-size:34px; line-height:1.15; }
 .start-gate .sg-btn.sg-btn--art.sg-btn--play{ bottom:30px; }
 
-/* ---- the puzzle boards: they fill the play area (y 160 .. 700) now that guided screens have no → row ---- */
-.cb-scene.pz.cb-pick .cb-cars, .cb-scene.pz.cb-pairs.cb-n1 .cb-cars, .cb-scene.pz.cb-swap .cb-cars{ top:182px; }
-.cb-scene.pz .cb-station{ top:560px; }
-.cb-scene.pz .cb-opt{ width:262px; height:132px; }
-.cb-scene.pz .cb-ow{ font-size:66px; }
+/* ---- the puzzle boards: they fill the play area (y 160 .. 700) now that guided screens have no → row ----
+   [v9-nb-wide] 2026-12-30: moved down with the notebook page (12 px), and the answer cards a little smaller (were 262 x 132,
+   words 66 px; three-row boards 244 x 104, 56 px) - the user «ऑप्शंस … थोड़े से छोटे … ज्यादा नहीं» */
+.cb-scene.pz.cb-pick .cb-cars, .cb-scene.pz.cb-pairs.cb-n1 .cb-cars, .cb-scene.pz.cb-swap .cb-cars{ top:200px; }
+.cb-scene.pz .cb-station{ top:568px; }
+.cb-scene.pz .cb-opt{ width:240px; height:120px; }
+.cb-scene.pz .cb-ow{ font-size:60px; }
 /* G6: one row, two slots - the picture and the words a size up */
 .cb-scene.pz.cb-pairs.cb-n1 .pz-pic{ width:262px; height:250px; }
 .cb-scene.pz.cb-pairs.cb-n1 .pz-word, .cb-scene.pz.cb-pairs.cb-n1 .pz-slot{ width:222px; height:180px; }
 .cb-scene.pz.cb-pairs.cb-n1 .pz-row::before{ left:262px; }
 .cb-scene.pz.cb-pairs.cb-n1 .cb-w{ font-size:68px; }
-.cb-scene.pz.cb-pairs.cb-n1 .cb-station{ top:560px; }
+.cb-scene.pz.cb-pairs.cb-n1 .cb-station{ top:568px; }
 /* G3 / G8: three rows - the board as wide as the one-row boards, every piece bigger */
-.cb-scene.pz.cb-pairs.cb-n3 .cb-cars{ left:190px; right:190px; top:160px; gap:12px; padding:18px 34px; }
+.cb-scene.pz.cb-pairs.cb-n3 .cb-cars{ left:190px; right:190px; top:182px; gap:12px; padding:18px 34px; }
 .cb-scene.pz.cb-pairs.cb-n3 .cb-cars::before{ left:150px; } .cb-scene.pz.cb-pairs.cb-n3 .cb-cars::after{ right:150px; }
 .cb-scene.pz.cb-pairs.cb-n3 .pz-pic{ width:200px; height:108px; }
 .cb-scene.pz.cb-pairs.cb-n3 .pz-word, .cb-scene.pz.cb-pairs.cb-n3 .pz-slot{ width:296px; height:104px; }
 .cb-scene.pz.cb-pairs.cb-n3 .cb-w{ font-size:62px; }
 .cb-scene.pz.cb-pairs.cb-n3 .cb-seat .cb-socket{ font-size:64px !important; }
-.cb-scene.pz.cb-pairs.cb-n3 .cb-station{ top:598px; }
-.cb-scene.pz.cb-pairs.cb-n3 .cb-opt{ width:244px; height:104px; }
-.cb-scene.pz.cb-pairs.cb-n3 .cb-ow{ font-size:56px; }
+.cb-scene.pz.cb-pairs.cb-n3 .cb-station{ top:606px; }
+.cb-scene.pz.cb-pairs.cb-n3 .cb-opt{ width:226px; height:96px; }
+.cb-scene.pz.cb-pairs.cb-n3 .cb-ow{ font-size:52px; }
 /* SWAP: the sentence a size up */
 .cb-scene.pz.cb-swap .cb-sent{ font-size:50px; }
 

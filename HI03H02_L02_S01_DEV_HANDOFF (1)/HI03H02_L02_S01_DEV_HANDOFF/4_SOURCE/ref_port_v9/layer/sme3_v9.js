@@ -1,11 +1,13 @@
 /* ============================================================== [sme-r3] the SME's third review (Synonyms_Developer_Handoff, 2026-12-28)
    1. VO ↔ text: the word being said lights, one at a time, only where the voice reads the screen ([v9-ra], 2026-12-30;
       CARD.vo_cues, estimated by vo_cues.py at build time)
+      1b. every other highlight (a card read aloud, the teaching bubbles, the swap words) only while the voice says its word
+      ([v9-hl-sync], 2026-12-30)
    2. (removed: the «चित्र पर टैप कीजिए।» pill, the user 2026-12-29)
    3. the reward: on G1 G2 G7 G6 G3 G8 G5 G9 (T5, G4: the chime only) a short picture animation + a soft sound AFTER the
       correct voice line, then Next appears (Next is held while it plays)
    4. G3 (now the first matching page): a ghost hand shows the drag once, while the prompt is read (input is locked then)
-   5. a subtle busy look on the answer cards while a line plays
+   5. (removed 2026-12-30, [v9-ready]: no look at all on a card that cannot be answered yet)
    The engine's own logic, taps and voice are untouched; this wraps play(), setNavActive() and three module mounts.
    The look lives in sme3_v9.css. */
 (function(){
@@ -34,7 +36,7 @@
   const SEL = ".rv-bub b, .cb-w, .cb-ow, .cb-slot-w, .v9w";
   function shown(el){
     if(!el.isConnected || !el.getClientRects().length) return false;
-    if(el.closest(".cb-opt.cb-out, .nb-ghost, .nb-turn, .rv-seq-hidden")) return false;
+    if(el.closest(".cb-opt.cb-out, .nb-ghost, .nb-turn, .rv-seq-hidden, .gh-copy")) return false;
     for(let n = el; n && n.id !== "stage"; n = n.parentElement){
       const cs = getComputedStyle(n);
       if(cs.visibility === "hidden" || cs.display === "none" || parseFloat(cs.opacity) < 0.15) return false;
@@ -99,6 +101,7 @@
     const id = String(src || "").replace(/[?#].*$/, "").replace(/^.*\//, "").replace(/\.[a-z0-9]+$/i, "");
     const list = CUES[id];
     const run = ++cueRun;
+    guard(()=> hlClip(id, run));
     guard(raClear);
     if(!list || !list.length) return;
     const gen = (typeof _audioGen !== "undefined") ? _audioGen : 0, seq = state.mountSeq, t0 = performance.now();
@@ -144,6 +147,104 @@
       requestAnimationFrame(tick);
     })();
   }
+  /* ------------------------------------------------------------------ 1b. every highlight on the voice: [v9-hl-sync]
+     The user 2026-12-30: «वर्ड वगैरह हाईलाइट … रह ही जा रहे हैं … हाईलाइट तब हो जब बिल्कुल एकदम वीओ के साथ … उससे पहले हाईलाइट
+     ना हो और उसके सीक्वेंस में ही हो, ना आगे ना पीछे … सभी में». Before: the engine lit a card or bubble (.is-reading) as soon
+     as its clip was asked for (before the voice: «यह घर है» lit «घर» from «यह») and kept it lit 0.2 s past the clip's end; the
+     teaching pages' two bubbles stayed orange once the page was done; the swap pages' two words stayed orange once the word
+     was in. Now:
+       - a card or bubble the engine marks as being read lights only while the voice says ITS word: in a line, for that
+         word's stretch (CARD.vo_cues); in a one-word clip, from the word's start to its end (CARD.vo_word_span); a clip
+         with no timings, while it sounds. Never before the voice starts, never after it ends. The engine's own marking is
+         kept (it is only hidden until its word), so its logic is untouched;
+       - the words a page is about light, in order, each time the voice says them: the teaching pages' bubbles («घर और
+         मकान का मतलब एक ही है»: «घर», then «मकान») and, once the swap is made, the swap pages' two words («सुंदर और
+         खूबसूरत …»). Any other word merely mentioned still lights nothing ([v9-ra]).
+     The look is the lesson's own: .is-reading on a card, .v9-hl (= .v9-say) on a word. */
+  const SPANS = (typeof CARD === "object" && CARD && CARD.vo_word_span) || {};
+  let HL = null;                                    /* the clip now asked for: {list, span, n, gen, seq, t0, words} */
+  function hlClip(id, n){
+    const list = CUES[id] || null;
+    HL = { list, span: SPANS[id] || null, n, gen: (typeof _audioGen !== "undefined") ? _audioGen : 0, seq: state.mountSeq,
+           t0: performance.now(), words: new Set((list || []).map(c => norm(c[0]))) };
+  }
+  const hlAlive = (r)=> r && r.n === cueRun && (typeof _audioGen === "undefined" || _audioGen === r.gen) && state.mountSeq === r.seq;
+  function heardNow(){
+    try{
+      const s = (typeof currentVoiceSource !== "undefined") && currentVoiceSource;
+      if(s && s.__v9At != null) return performance.now() - s.__v9At;
+      const a = (typeof currentAudio !== "undefined") && currentAudio;
+      if(a && !a.paused && a.currentTime > 0) return a.currentTime * 1000;
+    }catch(e){}
+    return null;
+  }
+  /* what the voice is saying right now: {word (normalised, or null between words), inClip (speaking at all)} or null */
+  function sayingNow(){
+    const r = HL; if(!hlAlive(r) || !isPlaying) return null;
+    const t = heardNow(); if(t == null || t < 0) return null;
+    if(r.list && r.list.length){
+      const L = r.list; let word = null;
+      for(let k = 0; k < L.length; k++){
+        const end = Math.min(k + 1 < L.length ? L[k + 1][1] : Infinity, L[k][2] + 150);
+        if(t >= L[k][1] && t < end){ word = norm(L[k][0]); break; }
+        if(t < L[k][1]) break;
+      }
+      return { r, word, inClip: t >= L[0][1] && t < L[L.length - 1][2] + 150 };
+    }
+    if(r.span) return { r, word: null, inClip: t >= r.span[0] && t < r.span[1] + 150 };
+    return { r, word: null, inClip: true };
+  }
+  const wants = new Map();                          /* an element the engine marked as being read -> {t, r} */
+  const litRead = (el, on)=>{ el.__v9lit = on; if(on) el.classList.add("is-reading"); else el.classList.remove("is-reading"); };
+  const off = (el)=> el.closest(".nb-ghost, .nb-turn, .gh-copy");
+  guard(function(){
+    const root = document.getElementById("stage") || document.body;
+    new MutationObserver((recs)=>{
+      const seen = new Set(recs.map(x => x.target));
+      seen.forEach(el => {
+        if(!el.classList) return;
+        const has = el.classList.contains("is-reading");
+        if(has && !el.__v9lit){                       /* the engine marked it: hidden until its word is said */
+          if(off(el)) return;
+          wants.set(el, { t: performance.now(), r: null });
+          el.__v9lit = false; el.classList.remove("is-reading");
+        } else if(!has && el.__v9lit){                /* the engine cleared it */
+          el.__v9lit = false; wants.delete(el);
+        }
+      });
+      guard(hlTick);
+    }).observe(root, { subtree:true, attributes:true, attributeFilter:["class"] });
+  });
+  const hlWords = new Set();                        /* the words lit by this section (.v9-hl) */
+  function subjects(){
+    const st = stageEl(); if(!st) return [];
+    const out = [...st.querySelectorAll(".rv-stage .rv-bub b")];
+    const sc = st.querySelector(".cb-scene.pz:not(.nb-ghost) .cb-cap.nb-two");
+    if(sc && sc.querySelector(".nb-line2 .cb-slot.is-same")) out.push(...sc.querySelectorAll(".cb-slot .cb-slot-w"));
+    return out;
+  }
+  function hlTick(){
+    const now = sayingNow(), want = new Set();
+    wants.forEach((w, el) => {
+      if(!el.isConnected || off(el)){ wants.delete(el); if(el.__v9lit) litRead(el, false); return; }
+      if(!w.r && HL && HL.t0 >= w.t - 60) w.r = HL;                 /* the clip asked for with it (or the next one) */
+      if(w.r && w.r !== HL){ wants.delete(el); if(el.__v9lit) litRead(el, false); return; }   /* a newer clip: done */
+      let on = false;
+      if(now && w.r === now.r){
+        const k = norm(el.matches(".rv-bub") ? (el.querySelector("b") || el).textContent : el.textContent);
+        on = (now.r.words.has(k)) ? now.word === k : now.inClip;
+      }
+      if(el.matches(".rv-bub")){                    /* a bubble shows it on its word (it pops out while marked: never toggle that) */
+        if(el.__v9lit) litRead(el, false);
+        const b = el.querySelector("b"); if(on && b) want.add(b);
+      } else if(on !== !!el.__v9lit) litRead(el, on);
+    });
+    if(now && now.word) subjects().forEach(b => { if(norm(b.textContent) === now.word && shown(b)) want.add(b); });
+    hlWords.forEach(b => { if(!want.has(b)){ b.classList.remove("v9-hl"); hlWords.delete(b); } });
+    want.forEach(b => { if(!hlWords.has(b)){ b.classList.add("v9-hl"); hlWords.add(b); } });
+  }
+  (function loop(){ guard(hlTick); requestAnimationFrame(loop); })();
+
   guard(function(){
     if(typeof play !== "function" || play.__sme3) return;
     const _play = play;
@@ -325,13 +426,23 @@
   const FIRE_MS = 4200, FIRE_STEP = 105;
   const strips = {};
   const fireStrip = (fs)=>{ if(!strips[fs.strip]){ const im = new Image(); im.decoding = "async"; im.src = fs.strip; strips[fs.strip] = im; } return strips[fs.strip]; };
-  function fireThenGo(s, key){
+  /* [v9-pose4] the user 2026-12-30 («लास्ट वाले फ्रेम पे रुक जाए … ताकि वो इमेजेस गायब ना हो»): every sprite now ends on its
+     last frame and stays there: the canvas stops on it, then the page's picture itself becomes that frame (data.fire_sprite.end)
+     and the canvas goes. (Before, the canvas played on to the end and the picture under it was hidden, so the page-turn copy,
+     which cannot copy a canvas's pixels, showed an empty board.) A looping sprite (the fire) ends on the last frame of its
+     last whole loop. then (optional): what to do once it is done in place of the → (G5, G9, G4: wait for the voice). */
+  const fireEnd = (fs)=> fs.end ? fireStrip({ strip:fs.end }) : null;
+  function fireThenGo(s, key, then){
     const fs = s.data.fire_sprite, live = ()=> state.slideStart + ":" + state.mountSeq === key;
     const sc = document.querySelector("#stage .cb-scene.pz:not(.nb-ghost)"), p = sc && picOf(sc), img = p && p.querySelector("img");
-    const go = ()=>{ if(!live()) return; const b = document.getElementById("navBtn"); if(b && typeof b.onclick === "function") b.onclick(); };
+    const go = ()=>{ if(!live()) return; if(then){ guard(then); return; } const b = document.getElementById("navBtn"); if(b && typeof b.onclick === "function") b.onclick(); };
     const strip = fireStrip(fs), MS = fs.ms || FIRE_MS, STEP = fs.step || FIRE_STEP;
+    fireEnd(fs);
     if(fs.sfx && SFX[fs.sfx]) guard(()=> SFX[fs.sfx]());
-    if(!img || reduce() || !strip.complete || !strip.naturalWidth){ setTimeout(go, reduce() ? 1200 : MS); return; }
+    if(!img || reduce() || !strip.complete || !strip.naturalWidth){
+      if(img && fs.end) setTimeout(()=>{ if(live()) img.src = fs.end; }, reduce() ? 0 : MS - STEP);   /* still its last frame */
+      setTimeout(go, reduce() ? 1200 : MS); return;
+    }
     if(getComputedStyle(p).position === "static") p.style.position = "relative";
     const cv = document.createElement("canvas"), cx = cv.getContext("2d");
     cv.className = "v9-fire"; cv.setAttribute("aria-hidden", "true");
@@ -358,16 +469,30 @@
       cx.globalAlpha = 1; cx.globalCompositeOperation = "source-over";
     };
     place(); draw(0); img.style.visibility = "hidden";   /* same picture (frame 0): the switch does not show */
-    const t0 = performance.now();
+    const t0 = performance.now(), L = SEQ.length;
+    const F_END = LOOP ? Math.max(1, Math.floor(MS / STEP / L)) * L - 1 : L - 1;   /* [v9-pose4] the frame it stops on */
+    let still = false;
+    const settle = ()=>{                                 /* the picture becomes the last frame; then the canvas goes */
+      const end = fireEnd(fs);
+      const swap = ()=>{ if(!cv.isConnected || !img.isConnected || !live()) return; img.style.visibility = ""; cv.remove(); still = true; };
+      if(!end){ still = true; return; }                  /* no picture of it: the canvas stays on the last frame */
+      img.src = fs.end;
+      (img.decode ? img.decode() : Promise.resolve()).then(swap, swap);
+    };
     (function tick(now){
       if(!cv.isConnected || !img.isConnected){ return; }
       if(state.mountSeq + "" !== key.split(":")[1]){ cv.remove(); img.style.visibility = ""; return; }
-      place(); draw((now - t0) / STEP);
+      const f = (now - t0) / STEP;
+      place(); draw(Math.min(f, F_END));
+      if(f >= F_END){ guard(settle); return; }
       requestAnimationFrame(tick);
     })(t0);
-    setTimeout(go, MS);
+    (function goWhenStill(){                             /* on at MS, once the picture is the last frame (0.8 s grace) */
+      if(!live()) return;
+      if(still || performance.now() - t0 > MS + 800) go(); else setTimeout(goWhenStill, 60);
+    })();
   }
-  guard(function(){ (CARD.slides || []).forEach(x => { if(x.data && x.data.fire_sprite) fireStrip(x.data.fire_sprite); }); });
+  guard(function(){ (CARD.slides || []).forEach(x => { if(x.data && x.data.fire_sprite){ fireStrip(x.data.fire_sprite); fireEnd(x.data.fire_sprite); } }); });
 
   function runReward(s, done){
     const sc = document.querySelector("#stage .cb-scene.pz:not(.nb-ghost)");
@@ -407,10 +532,21 @@
     setNavActive = function(on){
       const s = slideNow(), key = state.slideStart + ":" + state.mountSeq;
       if(on && s && s.data && s.data.fire_sprite){       /* D1, G2: never a Next; the sprite plays, then on by itself */
-        if(shownKey !== key){ shownKey = key; guard(()=> fireThenGo(s, key)); }
+        if(shownKey !== key){
+          shownKey = key;
+          const args = arguments, self = this;   /* [v9-pose4] G5, G9, G4 (auto_next): after the sprite, wait for the voice */
+          const then = s.data.auto_next ? ()=>{ autoKey = key; autoGo(key, ()=>{ autoNext = key; _sna.apply(self, args); }); } : null;
+          guard(()=> fireThenGo(s, key, then));
+        }
         return;
       }
       if(on && autoKey === key && autoNext !== key) return;   /* auto_next pages: no → while it moves on by itself */
+      if(on && s && s.data && s.data.auto_next && !REWARD[s.id] && shownKey !== key){   /* [v9-next-teach] T3: no reward, on by itself */
+        shownKey = key; autoKey = key;
+        const args = arguments, self = this;
+        autoGo(key, ()=>{ autoNext = key; _sna.apply(self, args); });
+        return;
+      }
       if(on && s && REWARD[s.id] && shownKey !== key){
         if(holdKey === key) return;              /* already playing: Next comes when it ends */
         holdKey = key;
@@ -439,6 +575,13 @@
       const car = pl >= 0 ? sc.querySelector('.cb-car[data-key="' + d.planks[pl].bin + '"]') : null;
       const seat = car && car.querySelector(".cb-seat.is-empty");
       if(!tile || !seat) return;
+      /* [v9-ghost] the same ghost as every other drag hint (ghost_v9.js): the card's see-through copy and the hand together */
+      if(window.V9GH && typeof V9GH.fly === "function"){
+        seat.classList.add("v9-demo-target");
+        const run = V9GH.fly(tile, seat, { dur:2600 });
+        if(run){ run.done.then(()=> seat.classList.remove("v9-demo-target")); return; }
+        seat.classList.remove("v9-demo-target");
+      }
       const z = sc.getBoundingClientRect().width / sc.offsetWidth || 1, sr = sc.getBoundingClientRect();
       const a = tile.getBoundingClientRect(), b = seat.getBoundingClientRect();
       const ghost = tile.cloneNode(true);
@@ -508,18 +651,7 @@
     M.__sme3 = true;
   });
 
-  /* ------------------------------------------------------------------ 5. busy: while a line plays the cards cannot be tapped
-     (the engine's vo-lock, by its owner's ruling with no look on the whole board). A tap in that time now gets a quiet
-     answer on the ONE card it touched: a small dip and three dots — "wait, the voice is talking". */
-  const busy = ()=> (typeof isPlaying !== "undefined" && isPlaying) || (typeof state !== "undefined" && (state.locked || state.revealing || state.demoRunning));
-  document.addEventListener("pointerdown", (e)=> guard(()=>{
-    if(!busy()) return;
-    const st = stageEl(); if(!st) return;
-    const hit = [...st.querySelectorAll(".cb-opts .cb-opt:not(.cb-out), .rv-pic")].find(el => {
-      const r = el.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-    });
-    if(!hit || hit.classList.contains("v9-wait")) return;
-    hit.classList.add("v9-wait");
-    setTimeout(()=> hit.classList.remove("v9-wait"), 900);
-  }), { capture:true, passive:true });
+  /* ------------------------------------------------------------------ 5. (removed, [v9-ready] the user 2026-12-30 «जब तक वो
+     क्लिकेबल नहीं है तब तक वो ऐसे बिहेव ना करे कि वो क्लिकेबल है … माउस ओवर या क्लिक करूँ … तब तक वो कुछ ना हो»): a tap on a card
+     while it could not be answered used to make that card dip («wait»). Now nothing at all happens - see swr_qa_v9.js [v9-ready]. */
 })();

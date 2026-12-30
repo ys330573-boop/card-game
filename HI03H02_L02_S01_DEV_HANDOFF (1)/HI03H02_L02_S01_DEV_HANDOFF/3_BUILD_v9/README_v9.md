@@ -270,6 +270,16 @@ pictures are in, then comes up from behind the blue table with its house; on a s
 **`[v9-title-pink]` the cover's title (the user: "font like solid 3d shading pink")**: `layer/lesson_v9.css`. The title is
 pink (#FF4F9E) on a solid 10 px deep-pink 3D block (stacked text-shadows, darker toward the bottom), with one white outline
 round the letters and their block together (four drop-shadows) and a soft shadow under it. Before: navy with a white stroke.
+Replaced on 2026-12-30 by `[v9-title-teal]`.
+
+**`[v9-title-teal]` the cover's title as the user's picture (2026-12-30: «Title Screen ka style esa chahiye is design ka
+simple»)**: `layer/lesson_v9.css`. Plain teal-green letters (#12705F), a thick white outline (four drop-shadows) and a soft shadow
+under them - no 3D block; a gold four-point sparkle ✦ on each side (an inline SVG in the title's ::before / ::after, level with
+the middle of the letters), twinkling softly (still with reduced motion). The panda, the घर / मकान cards, the table and Play
+are as before.
+Later the same day (the user: «स्टार्स … हटा दो … वॉल … वाइट … मकान … और घर का … बॉक्स दोनों सेम … थोड़ा सा छोटा»): the sparkles are
+off; the cover's wall is plain white (`cover_panda_v9.css`, was the picture's cream); `[v9-cover-words]` «घर» and «मकान» sit in
+the same orange box, both 230 x 108 (a little smaller), both words 62 px, so neither looks bigger.
 
 **`[v9-keep-go]` the pages after T3 keep their options and move on by themselves (the user, 2026-12-30: «T3 के बाद … सही
 होने पर इमेज गायब हो जा रही है … गायब ना हो … स्लाइड का व्यू कंप्लीट होते ही नेक्स्ट स्लाइड आ जाए»)**: G5, T5, G4, G9 get
@@ -304,3 +314,143 @@ pages' picture take no pointer - no tap, no drag, no hover, the arrow cursor - p
 repo rules). The speaker (grey, spk-busy) and Next (grey, no pulse, hi03-vo) were already as in the repo. Not on the game page.
 Checked: G1 (cards dead during the hint voice, a tap on the right card there does not count), T1 (the picture dead during the
 question; during a speaker replay Next grey, no pulse, a tap on it does nothing; back after the voice), and a full lesson run.
+
+**`[v9-ready]` a card that cannot be answered does not act as if it could (the user, 2026-12-30: «जब तक वो … क्लिकेबल नहीं है
+तब तक वो ऐसे बिहेव ना करे कि वो क्लिकेबल है … माउस ओवर करूँ या उस पर क्लिक करूँ जब तक मेरा वॉइस ओवर चल रहा है तब तक वो कुछ ना
+हो»)**: `layer/swr_qa_v9.js/.css`. `body.vo-lock` only covers the moments a clip is sounding; the engine also refuses answers in the
+gaps of a voice chain (prompt → word → each card read, 220 ms apart), while the page opens, while a wrong card flies back, during
+a demo and after the right answer - and there a card could still be picked up (it lifted and followed the mouse, then dropped
+back). Now `body.v9-busy` is on in all of those, and the answer cards take no pointer (no hover, press or pick-up, the arrow
+cursor, same look); it goes off 0.4 s after the page's last voice. The teaching pages' picture takes a tap only while it glows
+(`.can-tap`). The card "wait" dip on a too-early tap (`sme3_v9.js` section 5, `.v9-wait`) is removed: such a tap now does nothing.
+Checked: the mouse never reached a card while a voice or the engine was busy; on G1 G2 G7 G3 G8 G5 G4 a tap made the very
+moment the lock lifted was taken by the engine (so the cards never open too early).
+
+**`[v9-ghost]` the drag is shown as a ghost, the hand and the card together (the user, 2026-12-30: «ड्रैग एंड ड्रॉप की एनिमेशन …
+गोस्ट एनिमेशन से दिखाओ … हैंड नज और ऑप्शन दोनों एक साथ जाए»)**: `layer/ghost_v9.js/.css` (new; `port_v9.py` adds them after
+dragfx). A ghost = a see-through copy of the card with the hand pressed on it; it lifts, travels with the hand to the card's place,
+settles and fades; the real card stays where it is; the ghost never takes a pointer and is never read aloud.
+- D1 and T3 (the engine's demos, which slid the REAL card): the real card stays home, faded, while its ghost travels; the slot
+  fills on the engine's own timing and the ghost melts into it.
+- Hint 3 on every board (the engine's hand on the right card + the slot ringed): while that hand is up, the hand and the card's
+  ghost travel from the card to the slot on a loop (the engine's still hand is hidden meanwhile, its logic untouched); it stops
+  when the engine takes the hand away (the right card is placed, the page changes) and while the child holds a card.
+- G3's one-time drag demo (`sme3_v9.js` section 4) uses the same ghost (`V9GH.fly`).
+- Reduced motion: no ghosts, as before. Checked: D1, T3, G3 demos; hint 3 on G1 and G4 (loop runs, the right card dragged by
+  the mouse is taken, the ghosts go); no errors.
+
+**`[v9-nb-wide]` the notebook a bit lower and wider, the answer cards a little smaller, the picture card white (the user,
+2026-12-30: «ऊपर से … टेक्स्ट बॉक्स से थोड़ी सी ओवरलैप … बहुत ही थोड़ा सा नीचे … लेफ्ट और राइट … पूरा कवर कर ले … सेंटर अलाइन …
+ऑप्शंस … थोड़े से छोटे … इमेज के अंदर … सॉलिड ब्लू … वाइट कर दो»)**: `layer/notebook_v9.css/.js`, `layer/lesson_v9.css`.
+- The book: page x 60..1281, y 162..722 (was 110..1230, 150..716); cover 48..1299 x 152..736; spiral from x 34, so 34 px either
+  side on the 1333 px stage (was 84), a little wider than the question band and clear of it and of the mascot. The page-turn
+  pivot and its shadow follow; `PAGE_H` (the spiral's rings) = 560.
+- The boards moved down with it (one-row and sentence boards: top 192, answers 568; three-row boards: 172 / 606).
+- The answer cards: 240 x 120, words 60 px (were 262 x 132, 66 px); three-row boards 226 x 96, 52 px (were 244 x 104, 56 px).
+- The picture's card (`.pz-pic`) is white with the same lavender rim (was light blue); right / wrong / hint colours unchanged.
+- Later the same day (the user: «ये भी जो अंदर ब्लू कलर है ये भी व्हाइट … बुक … थोड़ी सी और … नीचे की तरफ छोटी हो जाए»): the word,
+  slot and sentence cards (`.pz-word, .pz-slot, .pz-sent`) are white too, their inner bottom band lavender (also in the orange
+  "being read" look, `sme3_v9.css`); the book's top went 12 px lower again (page y 174..722, cover 164..736, `PAGE_H` 548), its
+  foot unchanged, and the boards with it (one-row / sentence boards top 200, three-row boards 182; the answers unchanged).
+
+**`[v9-sun2]` the sun page's new sun (the SME via the user, 2026-12-30: «जो मेरी T1 में जो सन है वो मेरे SME को पसंद नहीं आया, तो
+ये वाला उसमें इम्प्लीमेंट कर देना … जैसे वो एनिमेट किया था ऐसे ही इसको भी एनिमेट कर दो»)**: the SME's «Cool Sun with Friendly
+Cartoon Eyes» (`art_src/sun_t1_src.png`), cut by `art_src/make_sun_t1.py` into `obj_sun_t1.webp` (the sun on a 720 px square,
+stray specks off, the irises painted over with the eye-white, row by row), `obj_sun_t1_irisL/R.webp` and
+`obj_sun_t1_eyeL/R.png` (each eye's opening below the upper lid, as a mask). `layer/t1_sun_v9.js/.css`: the same animation as
+before - it rises, the two clouds pass while its eyes are shut, it opens them and blinks now and then, its irises (and its
+head) turn to the word that just popped out, and it hops when both words are said. The picture's own face replaces the drawn
+SVG face (the old `obj_suraj_face.webp` is no longer used). If the art script is run again, the eye boxes it prints go into
+`t1_sun_v9.css` (`.sun-eye2.l / .r`, `.sun-iris`).
+
+**`[v9-t2-first]` the house page first, the sun page second (the SME via the user, 2026-12-30: «जो मेरी T1 है वो T2 में चले जाए
+और जो मेरी T2 है वो T1 में आ जाए»)**: `sme3_patches.py` ORDER = T2, T1, T4, … (the ids stay as they were, so the dev bar shows
+«1. T2», «2. T1»). The two opening lines keep their places in the lesson: the first page opens with «देखिए यह क्या है, चित्र पर
+टैप कीजिए» and the second with «अब इस चित्र पर टैप कीजिए» (their `audio.prompt` swapped); every other line stays with its page
+(the sun page keeps «सूरज और सूर्य दोनों का मतलब एक ही है» and the rule «जिन शब्दों का मतलब एक जैसा होता है …»).
+Checked: the sun page's intro, look-left / look-right on the two taps, the hops, no errors; a full lesson run from the cover
+(house → sun → water → … → the game), no errors.
+
+## [v9-teach-words] / [v9-sun-shine] the teaching pages (2026-12-30)
+- The word bubbles of T2, T1, T4 (`layer/teach_words_v9.css`): one orange rim for all, green words all the time, a light-orange
+  highlight (no pulse) while a word is read and on all bubbles once the page is done. `sme3_v9.css` no longer sets
+  `animation:none` on `.rv-bub.is-reading`: that held the bubble's pop-out back and replayed it when the reading ended.
+- The sun page (`t1_sun_v9.js/css`, `.sun-shine`): once the page is done and its voice is over, the rays turn round the
+  still face (a turning copy of the picture under it, the top one cut to its disc) and soft light beams turn round it.
+
+**`[v9-no-cloud]` no clouds on the sun page (the user, 2026-12-30: «remove the cloude in t1»)**: `layer/t1_sun_v9.js/.css`. The
+two clouds that drifted over the sun as the page opened are gone (their SVG, layer and CSS removed). The sun still rises with its
+eyes shut and opens them 1.4 s in, once it has risen (was after the clouds, 2.4 s). Everything else on the page is as before,
+the turning rays at the end (`[v9-sun-shine]`) included. Checked: no cloud at any moment, eyes shut then open, look left /
+right, the rays at the end, no errors.
+
+**`[v9-fire6]` D1's campfire from the six-frame sheet (the user, 2026-12-30: «Six-Frame Looping Campfire Sprite Sheet.png»)**:
+`art_src/campfire_sheet6_src.png` (the sheet) → `art_src/make_fire6.py` → `assets_ref/Images/obj_aag_fire_strip.png` (6 frames,
+448 x 518 each) and `obj_aag_campfire.png` (frame 1, the page's still picture); `sme3_patches.py` D1 `fire_sprite` = 6 frames,
+140 ms a frame, `fade` 0.3. The sheet is 3 x 2; the bottom fires' flames reach above the grid line, so each column is cut in
+the empty band between its two fires. The faint red haze round the flames (alpha < 30) is cleared; the fire, logs, stones,
+pebbles and sparks are kept; every frame is placed on the stone ring's bottom centre, so the stones and logs stay still. The
+six poses differ more than the old 16 frames, so each is held clear and only the last 30 % of its time blends into the next
+(a full cross-fade showed two pale flames). The same page code (`fireThenGo`) plays it: the fire burns once the page is done,
+then the lesson moves on by itself. The old 16-frame source and `make_fire.py` stay in `art_src`. Checked in the browser:
+the fire burns over the picture in its place, the lesson moves on to G1, no errors; the game page unchanged.
+
+**`[v9-swap-orange]` both words orange in the swap pages' end view (the user, 2026-12-30, on T3: «सुंदर की जगह खूबसूरत …
+वो दोनों हाईलाइट हो ऑरेंज वाले से … जितनी भी ऐसी स्लाइड है, सब में»)**: `layer/notebook_v9.css`, CSS only. Once line 2 has
+the right word (the engine's `.is-same`), both words, line 1's and the one that took its place in line 2, turn the opening
+pages' orange (fill `#FFE9C7`, rim `#F57C00`, word `#C2570C`; was lavender and green), with a 0.35 s fade. All the SWAP pages:
+T3, G5, T5, G4, G9. Nothing else on the pages changes (a wrong word is still undone as before). Checked in a full run of the
+lesson: all five pages turn orange at their end view; every page reached, no errors; the game page unchanged.
+
+**`[v9-hl-sync]` every highlight on the voice (the user, 2026-12-30: «हाईलाइट … रह ही जा रहे हैं … हाईलाइट तब हो जब बिल्कुल
+एकदम वीओ के साथ … उससे पहले हाईलाइट ना हो … ना आगे ना पीछे … सभी में»)**: `layer/sme3_v9.js` (section 1b), `sme3_v9.css`,
+`teach_words_v9.css`, `notebook_v9.css`, `vo_cues.py` (`build_spans`), `port_v9.py` (`card.vo_word_span`). Before: the engine lit
+a card or bubble (`.is-reading`) as soon as its clip was asked for (so «यह घर है» lit «घर» from «यह», a one-word clip's card
+0.2 s before its word) and kept it lit until 0.2 s after the clip; the teaching pages' two bubbles stayed orange once the page
+was done; the swap pages' two words stayed orange once the word was in ([v9-swap-orange], an hour earlier). Now:
+- a card or bubble the engine marks is lit only while the voice says its word: in a line, its word's stretch (`vo_cues`); in a
+  one-word clip, from the word's start to its end (`vo_word_span`, measured from the audio: 67 clips); never before the voice
+  starts, never after it ends. The engine's marking is kept and only hidden until then (a MutationObserver), so its logic is
+  untouched; a bubble shows it on its word (`.v9-hl`), so its pop-out is never restarted;
+- the words a page is about light in order each time the voice says them: the teaching bubbles («घर और मकान …»: «घर», then
+  «मकान») and, once the swap is made, the swap pages' two words («सुंदर और खूबसूरत …»); a swap word lit by the read-along or
+  this gets the orange box. Words merely mentioned elsewhere (hints, prompts) still light nothing (`[v9-ra]`);
+- the bubble and swap-word colour changes take 0.1 s (were 0.25 / 0.2 s), so a short word («जल», 0.2 s) lights fully.
+Unchanged: the read-along (already on the voice), hint 3's pointer (the right card and its place stay marked, with the hand,
+until the child acts: it is the hint, not a reading). `vo_cues` and the game page are unchanged. Checked: a full run (every
+page, 196 highlight samples, each within its own word's time, none without the voice), hints 1-3 on G1, G3, G5 (no errors).
+
+## [v9-pose4] G5, G9, G4 pose sprites; every sprite stops on its last frame (2026-12-30)
+- The user's 2 x 2 pose sheets (art_src/sonu_khush_sheet4_src.png, sher_gussa_sheet4_src.png, chooha_dar_sheet4_src.png)
+  are cut by `art_src/make_pose4.py` into `obj_<name>_strip.png` (4 frames), `obj_<name>.png` (frame 0, the page's picture
+  from the start) and `obj_<name>_end.png` (the last frame). The same script also writes `obj_aag_fire_end.png` (D1) and
+  `obj_dost_highfive_end.png` (G2).
+- sme3_patches.py: G5, G9, G4 get `data.fire_sprite` (seq 0-3 twice, 380 ms a frame, blend 0.25, no loop); every sprite gets `end`.
+- sme3_v9.js `fireThenGo`: the canvas stops on the last frame (a looping fire on the last frame of its last whole loop),
+  then the page's picture becomes `end` and the canvas is removed, so the picture stays, also in the page-turn copy
+  (a cloned canvas is blank, which was why the picture vanished during the turn). G5/G9/G4 (auto_next) then wait for the
+  voice, as before; D1/G2 move on as before. No → on any of them.
+
+## [v9-swap-zoom] G5, T5, G4, G9: the board glides down and grows once the word is in (2026-12-30)
+- sme3_patches.py: `keep_opts` is no longer set on these four SWAP pages (auto_next stays). So, as on the earlier pages
+  and T3, once the right word is in the sentence the other options fade away and the board (picture + sentences) glides
+  down to the middle of the notebook page and grows a little (answers_v9.js `grow`, at most 1.12; here 1.106). The G5/G9/G4
+  sprite then plays on the grown picture and stays on its last frame ([v9-pose4]).
+
+## [v9-bgm2] the cover's and the card game's music (2026-12-30)
+- The user's track «andriih-cute-cats-pets-logo» (art_src/bgm_cute_cats_src.mp3, 25.4 s) → assets_ref/Audio/bgm_cute_cats.ogg
+  (ffmpeg, libopus 112k 48 kHz stereo, like bgm_standard_2; -17.1 LUFS, the same as the mp3). Not cut: its last 1.4 s
+  are its own closing hit, not a repeat of its opening, so the whole track loops.
+- layer/bgm_v9.js (after cover_panda_v9.js in port_v9.py) chooses the shell's music track and level:
+  cover → bgm_cute_cats 15 %; the card game's page (IFRAME_GAME) → bgm_cute_cats 28 %, from its start;
+  every other page → the shell's bgm_standard_2 at its own 14 %; end screen → none (the shell's bgmStop).
+  game_jodi.html is not touched: the music is the shell's, under the game's iframe. The shell still ducks the music
+  to 2 % while one of its own voices speaks (also the cover's greeting), pauses it on tab-away, and stops it at the end.
+- Each track is its own <audio> through the voice AudioContext (a gain node), as the shell's bgmStart does.
+  The cover music starts with the cover when the browser allows sound, otherwise on the first tap. On Play, the
+  game's track also gets a silent play() inside the tap, so that a phone lets it sound later without another tap.
+- setMuted(false) now brings the music back at once (before, it came back only with the next shell voice).
+- Checked (Playwright, sound allowed and sound blocked): cover 0.15 (0.02 under the greeting), Play → bgm_standard_2
+  0.14 / 0.02 under voices, the cover track paused; game page → bgm_cute_cats from 0 s at 0.28, the other paused;
+  end screen → both paused; the loop wraps at 25.4 s; mute / unmute; full run MOUNT 0..15, no page errors;
+  game_jodi.html byte-identical.

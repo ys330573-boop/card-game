@@ -3870,14 +3870,15 @@ html.look-cable body.is-end .stage:not(.tut) .stage-inner{ background:transparen
 .start-gate .sg-content.lr-content{ position:absolute; left:0; right:0; top:58px; margin:0; max-width:none; width:auto; gap:0; }
 .start-gate .sg-title.lr-title{ font-size:96px !important; line-height:1.2; color:#1B3F96; -webkit-text-stroke:14px #fff; paint-order:stroke fill;
   text-shadow:0 8px 16px rgba(10,50,110,.25); }
-/* [v9-title-pink] the user: "font like solid 3d shading pink" — pink letters on a solid deep-pink 3D block (stacked 1 px
-   shadows, darker toward the bottom). The white outline goes round the letters AND their block together (four 1-direction
-   drop-shadows, which add up to a ring), then a soft shadow under it all; the text-stroke is off, else the block covers it. */
-.start-gate .sg-title.lr-title{ color:#FF4F9E; -webkit-text-stroke:0; paint-order:normal;
-  text-shadow:0 1px 0 #F0347F, 0 2px 0 #E92E79, 0 3px 0 #E02873, 0 4px 0 #D6226C, 0 5px 0 #CC1D66, 0 6px 0 #C2185F,
-    0 7px 0 #B71459, 0 8px 0 #AC1053, 0 9px 0 #A00C4C, 0 10px 0 #940946;
+/* [v9-title-teal] the user 2026-12-30 (a picture of the cover: «Title Screen ka style esa chahiye is design ka simple»):
+   plain teal-green letters, a thick white outline and a soft shadow under them (no 3D block, replacing [v9-title-pink]),
+   (2026-12-30, later: no sparkles, the user asked them off). The outline is four 1-direction white drop-shadows
+   (they add up to a ring round the letters); the text-stroke is off. */
+.start-gate .sg-title.lr-title{ color:#12705F; -webkit-text-stroke:0; paint-order:normal; text-shadow:none;
+  background:none; -webkit-text-fill-color:#12705F;
   filter:drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff)
-    drop-shadow(0 10px 12px rgba(120,10,60,.30)); }
+    drop-shadow(0 8px 10px rgba(20,70,60,.28)); }
+/* the sparkles are gone (the user 2026-12-30 «साइडों में … स्टार्स … उन सबको हटा दो») */
 .start-gate .sg-title.lr-title::before, .start-gate .sg-title.lr-title::after{ content:none !important; }
 .look-cable .start-gate .sg-art.lt-show{ margin-top:22px; }
 .start-gate .lt-box{ scale:1.15; transform-origin:50% 0; }
@@ -3887,27 +3888,29 @@ html.look-cable body.is-end .stage:not(.tut) .stage-inner{ background:transparen
 .start-gate .lt-car .cb-row .cb-w{ font-size:34px; line-height:1.15; }
 .start-gate .sg-btn.sg-btn--art.sg-btn--play{ bottom:30px; }
 
-/* ---- the puzzle boards: they fill the play area (y 160 .. 700) now that guided screens have no → row ---- */
-.cb-scene.pz.cb-pick .cb-cars, .cb-scene.pz.cb-pairs.cb-n1 .cb-cars, .cb-scene.pz.cb-swap .cb-cars{ top:182px; }
-.cb-scene.pz .cb-station{ top:560px; }
-.cb-scene.pz .cb-opt{ width:262px; height:132px; }
-.cb-scene.pz .cb-ow{ font-size:66px; }
+/* ---- the puzzle boards: they fill the play area (y 160 .. 700) now that guided screens have no → row ----
+   [v9-nb-wide] 2026-12-30: moved down with the notebook page (12 px), and the answer cards a little smaller (were 262 x 132,
+   words 66 px; three-row boards 244 x 104, 56 px) - the user «ऑप्शंस … थोड़े से छोटे … ज्यादा नहीं» */
+.cb-scene.pz.cb-pick .cb-cars, .cb-scene.pz.cb-pairs.cb-n1 .cb-cars, .cb-scene.pz.cb-swap .cb-cars{ top:200px; }
+.cb-scene.pz .cb-station{ top:568px; }
+.cb-scene.pz .cb-opt{ width:240px; height:120px; }
+.cb-scene.pz .cb-ow{ font-size:60px; }
 /* G6: one row, two slots - the picture and the words a size up */
 .cb-scene.pz.cb-pairs.cb-n1 .pz-pic{ width:262px; height:250px; }
 .cb-scene.pz.cb-pairs.cb-n1 .pz-word, .cb-scene.pz.cb-pairs.cb-n1 .pz-slot{ width:222px; height:180px; }
 .cb-scene.pz.cb-pairs.cb-n1 .pz-row::before{ left:262px; }
 .cb-scene.pz.cb-pairs.cb-n1 .cb-w{ font-size:68px; }
-.cb-scene.pz.cb-pairs.cb-n1 .cb-station{ top:560px; }
+.cb-scene.pz.cb-pairs.cb-n1 .cb-station{ top:568px; }
 /* G3 / G8: three rows - the board as wide as the one-row boards, every piece bigger */
-.cb-scene.pz.cb-pairs.cb-n3 .cb-cars{ left:190px; right:190px; top:160px; gap:12px; padding:18px 34px; }
+.cb-scene.pz.cb-pairs.cb-n3 .cb-cars{ left:190px; right:190px; top:182px; gap:12px; padding:18px 34px; }
 .cb-scene.pz.cb-pairs.cb-n3 .cb-cars::before{ left:150px; } .cb-scene.pz.cb-pairs.cb-n3 .cb-cars::after{ right:150px; }
 .cb-scene.pz.cb-pairs.cb-n3 .pz-pic{ width:200px; height:108px; }
 .cb-scene.pz.cb-pairs.cb-n3 .pz-word, .cb-scene.pz.cb-pairs.cb-n3 .pz-slot{ width:296px; height:104px; }
 .cb-scene.pz.cb-pairs.cb-n3 .cb-w{ font-size:62px; }
 .cb-scene.pz.cb-pairs.cb-n3 .cb-seat .cb-socket{ font-size:64px !important; }
-.cb-scene.pz.cb-pairs.cb-n3 .cb-station{ top:598px; }
-.cb-scene.pz.cb-pairs.cb-n3 .cb-opt{ width:244px; height:104px; }
-.cb-scene.pz.cb-pairs.cb-n3 .cb-ow{ font-size:56px; }
+.cb-scene.pz.cb-pairs.cb-n3 .cb-station{ top:606px; }
+.cb-scene.pz.cb-pairs.cb-n3 .cb-opt{ width:226px; height:96px; }
+.cb-scene.pz.cb-pairs.cb-n3 .cb-ow{ font-size:52px; }
 /* SWAP: the sentence a size up */
 .cb-scene.pz.cb-swap .cb-sent{ font-size:50px; }
 
@@ -4023,11 +4026,11 @@ body.lk5 .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-station{ top:578px; }
 body.lk5 .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-opt{ width:236px; height:108px; }
 body.lk5 .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-ow{ font-size:58px; }
 
-/* ============================================================== [v9-sun] T1 «सूरज और सूर्य»: the user's sun (2026-12-26)
-   The picture is the user's own sun (assets/Images/obj_suraj_face.webp), with no white card. It gets a drawn face (eyes that
-   blink, a smile, cheeks). The intro: the sun rises, one cloud from each side drifts over its edges, the clouds drift off the
-   board, and the sun opens its eyes. When the left word pops out the sun looks left; when the right word pops out it looks
-   right; once both are said it looks ahead with a wide smile. t1_sun_v9.js builds it; nothing else in the module changes. */
+/* ============================================================== [v9-sun] T1 «सूरज और सूर्य»: the sun (2026-12-26; [v9-sun2] 2026-12-30)
+   The picture is the SME's sun with its own face (assets/Images/obj_sun_t1*.webp/png, art_src/make_sun_t1.py), with no white
+   card. Its eyes blink and look; its irises move inside the eye openings (was the user's faceless sun with a drawn face). The intro: the sun rises with its eyes shut and opens them (no clouds
+   since [v9-no-cloud]). When the left word pops out the sun looks left; when the right word pops out it looks
+   right; once both are said it looks ahead and hops. t1_sun_v9.js builds it; nothing else in the module changes. */
 .sun-t1 .rv-pic{ background:transparent; box-shadow:none; border-radius:50%; }
 .sun-t1 .rv-pic.can-tap{ box-shadow:none; }
 /* the module's pop-in is replaced by the sunrise below (only while no other animation of the picture runs) */
@@ -4046,50 +4049,58 @@ body.lk5 .cb-scene.pz:is(.cb-pick, .cb-pairs.cb-n1) .cb-ow{ font-size:58px; }
 .sun-t1 .rv-pic.can-tap .sun-glow{ animation:sunGlow 1.3s ease-in-out infinite; }
 @keyframes sunGlow{ 50%{ transform:scale(1.14); opacity:.75; } }
 
-/* ---- the face (an SVG over the disc; the disc's centre is 50,50 in its 100 x 100 box) */
-.sun-face{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
-.sun-eye{ transform-box:fill-box; transform-origin:50% 50%; transform:scaleY(.08); transition:transform .3s cubic-bezier(.3,1.6,.5,1); }
-.sun-pupil{ transition:transform .4s cubic-bezier(.3,1.3,.5,1); }
-.sun-lash{ fill:none; stroke:#7A3300; stroke-width:1.3; stroke-linecap:round; opacity:1; transition:opacity .2s; }
-.sun-smile{ fill:none; stroke:#8A3A00; stroke-width:1.6; stroke-linecap:round; transition:opacity .3s; }
-.sun-grin{ fill:#9B3412; opacity:0; transform-box:fill-box; transform-origin:50% 0; transform:scaleY(.3); transition:opacity .3s, transform .4s cubic-bezier(.3,1.6,.5,1); }
-.sun-tongue{ fill:#FF7F6B; }
-.sun-cheek{ fill:#FF6B4A; opacity:.32; transition:opacity .4s; }
+/* ---- the face [v9-sun2]: the picture's own face. Each eye is a box at its opening (in % of the 720 px square the art is
+   drawn on; the numbers are the ones art_src/make_sun_t1.py prints), masked to the opening's shape, holding the iris
+   (which moves) and the lid (which closes). The base picture has white where the irises were. */
+.sun-eye2{ position:absolute; -webkit-mask:var(--m) 0 0 / 100% 100% no-repeat; mask:var(--m) 0 0 / 100% 100% no-repeat; }
+.sun-eye2.l{ left:31.869%; top:44.766%; width:12.617%; height:10.841%; --m:url("assets/Images/obj_sun_t1_eyeL.png"); }
+.sun-eye2.r{ left:54.579%; top:44.579%; width:13.084%; height:11.028%; --m:url("assets/Images/obj_sun_t1_eyeR.png"); }
+.sun-iris{ position:absolute; top:0; -webkit-user-drag:none; user-select:none; transition:transform .4s cubic-bezier(.3,1.3,.5,1); }
+.sun-eye2.l .sun-iris{ left:25.19%; width:71.11%; height:87.93%; }
+.sun-eye2.r .sun-iris{ left:7.146%; width:67.86%; height:87.29%; }
+/* the lid: the sun's own yellow coming down from the top with a dark lash at its edge (closed = .94) */
+.sun-lid{ position:absolute; left:-4%; right:-4%; top:0; height:100%; transform-origin:50% 0; transform:scaleY(.94);
+  background:linear-gradient(180deg, #FFD21A 0%, #FDCB0E 82%, #E9A40A 88%, #4A2208 89%, #3A1804 100%);
+  transition:transform .3s cubic-bezier(.3,1.6,.5,1); }
 
-/* asleep -> awake (the JS adds .sun-awake once the clouds start to leave) */
-.sun-awake .sun-lash{ opacity:0; }
-.sun-awake .sun-eye{ transform:none; animation:sunBlink 4.2s ease-in-out 1.2s infinite; }
-@keyframes sunBlink{ 0%, 88%, 100%{ transform:none; } 91%{ transform:scaleY(.08); } 94%{ transform:none; } }
+/* asleep -> awake (the JS adds .sun-awake 1.4 s in, once the sun has risen); then it blinks now and then */
+.sun-awake .sun-lid{ transform:scaleY(0); animation:sunBlink 4.2s ease-in-out 1.2s infinite; }
+@keyframes sunBlink{ 0%, 88%, 100%{ transform:scaleY(0); } 91%{ transform:scaleY(.94); } 94%{ transform:scaleY(0); } }
 
 /* looking at the word that just popped out (data-look on the stage, set by the JS) */
-.sun-t1[data-look="l"] .sun-pupil{ transform:translate(-1.6px, .3px); }
-.sun-t1[data-look="r"] .sun-pupil{ transform:translate(1.6px, .3px); }
+.sun-t1[data-look="l"] .sun-iris{ transform:translateX(-4px); }
+.sun-t1[data-look="r"] .sun-iris{ transform:translateX(4px); }
 .sun-t1[data-look="l"] .sun-head{ transform:rotate(-6deg) translateX(-4px); }
 .sun-t1[data-look="r"] .sun-head{ transform:rotate(6deg) translateX(4px); }
 
-/* both words said: looks ahead, wide smile, rosy cheeks, two little hops */
-.sun-t1.is-good .sun-smile{ opacity:0; }
-.sun-t1.is-good .sun-grin{ opacity:1; transform:none; }
-.sun-t1.is-good .sun-cheek{ opacity:.55; }
+/* both words said: looks ahead and hops twice (its eyes stay open: this sun's lids already sit low, a half-closed lid
+   looked sleepy) */
 .sun-t1.is-good .sun-head{ animation:sunHop .6s ease-in-out 2; }
 @keyframes sunHop{ 50%{ transform:translateY(-16px); } }
 
-/* ---- the clouds: in from both sides over the sun's edges, a short hover, then off the board */
-.sun-sky{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:4; }
-.sun-cloud{ position:absolute; top:50%; width:300px; height:175px; opacity:0; }
-.sun-cloud svg{ width:100%; height:100%; display:block; overflow:visible; }
-.sun-cl{ left:calc(50% - 345px); margin-top:-30px; }
-.sun-cr{ left:calc(50% + 45px); margin-top:-150px; }
-.sun-intro .sun-cl{ animation:sunCloudL 3s cubic-bezier(.45,0,.4,1) .45s both; }
-.sun-intro .sun-cr{ animation:sunCloudR 3s cubic-bezier(.45,0,.4,1) .6s both; }
-@keyframes sunCloudL{ 0%{ transform:translateX(-640px); opacity:0; } 12%{ opacity:1; } 34%{ transform:translateX(0); }
-  52%{ transform:translateX(12px) translateY(-4px); opacity:1; } 90%{ opacity:1; } 100%{ transform:translateX(-720px); opacity:0; } }
-@keyframes sunCloudR{ 0%{ transform:translateX(640px); opacity:0; } 12%{ opacity:1; } 34%{ transform:translateX(0); }
-  52%{ transform:translateX(-12px) translateY(4px); opacity:1; } 90%{ opacity:1; } 100%{ transform:translateX(720px); opacity:0; } }
+/* ---- the clouds: removed ([v9-no-cloud], the user 2026-12-30 «remove the cloude in t1») */
+
+/* ---- [v9-sun-shine] the page done and its voice over (.sun-shine, t1_sun_v9.js): the rays turn round the face, slowly, and
+   a few soft beams of light come out and turn the other way, slower. The face is the picture cut to its disc (centre 355, 364
+   and half-sizes 202 x 206 of the 720 px art, its rim included); the turning copy under it shows only its rays. */
+.sun-rays{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:none; pointer-events:none;
+  transform-origin:49.31% 50.56%; -webkit-user-drag:none; user-select:none; }
+.sun-t1.sun-shine .sun-rays{ display:block; animation:sunSpin 18s linear infinite; }
+.sun-t1.sun-shine .sun-img{ -webkit-mask:radial-gradient(ellipse 28.06% 28.61% at 49.31% 50.56%, #000 96%, transparent 100%);
+  mask:radial-gradient(ellipse 28.06% 28.61% at 49.31% 50.56%, #000 96%, transparent 100%); }
+@keyframes sunSpin{ to{ transform:rotate(360deg); } }
+.sun-beams{ position:absolute; left:50%; top:50%; width:640px; height:640px; margin:-320px 0 0 -320px; border-radius:50%; opacity:0; pointer-events:none;
+  background:repeating-conic-gradient(from 0deg, rgba(255,222,110,0) 0deg 10deg, rgba(255,222,110,.5) 14deg, rgba(255,222,110,0) 18deg 30deg);
+  -webkit-mask:radial-gradient(circle, transparent 27%, #000 34%, rgba(0,0,0,.55) 52%, transparent 70%);
+  mask:radial-gradient(circle, transparent 27%, #000 34%, rgba(0,0,0,.55) 52%, transparent 70%); }
+.sun-t1.sun-shine .sun-beams{ animation:sunBeamsIn 1.4s ease-out forwards, sunSpinBack 40s linear infinite; }
+@keyframes sunBeamsIn{ to{ opacity:.8; } }
+@keyframes sunSpinBack{ to{ transform:rotate(-360deg); } }
 
 @media (prefers-reduced-motion:reduce){
-  .sun-body, .sun-head, .sun-eye, .sun-glow, .sun-t1.is-good .sun-head{ animation:none !important; transition:none !important; }
-  .sun-sky{ display:none; }
+  .sun-body, .sun-head, .sun-lid, .sun-iris, .sun-glow, .sun-t1.is-good .sun-head{ animation:none !important; transition:none !important; }
+  .sun-t1.sun-shine .sun-rays, .sun-t1.sun-shine .sun-beams{ animation:none !important; }
+  .sun-t1.sun-shine .sun-beams{ opacity:.6; }
 }
 
 /* ============================================================== [v9-ghar] T2 «घर और मकान»: the user's cottage (2026-12-26)
@@ -4279,16 +4290,20 @@ html.look-cable body.v9-pastel .pg-box, html.look-cable body.v9-pastel .pg-frame
 /* ---- the page (4th round, the user 2026-12-26: «लाइनें हटा दो … 3D में दिखे», both sides even): drawn in CSS, plain
    cream paper with no ruled lines and no margin line. It lies on a purple hard cover (.nb-cover, notebook_v9.js), with a
    few sheet edges under it at the right and the bottom, light from the top left, a soft fold shadow along the spiral and
-   a deep shadow under the whole book. Box: page x 110..1230, y 150..716; the rings start at x 84 and the cover ends
-   at x 1248, so the book is centred on the 1333 px stage (84 px either side). */
-body.v9-pastel:not(.lk) .cb-scene.pz .nb-cover{ position:absolute; left:98px; top:140px; width:1150px; height:592px; z-index:0;
+   a deep shadow under the whole book. Box: page x 60..1281, y 174..722; the rings start at x 34 and the cover ends
+   at x 1299, so the book is centred on the 1333 px stage (34 px either side).
+   [v9-nb-wide] the user 2026-12-30 «ऊपर … टेक्स्ट बॉक्स से थोड़ी सी ओवरलैप … बहुत ही थोड़ा सा नीचे … लेफ्ट और राइट … पूरा कवर कर
+   ले … टेक्स्ट बॉक्स से थोड़ा सा बड़ा दिखे … सेंटर अलाइन»: 12 px lower (clear of the question band and the mascot) and wider
+   (it was page 110..1230, y 150..716, 84 px either side). Later the same day «थोड़ी सी और … नीचे»: the top 12 px lower again
+   (page y 162 -> 174), the foot where it was. */
+body.v9-pastel:not(.lk) .cb-scene.pz .nb-cover{ position:absolute; left:48px; top:164px; width:1251px; height:572px; z-index:0;
   pointer-events:none; box-sizing:border-box; border-radius:30px;
   background:
     radial-gradient(120% 90% at 18% 0%, rgba(255,255,255,.28), rgba(255,255,255,0) 60%),
     linear-gradient(160deg, #B993F0 0%, #9C6EDC 55%, #8558C8 100%);
   box-shadow: inset 0 2px 0 rgba(255,255,255,.45), inset 0 -4px 0 rgba(60,20,110,.28), inset 0 0 0 2px rgba(90,50,150,.35),
     0 6px 0 #6E45AE, 0 26px 40px rgba(90,50,150,.32), 0 8px 14px rgba(90,50,150,.22); }
-body.v9-pastel:not(.lk) .cb-scene.pz .nb-page{ position:absolute; left:110px; top:150px; width:1120px; height:566px; z-index:0;
+body.v9-pastel:not(.lk) .cb-scene.pz .nb-page{ position:absolute; left:60px; top:174px; width:1221px; height:548px; z-index:0;
   pointer-events:none; box-sizing:border-box; border-radius:22px; border:1.5px solid #E9D9BD;
   background:
     linear-gradient(90deg, rgba(120,90,60,.16) 0, rgba(120,90,60,.05) 34px, rgba(120,90,60,0) 70px),
@@ -4308,8 +4323,8 @@ body.v9-pastel:not(.lk) .cb-scene.pz .nb-ring{ position:absolute; left:-26px; wi
    spiral and swings up to edge-on at the spine (0 -> -90deg), fading as it goes; it never passes left of the spine,
    so it never leaves the stage. The eye sits on the spine near the page's foot, so the lifting sheet grows upward
    (into the header area) and not off the bottom. The sheet's shadow falls on the new page under it. */
-.nb-turn{ position:absolute; inset:0; z-index:30; pointer-events:none; perspective:6000px; perspective-origin:110px 600px; }
-.nb-flip{ position:absolute; inset:0; transform-style:preserve-3d; transform-origin:110px 50%;
+.nb-turn{ position:absolute; inset:0; z-index:30; pointer-events:none; perspective:6000px; perspective-origin:60px 610px; }
+.nb-flip{ position:absolute; inset:0; transform-style:preserve-3d; transform-origin:60px 50%;
   animation:nbTurn 1.15s cubic-bezier(.5,0,.35,1) forwards; will-change:transform, opacity; }
 /* the corner lifts first, then the sheet swings over to the spiral and is gone as it stands edge-on */
 @keyframes nbTurn{ 0%{ transform:rotateY(0deg); opacity:1; } 14%{ transform:rotateY(-7deg); opacity:1; }
@@ -4327,7 +4342,7 @@ body.v9-pastel:not(.lk) .cb-scene.pz .nb-ring{ position:absolute; left:-26px; wi
 @keyframes nbShade{ from{ opacity:0; } 60%{ opacity:1; } to{ opacity:1; } }
 @keyframes nbGloss{ from{ transform:translateX(100%); opacity:0; } 25%{ opacity:1; } to{ transform:translateX(-60%); opacity:.4; } }
 /* the lifting sheet's shadow on the new page, darkest at the spine */
-.nb-cast{ position:absolute; left:110px; top:150px; width:1120px; height:566px; border-radius:22px; pointer-events:none;
+.nb-cast{ position:absolute; left:60px; top:174px; width:1221px; height:548px; border-radius:22px; pointer-events:none;
   background:linear-gradient(90deg, rgba(70,40,110,.24), rgba(70,40,110,.08) 35%, rgba(70,40,110,0) 70%);
   animation:nbCast 1.15s ease-out forwards; }
 @keyframes nbCast{ 0%{ opacity:0; } 40%{ opacity:1; } 100%{ opacity:0; } }
@@ -4350,11 +4365,13 @@ body.v9-pastel:not(.lk) .cb-scene.pz .cb-cars.cb-arrive{ animation:none !importa
 body.v9-pastel:not(.lk) .cb-scene.pz :is(.pz-pic, .pz-word, .pz-slot, .pz-opt, .pz-sent){
   border:5px solid #D6A3FA !important; border-radius:28px !important;
   transition:background-color .25s, border-color .25s, box-shadow .25s, scale .22s cubic-bezier(.3,1.6,.5,1); }
-body.v9-pastel:not(.lk) .cb-scene.pz .pz-pic{ background:linear-gradient(180deg, #CDEFFE, #C5ECFE) !important;
-  box-shadow:inset 0 -7px 0 rgba(110,185,248,.55), 0 0 0 1.5px #B886E8, 0 5px 0 #AC69DC, 0 12px 20px rgba(140,90,200,.16) !important; }
-/* the user (2026-12-26, 2nd round): the picture, the word and the empty slots are ONE card — same size, same colour */
-body.v9-pastel:not(.lk) .cb-scene.pz :is(.pz-word, .pz-slot, .pz-sent){ background:linear-gradient(180deg, #CDEFFE, #C5ECFE) !important; border-color:#D6A3FA !important;
-  box-shadow:inset 0 -7px 0 rgba(110,185,248,.55), 0 0 0 1.5px #B886E8, 0 5px 0 #AC69DC, 0 12px 20px rgba(140,90,200,.16) !important; }
+/* the picture's card is white (the user 2026-12-30 «इमेज के अंदर … सॉलिड ब्लू … वाइट कर दो»; it was light blue) */
+body.v9-pastel:not(.lk) .cb-scene.pz .pz-pic{ background:linear-gradient(180deg, #FFFFFF, #FCFAFF) !important;
+  box-shadow:inset 0 -7px 0 rgba(205,175,245,.35), 0 0 0 1.5px #B886E8, 0 5px 0 #AC69DC, 0 12px 20px rgba(140,90,200,.16) !important; }
+/* the user (2026-12-26, 2nd round): the picture, the word and the empty slots are ONE card — same size, same colour;
+   white like the picture's card (the user 2026-12-30 «ये भी जो अंदर ब्लू कलर है ये भी व्हाइट कलर के रहे»; was light blue) */
+body.v9-pastel:not(.lk) .cb-scene.pz :is(.pz-word, .pz-slot, .pz-sent){ background:linear-gradient(180deg, #FFFFFF, #FCFAFF) !important; border-color:#D6A3FA !important;
+  box-shadow:inset 0 -7px 0 rgba(205,175,245,.35), 0 0 0 1.5px #B886E8, 0 5px 0 #AC69DC, 0 12px 20px rgba(140,90,200,.16) !important; }
 body.v9-pastel:not(.lk) .cb-scene.pz .pz-slot.is-good{ translate:none; }   /* no jigsaw tab to click into */
 body.v9-pastel:not(.lk) .cb-scene.pz .cb-seat:is(.is-empty, .is-pending, .cb-seat-seq-hidden) .cb-socket{ color:#7A55A8 !important; }
 body.v9-pastel:not(.lk) .cb-scene.pz .pz-opt{ background:linear-gradient(180deg, #FCFAFF, #F8F4FE) !important; border-color:#DFB1FC !important;
@@ -4420,6 +4437,17 @@ body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .nb-line2 .cb-slot:not(.is-same):no
 body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .nb-line2 .cb-slot:not(.is-same):not(.is-diff) .cb-slot-w{ visibility:hidden; }
 body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .nb-line2 .cb-slot:not(.is-same):not(.is-diff)::after{ content:"?"; position:absolute; inset:0;
   display:grid; place-items:center; color:#7A55A8; }
+/* [v9-swap-orange] the swap pages' two words (T3, G5, T5, G4, G9) in the lesson's orange (a light orange fill and a deep orange
+   rim, #FFE9C7 / #F57C00, as the teaching bubbles): the user 2026-12-30 first asked for both in orange in the end view; then
+   («… रह ही जा रहे हैं … हाईलाइट तब हो जब बिल्कुल एकदम वीओ के साथ … ना आगे ना पीछे», [v9-hl-sync]) only while the voice says
+   that word: the sentence read aloud («बगीचा बहुत खूबसूरत है», .v9-say) and, once the swap is made, the words named
+   («सुंदर और खूबसूरत …», .v9-hl, sme3_v9.js 1b). Otherwise each keeps its own colour (lavender; green once right). */
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .cb-cap.nb-two .cb-slot:has(.cb-slot-w:is(.v9-say, .v9-hl)){
+  background:#FFE9C7 !important; border-color:#F57C00 !important; border-style:solid !important;
+  box-shadow:0 0 0 5px rgba(245,124,0,.16) !important; }
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .cb-cap.nb-two .cb-slot{ transition:background-color .1s, border-color .1s, box-shadow .1s; }   /* on and off with the word */
+body.v9-pastel:not(.lk) .cb-scene.pz.cb-swap .cb-cap.nb-two .cb-slot .cb-slot-w:is(.v9-say, .v9-hl){
+  color:#C2570C !important; -webkit-text-fill-color:#C2570C !important; }
 
 /* ============================================================== [v9-df] pages 4-15 (D1 ... G9): drag & drop feel (2026-12-26)
    The user: the demo should use «मेरी फाइल में हैंड» (assets/UI/nudge_hand_new.svg) and carry the card to its place
@@ -4490,6 +4518,33 @@ body.v9-pastel:not(.lk) .cb-scene.pz .cb-opt.pz-opt.df-wig{ animation:dfWig .6s 
   body.v9-pastel:not(.lk) .cb-scene.pz .cb-opt.pz-opt.df-wig{ animation:none !important; }
 }
 
+/* ============================================================== [v9-ghost] the drag shown as a ghost (ghost_v9.js), 2026-12-30
+   The ghost: the card's own look, see-through, lifted (a soft deep shadow), the user's hand pressed on it under the word.
+   It never takes a pointer and is never read aloud. */
+#stage .cb-scene.pz .gh-copy.gh-copy{ position:absolute !important; margin:0 !important; box-sizing:border-box; z-index:70 !important;
+  pointer-events:none !important; transition:none !important; animation:none !important; translate:none !important;
+  rotate:none !important; scale:none !important; transform-origin:50% 50%; will-change:transform, opacity;
+  box-shadow:0 0 0 3px rgba(255,255,255,.65), 0 18px 30px rgba(90,50,150,.30) !important; }
+#stage .cb-scene.pz .gh-copy *{ pointer-events:none !important; }
+/* the hand: fingertip on the card under the word (as the demo hand, dragfx_v9.css) */
+#stage .cb-scene.pz .gh-copy img.gh-hand{ position:absolute; left:50%; top:calc(77% - 7px); width:96px; height:auto;
+  margin-left:-42px; z-index:8; transform-origin:44% 8%; filter:drop-shadow(0 7px 8px rgba(40,20,80,.30)); }
+
+/* the demo's real card stays home while its ghost travels: no slide, a little faded, the hand gone with the ghost */
+body.v9-pastel:not(.lk) #stage .cb-scene.pz .cb-opt.gh-src.gh-src{ transform:none !important; rotate:none !important; z-index:auto !important;
+  opacity:.5; box-shadow:none !important; transition:opacity .25s ease !important; }
+body.v9-pastel:not(.lk) #stage .cb-scene.pz .cb-opt.gh-src img.df-hand{ display:none !important; }
+
+/* the place the ghost goes: a soft gold ring while it travels */
+#stage .cb-scene.pz .gh-target:not(.cb-opt){ box-shadow:0 0 0 6px rgba(255,200,40,.45), 0 0 20px rgba(255,200,40,.45) !important; }
+
+/* hint 3: while the hand travels with the ghost, the engine's own still hand is hidden (it is still "up", for its logic) */
+body.gh-loop #nudgeHand.show{ visibility:hidden !important; }
+
+@media (prefers-reduced-motion:reduce){
+  #stage .cb-scene.pz .gh-copy{ display:none !important; }
+}
+
 /* ============================================================== [v9-ans] pages 4-15 (D1 ... G9): the answers' words, and the solved board (2026-12-27)
    The user: «नीचे ऑप्शंस … सेंटर अलाइन नहीं है … फ़ॉन्ट का टेक्स्ट साइज़ … सबका सेम ही रहे» and «सही होने के बाद ऑप्शंस गायब हो जाए,
    और क्वेश्चन नीचे की तरफ आके थोड़ा सा जूम हो जाए, बट ओवरलैप ना करे».
@@ -4531,13 +4586,13 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
 
 /* P1 · the word the voice is saying: a short warm glow + lift, then back to rest (no endless pulse) */
 .v9-say{ color:#F57C00 !important; -webkit-text-fill-color:#F57C00 !important; }   /* the user 2026-12-29: orange only, no pulse */
+/* [v9-hl-sync] a word the voice is saying that the page is about (sme3_v9.js 1b): the same orange */
+.v9-hl{ color:#F57C00 !important; -webkit-text-fill-color:#F57C00 !important; }
 .v9w{ display:inline-block; }
 
 .rv-stage{ position:relative; }
 
-/* P2 · busy: a tap while the voice talks gets a small dip on that one card (the three dots removed, the user 2026-12-29) */
-.v9-wait{ animation:v9Wait .5s ease-out; position:relative; }
-@keyframes v9Wait{ 0%{ transform:scale(1); } 40%{ transform:scale(.95); } 100%{ transform:scale(1); } }
+/* P2 · busy: (removed 2026-12-30, [v9-ready]: a tap on a card that cannot be answered yet shows nothing at all) */
 
 /* P3 · the reward bits (sit inside the picture piece) */
 .pz-pic{ overflow:visible; }
@@ -4576,7 +4631,6 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
 
 @media (prefers-reduced-motion:reduce){
   .v9-say{ animation:none; }
-  .v9-wait{ animation:none; }
   .v9rw{ display:none; }
 }
 
@@ -4586,7 +4640,9 @@ body:not(.lk) .cb-scene.pz .cb-fb.ans-move{ translate:0 var(--ans-fy, 0px) !impo
 /* the user 2026-12-29: a word (or option) being read is highlighted in orange only: no lift, no scale, no glow,
    the words stay still */
 .cb-scene.pz .cb-opt.is-reading, .cb-scene.pz .pz-piece.is-reading, .cb-scene.pz .cb-opt.is-nudge, .cb-scene.pz .pz-piece.is-nudge,
-.rv-bub.is-reading, .cb-slot.is-reading, .cb-glass.is-reading{ transform:none !important; translate:none !important; scale:none !important; animation:none !important; }
+.cb-slot.is-reading, .cb-glass.is-reading{ transform:none !important; translate:none !important; scale:none !important; animation:none !important; }
+/* [v9-teach-words] (the user 2026-12-30) not on the teaching pages' word bubbles: a bubble comes out (rvOut) while its word is
+   read, so «animation:none» there held it back and it popped out a second time when the reading ended («ग्लिच से दोबारा आ जाता है») */
 .cb-scene.pz .cb-opt.is-reading, .cb-scene.pz .pz-piece.is-reading, .cb-scene.pz .cb-opt.is-reading *, .cb-scene.pz .pz-piece.is-reading *,
 .rv-bub.is-reading b, .cb-slot.is-reading .cb-slot-w, .cb-glass.is-reading *{ color:#F57C00 !important; -webkit-text-fill-color:#F57C00 !important; }
 html body .cb-scene.pz .cb-opt.is-reading.is-reading.is-reading, html body .cb-scene.pz .pz-piece.is-reading.is-reading.is-reading{ border-color:#F57C00 !important; }
@@ -4598,7 +4654,7 @@ html body .cb-scene.pz .cb-opt:is(.is-reading, .is-nudge), html body .cb-scene.p
 html body.v9-pastel .cb-scene.pz .pz-piece.pz-opt:is(.is-reading, .is-nudge).pz-opt{ border-color:#F57C00 !important;
   box-shadow:inset 0 -7px 0 rgba(205,175,245,.45), 0 0 0 1.5px #C597EC, 0 5px 0 #AC66D2, 0 12px 20px rgba(140,90,200,.16) !important; }
 html body.v9-pastel .cb-scene.pz .pz-piece.pz-piece:is(.pz-word, .pz-slot, .pz-sent, .pz-pic):is(.is-reading, .is-nudge){ border-color:#F57C00 !important;
-  box-shadow:inset 0 -7px 0 rgba(110,185,248,.55), 0 0 0 1.5px #B886E8, 0 5px 0 #AC69DC, 0 12px 20px rgba(140,90,200,.16) !important; }
+  box-shadow:inset 0 -7px 0 rgba(205,175,245,.35), 0 0 0 1.5px #B886E8, 0 5px 0 #AC69DC, 0 12px 20px rgba(140,90,200,.16) !important; }
 html body.v9-pastel .cb-scene.pz .pz-slot.is-nudge.is-empty.is-empty{ scale:none !important; }
 
 /* ============================================================== [v9-swr] SWFITY-RUN's QA-passed speaker / cover looks (the user, 2026-12-29)
@@ -4630,6 +4686,13 @@ body.is-start:has(#sgBtn:not(.lt-play-shown)) .sg-vo{ pointer-events:none !impor
    grey (spk-busy / hi03-vo); the mascot stays tappable, as in the repo. */
 body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer-events:none !important; }
 
+/* [v9-ready] (swr_qa_v9.js): whenever the engine would not take an answer - a voice, the gaps of a voice chain, the page opening,
+   a wrong card flying back, a demo, after the right answer - the answer cards take no pointer: no hover, no press, no pick-up,
+   the arrow cursor. Their look does not change. A card already being dragged keeps going. The teaching pages' picture takes a
+   tap only while it glows (.can-tap), exactly when the engine listens to it. */
+body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !important; cursor:default !important; }
+#stage .rv-pic:not(.can-tap){ pointer-events:none !important; cursor:default !important; }
+
 /* ============================================================== [v9-cover-panda] the cover: the user's picture «Smiling
    Panda in a Cozy Toy House» (art_src/cover_panda_src.png, cut into layers by art_src/make_cover_panda.py), animated like
    cover mockup 1 «झाँककर उठाना»: the panda peeks up from behind the blue table, blinks, shows its house, looks left and
@@ -4638,8 +4701,9 @@ body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer
    Geometry (stage px, 1333 x 750): the card's inside is 60 .. 1273 x 60 .. 690; the picture is drawn at 0.58 of its size
    with its (0,0) at (198,152.5), so the table's top edge (picture y 625) sits at y 515, just above Play (528 .. 668). */
 
-/* the wall of the picture instead of the garden */
-.start-gate .sg-card{ background:#FAE6BC radial-gradient(ellipse 62% 58% at 50% 40%, #FDF1D6 0%, #FBE9C3 55%, #F7DFAF 100%) !important; }
+/* the wall behind the panda: plain white (the user 2026-12-30 «पीछे वाला जो वो है वॉल उसको वाइट कर दो»; it was the picture's
+   cream wall) */
+.start-gate .sg-card{ background:#fff !important; }
 .start-gate .sg-card #sgHero{ visibility:hidden !important; }
 
 .cpz{ position:absolute; inset:8px; border-radius:32px; overflow:hidden; z-index:1; pointer-events:none; }
@@ -4673,15 +4737,41 @@ body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer
 .cpz-lid.r{ left:455px; top:164px; height:126px; }
 
 /* the two words, in stage px less the card's inside (60) */
-.cpz-w{ position:absolute; left:0; top:0; box-sizing:border-box; height:124px; min-width:250px; padding:10px 34px 0;
+/* [v9-cover-words] the user 2026-12-30: «मकान … और … घर का … बॉक्स दोनों सेम ही रहे … थोड़ा सा छोटा … बॉक्स का साइज सेम ही रहेगा,
+   टेक्स्ट … उस हिसाब से»: both boxes the same size (fixed 230 x 108, a little smaller than before) and the same colour (मकान's
+   orange); both words the same, smaller size, so neither box looks bigger than the other. */
+.cpz-w{ position:absolute; left:0; top:0; box-sizing:border-box; height:108px; width:230px; padding:8px 0 0;
   display:flex; align-items:center; justify-content:center; background:#fff; border:7px solid var(--wc); border-radius:28px;
-  font-family:'Baloo 2', system-ui, sans-serif; font-weight:800; font-size:80px; line-height:1; color:#1B3F96; white-space:nowrap;
+  font-family:'Baloo 2', system-ui, sans-serif; font-weight:800; font-size:62px; line-height:1; color:#1B3F96; white-space:nowrap;
   box-shadow:0 7px 0 var(--wd), 0 16px 26px rgba(120,80,20,.22); opacity:0; will-change:transform, opacity; }
-.cpz-w.l{ --wc:#64B4EE; --wd:#2B78C4; }
+.cpz-w.l{ --wc:#FBAA48; --wd:#C2640F; }
 .cpz-w.r{ --wc:#FBAA48; --wd:#C2640F; }
 
 .cpz-spk{ position:absolute; width:26px; height:26px; margin:-13px 0 0 -13px; background:#FFC93C;
   clip-path:polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+
+/* ============================================================== [v9-teach-words] the teaching pages' word bubbles (T2, T1, T4)
+   The user 2026-12-30: «हाईलाइट में सिर्फ ऑरेंज कलर से हाईलाइट हो … अलग अलग कलर से ना हो, और दोनों जो वो लिखा हुआ है टेक्स्ट वो
+   सेम ही … ग्रीन कलर से, और हाईलाइट ऑरेंज से हो, पल्स ना हो, केवल हाईलाइट ही हो».
+   - every bubble has the same orange rim (was blue on the left, orange on the right, green once the page was done);
+   - the words are green all the time (were navy, orange while read, green at the end);
+   - a highlight is the bubble filled light orange with a deeper orange rim, only while the voice says its word (.v9-hl /
+     .v9-say on the word, .is-reading). No pulse, no grow, no glow. [v9-hl-sync] (the user 2026-12-30, «हाईलाइट … रह ही जा रहे
+     हैं … वीओ के साथ»): no longer on both bubbles for good once the page is done (.is-good); the page's last line lights
+     them one after the other as it says them («घर और मकान …»).
+   Loaded after sme3_v9.css; sme3_v9.css no longer stops the bubble's pop-out while it is read (the "comes again" glitch). */
+.rv-stage .rv-bub{ border-color:#F5A623 !important; background:#fff !important; box-shadow:0 10px 22px rgba(30,60,110,.14) !important;
+  transition:background-color .1s ease, border-color .1s ease; }   /* [v9-hl-sync] quick, so a short word («जल») lights fully while it is said */
+.rv-stage .rv-l::after{ border-left-color:#F5A623 !important; }
+.rv-stage .rv-r::after{ border-right-color:#F5A623 !important; }
+.rv-stage .rv-top::after{ border-top-color:#F5A623 !important; }
+.rv-stage .rv-bub b, .rv-stage .rv-bub b.v9-say, .rv-stage .rv-bub b.v9-hl, .rv-stage .rv-bub.is-reading b, .rv-stage.is-good .rv-bub b{
+  color:#1E7A3C !important; -webkit-text-fill-color:#1E7A3C !important; }
+
+.rv-stage .rv-bub.rv-bub:is(.is-reading, :has(.v9-say), :has(.v9-hl)){ border-color:#F57C00 !important; background:#FFE9C7 !important; }
+.rv-stage .rv-l.rv-l:is(.is-reading, :has(.v9-say), :has(.v9-hl))::after{ border-left-color:#F57C00 !important; }
+.rv-stage .rv-r.rv-r:is(.is-reading, :has(.v9-say), :has(.v9-hl))::after{ border-right-color:#F57C00 !important; }
+.rv-stage .rv-top.rv-top:is(.is-reading, :has(.v9-say), :has(.v9-hl))::after{ border-top-color:#F57C00 !important; }
 
 </style>
 </head>
@@ -4952,7 +5042,10 @@ body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer
     "scn_chooha_dar": "🐭",
     "scn_sher_gussa": "🦁",
     "obj_aag_campfire": "🔥",
-    "obj_dost_highfive": "🧑‍🤝‍🧑"
+    "obj_dost_highfive": "🧑‍🤝‍🧑",
+    "obj_sonu_khush": "😄",
+    "obj_sher_gussa": "🦁",
+    "obj_chooha_dar": "🐭"
   },
   "assets": {
     "audio": {
@@ -5377,7 +5470,10 @@ body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer
       "scn_sher_gussa": "assets/Images/scn_sher_gussa.png",
       "scn_sonu_khush": "assets/Images/scn_sonu_khush.png",
       "obj_aag_campfire": "assets/Images/obj_aag_campfire.png",
-      "obj_dost_highfive": "assets/Images/obj_dost_highfive.png"
+      "obj_dost_highfive": "assets/Images/obj_dost_highfive.png",
+      "obj_sonu_khush": "assets/Images/obj_sonu_khush.png",
+      "obj_sher_gussa": "assets/Images/obj_sher_gussa.png",
+      "obj_chooha_dar": "assets/Images/obj_chooha_dar.png"
     },
     "audio_ext": "ogg",
     "img_ext": "png",
@@ -5390,13 +5486,38 @@ body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer
   },
   "slides": [
     {
+      "id": "T2",
+      "phase": "tutorial",
+      "eis": "iconic",
+      "type": "SETU_MEET",
+      "prompt_hi": "चित्र पर टैप कीजिए।",
+      "audio": {
+        "prompt": "vo_t1_prompt"
+      },
+      "data": {
+        "a": "घर",
+        "b": [
+          "मकान"
+        ],
+        "img": "obj_ghar",
+        "emoji": "🏠",
+        "audio_a": "vo_t2_a",
+        "audio_b": [
+          "vo_t2_b1"
+        ],
+        "line": "vo_t2_line",
+        "no_heading": true,
+        "tap_again": "vo_tap_again"
+      }
+    },
+    {
       "id": "T1",
       "phase": "tutorial",
       "eis": "iconic",
       "type": "SETU_MEET",
       "prompt_hi": "सूरज और सूर्य",
       "audio": {
-        "prompt": "vo_t1_prompt",
+        "prompt": "vo_t2_prompt",
         "rule": "vo_t1_rule"
       },
       "data": {
@@ -5411,31 +5532,6 @@ body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer
           "vo_t1_b1"
         ],
         "line": "vo_t1_line",
-        "no_heading": true,
-        "tap_again": "vo_tap_again"
-      }
-    },
-    {
-      "id": "T2",
-      "phase": "tutorial",
-      "eis": "iconic",
-      "type": "SETU_MEET",
-      "prompt_hi": "चित्र पर टैप कीजिए।",
-      "audio": {
-        "prompt": "vo_t2_prompt"
-      },
-      "data": {
-        "a": "घर",
-        "b": [
-          "मकान"
-        ],
-        "img": "obj_ghar",
-        "emoji": "🏠",
-        "audio_a": "vo_t2_a",
-        "audio_b": [
-          "vo_t2_b1"
-        ],
-        "line": "vo_t2_line",
         "no_heading": true,
         "tap_again": "vo_tap_again"
       }
@@ -5504,7 +5600,10 @@ body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer
         ],
         "fire_sprite": {
           "strip": "assets/Images/obj_aag_fire_strip.png",
-          "frames": 16
+          "frames": 6,
+          "step": 140,
+          "fade": 0.3,
+          "end": "assets/Images/obj_aag_fire_end.png"
         }
       },
       "_banner": true,
@@ -5548,7 +5647,8 @@ body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer
             "audio": "vo_w_topi",
             "why": "vo_why_g1_topi"
           }
-        ]
+        ],
+        "auto_next": true
       },
       "_banner": true
     },
@@ -5618,7 +5718,8 @@ body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer
           "fade": 0.45,
           "loop": false,
           "ms": 4200,
-          "sfx": "chime"
+          "sfx": "chime",
+          "end": "assets/Images/obj_dost_highfive_end.png"
         }
       },
       "_banner": true
@@ -5661,7 +5762,8 @@ body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer
             "ok": true,
             "audio": "vo_w_van"
           }
-        ]
+        ],
+        "auto_next": true
       },
       "_banner": true
     },
@@ -5728,6 +5830,7 @@ body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer
         ],
         "no_heading": false,
         "hint3_hand": true,
+        "auto_next": true,
         "demo_drag": true
       },
       "_banner": true
@@ -5794,7 +5897,8 @@ body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer
           }
         ],
         "no_heading": false,
-        "hint3_hand": true
+        "hint3_hand": true,
+        "auto_next": true
       },
       "_banner": true
     },
@@ -5844,7 +5948,8 @@ body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer
           }
         ],
         "no_heading": false,
-        "hint3_hand": true
+        "hint3_hand": true,
+        "auto_next": true
       },
       "_banner": true
     },
@@ -5880,7 +5985,7 @@ body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer
           }
         ],
         "ghost": "vo_t3_ghost",
-        "feedback": "मतलब वही रहे, तो वह समान अर्थ वाला शब्द है।"
+        "auto_next": true
       },
       "_banner": true
     },
@@ -5902,7 +6007,7 @@ body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer
         "pre": "आज सोनू बहुत",
         "word": "खुश",
         "post": "है।",
-        "img": "scn_sonu_khush",
+        "img": "obj_sonu_khush",
         "emoji": "😄",
         "no_heading": false,
         "hint3_hand": true,
@@ -5925,7 +6030,26 @@ body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer
             "why": "vo_why_g5_pencil"
           }
         ],
-        "keep_opts": true,
+        "fire_sprite": {
+          "strip": "assets/Images/obj_sonu_khush_strip.png",
+          "frames": 4,
+          "seq": [
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2,
+            3
+          ],
+          "step": 380,
+          "fade": 0.25,
+          "loop": false,
+          "ms": 3200,
+          "sfx": "chime",
+          "end": "assets/Images/obj_sonu_khush_end.png"
+        },
         "auto_next": true
       },
       "_banner": true
@@ -5971,7 +6095,6 @@ body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer
             "why": "vo_why_t5_chammach"
           }
         ],
-        "keep_opts": true,
         "auto_next": true
       },
       "_banner": true
@@ -5994,7 +6117,7 @@ body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer
         "pre": "बिल्ली को देखकर चूहे को",
         "word": "डर",
         "post": "लगा।",
-        "img": "scn_chooha_dar",
+        "img": "obj_chooha_dar",
         "emoji": "🐭",
         "no_heading": false,
         "hint3_hand": true,
@@ -6017,7 +6140,26 @@ body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer
             "audio": "vo_w_bhay"
           }
         ],
-        "keep_opts": true,
+        "fire_sprite": {
+          "strip": "assets/Images/obj_chooha_dar_strip.png",
+          "frames": 4,
+          "seq": [
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2,
+            3
+          ],
+          "step": 380,
+          "fade": 0.25,
+          "loop": false,
+          "ms": 3200,
+          "sfx": "chime",
+          "end": "assets/Images/obj_chooha_dar_end.png"
+        },
         "auto_next": true
       },
       "_banner": true
@@ -6040,7 +6182,7 @@ body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer
         "pre": "शेर को बहुत",
         "word": "गुस्सा",
         "post": "आया।",
-        "img": "scn_sher_gussa",
+        "img": "obj_sher_gussa",
         "emoji": "🦁",
         "no_heading": false,
         "hint3_hand": true,
@@ -6063,7 +6205,26 @@ body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer
             "why": "vo_why_g9_katori"
           }
         ],
-        "keep_opts": true,
+        "fire_sprite": {
+          "strip": "assets/Images/obj_sher_gussa_strip.png",
+          "frames": 4,
+          "seq": [
+            0,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2,
+            3
+          ],
+          "step": 380,
+          "fade": 0.25,
+          "loop": false,
+          "ms": 3200,
+          "sfx": "puff",
+          "end": "assets/Images/obj_sher_gussa_end.png"
+        },
         "auto_next": true
       },
       "_banner": true
@@ -12526,6 +12687,276 @@ body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer
         1070,
         1270
       ]
+    ]
+  },
+  "vo_word_span": {
+    "vo_w_aag": [
+      230,
+      600
+    ],
+    "vo_w_lakdi": [
+      180,
+      680
+    ],
+    "vo_w_agni": [
+      240,
+      720
+    ],
+    "vo_w_kursi": [
+      240,
+      640
+    ],
+    "vo_w_pahaad": [
+      200,
+      650
+    ],
+    "vo_w_parvat": [
+      240,
+      570
+    ],
+    "vo_w_khaana": [
+      110,
+      520
+    ],
+    "vo_w_bhojan": [
+      130,
+      690
+    ],
+    "vo_w_subah": [
+      450,
+      790
+    ],
+    "vo_w_savera": [
+      420,
+      1020
+    ],
+    "vo_w_samudra": [
+      430,
+      1040
+    ],
+    "vo_w_saagar": [
+      290,
+      790
+    ],
+    "vo_w_bachcha": [
+      250,
+      870
+    ],
+    "vo_w_baalak": [
+      230,
+      710
+    ],
+    "vo_w_chidiya": [
+      250,
+      740
+    ],
+    "vo_w_pakshi": [
+      120,
+      530
+    ],
+    "vo_w_gaanv": [
+      180,
+      740
+    ],
+    "vo_w_graam": [
+      140,
+      670
+    ],
+    "vo_w_kapda": [
+      280,
+      640
+    ],
+    "vo_w_vastra": [
+      170,
+      660
+    ],
+    "vo_w_darwaza": [
+      290,
+      960
+    ],
+    "vo_w_dwaar": [
+      250,
+      780
+    ],
+    "vo_w_maa": [
+      250,
+      700
+    ],
+    "vo_w_maata": [
+      280,
+      850
+    ],
+    "vo_w_dharti": [
+      260,
+      780
+    ],
+    "vo_w_prithvi": [
+      210,
+      610
+    ],
+    "vo_w_ped": [
+      270,
+      690
+    ],
+    "vo_w_patta": [
+      260,
+      710
+    ],
+    "vo_w_vriksh": [
+      150,
+      720
+    ],
+    "vo_w_topi": [
+      250,
+      660
+    ],
+    "vo_w_dost": [
+      170,
+      450
+    ],
+    "vo_w_mitra": [
+      260,
+      700
+    ],
+    "vo_w_khel": [
+      130,
+      660
+    ],
+    "vo_w_bas": [
+      140,
+      350
+    ],
+    "vo_w_jangal": [
+      230,
+      830
+    ],
+    "vo_w_haathi": [
+      250,
+      650
+    ],
+    "vo_w_ghadi": [
+      270,
+      680
+    ],
+    "vo_w_van": [
+      170,
+      610
+    ],
+    "vo_w_aankh": [
+      290,
+      830
+    ],
+    "vo_w_netra": [
+      140,
+      730
+    ],
+    "vo_w_chashma": [
+      320,
+      700
+    ],
+    "vo_w_nayan": [
+      250,
+      760
+    ],
+    "vo_w_chaand": [
+      310,
+      760
+    ],
+    "vo_w_hawa": [
+      300,
+      640
+    ],
+    "vo_w_baadal": [
+      220,
+      960
+    ],
+    "vo_w_megh": [
+      230,
+      670
+    ],
+    "vo_w_chandrama": [
+      230,
+      750
+    ],
+    "vo_w_pawan": [
+      250,
+      700
+    ],
+    "vo_w_phool": [
+      380,
+      820
+    ],
+    "vo_w_kitaab": [
+      270,
+      680
+    ],
+    "vo_w_raasta": [
+      260,
+      830
+    ],
+    "vo_w_pustak": [
+      240,
+      880
+    ],
+    "vo_w_maarg": [
+      210,
+      690
+    ],
+    "vo_w_pushp": [
+      220,
+      610
+    ],
+    "vo_w_khoobsurat": [
+      250,
+      1170
+    ],
+    "vo_w_taare": [
+      250,
+      610
+    ],
+    "vo_w_aakash": [
+      250,
+      880
+    ],
+    "vo_w_chammach": [
+      270,
+      650
+    ],
+    "vo_w_prasann": [
+      170,
+      920
+    ],
+    "vo_w_tohfa": [
+      240,
+      740
+    ],
+    "vo_w_pencil": [
+      200,
+      700
+    ],
+    "vo_w_billi": [
+      200,
+      690
+    ],
+    "vo_w_doodh": [
+      170,
+      630
+    ],
+    "vo_w_bhay": [
+      200,
+      640
+    ],
+    "vo_w_dahaad": [
+      160,
+      880
+    ],
+    "vo_w_krodh": [
+      300,
+      720
+    ],
+    "vo_w_katori": [
+      240,
+      740
     ]
   }
 }
@@ -23877,30 +24308,22 @@ boot();
   });
 })();
 
-/* ============================================================== [v9-sun] T1 «सूरज और सूर्य»: the user's sun with a face (2026-12-26)
-   Wraps SlideModules.SETU_MEET.mount: on T1 only, the picture becomes the user's sun with a drawn face, the clouds' intro
-   plays, and the sun's eyes follow the word bubbles (data-look = l / r). The module's own taps, audio and timing are untouched.
-   The look lives in t1_sun_v9.css. */
+/* ============================================================== [v9-sun] T1 «सूरज और सूर्य»: the sun with a face
+   [v9-sun2] 2026-12-30: the SME's new sun («Cool Sun with Friendly Cartoon Eyes», art_src/make_sun_t1.py cuts it into a base
+   with its irises painted over + the two irises + the two eye openings as masks), animated as the old one: it rises, it
+   opens its eyes and blinks (no clouds since [v9-no-cloud]), its eyes (and head) follow the word bubbles (data-look = l / r), and it hops
+   when both words are said. (Was the user's faceless sun obj_suraj_face.webp with a drawn SVG face, 2026-12-26.)
+   Wraps SlideModules.SETU_MEET.mount: on the sun page only (id T1; since [v9-t2-first] the 2nd teaching page). The
+   module's own taps, audio and timing are untouched. The look lives in t1_sun_v9.css. */
 (function(){
   "use strict";
   const guard = (fn)=>{ try{ fn(); }catch(e){ try{ console.warn("[v9-sun]", e && e.message); }catch(_){} } };
-  const SRC = "assets/Images/obj_suraj_face.webp";
+  const IMG = "assets/Images/obj_sun_t1";
   const reduce = ()=>{ try{ return matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; } };
-
-  const eye = (x)=> '<g class="sun-eye"><ellipse cx="' + x + '" cy="46.5" rx="4.2" ry="5.3" fill="#fff"/>' +
-    '<g class="sun-pupil"><circle cx="' + x + '" cy="47.2" r="2.75" fill="#3D2200"/><circle cx="' + (x - 0.95) + '" cy="45.9" r=".95" fill="#fff"/></g></g>' +
-    '<path class="sun-lash" d="M' + (x - 4) + ' 47 Q' + x + ' 50.2 ' + (x + 4) + ' 47"/>';
-  const FACE = '<svg class="sun-face" viewBox="0 0 100 100" aria-hidden="true">' +
-    '<ellipse class="sun-cheek" cx="37" cy="55.5" rx="3.6" ry="2.1"/><ellipse class="sun-cheek" cx="63" cy="55.5" rx="3.6" ry="2.1"/>' +
-    eye(42.6) + eye(57.4) +
-    '<path class="sun-smile" d="M43 56.6 Q50 63.2 57 56.6"/>' +
-    '<g class="sun-grin"><path d="M41.8 55.6 Q50 67.5 58.2 55.6 Z"/><path class="sun-tongue" d="M46 61.6 Q50 59.4 54 61.6 Q50 64.6 46 61.6 Z"/></g>' +
-    '</svg>';
-  const CLOUD = '<svg viewBox="0 0 240 140">' +
-    '<path d="M52 124 Q16 124 16 96 Q16 68 46 66 Q48 34 84 30 Q106 8 138 22 Q168 10 184 40 Q220 40 226 74 Q240 86 234 104 Q228 124 202 124 Z" fill="#D6E4F3"/>' +
-    '<path d="M52 116 Q16 116 16 88 Q16 60 46 58 Q48 26 84 22 Q106 0 138 14 Q168 2 184 32 Q220 32 226 66 Q240 78 234 96 Q228 116 202 116 Z" fill="#FFFFFF"/>' +
-    '<path d="M60 52 Q66 34 88 34" fill="none" stroke="#EAF3FC" stroke-width="7" stroke-linecap="round"/>' +
-    '</svg>';
+  guard(()=>{ [IMG + ".webp", IMG + "_irisL.webp", IMG + "_irisR.webp", IMG + "_eyeL.png", IMG + "_eyeR.png"].forEach(u => { const i = new Image(); i.src = u; }); });
+  /* an eye: its opening (a mask, t1_sun_v9.css), the iris that moves inside it, the lid that closes over it */
+  const EYE = (k)=> '<div class="sun-eye2 ' + k + '"><img class="sun-iris" alt="" draggable="false" src="' + IMG + '_iris' + k.toUpperCase() + '.webp"><i class="sun-lid"></i></div>';
+  /* (the clouds' SVG was here; removed with them, [v9-no-cloud]) */
 
   function dress(wrap){
     if(!wrap || wrap.classList.contains("sun-t1")) return;
@@ -23908,21 +24331,14 @@ boot();
     wrap.classList.add("sun-t1");
     const body = document.createElement("div");
     body.className = "sun-body";
-    body.innerHTML = '<span class="sun-glow"></span><div class="sun-head"><img class="sun-img" alt="सूरज" draggable="false" src="' + SRC + '">' + FACE + "</div>";
+    body.innerHTML = '<span class="sun-glow"></span><div class="sun-head"><img class="sun-img" alt="सूरज" draggable="false" src="' + IMG + '.webp">' + EYE("l") + EYE("r") + "</div>";
     const old = pic.querySelector(".rv-img, .rv-emoji");
     if(old) old.replaceWith(body); else pic.prepend(body);
 
-    /* the intro: clouds in and out, then the eyes open */
+    /* the intro: the sun rises with its eyes shut, then opens them ([v9-no-cloud] the user 2026-12-30 «remove the cloude in
+       t1»: the two clouds that passed over it are gone; the eyes open once it has risen, 1.4 s, instead of after them) */
     if(reduce()) wrap.classList.add("sun-awake");
-    else {
-      const sky = document.createElement("div");
-      sky.className = "sun-sky"; sky.setAttribute("aria-hidden", "true");
-      sky.innerHTML = '<div class="sun-cloud sun-cl">' + CLOUD + '</div><div class="sun-cloud sun-cr">' + CLOUD + "</div>";
-      wrap.appendChild(sky);
-      wrap.classList.add("sun-intro");
-      setTimeout(()=> wrap.classList.add("sun-awake"), 2400);
-      setTimeout(()=>{ wrap.classList.remove("sun-intro"); sky.remove(); }, 3900);
-    }
+    else setTimeout(()=> wrap.classList.add("sun-awake"), 1400);
 
     /* the eyes follow the newest word bubble; ahead again once the page is done */
     const bubs = [...wrap.querySelectorAll(".rv-bub")];
@@ -23935,6 +24351,28 @@ boot();
       }
       if((wrap.dataset.look || "") !== dir) wrap.dataset.look = dir;
     };
+    /* [v9-sun-shine] the user 2026-12-30: once the page is done and all its voice is over, the sun's rays (the ring outside
+       its face) start turning, and a few soft light beams come out and turn round it too. The rays are a second copy of the
+       picture under it, turning; the picture on top is then cut to its face (t1_sun_v9.css). "All its voice is over": the
+       → is lit, or no voice for 1.2 s after the page is done. */
+    const head = body.querySelector(".sun-head"), img = body.querySelector(".sun-img");
+    if(head && img){
+      const rays = document.createElement("img");
+      rays.className = "sun-rays"; rays.alt = ""; rays.draggable = false; rays.src = img.src; rays.setAttribute("aria-hidden", "true");
+      head.insertBefore(rays, img);
+      const beams = document.createElement("span"); beams.className = "sun-beams"; beams.setAttribute("aria-hidden", "true");
+      body.insertBefore(beams, body.firstChild);
+      let quiet = 0;
+      const iv = setInterval(()=>{
+        if(!wrap.isConnected){ clearInterval(iv); return; }
+        if(!wrap.classList.contains("is-good")){ quiet = 0; return; }
+        const nav = document.getElementById("navBtn");
+        const speaking = typeof isPlaying !== "undefined" && isPlaying;
+        quiet = speaking ? 0 : quiet + 200;
+        if((nav && nav.classList.contains("active")) || quiet >= 1200){ wrap.classList.add("sun-shine"); clearInterval(iv); }
+      }, 200);
+    }
+
     const mo = new MutationObserver(()=>{ if(!wrap.isConnected){ mo.disconnect(); return; } look(); });
     bubs.forEach(b => mo.observe(b, { attributes:true, attributeFilter:["class"] }));
     mo.observe(wrap, { attributes:true, attributeFilter:["class"] });
@@ -24185,7 +24623,7 @@ boot();
   const guard = (fn)=>{ try{ fn(); }catch(e){ try{ console.warn("[v9-nb]", e && e.message); }catch(_){} } };
   const reduce = ()=>{ try{ return matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; } };
   const on = ()=> document.body.classList.contains("v9-pastel") && !document.body.classList.contains("lk");
-  const PAGE_H = 566, RING_GAP = 44, RING_PAD = 34;   /* = .nb-page height in notebook_v9.css */
+  const PAGE_H = 548, RING_GAP = 44, RING_PAD = 34;   /* = .nb-page height in notebook_v9.css */
   const TURN_MS = 1150, POP_AFTER_TURN = 620;
   let turning = false;
 
@@ -24465,6 +24903,192 @@ boot();
   });
 })();
 
+/* ============================================================== [v9-ghost] the drag shown as a GHOST (pages 4-15, D1 ... G9)
+   The user 2026-12-30: «जो ड्रैग एंड ड्रॉप की एनिमेशन है उसको और ज़्यादा बेटर करो, मतलब एनिमेशन गोस्ट एनिमेशन से दिखाओ … हैंड
+   नज और ऑप्शन दोनों एक साथ जाए गोस्ट एनिमेशन से».
+   A ghost = a see-through copy of the card with the hand pressed on it. It lifts off the card, travels with the hand to the
+   place the card belongs, settles in, and fades. The real card stays where it is (so the child sees which card to take and
+   where it goes), and nothing is answered by the ghost.
+   1. The engine's demos (D1, T3: the hand used to carry the REAL card): the real card now stays home, a little faded, while
+      its ghost and the hand travel; when the engine fills the slot (its own timing, unchanged) the ghost melts into it and
+      the card leaves the row as before.
+   2. Hint 3 (G1 G2 G7 G3 G8 G6 G5 T5 G4 G9): the engine puts its hand on the right card (#nudgeHand) and rings the slot.
+      While that hand is up, the hand and the card's ghost travel together from the card to the slot, again and again
+      (the engine's still hand is hidden meanwhile). It stops the moment the engine takes its hand away (the child
+      picks a card, the page changes), and while the child holds a card.
+   3. V9GH.fly(card, target): one ghost run, used by the G3 drag demo (sme3_v9.js).
+   Engine code is untouched: the demo is read from the classes the engine puts on the card (is-ghost, is-dragging), the hint
+   from #nudgeHand.show + the .is-nudge marks. The look lives in ghost_v9.css. Reduced motion: no ghosts, as before. */
+(function(){
+  "use strict";
+  const guard = (fn)=>{ try{ return fn(); }catch(e){ try{ console.warn("[v9-ghost]", e && e.message); }catch(_){} } };
+  const on = ()=> document.body.classList.contains("v9-pastel") && !document.body.classList.contains("lk");
+  const reduce = ()=>{ try{ return matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; } };
+  const HAND = "assets/UI/nudge_hand_new.svg";
+  const scene = ()=> document.querySelector("#stage .cb-scene.pz:not(.nb-ghost)");
+  const gScale = ()=> parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--scale")) || 1;
+  const zoomOf = (sc)=> (sc.getBoundingClientRect().width / sc.offsetWidth) || 1;
+  const DROP = /^(is-|nb-|df-|gh-|v9-|dragging$|cb-out$|cb-shake$|cb-pop$|pz-say$)/;
+
+  /* the ghost of a card, over the card, in the board's own coordinates */
+  function makeGhost(sc, card){
+    const z = zoomOf(sc), sr = sc.getBoundingClientRect(), a = card.getBoundingClientRect();
+    const g = card.cloneNode(true);
+    g.removeAttribute("id"); g.removeAttribute("style"); g.setAttribute("aria-hidden", "true");
+    [...g.classList].forEach(c => { if(DROP.test(c)) g.classList.remove(c); });
+    g.querySelectorAll("img.df-hand, .cb-ghost").forEach(n => n.remove());
+    g.querySelectorAll(".v9-say").forEach(n => n.classList.remove("v9-say"));
+    g.classList.add("gh-copy");
+    Object.assign(g.style, { left:((a.left - sr.left) / z) + "px", top:((a.top - sr.top) / z) + "px",
+      width:(a.width / z) + "px", height:(a.height / z) + "px" });
+    const hand = document.createElement("img");
+    hand.className = "gh-hand"; hand.src = HAND; hand.alt = "";
+    g.appendChild(hand);
+    sc.appendChild(g);
+    return { g, hand, z, a };
+  }
+  /* the move from a card's centre to a target's centre, in board units */
+  function delta(z, a, tgt){
+    const b = tgt.getBoundingClientRect();
+    return { dx:(b.left + b.width / 2 - (a.left + a.width / 2)) / z, dy:(b.top + b.height / 2 - (a.top + a.height / 2)) / z };
+  }
+  const T = (dx, dy, s, r)=> "translate(" + dx + "px," + dy + "px) rotate(" + (r || 0) + "deg) scale(" + s + ")";
+
+  /* ---- 3. one ghost run: appear on the card, press, lift, travel, settle into the target, fade.
+     opts: dur (ms), wait (ms of rest at the end, invisible). Returns { done: Promise, cancel() } */
+  function fly(card, tgt, opts){
+    const sc = card && card.closest(".cb-scene.pz");
+    if(!sc || !tgt || reduce()) return null;
+    const o = Object.assign({ dur:2300, wait:0 }, opts || {});
+    const { g, hand, z, a } = makeGhost(sc, card), { dx, dy } = delta(z, a, tgt);
+    const total = o.dur + o.wait, k = (t)=> Math.min(1, t / total);
+    const ga = g.animate([
+      { transform:T(0, 0, 1), opacity:0, offset:0 },
+      { transform:T(0, 0, 1), opacity:.9, offset:k(220) },
+      { transform:T(0, 0, 1.06, -3), opacity:.9, offset:k(520) },
+      { transform:T(dx, dy, 1.04, -3), opacity:.9, offset:k(o.dur - 620), easing:"ease-out" },
+      { transform:T(dx, dy, .94), opacity:.9, offset:k(o.dur - 380) },
+      { transform:T(dx, dy, .94), opacity:0, offset:k(o.dur) },
+      { transform:T(dx, dy, .94), opacity:0, offset:1 }
+    ], { duration:total, easing:"ease-in-out", fill:"forwards" });
+    hand.animate([
+      { transform:"translate(26px,44px) rotate(12deg)", opacity:0, offset:0 },
+      { transform:"none", opacity:1, offset:k(220) },
+      { transform:"translateY(-8px)", offset:k(340) },
+      { transform:"translateY(3px) scale(.92)", offset:k(480) },
+      { transform:"translateY(3px) scale(.92)", offset:k(o.dur - 380) },
+      { transform:"translateY(-12px)", opacity:1, offset:k(o.dur - 150) },
+      { transform:"translateY(-12px)", opacity:0, offset:k(o.dur) },
+      { transform:"translateY(-12px)", opacity:0, offset:1 }
+    ], { duration:total, easing:"ease-in-out", fill:"forwards" });
+    tgt.classList.add("gh-target");
+    let over = false;
+    const end = ()=>{ if(over) return; over = true; g.remove(); tgt.classList.remove("gh-target"); };
+    const done = ga.finished.catch(()=>{}).then(end);
+    return { done, g, cancel(){ try{ ga.cancel(); }catch(e){} end(); } };
+  }
+
+  /* ---- 1. the engine's demo: it adds .is-dragging to the card (with .is-ghost, its demo mark) and slides the card by an
+     inline transform; the card is kept home (ghost_v9.css) and a ghost does the travelling instead */
+  const demos = new WeakMap();
+  function demoStart(card){
+    if(demos.has(card) || reduce()) return;
+    const sc = card.closest(".cb-scene.pz");
+    const m = /translate\(\s*(-?[\d.]+)px\s*,\s*(-?[\d.]+)px\s*\)/.exec(card.style.transform || "");
+    if(!sc || !m) return;
+    card.classList.add("gh-src");
+    const { g, hand, z, a } = makeGhost(sc, card);
+    const k = gScale() / z, dx = parseFloat(m[1]) * k, dy = parseFloat(m[2]) * k;
+    const ga = g.animate([
+      { transform:T(0, 0, 1), opacity:.9, offset:0 },
+      { transform:T(0, 0, 1.06, -3), opacity:.9, offset:.15 },
+      { transform:T(dx, dy, 1.02, -3), opacity:.9, offset:.85 },
+      { transform:T(dx, dy, .96), opacity:.9, offset:1 }
+    ], { duration:1350, easing:"ease-in-out", fill:"forwards" });
+    hand.animate([{ transform:"translateY(-6px)" }, { transform:"translateY(3px) scale(.92)" }], { duration:250, easing:"ease-out", fill:"forwards" });
+    demos.set(card, { g, ga, sc });
+  }
+  function demoEnd(card){
+    const d = demos.get(card);
+    if(!d) return;
+    demos.delete(card);
+    card.classList.remove("gh-src");
+    const g = d.g;
+    let tr = "";
+    try{ tr = getComputedStyle(g).transform; }catch(e){}
+    try{ d.ga.cancel(); }catch(e){}
+    if(!tr || tr === "none") tr = "translate(0px,0px)";
+    g.style.transform = tr;
+    g.animate([{ transform:tr, opacity:.9 }, { transform:tr + " scale(.9)", opacity:0 }], { duration:320, easing:"ease-out", fill:"forwards" })
+      .finished.catch(()=>{}).then(()=> g.remove());
+    setTimeout(()=> g.remove(), 900);
+  }
+
+  /* ---- 2. hint 3: the hand and the right card's ghost go to the slot, on a loop, while the engine's hand is up */
+  let loop = null;   /* { src, tgt, run, seq, timer } */
+  function shownEl(el){
+    if(!el || !el.isConnected || !el.getClientRects().length) return false;
+    if(el.closest(".nb-ghost, .nb-line1, .gh-copy")) return false;
+    const cs = getComputedStyle(el);
+    return cs.visibility !== "hidden" && cs.display !== "none";
+  }
+  function hintPair(){
+    const sc = scene(), nh = document.getElementById("nudgeHand");
+    if(!sc || !nh || !nh.classList.contains("show")) return null;
+    if(typeof state !== "undefined" && state.demoRunning) return null;
+    if(sc.querySelector(".cb-opt.dragging")) return null;
+    const src = sc.querySelector(".cb-opts .cb-opt.is-nudge:not(.cb-out)");
+    if(!src || !shownEl(src)) return null;
+    const tgt = [...sc.querySelectorAll(".is-nudge")].find(el => !el.closest(".cb-opts") && !el.classList.contains("cb-opt") && shownEl(el));
+    return tgt ? { src, tgt } : null;
+  }
+  function stopLoop(){
+    if(!loop) return;
+    clearTimeout(loop.timer);
+    if(loop.run) loop.run.cancel();
+    loop = null;
+    document.body.classList.remove("gh-loop");
+  }
+  function startLoop(p){
+    stopLoop();
+    loop = { src:p.src, tgt:p.tgt, run:null, timer:0, seq:(typeof state !== "undefined" ? state.mountSeq : 0) };
+    document.body.classList.add("gh-loop");
+    const L = loop;
+    (function pass(){
+      if(loop !== L) return;
+      L.run = fly(L.src, L.tgt, { dur:2300, wait:550 });
+      if(!L.run){ stopLoop(); return; }
+      L.run.done.then(()=>{ if(loop === L) L.timer = setTimeout(pass, 0); });
+    })();
+  }
+  function checkHint(){
+    if(!on() || reduce()){ stopLoop(); return; }
+    const p = hintPair();
+    if(!p){ stopLoop(); return; }
+    const seq = (typeof state !== "undefined") ? state.mountSeq : 0;
+    if(loop && loop.src === p.src && loop.tgt === p.tgt && loop.seq === seq) return;
+    startLoop(p);
+  }
+
+  window.V9GH = { fly };
+
+  guard(function(){
+    const st = document.getElementById("stage");
+    if(!st) return;
+    new MutationObserver((muts)=> guard(()=>{
+      if(!on()) return;
+      muts.forEach(m => {
+        const el = m.target;
+        if(m.type !== "attributes" || !el.classList || !el.classList.contains("cb-opt") || el.classList.contains("gh-copy")) return;
+        /* the engine's demo ends by putting the card out (cb-out) and clearing its transform; is-dragging stays on */
+        if(demos.has(el)){ if(el.classList.contains("cb-out") || !el.classList.contains("is-dragging")) demoEnd(el); }
+        else if(el.classList.contains("is-dragging") && el.classList.contains("is-ghost") && !el.classList.contains("cb-out")) demoStart(el);
+      });
+    })).observe(st, { subtree:true, attributes:true, attributeFilter:["class"] });
+  });
+  setInterval(()=> guard(checkHint), 150);
+})();
+
 /* ============================================================== [v9-ans] pages 4-15 (D1 ... G9): one baseline for the answers, and the solved board (2026-12-27)
    1. For every board scene's answer cards: one font size for the row (the smallest, if the engine shrank a long word),
       and one baseline: the letters' top line sits at the same height in every card, with the core of the letters
@@ -24619,11 +25243,13 @@ boot();
 /* ============================================================== [sme-r3] the SME's third review (Synonyms_Developer_Handoff, 2026-12-28)
    1. VO ↔ text: the word being said lights, one at a time, only where the voice reads the screen ([v9-ra], 2026-12-30;
       CARD.vo_cues, estimated by vo_cues.py at build time)
+      1b. every other highlight (a card read aloud, the teaching bubbles, the swap words) only while the voice says its word
+      ([v9-hl-sync], 2026-12-30)
    2. (removed: the «चित्र पर टैप कीजिए।» pill, the user 2026-12-29)
    3. the reward: on G1 G2 G7 G6 G3 G8 G5 G9 (T5, G4: the chime only) a short picture animation + a soft sound AFTER the
       correct voice line, then Next appears (Next is held while it plays)
    4. G3 (now the first matching page): a ghost hand shows the drag once, while the prompt is read (input is locked then)
-   5. a subtle busy look on the answer cards while a line plays
+   5. (removed 2026-12-30, [v9-ready]: no look at all on a card that cannot be answered yet)
    The engine's own logic, taps and voice are untouched; this wraps play(), setNavActive() and three module mounts.
    The look lives in sme3_v9.css. */
 (function(){
@@ -24652,7 +25278,7 @@ boot();
   const SEL = ".rv-bub b, .cb-w, .cb-ow, .cb-slot-w, .v9w";
   function shown(el){
     if(!el.isConnected || !el.getClientRects().length) return false;
-    if(el.closest(".cb-opt.cb-out, .nb-ghost, .nb-turn, .rv-seq-hidden")) return false;
+    if(el.closest(".cb-opt.cb-out, .nb-ghost, .nb-turn, .rv-seq-hidden, .gh-copy")) return false;
     for(let n = el; n && n.id !== "stage"; n = n.parentElement){
       const cs = getComputedStyle(n);
       if(cs.visibility === "hidden" || cs.display === "none" || parseFloat(cs.opacity) < 0.15) return false;
@@ -24717,6 +25343,7 @@ boot();
     const id = String(src || "").replace(/[?#].*$/, "").replace(/^.*\//, "").replace(/\.[a-z0-9]+$/i, "");
     const list = CUES[id];
     const run = ++cueRun;
+    guard(()=> hlClip(id, run));
     guard(raClear);
     if(!list || !list.length) return;
     const gen = (typeof _audioGen !== "undefined") ? _audioGen : 0, seq = state.mountSeq, t0 = performance.now();
@@ -24762,6 +25389,104 @@ boot();
       requestAnimationFrame(tick);
     })();
   }
+  /* ------------------------------------------------------------------ 1b. every highlight on the voice: [v9-hl-sync]
+     The user 2026-12-30: «वर्ड वगैरह हाईलाइट … रह ही जा रहे हैं … हाईलाइट तब हो जब बिल्कुल एकदम वीओ के साथ … उससे पहले हाईलाइट
+     ना हो और उसके सीक्वेंस में ही हो, ना आगे ना पीछे … सभी में». Before: the engine lit a card or bubble (.is-reading) as soon
+     as its clip was asked for (before the voice: «यह घर है» lit «घर» from «यह») and kept it lit 0.2 s past the clip's end; the
+     teaching pages' two bubbles stayed orange once the page was done; the swap pages' two words stayed orange once the word
+     was in. Now:
+       - a card or bubble the engine marks as being read lights only while the voice says ITS word: in a line, for that
+         word's stretch (CARD.vo_cues); in a one-word clip, from the word's start to its end (CARD.vo_word_span); a clip
+         with no timings, while it sounds. Never before the voice starts, never after it ends. The engine's own marking is
+         kept (it is only hidden until its word), so its logic is untouched;
+       - the words a page is about light, in order, each time the voice says them: the teaching pages' bubbles («घर और
+         मकान का मतलब एक ही है»: «घर», then «मकान») and, once the swap is made, the swap pages' two words («सुंदर और
+         खूबसूरत …»). Any other word merely mentioned still lights nothing ([v9-ra]).
+     The look is the lesson's own: .is-reading on a card, .v9-hl (= .v9-say) on a word. */
+  const SPANS = (typeof CARD === "object" && CARD && CARD.vo_word_span) || {};
+  let HL = null;                                    /* the clip now asked for: {list, span, n, gen, seq, t0, words} */
+  function hlClip(id, n){
+    const list = CUES[id] || null;
+    HL = { list, span: SPANS[id] || null, n, gen: (typeof _audioGen !== "undefined") ? _audioGen : 0, seq: state.mountSeq,
+           t0: performance.now(), words: new Set((list || []).map(c => norm(c[0]))) };
+  }
+  const hlAlive = (r)=> r && r.n === cueRun && (typeof _audioGen === "undefined" || _audioGen === r.gen) && state.mountSeq === r.seq;
+  function heardNow(){
+    try{
+      const s = (typeof currentVoiceSource !== "undefined") && currentVoiceSource;
+      if(s && s.__v9At != null) return performance.now() - s.__v9At;
+      const a = (typeof currentAudio !== "undefined") && currentAudio;
+      if(a && !a.paused && a.currentTime > 0) return a.currentTime * 1000;
+    }catch(e){}
+    return null;
+  }
+  /* what the voice is saying right now: {word (normalised, or null between words), inClip (speaking at all)} or null */
+  function sayingNow(){
+    const r = HL; if(!hlAlive(r) || !isPlaying) return null;
+    const t = heardNow(); if(t == null || t < 0) return null;
+    if(r.list && r.list.length){
+      const L = r.list; let word = null;
+      for(let k = 0; k < L.length; k++){
+        const end = Math.min(k + 1 < L.length ? L[k + 1][1] : Infinity, L[k][2] + 150);
+        if(t >= L[k][1] && t < end){ word = norm(L[k][0]); break; }
+        if(t < L[k][1]) break;
+      }
+      return { r, word, inClip: t >= L[0][1] && t < L[L.length - 1][2] + 150 };
+    }
+    if(r.span) return { r, word: null, inClip: t >= r.span[0] && t < r.span[1] + 150 };
+    return { r, word: null, inClip: true };
+  }
+  const wants = new Map();                          /* an element the engine marked as being read -> {t, r} */
+  const litRead = (el, on)=>{ el.__v9lit = on; if(on) el.classList.add("is-reading"); else el.classList.remove("is-reading"); };
+  const off = (el)=> el.closest(".nb-ghost, .nb-turn, .gh-copy");
+  guard(function(){
+    const root = document.getElementById("stage") || document.body;
+    new MutationObserver((recs)=>{
+      const seen = new Set(recs.map(x => x.target));
+      seen.forEach(el => {
+        if(!el.classList) return;
+        const has = el.classList.contains("is-reading");
+        if(has && !el.__v9lit){                       /* the engine marked it: hidden until its word is said */
+          if(off(el)) return;
+          wants.set(el, { t: performance.now(), r: null });
+          el.__v9lit = false; el.classList.remove("is-reading");
+        } else if(!has && el.__v9lit){                /* the engine cleared it */
+          el.__v9lit = false; wants.delete(el);
+        }
+      });
+      guard(hlTick);
+    }).observe(root, { subtree:true, attributes:true, attributeFilter:["class"] });
+  });
+  const hlWords = new Set();                        /* the words lit by this section (.v9-hl) */
+  function subjects(){
+    const st = stageEl(); if(!st) return [];
+    const out = [...st.querySelectorAll(".rv-stage .rv-bub b")];
+    const sc = st.querySelector(".cb-scene.pz:not(.nb-ghost) .cb-cap.nb-two");
+    if(sc && sc.querySelector(".nb-line2 .cb-slot.is-same")) out.push(...sc.querySelectorAll(".cb-slot .cb-slot-w"));
+    return out;
+  }
+  function hlTick(){
+    const now = sayingNow(), want = new Set();
+    wants.forEach((w, el) => {
+      if(!el.isConnected || off(el)){ wants.delete(el); if(el.__v9lit) litRead(el, false); return; }
+      if(!w.r && HL && HL.t0 >= w.t - 60) w.r = HL;                 /* the clip asked for with it (or the next one) */
+      if(w.r && w.r !== HL){ wants.delete(el); if(el.__v9lit) litRead(el, false); return; }   /* a newer clip: done */
+      let on = false;
+      if(now && w.r === now.r){
+        const k = norm(el.matches(".rv-bub") ? (el.querySelector("b") || el).textContent : el.textContent);
+        on = (now.r.words.has(k)) ? now.word === k : now.inClip;
+      }
+      if(el.matches(".rv-bub")){                    /* a bubble shows it on its word (it pops out while marked: never toggle that) */
+        if(el.__v9lit) litRead(el, false);
+        const b = el.querySelector("b"); if(on && b) want.add(b);
+      } else if(on !== !!el.__v9lit) litRead(el, on);
+    });
+    if(now && now.word) subjects().forEach(b => { if(norm(b.textContent) === now.word && shown(b)) want.add(b); });
+    hlWords.forEach(b => { if(!want.has(b)){ b.classList.remove("v9-hl"); hlWords.delete(b); } });
+    want.forEach(b => { if(!hlWords.has(b)){ b.classList.add("v9-hl"); hlWords.add(b); } });
+  }
+  (function loop(){ guard(hlTick); requestAnimationFrame(loop); })();
+
   guard(function(){
     if(typeof play !== "function" || play.__sme3) return;
     const _play = play;
@@ -24943,13 +25668,23 @@ boot();
   const FIRE_MS = 4200, FIRE_STEP = 105;
   const strips = {};
   const fireStrip = (fs)=>{ if(!strips[fs.strip]){ const im = new Image(); im.decoding = "async"; im.src = fs.strip; strips[fs.strip] = im; } return strips[fs.strip]; };
-  function fireThenGo(s, key){
+  /* [v9-pose4] the user 2026-12-30 («लास्ट वाले फ्रेम पे रुक जाए … ताकि वो इमेजेस गायब ना हो»): every sprite now ends on its
+     last frame and stays there: the canvas stops on it, then the page's picture itself becomes that frame (data.fire_sprite.end)
+     and the canvas goes. (Before, the canvas played on to the end and the picture under it was hidden, so the page-turn copy,
+     which cannot copy a canvas's pixels, showed an empty board.) A looping sprite (the fire) ends on the last frame of its
+     last whole loop. then (optional): what to do once it is done in place of the → (G5, G9, G4: wait for the voice). */
+  const fireEnd = (fs)=> fs.end ? fireStrip({ strip:fs.end }) : null;
+  function fireThenGo(s, key, then){
     const fs = s.data.fire_sprite, live = ()=> state.slideStart + ":" + state.mountSeq === key;
     const sc = document.querySelector("#stage .cb-scene.pz:not(.nb-ghost)"), p = sc && picOf(sc), img = p && p.querySelector("img");
-    const go = ()=>{ if(!live()) return; const b = document.getElementById("navBtn"); if(b && typeof b.onclick === "function") b.onclick(); };
+    const go = ()=>{ if(!live()) return; if(then){ guard(then); return; } const b = document.getElementById("navBtn"); if(b && typeof b.onclick === "function") b.onclick(); };
     const strip = fireStrip(fs), MS = fs.ms || FIRE_MS, STEP = fs.step || FIRE_STEP;
+    fireEnd(fs);
     if(fs.sfx && SFX[fs.sfx]) guard(()=> SFX[fs.sfx]());
-    if(!img || reduce() || !strip.complete || !strip.naturalWidth){ setTimeout(go, reduce() ? 1200 : MS); return; }
+    if(!img || reduce() || !strip.complete || !strip.naturalWidth){
+      if(img && fs.end) setTimeout(()=>{ if(live()) img.src = fs.end; }, reduce() ? 0 : MS - STEP);   /* still its last frame */
+      setTimeout(go, reduce() ? 1200 : MS); return;
+    }
     if(getComputedStyle(p).position === "static") p.style.position = "relative";
     const cv = document.createElement("canvas"), cx = cv.getContext("2d");
     cv.className = "v9-fire"; cv.setAttribute("aria-hidden", "true");
@@ -24976,16 +25711,30 @@ boot();
       cx.globalAlpha = 1; cx.globalCompositeOperation = "source-over";
     };
     place(); draw(0); img.style.visibility = "hidden";   /* same picture (frame 0): the switch does not show */
-    const t0 = performance.now();
+    const t0 = performance.now(), L = SEQ.length;
+    const F_END = LOOP ? Math.max(1, Math.floor(MS / STEP / L)) * L - 1 : L - 1;   /* [v9-pose4] the frame it stops on */
+    let still = false;
+    const settle = ()=>{                                 /* the picture becomes the last frame; then the canvas goes */
+      const end = fireEnd(fs);
+      const swap = ()=>{ if(!cv.isConnected || !img.isConnected || !live()) return; img.style.visibility = ""; cv.remove(); still = true; };
+      if(!end){ still = true; return; }                  /* no picture of it: the canvas stays on the last frame */
+      img.src = fs.end;
+      (img.decode ? img.decode() : Promise.resolve()).then(swap, swap);
+    };
     (function tick(now){
       if(!cv.isConnected || !img.isConnected){ return; }
       if(state.mountSeq + "" !== key.split(":")[1]){ cv.remove(); img.style.visibility = ""; return; }
-      place(); draw((now - t0) / STEP);
+      const f = (now - t0) / STEP;
+      place(); draw(Math.min(f, F_END));
+      if(f >= F_END){ guard(settle); return; }
       requestAnimationFrame(tick);
     })(t0);
-    setTimeout(go, MS);
+    (function goWhenStill(){                             /* on at MS, once the picture is the last frame (0.8 s grace) */
+      if(!live()) return;
+      if(still || performance.now() - t0 > MS + 800) go(); else setTimeout(goWhenStill, 60);
+    })();
   }
-  guard(function(){ (CARD.slides || []).forEach(x => { if(x.data && x.data.fire_sprite) fireStrip(x.data.fire_sprite); }); });
+  guard(function(){ (CARD.slides || []).forEach(x => { if(x.data && x.data.fire_sprite){ fireStrip(x.data.fire_sprite); fireEnd(x.data.fire_sprite); } }); });
 
   function runReward(s, done){
     const sc = document.querySelector("#stage .cb-scene.pz:not(.nb-ghost)");
@@ -25025,10 +25774,21 @@ boot();
     setNavActive = function(on){
       const s = slideNow(), key = state.slideStart + ":" + state.mountSeq;
       if(on && s && s.data && s.data.fire_sprite){       /* D1, G2: never a Next; the sprite plays, then on by itself */
-        if(shownKey !== key){ shownKey = key; guard(()=> fireThenGo(s, key)); }
+        if(shownKey !== key){
+          shownKey = key;
+          const args = arguments, self = this;   /* [v9-pose4] G5, G9, G4 (auto_next): after the sprite, wait for the voice */
+          const then = s.data.auto_next ? ()=>{ autoKey = key; autoGo(key, ()=>{ autoNext = key; _sna.apply(self, args); }); } : null;
+          guard(()=> fireThenGo(s, key, then));
+        }
         return;
       }
       if(on && autoKey === key && autoNext !== key) return;   /* auto_next pages: no → while it moves on by itself */
+      if(on && s && s.data && s.data.auto_next && !REWARD[s.id] && shownKey !== key){   /* [v9-next-teach] T3: no reward, on by itself */
+        shownKey = key; autoKey = key;
+        const args = arguments, self = this;
+        autoGo(key, ()=>{ autoNext = key; _sna.apply(self, args); });
+        return;
+      }
       if(on && s && REWARD[s.id] && shownKey !== key){
         if(holdKey === key) return;              /* already playing: Next comes when it ends */
         holdKey = key;
@@ -25057,6 +25817,13 @@ boot();
       const car = pl >= 0 ? sc.querySelector('.cb-car[data-key="' + d.planks[pl].bin + '"]') : null;
       const seat = car && car.querySelector(".cb-seat.is-empty");
       if(!tile || !seat) return;
+      /* [v9-ghost] the same ghost as every other drag hint (ghost_v9.js): the card's see-through copy and the hand together */
+      if(window.V9GH && typeof V9GH.fly === "function"){
+        seat.classList.add("v9-demo-target");
+        const run = V9GH.fly(tile, seat, { dur:2600 });
+        if(run){ run.done.then(()=> seat.classList.remove("v9-demo-target")); return; }
+        seat.classList.remove("v9-demo-target");
+      }
       const z = sc.getBoundingClientRect().width / sc.offsetWidth || 1, sr = sc.getBoundingClientRect();
       const a = tile.getBoundingClientRect(), b = seat.getBoundingClientRect();
       const ghost = tile.cloneNode(true);
@@ -25126,20 +25893,9 @@ boot();
     M.__sme3 = true;
   });
 
-  /* ------------------------------------------------------------------ 5. busy: while a line plays the cards cannot be tapped
-     (the engine's vo-lock, by its owner's ruling with no look on the whole board). A tap in that time now gets a quiet
-     answer on the ONE card it touched: a small dip and three dots — "wait, the voice is talking". */
-  const busy = ()=> (typeof isPlaying !== "undefined" && isPlaying) || (typeof state !== "undefined" && (state.locked || state.revealing || state.demoRunning));
-  document.addEventListener("pointerdown", (e)=> guard(()=>{
-    if(!busy()) return;
-    const st = stageEl(); if(!st) return;
-    const hit = [...st.querySelectorAll(".cb-opts .cb-opt:not(.cb-out), .rv-pic")].find(el => {
-      const r = el.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-    });
-    if(!hit || hit.classList.contains("v9-wait")) return;
-    hit.classList.add("v9-wait");
-    setTimeout(()=> hit.classList.remove("v9-wait"), 900);
-  }), { capture:true, passive:true });
+  /* ------------------------------------------------------------------ 5. (removed, [v9-ready] the user 2026-12-30 «जब तक वो
+     क्लिकेबल नहीं है तब तक वो ऐसे बिहेव ना करे कि वो क्लिकेबल है … माउस ओवर या क्लिक करूँ … तब तक वो कुछ ना हो»): a tap on a card
+     while it could not be answered used to make that card dip («wait»). Now nothing at all happens - see swr_qa_v9.js [v9-ready]. */
 })();
 
 /* ============================================================== [v9-swr] SWFITY-RUN's QA-passed speaker triggers, for this lesson
@@ -25372,6 +26128,49 @@ window.__s03Inherit = function(w, old){ try{ Object.keys(old).forEach(k => { try
   document.addEventListener("touchstart", gate, {capture:true, passive:false});
 })();
 
+/* ==== [v9-ready] the user 2026-12-30 «जब मेरा वॉइस ओवर चल रहा है तो किसी भी आइटम … ऑप्शन पे मैं क्लिक करूँ … माउस ओवर वगैरह कुछ भी
+   करूँ जब तक वो … क्लिकेबल नहीं है तब तक वो ऐसे बिहेव ना करे कि वो क्लिकेबल है … वॉइस ओवर ख़त्म होता है तो … जैसा वो चल रहा है वैसा
+   चले». body.vo-lock ([s03-vo-lock-all]) covers only the moments a clip is actually sounding. But the engine also refuses an answer
+   between the clips of a chain (prompt → its word → each card read, 220 ms apart), while the page opens, while a wrong card flies
+   back (state.revealing), during a demo (state.demoRunning) and after the right answer (state.locked). In those moments a card
+   could still be PICKED UP (makeDraggable lifts it and lets it follow the mouse, then drops it back: it looked clickable and did
+   nothing). Now body.v9-busy is on for every one of them, and the answer cards then take no pointer at all (swr_qa_v9.css): no
+   hover, no press, no pick-up, the arrow cursor. It goes off 0.4 s after the last voice of the page went quiet (the chain's own
+   gaps are shorter), when the engine is taking answers again. The teaching pages' picture reacts only while it glows (.can-tap).
+   Never on the card game's page (GM). A card already in the child's hand (.dragging) is never dropped by this. ==== */
+(function(){
+  "use strict";
+  const QUIET = 400, NOVOICE = 6000;
+  let seq = -1, heard = false, quietAt = 0, mountAt = 0, was = null;
+  const loud = ()=>{
+    if(typeof isPlaying === "undefined" || !isPlaying) return false;
+    let dur = 0;
+    try{ if(currentVoiceSource && currentVoiceSource.buffer) dur = currentVoiceSource.buffer.duration;
+         else if(currentAudio && isFinite(currentAudio.duration)) dur = currentAudio.duration; }catch(e){}
+    return (typeof _voStart === "undefined") || (Date.now() - _voStart) < (dur ? dur * 1000 + 1500 : 20000);
+  };
+  function busyNow(){
+    if(typeof state === "undefined" || typeof CARD === "undefined") return false;
+    const s = CARD.slides[state.idx];
+    if(!s || s.type === "IFRAME_GAME") return false;
+    const sc = document.querySelector("#stage .cb-scene.pz:not(.nb-ghost)");
+    if(!sc) return false;
+    const now = Date.now();
+    if(state.mountSeq !== seq){ seq = state.mountSeq; heard = false; quietAt = 0; mountAt = now; }
+    const l = loud();
+    if(l){ heard = true; quietAt = 0; } else if(!quietAt) quietAt = now;
+    if(l || state.locked || state.revealing || state.demoRunning) return true;
+    if(sc.querySelector(".nb-wait, .nb-pop") || document.querySelector("#phaseGate.show")) return true;
+    return heard ? (now - quietAt < QUIET) : (now - mountAt < NOVOICE);
+  }
+  function tick(){
+    let b = false;
+    try{ b = busyNow(); }catch(e){}
+    if(b !== was){ was = b; document.body.classList.toggle("v9-busy", b); }
+  }
+  setInterval(tick, 60);
+})();
+
 /* ============================================================== [v9-cover-panda] the cover's panda (see cover_panda_v9.css).
    One timeline like cover mockup 1 «झाँककर उठाना» (5.3 s), then an idle loop: left, middle, right, middle, each held 1.5 s,
    a blink every 3.3 s, the word looked at a little bigger. It runs only while the cover shows (body.is-start), and with
@@ -25512,6 +26311,99 @@ window.__s03Inherit = function(w, old){ try{ Object.keys(old).forEach(k => { try
     shown.then(() => Promise.race([pics, new Promise(r => setTimeout(r, 4000))]))
       .then(() => { if(!started && frozen == null && onCover()) run(); });
   }catch(e){ try{ console.warn("[v9-cover-panda]", e && e.message); }catch(_){} }
+})();
+
+/* ============================================================== [v9-bgm2] which music plays where (the user 2026-12-30).
+   «कार्ड वाला गेम … उसमें जो बैकग्राउंड म्यूजिक है वो ये वाला यूज हो … वॉल्यूम 28% … कवर पेज में … 15%»:
+     the cover            → bgm_cute_cats (art_src/bgm_cute_cats_src.mp3, the user's «andriih-cute-cats-pets-logo»), 15 %
+     the card game page   → bgm_cute_cats, 28 %, from its start when the game's page opens
+     every other page     → the shell's own bgm_standard_2 at its own 14 %, as before
+     the end screen       → no music (the shell's bgmStop, as before).
+   game_jodi.html is NOT touched: the music is the lesson shell's, playing under the game's iframe. This only chooses
+   the shell's track and level. The shell keeps doing the rest with its own code: the step-down while one of its voices
+   speaks, mute, tab-away pause, the stop on the end screen. Each track is its own <audio> element through the voice
+   AudioContext (a gain node), as the shell does, since a media element can be wired to Web Audio only once.
+   Browsers allow sound only after a tap. So the cover music starts with the page when the browser allows it, and
+   otherwise on the child's first tap on the cover. */
+(function(){
+  "use strict";
+  const guard = (f)=>{ try{ return f(); }catch(e){} };
+  if(typeof bgmUpdate !== "function" || typeof bgmStart !== "function" || window.__v9bgm) return;
+  window.__v9bgm = true;
+
+  const CATS = "bgm_cute_cats", STD = BGM_ID;            // STD = "bgm_standard_2"
+  const VOL = { cover: 0.15, game: 0.28, lesson: BGM_VOL }; // lesson = the shell's own 0.14
+  const tracks = {};                                       // id → { el, gain }
+  let started = false, mode = null;
+
+  const make = (id)=>{
+    if(tracks[id]) return tracks[id];
+    const el = new Audio("assets/Audio/" + id + "." + AUDIO_EXT); el.loop = true; el.preload = "auto";
+    let gain = null;
+    const c = _resumeVoiceAudio();
+    if(c && c.createMediaElementSource){
+      try{ const s = c.createMediaElementSource(el); gain = c.createGain(); gain.gain.value = 0;
+           s.connect(gain); gain.connect(c.destination); }catch(e){ gain = null; }
+    }
+    if(!gain) el.volume = 0;
+    return (tracks[id] = { el, gain });
+  };
+  const fadeOut = (t)=>{
+    if(t.gain){ const c = t.gain.context, g = t.gain.gain;
+      try{ g.cancelScheduledValues(c.currentTime); g.setValueAtTime(g.value, c.currentTime); g.linearRampToValueAtTime(0, c.currentTime + 0.3); }catch(e){ g.value = 0; } }
+    else guard(()=>{ t.el.volume = 0; });
+    setTimeout(()=>{ if(t.el !== _bgm) guard(()=> t.el.pause()); }, 320);
+  };
+  /* the shell's _bgm / _bgmGain / BGM_VOL now point at the chosen track; bgmUpdate() does the rest */
+  const use = (id, vol, fromStart)=>{
+    const t = make(id);
+    if(_bgm && _bgm !== t.el){ const old = Object.values(tracks).find(o => o.el === _bgm); if(old) fadeOut(old); }
+    if(fromStart && _bgm !== t.el) guard(()=>{ t.el.currentTime = 0; });
+    _bgm = t.el; _bgmGain = t.gain; BGM_ID = id; BGM_VOL = vol;
+    bgmUpdate();
+  };
+
+  /* Play: the lesson's own music from here on (the shell's bgmStart then turns it on, inside the tap) */
+  const _start = bgmStart;
+  window.bgmStart = function(){
+    started = true; mode = "lesson";
+    guard(()=> use(STD, VOL.lesson));
+    /* the game's track gets its play() inside this tap too, silent, so a phone lets it sound later without a tap */
+    guard(()=>{ const t = tracks[CATS]; if(t && t.el.paused){ const p = t.el.play(); if(p && p.then) p.then(()=>{ if(t.el !== _bgm) t.el.pause(); }, ()=>{}); } });
+    return _start.apply(this, arguments);
+  };
+
+  const want = ()=>{
+    const b = document.body;
+    if(!started && b.classList.contains("is-start")) return b.classList.contains("loaded") ? "cover" : null;
+    const s = (typeof state !== "undefined" && CARD.slides) ? CARD.slides[state.idx] : null;
+    if(!s || s.type === "CELEBRATION") return null;   // the end screen: the shell's bgmStop
+    return s.type === "IFRAME_GAME" ? "game" : "lesson";
+  };
+  const tick = ()=> guard(()=>{
+    const m = want();
+    if(m === mode) return;
+    mode = m;
+    if(m === "cover"){ use(CATS, VOL.cover); _bgmOn = true; bgmUpdate(); }
+    else if(m === "game"){ use(CATS, VOL.game, true); _bgmOn = true; bgmUpdate(); }
+    else if(m === "lesson") use(STD, VOL.lesson);      // on only if Play turned it on (as before)
+  });
+  setInterval(tick, 150); tick();
+
+  /* unmute: the music comes back at once (the shell's setMuted only silences it; the shell brought it back with the
+     next voice, and the card game's page has none of the shell's voices) */
+  if(typeof setMuted === "function"){
+    const _mute = setMuted;
+    window.setMuted = function(){ const r = _mute.apply(this, arguments); guard(bgmUpdate); return r; };
+  }
+
+  /* a refused start (no tap yet) gets its play() on the first tap */
+  ["pointerdown", "touchend", "keydown", "click"].forEach(ev => document.addEventListener(ev, ()=> guard(()=>{
+    tick();
+    if(_bgmOn && _bgm && _bgm.paused && !document.hidden){ _resumeVoiceAudio(); bgmUpdate(); }
+  }), true));
+
+  window.V9BGM = { tracks, mode: ()=> mode, VOL };   // for checks
 })();
 
 
