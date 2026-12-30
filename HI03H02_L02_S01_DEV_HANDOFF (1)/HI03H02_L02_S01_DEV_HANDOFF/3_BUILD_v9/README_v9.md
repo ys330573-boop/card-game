@@ -283,3 +283,24 @@ round the letters and their block together (four drop-shadows) and a soft shadow
   This overrides "Next appears on every guided page" (SME r3) for these four pages only.
 - Checked: G5 → T5 → G4 → G9 → the game, each moving on ~8 s after the right answer, options still on screen; G4 with three
   wrong taps (Hint 3) then the right one moves on too; no Next shown; no errors; `game_jodi.html` unchanged.
+
+**`[v9-ra]` the read-along: one word at a time, only where the voice reads the screen (the user, 2026-12-30: «कोई भी वर्ड
+कभी भी हाइलाइट हो जा रहा है … ग्लिच … जैसे मेरे रेपो में … वन बाय वन … वही सेंटेंस हाइलाइट हो जिसका वॉइस ओवर हो … जैसे वॉइस
+ओवर में डर आ रहा है … उस टाइम हाइलाइट हो रहा है»)**: `layer/sme3_v9.js` section 1, rewritten after SWFITY-RUN's read-along
+(its ref_layer.js READ-ALONG and `[s03-ra-fix]`). Before, every word the voice said lit EVERY on-screen word equal to it, for at
+least 420 ms, overlapping: hint 2 «…जो डर जैसा ही एहसास बताए» lit the sentence's «डर», hint 3 «भय पर टैप कीजिए» the answer card.
+Now one word is lit at a time, for its own stretch (`CARD.vo_cues`), on the clip's own clock (its Web Audio source's start +
+output latency). A stretch of the voice that reads a line on the screen (3+ words in a row of one sentence) lights that line's
+words in order - the question's sentence on line 1, the right answer's new sentence on line 2; a line that is 80 %+ the
+screen's own words lights the n-th of a word on the n-th; a word merely mentioned lights nothing. Checked over the whole
+lesson: the only words lit are the sentences of T3, G5, T5, G4, G9, in order; the teaching pages and the word boards (T1-T4,
+D1, G1-G8) light nothing, as in the repo, because their lines only mention the words on the screen.
+
+**`[s03-vo-lock-all]` nothing on the stage answers while a voice plays (the user, 2026-12-30: «जैसे मेरे रेपो में जब वीओ चल रहा
+होता है तो कोई भी बटन एक्टिव नहीं रहता … माउस ओवर … उसी तरीके से बिहेव करे»)**: `layer/swr_qa_v9.js` (SWFITY-RUN's capture-phase
+gate, copied: a press that starts on the stage while a voice plays is swallowed; the speaker, Next and the mascot stay
+reachable; never longer than the clip + 1.5 s) and `layer/swr_qa_v9.css` (body.vo-lock: the answer cards and the teaching
+pages' picture take no pointer - no tap, no drag, no hover, the arrow cursor - pointer-events only, they look the same, as the
+repo rules). The speaker (grey, spk-busy) and Next (grey, no pulse, hi03-vo) were already as in the repo. Not on the game page.
+Checked: G1 (cards dead during the hint voice, a tap on the right card there does not count), T1 (the picture dead during the
+question; during a speaker replay Next grey, no pulse, a tap on it does nothing; back after the voice), and a full lesson run.

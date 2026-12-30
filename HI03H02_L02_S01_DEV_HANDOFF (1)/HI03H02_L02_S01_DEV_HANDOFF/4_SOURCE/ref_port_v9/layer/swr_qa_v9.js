@@ -189,3 +189,41 @@ window.__s03Inherit = function(w, old){ try{ Object.keys(old).forEach(k => { try
     }catch(e){}
   }, 250);
 })();
+
+/* ==== [s03-vo-lock-all] copied from SWFITY-RUN _build/ref_s01/ref_layer.js (user 2026-12-15 «जब भी VO चलता है (idle repeat भी),
+   ड्रैग/टैप वाले कार्ड जैसे हैं वैसे ही रहें, बस ड्रैग और क्लिक न हों - हमेशा»); here for the user 2026-12-30 «जैसे मेरे रेपो में जब वीओ
+   चल रहा होता है तो कोई भी बटन एक्टिव नहीं रहता … उसी तरीके से बिहेव करे». One capture-phase gate for the whole stage: while a voice
+   plays, a press that STARTS on a stage element is swallowed (pointerdown / mousedown / touchstart and the same press's click).
+   Nothing visual changes. Kept reachable: the replay chips, Next (it has its own grey state), the mascot. One decision per press,
+   made at pointerdown. Safety: the lock never outlives the clip's own length + 1.5 s (20 s if that is unknown), so a stalled
+   clip can't leave a dead screen. [v9-swr]: #navBtn named in FREE; never on the card game's page (GM). ==== */
+(function(){
+  "use strict";
+  const FREE = ".audio-chip, .tut-audio, .nav-btn, #navBtn, .mascot-wrap, .sg-vo, .start-gate";
+  const onGame = ()=>{ try{ const s = CARD.slides[state.idx]; return !!(s && s.type === "IFRAME_GAME"); }catch(e){ return false; } };
+  function voLive(){
+    if(typeof isPlaying === "undefined" || !isPlaying) return false;
+    let dur = 0;
+    try{
+      if(currentVoiceSource && currentVoiceSource.buffer) dur = currentVoiceSource.buffer.duration;
+      else if(currentAudio && isFinite(currentAudio.duration)) dur = currentAudio.duration;
+    }catch(e){}
+    const cap = dur ? dur * 1000 + 1500 : 20000;
+    return (typeof _voStart === "undefined") || (Date.now() - _voStart) < cap;
+  }
+  let dec = 0, at = 0;                     // 0 none · 1 allow · 2 block
+  function decide(e){
+    const t = e.target;
+    if(!t || !t.closest || !t.closest("#stage") || t.closest(FREE) || onGame()) return 1;
+    return voLive() ? 2 : 1;
+  }
+  function gate(e){
+    const now = Date.now();
+    let d;
+    if(e.type === "pointerdown" || !dec || now - at > (e.type === "click" ? 1500 : 400)){ d = decide(e); if(e.type === "pointerdown" || e.type === "touchstart"){ dec = d; at = now; } }
+    else d = dec;
+    if(d === 2){ e.stopImmediatePropagation(); if(e.cancelable) e.preventDefault(); }
+  }
+  ["pointerdown","mousedown","click"].forEach(t => document.addEventListener(t, gate, true));
+  document.addEventListener("touchstart", gate, {capture:true, passive:false});
+})();

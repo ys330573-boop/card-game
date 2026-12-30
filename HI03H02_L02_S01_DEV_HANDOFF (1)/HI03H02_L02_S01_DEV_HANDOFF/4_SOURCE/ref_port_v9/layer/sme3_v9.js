@@ -1,5 +1,6 @@
 /* ============================================================== [sme-r3] the SME's third review (Synonyms_Developer_Handoff, 2026-12-28)
-   1. VO ↔ text: each word on the screen pulses while the voice says it (CARD.vo_cues, estimated by vo_cues.py at build time)
+   1. VO ↔ text: the word being said lights, one at a time, only where the voice reads the screen ([v9-ra], 2026-12-30;
+      CARD.vo_cues, estimated by vo_cues.py at build time)
    2. (removed: the «चित्र पर टैप कीजिए।» pill, the user 2026-12-29)
    3. the reward: on G1 G2 G7 G6 G3 G8 G5 G9 (T5, G4: the chime only) a short picture animation + a soft sound AFTER the
       correct voice line, then Next appears (Next is held while it plays)
@@ -16,51 +17,131 @@
   const stageEl = ()=> document.getElementById("stage");
   const norm = (s)=> String(s || "").replace(/[।,!?.:;"“”‘’'()\s\u200c\u200d]/g, "");
 
-  /* ------------------------------------------------------------------ 1. the spoken word pulses */
+  /* ------------------------------------------------------------------ 1. the spoken word lights: read-along [v9-ra]
+     The user 2026-12-30: «कोई भी वर्ड कभी भी हाइलाइट हो जा रहा है … ग्लिच … जैसे मेरे रेपो में हो रहा है, वन बाय वन … वही
+     सेंटेंस हाइलाइट हो जिसका वॉइस ओवर हो … जैसे वॉइस ओवर में डर आ रहा है … उस टाइम हाइलाइट हो रहा है». Before, every word the
+     voice said lit EVERY on-screen word equal to it, for at least 420 ms, overlapping: a hint «…जो डर जैसा ही एहसास बताए» lit
+     the sentence's «डर», «भय पर टैप कीजिए» lit the answer card. Now as SWFITY-RUN's read-along (its ref_layer.js READ-ALONG,
+     [s03-ra-fix]), on this lesson's mixed lines («यह वाक्य सुनिए। <the sentence> डर की जगह …»):
+       - ONE word is lit at a time, for exactly its own stretch of the clip (CARD.vo_cues, vo_cues.py), on the clip's own clock
+         (the moment its Web Audio source starts + the output latency; an <audio> fallback: its currentTime);
+       - a stretch of the voice that READS a line on the screen (3 or more words in a row of one sentence, or a whole short
+         line) lights that line's words, one by one, in order: the line that matches it longest (the child's line 2 once its
+         word is in; the first line on a tie);
+       - a line that is mostly the screen's own words (80 %, counting repeats) lights the n-th «के» said on the n-th «के» shown;
+       - anything else, a word merely mentioned (a prompt, a hint, a praise), lights nothing.
+     The look: .v9-say (sme3_v9.css), orange only. */
   const SEL = ".rv-bub b, .cb-w, .cb-ow, .cb-slot-w, .v9w";
-  function targets(word){
-    const st = stageEl(); if(!st) return [];
-    let all = [...st.querySelectorAll(SEL)].filter(e => norm(e.textContent) === word && e.getClientRects().length &&
-      !e.closest(".cb-opt.cb-out, .nb-ghost, .nb-turn, .rv-seq-hidden"));
-    /* a word that is in the sentence pulses there only (not on an answer card that happens to carry the same word) */
-    const inSent = all.filter(e => e.closest(".cb-sent"));
-    if(inSent.length) all = inSent;
-    /* a sentence page has the sentence twice: line 1 (as it was) and line 2 (the child's). Line 2 once its word is in */
-    const two = all.filter(e => e.closest(".nb-line2")), one = all.filter(e => e.closest(".nb-line1"));
-    const filled = !!(st.querySelector(".nb-line2 .cb-slot.is-same"));
-    if(two.length && one.length) all = all.filter(e => !(filled ? e.closest(".nb-line1") : e.closest(".nb-line2")));
-    /* the replacement word said once it is in: the original word on line 1 lights up with it (both words, the SME) */
-    if(filled && all.some(e => e.closest(".nb-line2 .cb-slot"))){
-      const orig = st.querySelector(".nb-line1 .cb-slot-w");
-      if(orig && all.indexOf(orig) < 0) all.push(orig);
+  function shown(el){
+    if(!el.isConnected || !el.getClientRects().length) return false;
+    if(el.closest(".cb-opt.cb-out, .nb-ghost, .nb-turn, .rv-seq-hidden")) return false;
+    for(let n = el; n && n.id !== "stage"; n = n.parentElement){
+      const cs = getComputedStyle(n);
+      if(cs.visibility === "hidden" || cs.display === "none" || parseFloat(cs.opacity) < 0.15) return false;
     }
-    return all;
+    return true;
   }
-  function pulse(el, ms){
-    el.classList.remove("v9-say"); void el.offsetWidth; el.classList.add("v9-say");
-    clearTimeout(el.__v9say); el.__v9say = setTimeout(()=> el.classList.remove("v9-say"), ms);
-    /* the user 2026-12-29: only the orange colour, nothing moves */
+  /* the words on the screen, in reading order, grouped by line: a sentence (.cb-sent) or a bubble is one group, any other
+     word (a card, a label) a group of its own */
+  function groups(){
+    const st = stageEl(); if(!st) return [];
+    const box = new Map(), out = [];
+    [...st.querySelectorAll(SEL)].forEach(el => {
+      const k = norm(el.textContent);
+      if(!k || !shown(el)) return;
+      const b = el.closest(".cb-sent, .rv-bub");
+      if(!b){ out.push([{ el, k }]); return; }
+      if(!box.has(b)){ const g = []; box.set(b, g); out.push(g); }
+      box.get(b).push({ el, k });
+    });
+    return out;
   }
+  function makePlan(list){
+    const W = list.map(c => norm(c[0])), n = W.length, plan = new Array(n).fill(null), G = groups();
+    /* the stretches of the voice that read a line */
+    const runs = [];
+    G.forEach((g, gi) => {
+      if(g.length < 2) return;
+      for(let i = 0; i < n; i++) for(let j = 0; j < g.length; j++){
+        if(W[i] !== g[j].k || (i > 0 && j > 0 && W[i - 1] === g[j - 1].k)) continue;      /* only where a run starts */
+        let m = 0; while(i + m < n && j + m < g.length && W[i + m] === g[j + m].k) m++;
+        if(m >= Math.min(3, g.length)) runs.push({ i, j, m, gi });
+      }
+    });
+    runs.sort((a, b) => b.m - a.m || a.gi - b.gi || a.i - b.i);
+    runs.forEach(r => {
+      for(let x = 0; x < r.m; x++) if(plan[r.i + x]) return;
+      for(let x = 0; x < r.m; x++) plan[r.i + x] = G[r.gi][r.j + x].el;
+    });
+    if(plan.some(Boolean)) return plan;
+    /* a line that reads the screen: the n-th of a word on the n-th */
+    const have = {}; [].concat(...G).forEach(x => (have[x.k] = have[x.k] || []).push(x.el));
+    const seen = {}; let hit = 0;
+    const nth = W.map(k => { const c = seen[k] = (seen[k] || 0) + 1, e = (have[k] || [])[c - 1] || null; if(e) hit++; return e; });
+    return (n && hit / n >= 0.8) ? nth : plan;
+  }
+  /* the clip's own clock: when its Web Audio source really starts (stamped here, for every source) */
+  guard(function(){
+    const P = window.AudioBufferSourceNode && AudioBufferSourceNode.prototype;
+    if(!P || P.start.__v9ra) return;
+    const _start = P.start;
+    P.start = function(when){
+      try{ const c = this.context;
+        this.__v9At = performance.now() + ((when && when > c.currentTime) ? (when - c.currentTime) * 1000 : 0)
+                      + ((c.baseLatency || 0) + (c.outputLatency || 0)) * 1000; }catch(e){}
+      return _start.apply(this, arguments);
+    };
+    P.start.__v9ra = true;
+  });
+  function raClear(){ document.querySelectorAll(".v9-say").forEach(e => { if(!e.closest(".card")) e.classList.remove("v9-say"); }); }
   let cueRun = 0;
   function armCues(src){
-    const id = String(src || "").replace(/^.*\//, "").replace(/\.[a-z0-9]+$/i, "");
+    const id = String(src || "").replace(/[?#].*$/, "").replace(/^.*\//, "").replace(/\.[a-z0-9]+$/i, "");
     const list = CUES[id];
     const run = ++cueRun;
+    guard(raClear);
     if(!list || !list.length) return;
-    const gen = (typeof _audioGen !== "undefined") ? _audioGen : 0, seq = state.mountSeq;
-    let t0 = 0, k = 0;
+    const gen = (typeof _audioGen !== "undefined") ? _audioGen : 0, seq = state.mountSeq, t0 = performance.now();
     const alive = ()=> run === cueRun && (typeof _audioGen === "undefined" || _audioGen === gen) && state.mountSeq === seq;
+    const heard = ()=>{
+      try{
+        const s = (typeof currentVoiceSource !== "undefined") && currentVoiceSource;
+        if(s && s.__v9At != null) return performance.now() - s.__v9At;
+        const a = (typeof currentAudio !== "undefined") && currentAudio;
+        if(a && !a.paused && a.currentTime > 0) return a.currentTime * 1000;
+      }catch(e){}
+      return null;
+    };
+    let plan = null, cur = -1, litEl = null, began = false;
+    const light = (el)=>{
+      if(litEl === el) return;
+      if(litEl) litEl.classList.remove("v9-say");
+      litEl = (el && el.isConnected) ? el : null;
+      if(litEl) litEl.classList.add("v9-say");
+    };
     (function tick(){
-      if(!alive()) return;
-      const started = (typeof currentVoiceSource !== "undefined" && currentVoiceSource) || (typeof currentAudio !== "undefined" && currentAudio);
-      if(!t0){ if(started) t0 = performance.now(); else { if(isPlaying) requestAnimationFrame(tick); return; } }
-      const el = performance.now() - t0;
-      while(k < list.length && list[k][1] <= el + 40){
-        const [w, a, b] = list[k++];
-        const ms = Math.max(420, Math.min(900, (b - a) + 220));
-        targets(w).forEach(e => pulse(e, ms));
+      if(!alive() || (began && !isPlaying) || (!began && !isPlaying && performance.now() - t0 > 3000)){ if(run === cueRun) light(null); return; }
+      const t = heard();
+      if(t != null && t >= 0){
+        began = true;
+        /* the word being said: from its start until the next word starts (a short pause keeps it lit, a long one does not) */
+        let i = -1;
+        for(let k = 0; k < list.length; k++){
+          const end = Math.min(k + 1 < list.length ? list[k + 1][1] : Infinity, list[k][2] + 150);
+          if(t >= list[k][1] && t < end){ i = k; break; }
+          if(t < list[k][1]) break;
+        }
+        if(i !== cur){
+          cur = i;
+          if(i >= 0){
+            /* planned when a word is due; again while nothing matched yet (the board may still be fading in as the voice
+               starts) or a planned word has been redrawn */
+            if(!plan || !plan.some(Boolean) || (plan[i] && !plan[i].isConnected)) plan = guard(()=> makePlan(list)) || new Array(list.length).fill(null);
+            light(plan[i] && shown(plan[i]) ? plan[i] : null);
+          } else light(null);
+        }
       }
-      if(k < list.length && isPlaying) requestAnimationFrame(tick);
+      requestAnimationFrame(tick);
     })();
   }
   guard(function(){

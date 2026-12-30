@@ -18,3 +18,11 @@ body.s03-spk-hold .stage:not(.quest) .audio-chip, body.s03-spk-hold .stage:not(.
    the wait for the first tap, the truck and the greeting - until the greeting is over, which is the moment Play comes up
    (#sgBtn.lt-play-shown, ref_layer.js). The cover's first tap is caught on window, so a tap on the grey speaker still starts it. */
 body.is-start:has(#sgBtn:not(.lt-play-shown)) .sg-vo{ pointer-events:none !important; cursor:default; opacity:.45; filter:grayscale(.75); }
+
+/* [s03-vo-lock-all] (SWFITY-RUN's ref_layer.js gate + its engine's vo-lock ruling, [v9-swr] the user 2026-12-30 «जैसे मेरे रेपो
+   में जब वीओ चल रहा होता है तो कोई भी बटन एक्टिव नहीं रहता … माउस ओवर … उसी तरीके से बिहेव करे»): while a voice plays
+   (body.vo-lock, set by the engine's setPlaying) this lesson's own pieces - the answer cards and the teaching pages' picture,
+   which the engine's list does not name - take no pointer at all: no tap, no drag, no hover, the arrow cursor. POINTER-EVENTS
+   ONLY, as the repo rules: they look exactly the same. A card being dragged keeps going. The speaker and Next keep their own
+   grey (spk-busy / hi03-vo); the mascot stays tappable, as in the repo. */
+body.vo-lock #stage .cb-opt:not(.dragging), body.vo-lock #stage .rv-pic{ pointer-events:none !important; }
