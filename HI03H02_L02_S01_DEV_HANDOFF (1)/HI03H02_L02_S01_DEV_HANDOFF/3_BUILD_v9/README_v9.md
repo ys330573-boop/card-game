@@ -454,3 +454,232 @@ page, 196 highlight samples, each within its own word's time, none without the v
   0.14 / 0.02 under voices, the cover track paused; game page → bgm_cute_cats from 0 s at 0.28, the other paused;
   end screen → both paused; the loop wraps at 25.4 s; mute / unmute; full run MOUNT 0..15, no page errors;
   game_jodi.html byte-identical.
+
+## [v9-d1-sme] D1: the new opening line, no option read-out (the SME 2026-12-31)
+- On-screen instruction (sme3_patches.py TEXT) and the first voice line are now «आइए देखते हैं समान अर्थ वाला शब्द चुनना कैसे है।»
+  (were «देखिए, सही शब्द कैसे चुनें।» / «पहले देखिए, यह कैसे करते हैं।»). The explanation (vo_d1_ghost) and summary are unchanged.
+- The new clip, assets_ref/Audio/vo_d1_prompt.ogg (port_v9.py copies it over the v8 clip of that name), is made by
+  art_src/make_vo_d1_prompt.py. **Voice: Microsoft hi-IN-SwaraNeural (edge-tts, rate -8%), not Leda.** Leda cannot be made on
+  this machine; the user chose another voice for now. To swap in a Leda take later, save it as that file (24 kHz mono WAV named
+  .ogg, like the other clips) and rebuild. The clip: 5.03 s, voice 0.24-4.52 s, -17.2 LUFS (the Leda lines: -16.4 to -19.6).
+- 4_SOURCE/_vo_script.json and card assets.audio_text carry the new text. vo_cues.py build() / build_spans() take an
+  `over_dir` (port_v9.py passes assets_ref/Audio), so a remade clip is timed from its new file, not the v8 one.
+- The «लकड़ी, अग्नि, कुर्सी» read-out is gone from D1's opening (now by [v9-no-optread], below, for every page).
+  The demo is now: the line → «आग» → explanation + hand → summary.
+- Checked: D1 plays vo_d1_prompt (5.0 s) → vo_w_aag → vo_d1_ghost → vo_d1_summary → G1, no option clips; the instruction
+  fits the header on one line; full run MOUNT 0..15, 54 LIT lines, no page errors; game_jodi.html byte-identical.
+
+## [v9-no-optread] no page reads its options out when it opens (the user 2026-12-31)
+- «पहले क्वेश्चन बोलता है, फिर उसके बाद ऑप्शन का एक एक करके व्यू आता है … मैं चाहता हूँ ऑप्शन का व्यू ना आए, वो हिंट स्क्रीन …
+  इनकरेक्ट वाले पे, वो उस पे ठीक है».
+- sme3_patches.lesson(): the cable modules' readOpts() (the opening read-out of every SWAP page T3, G5, T5, G4, G9 and every
+  PLANK_PICK page D1, G1, G2, G7, and nothing else) now goes straight on; PAIR_BRIDGE (G3, G8, G6) reads its cabins' words but
+  no longer its word tiles. (D1's own say_opts switch from [v9-d1-sme] is folded into this.)
+- Kept: the question; the page's own word(s) (PLANK_PICK «पेड़ / दोस्त / जंगल», PAIR_BRIDGE «चाँद, हवा, बादल» …); Hint 2's
+  walk over the options (pzWalk) after the 2nd wrong answer; Hint 3; a tap on a word.
+- Checked: each page's opening clips (D1 … G9) contain no option clip; G2 / G3 / G5 with wrong answers: Hint 1, Hint 2 reads
+  the options, Hint 3; full run MOUNT 0..15, 54 LIT lines, no page errors (pages 3-4 s shorter); game_jodi.html byte-identical.
+
+## [v9-hl-orange] highlights are orange only, like SWFITY-RUN (the user 2026-12-31)
+- «हाइलाइट होने पे वो रेड की थीम आ रही है, मतलब पर्पल होकर … केवल ऑरेंज ही दिखे हाइलाइट पे, जैसे मेरी रेपो में … सारे ऑप्शंस पे».
+  The cause: since 2026-12-29 a highlighted card kept its own purple edge and shadow and only its rim turned orange (orange over
+  purple read as red / pink); Hint 2's read-out (.pz-say, pzWalk) changed no colour at all, it only grew the card; the [v9-ghost]
+  copy kept the card's purple; and the swap pages' empty «?» stayed lavender under Hint 3.
+- sme3_v9.css: every highlighted piece (.is-reading, Hint 2 .pz-say, Hint 3 .is-nudge; options, the page's words, the seats)
+  now looks like SWFITY-RUN's (HI03H11_L01_S03) highlight: rim #FF8A00, fill #FFF1E0, 3D edge #F3C99A, ring rgba(255,138,0,.24),
+  no purple; it comes on at once (no .25s fade from purple); Hint 2 no longer grows the card and its word is orange as in
+  .is-reading; the swap pages' empty «?» is orange when pointed at.
+- ghost_v9.css: the ghost copy is orange like the highlight; the place it goes has the same orange ring (was gold).
+- Checked: computed colours sampled every 100 ms on D1 (demo), G2 / G5 (wrong ×3: Hint 1-3, ghost loop), G3 (Hint 2):
+  no purple or blue in any highlighted piece's rim or shadow; screenshots; full run MOUNT 0..15, 54 LIT lines, no page errors;
+  game_jodi.html byte-identical.
+- Seen, not changed: on G3 / G8 / G6 the cabin words read at the opening do not light while read (as in the older build).
+
+## [v9-gate-vo] the «अब आपकी बारी!» gate speaks the repo's line (2026-12-31)
+- The user: the gate before the card game (after G9) should be «अब आपकी बारी!» as in the repo (SWFITY-RUN). Its look and code
+  were already the repo's (same gate function; only the measured cues differ). The engine plays `assets/Audio/vo_pt_practice.ogg`
+  at that gate, and that file was an older 4.2 s kit clip. Now `assets_ref/Audio/vo_pt_practice.ogg` is SWFITY-RUN's own clip
+  (copied byte for byte, 2.5 s, md5 d3bb232a…), which replaces it in the build; port_v9.py measures the gate cue from the
+  assets_ref clip when there is one (290 ms). The tutorial and guided gates keep this lesson's own clips.
+- Checked: G9 → gate (headline with the voice, ~2.7 s) → the game; no errors.
+
+## [v9-tap-only] tap only, except G3 and G8 (2026-12-31)
+- The user: «G3 और G8 में ड्रैग केवल रहे और जितनी बाकी सारी स्लाइड है उन सब में टैपेबल वाला हो, ड्रैगेबल वाला ना हो».
+- `sme3_patches.card()`: `data.tap_only` on D1 G1 G2 G7 G6 T3 G5 T5 G4 G9. G6's screen line is now «आँख के समान अर्थ वाले दो शब्द चुनिए।»
+  (it said «… चुनकर खींचिए।»).
+- `sme3_patches.lesson()` (engine, 7 patches):
+  - SWAP and PLANK_PICK already answered on a tap; on a tap-only page the cards are no longer draggable.
+  - PAIR_BRIDGE was drag only. On a tap-only page (G6) a tap does what a drop on the word's own cabin did: same `onDrop`, voice,
+    hints and ending. A word with no cabin (चश्मा) is refused like a wrong drop, and the card wiggles (dragfx `df-wig`).
+  - The D1 and T3 demos (`ghostTap`): the hand taps the right card twice, presses, then the card flies into its place.
+    The landing, sounds and timing after it are the same as with the old drag demo.
+- `layer/sme3_v9.js` 6. `V9TAP`: when a tap sends the right card, the card is hidden at once and the flying copy is
+  card-sized, as on a drop (dragfx 2.). A wrong tap is left to dragfx.
+- `layer/ghost_v9.js`: no Hint 3 ghost loop on tap-only pages; the engine's hand stays on the right card.
+- `layer/sme3_v9.css`: the demo hand's press (`.v9-tapped`).
+- G3 and G8: unchanged (drag, the G3 drag demo, the ghost loop).
+- Checked (Playwright, mouse and touch):
+  - On all 10 pages a drag does nothing: no `.dragging`, nothing placed.
+  - A wrong tap wiggles; a right tap flies the card in; each page then moves on by itself.
+  - D1 and T3 demos: tap → fly → the page goes on, with no ghost copy and no `.is-dragging`.
+  - Hint 3 on G1 and G6: the hand is on the card, with no ghost loop.
+  - G3 and G8 still drag.
+  - No page errors.
+- Still to decide (voice, not changed): three clips still say «खींचकर» (drag):
+  - `vo_d1_ghost` «… खींचकर आग के साथ ऐसे जोड़ते हैं।»
+  - `vo_t3_ghost` «देखिए, शब्द को खींचकर वाक्य में ऐसे रखते हैं।»
+  - `vo_g6_prompt` «… दोनों को खींचकर आँख के साथ रखिए।»
+
+## [v9-vo-align] the voice's word timings are measured, not estimated (2026-12-31)
+- The user: «जो मेरा टेक्स्ट हाईलाइट हो रहा है और जो वॉइस ओवर चल रहा है वो उस सीक्वेंस से मैच नहीं हो रहा … विदाउट एनी मिस्टेक».
+- Why it slipped:
+  - `vo_cues.py` only ESTIMATED when each word is said (loudness + syllable counts). Against the real sound, a third of the
+    word starts were more than 150 ms off, the worst about 1 s (`vo_d1_ghost` «अर्थ / वाला» 230 ms late).
+  - Three lines in `_vo_script.json` have words the recording does not say, so every later word was placed too early:
+    `vo_g4_prompt` and `vo_g5_prompt` start straight at the sentence (no «यह वाक्य सुनिए»), and `vo_why_g9_dahaad` has no
+    «गुस्से में».
+- New `vo_align.py` (run once, offline; it writes `vo_words.json`, which the build reads, so a build needs no speech model):
+  1. forced alignment (torchaudio MMS_FA) lines the script's own letters up with the sound, 20 ms at a time, with every word
+     in order and none skipped; the words a clip does not say are listed in `NOT_SAID` and never lit;
+  2. a second, independent timing from a recogniser (faster-whisper large-v3). Each word's start is the moment its sound
+     begins (the biggest rise in the spectrum) between the two timings. The aligner alone starts a word late, at the end of
+     its first hiss («शब्द» +105 ms); the recogniser alone starts it early, in the silence before it («बहुत» −120 ms);
+  3. no word starts or ends in silence (the clip's loudness every 10 ms);
+  4. each clip's file hash is stored: if a clip is re-recorded, the build prints its name and uses the estimate for it
+     until `vo_align.py` is run again (`python -I vo_align.py <clip>` re-measures just that clip).
+- `vo_cues.measured()` / `port_v9.py`: the lesson's `CARD.vo_cues` are the measured timings (123 clips). The card game keeps
+  the estimate, so `game_jodi.html` is unchanged. One-word clips (`vo_word_span`) were already measured from the sound.
+- Checked:
+  - spectrogram spot checks of word boundaries;
+  - a full playthrough, logging every highlight on the voice's own clock, to confirm that each lit word is the word being
+    said and that it lights at its measured start.
+
+## [v9-nudge-green] the answer the hand shows is green, as in the repo (2026-12-31)
+- The user: «जब मेरा हैंड नज वाला ऑप्शन आ जाए किसी कार्ड पे … वो ग्रीन कलर का हाईलाइटेड दिखे, जैसा मेरी रेपो में दिखता है … पूरी फाइल में».
+- `layer/sme3_v9.css`: a card that the hand points at (`.is-nudge`, Hint 2/3) or that a demo moves (`.is-ghost`, D1 and T3),
+  and the ghost copy (`.gh-copy`, G1 and G3 loops), use the repo's green: border #00B132, white face, a green ring around
+  the card. The ghost copy keeps its drop shadow, and the fill line under it (`.pz-fill`) is green too.
+- Not changed: a card being read out (`is-reading`, `pz-say`) and the slots stay orange ([v9-hl-orange]).
+- Checked: D1 and T3 (demo), G1 and G3 (with the ghost copy), G6 and G5 (nudge) all show the green border, white face and ring.
+
+## [v9-gm-swiftee] the card game: a cover, and Swiftee rides across at each stage (2026-12-31)
+- The user: a cover before the card game, with the given wordmark and Swiftee on her skateboard; she rides in, stops, says the
+  wordmark, then leaves. «पहला / दूसरा पड़ाव» no longer shows the old card: Swiftee rides across saying the stage line,
+  and leaves with a skateboard trick. The table background stays.
+- Art (`art_src/make_gm_swiftee.py`, from the user's two GIFs and PNG, copied in as `gm_sw_*_src.gif` and `gm_cover_title_src.png`):
+  - `gm_sw_ride.webp` (riding and waving, 36 frames, 6×6) and `gm_sw_trick.webp` (the flip, 25 frames, 5×5). Both are scaled by
+    the board's width so that the board is the same size and place in both sheets.
+  - `gm_cover_title.webp` «आइए, खेलना सीखें!»: the PNG with its stray pink specks removed.
+- Voice: `vo_gm_cover.ogg` «आइए, खेलना सीखें!» (`art_src/make_vo_gm_cover.py`, Swara, as for `vo_d1_prompt`). It is a stand-in:
+  put a real recording at `assets_ref/Audio/vo_gm_cover.ogg` and rebuild. The stage lines are the game's own clips
+  (`vo_gm_stage1`, `vo_gm_stage2`).
+- `layer/game_swiftee_v9.js` / `.css` (`window.V9SW`), put in the game's `<head>` by `sme3_patches._game_swiftee()`:
+  - `cover()`: the wordmark pops in; Swiftee rides to the middle (1.7 s), speaks, does the trick, and rides out as the wordmark
+    goes. Then the game's own `howTo()` starts.
+  - `stage(n, …)`: a pill with the stage name; Swiftee rides in, keeps riding slowly while the line plays, then does the
+    trick and leaves; then the cards are dealt as before.
+  - While she is on, the board, the game's hand and `#ov` are hidden (`#stage.v9sw-busy`). With reduced motion she stands still
+    and only the voice plays.
+- `game_jodi.html`: only two hooks (the cover in `run()`, the stage call in `stages()`); if `V9SW` is missing the old overlay runs.
+  Rules, rounds and scoring are unchanged. The game has two stages; a third would get the same ride.
+- Checked: a full automatic playthrough inside the lesson (slide 15): the cover is spoken and gone by ~9.7 s, how-to, stage 1
+  and stage 2 with Swiftee, the end card; the old stage card never shows; no errors.
+
+## [v9-gm-pairs] / [v9-gm-demo] the card game: pair colours, faded pairs, the demo's two pairs (2026-12-31)
+- The user: «जब तक चारों कार्ड को करेक्ट ना कर दूं … तब तक ये हटे ना … कार्ड … टेक्स्ट और पीछे का कलर … दोनों सेम ही रहे
+  … ग्रीन टाइप की हाईलाइट ना हो, थोड़ा फेड हो जाए … हैंड नज प्रॉपर ही आना चाहिए». The user's answers: one colour per pair;
+  the hand only in the demo.
+- Colours (`layer/game_cards_v9.css`, `sme3_patches._game_demo()`): deal() numbers the pairs of each deal 0-3 (`data-pc`), and
+  the card colours (edge, word, picture window) go by pair, not by place. The two cards of a pair now look alike.
+- A found pair: no green edge or glow; it keeps its own colours while its line is said, then fades to half
+  (`.gone`, `layer/game_sme3_v9.css`) and stays where it is. This applies to the demo, the guided round and both stages.
+- The demo «कैसे खेलें» (`layer/game_demo_v9.js`, `_game_demo()`):
+  - The ghost hand still shows the miss (माँ, धरती).
+  - Then the child makes माँ-माता, then धरती-पृथ्वी. The hand points at and taps each card the child is to tap
+    (first card → its partner; after a wrong card the hand comes back to the glowing partner).
+  - No timer: the demo stays until both pairs are made.
+  - The guided round and the stages have no hand (unchanged).
+- Voice: `vo_gm_demo_hit2` «धरती और पृथ्वी का मतलब एक ही है। जोड़ी बन गई!» (`art_src/make_vo_gm_demo_hit2.py`, Swara, a
+  stand-in like `vo_gm_cover`); its text is in `_vo_script.json`, so the words light as it is said.
+- Checked:
+  - in the lesson (slide 15): the hand is on माँ → माता → (a wrong tap: back on माता) → धरती → पृथ्वी; after 15 s with no tap,
+    the demo is still there;
+  - pairs share colours (demo, guided);
+  - found pairs fade to 0.5 with no green;
+  - a full automatic playthrough reaches the end card;
+  - no errors.
+
+## [v9-gm-room] the card game's cover: the room, a cleaner flip, the slide up (2026-12-31)
+- The user: «G9 के बाद वाला … गेम … ये वाला बैकग्राउंड … आए और एज इट इज … सब कुछ सेम रहे … बैक फ्लिप … पिक्सलेट … ग्लिच
+  … फिक्स … जब वो वहाँ से चली जाए … टेक्स्ट … ऊपर की तरफ स्लाइड हो जाए और ये बैकग्राउंड भी … नीचे … टेबल रहे».
+- The room (`gm_cover_room.webp`, from the user's PNG via `art_src/make_gm_swiftee.py`):
+  - it is under the whole cover, over the whole window (`#v9sw-room`, `layer/game_swiftee_v9.css`), from the moment the game
+    opens;
+  - the wordmark, Swiftee, her ride, line and flip are as before.
+- When Swiftee has ridden out, the room and the wordmark slide up together (1 s), the table is under them, and the game goes on
+  as before. The stage transitions (पहला / दूसरा पड़ाव) stay on the table.
+- The flip (and the ride) were pixelated and glitchy (`art_src/make_gm_swiftee.py`, the user's GIFs):
+  - the GIF cut-out had a row of dark dots round Swiftee and a hard edge. That row is removed and the edge is smoothed;
+  - the sheets are drawn 1.5x the page's size, so the trick, which was enlarged twice, is no longer blocky;
+  - each frame has 4 clear px round it, so no sliver of the next frame shows;
+  - the box is 6 px taller (three landing frames touched its bottom);
+  - `game_swiftee_v9.js` reads the new pitch (PX 346, PY 430, FH 426).
+- The wordmark no longer pops in a second time when Swiftee stops talking (an old glitch: its pop-in class came back).
+- Checked:
+  - a 1920x1080 video of the cover: room → ride in → line → flip → ride out → slide up → table and cards;
+  - the flip frames at full size: no dots, no slivers;
+  - a full automatic playthrough: both stage rides, the end card, no errors.
+
+## [v9-one-buzz] one wrong sound per wrong answer (2026-12-31)
+
+The user: «रोंग अटेम्प्ट करता हूँ तो … रोंग अटेम्प्ट वाला एसएफएक्स 2 बार आ रहा है। मैं चाहता हूँ वो एक ही बार आए».
+
+- Why it played twice: on every answer page the page plays the wrong sound itself, the moment the word fails. It then hands the miss to the hint ladder, makeHints' `wrong()`, which played the sound again. Measured gaps:
+  - PLANK_PICK (G1 G2 G7): 0.9 s later;
+  - SWAP (G5 T5 G4 G9): 2.1 s later;
+  - PAIR_BRIDGE (G3 G8 G6): at the same moment.
+- The fix (sme3_patches.lesson, two patches):
+  - `sfxWrongSoft()` stamps each wrong sound with the time and the page;
+  - `wrong()` plays the sound only if no stamp from this page is less than 4 s old;
+  - `wrong()` then clears the stamp, so the next miss always sounds;
+  - pages whose only wrong sound is `wrong()`'s are unchanged.
+- The card game (game_jodi.html) is not touched.
+- Checked (each page opened with `?slide=N`, real mouse, every Web Audio start logged):
+  - without the fix: 2 sounds per miss on all 10 answer pages;
+  - with it: exactly 1 per miss on all 10, for the 1st, 2nd and 3rd miss;
+  - the hint voice, Hint 2's read-out and Hint 3 are unchanged;
+  - no page errors.
+- Full screen (the user: «i want use full screen»; the room stopped at the game's 16:9 box and the bands beside it showed
+  the table):
+  - in the lesson the game page is see-through, so the LESSON now paints the room on its own page, over the whole window
+    like the table (`layer/sme3_v9.js` 7, `layer/sme3_v9.css` 7);
+  - the game asks for it by message (`{type:"v9-gmroom", ev:"on" | "up" | "off"}`, only from the game's own frame);
+  - at "up" the room slides up by the window's height, at the same time as the wordmark;
+  - if the page leaves the game, the room goes;
+  - opened on its own, the game still paints the room itself.
+  - Checked at 1916x1032: the room reaches both edges, then slides up to the table. The classes come and go on time, also
+    when the page is left mid-cover. No errors.
+
+## [v9-gm-hand-mid] the card game's hand sits in the middle of the card (2026-12-31)
+
+The user: «hand nudge show in the center».
+
+- Before: the hand's fingertip pointed at 60% across and 55% down the card, so the hand sat low and to the right.
+- Now the hand's own centre is on the card's centre, in both places that place it:
+  - `pointAt()`, the hand on each card the child is to tap: layer/game_demo_v9.js, new `handMid()`;
+  - `ghostTap()`, the ghost hand's miss demo: sme3_patches._game_demo.
+- Checked in the browser (the lesson, page 16): on माँ, धरती, माता and पृथ्वी the hand is within 3 px of the card's centre; no errors.
+
+## [v9-no-toast] the card game's wrong-pair line is no longer written on screen (2026-12-31)
+
+- The user: «ये वाला जो टेक्स्ट आ रहा है इसको रिमूव कर दो, इसकी नीड नहीं है टेक्स्ट की» (about the box «इनका अर्थ अलग है। फिर कोशिश करें।»).
+- `toast()` in layer/game_sme3_v9.js now does nothing (`V9_TOAST = false`). Its one caller, `line("vo_gm_miss")`, still plays the voice, and the cards still close after it.
+- Checked in the browser (page 16): vo_gm_miss plays to its end, no #v9toast element is made, the text is not on the page, no errors.
+
+## [v9-gm-padav] the card game's stage names are the user's logos, in time with Swiftee's line (2026-12-31)
+
+- The user: «पहला पड़ाव और दूसरा पड़ाव का जो टेक्स्ट है, ये मतलब सिफ्टी जब आती है तो उसके ऊपर से आए और फिर आकर चला जाए, तो उसकी जगह ये वाला यूज करो। और मतलब व्यू के साथ सिंक रहे जो वॉइस ओवर है उसके सीक्वेंस में।» (two logos, «पहला पड़ाव» / «दूसरा पड़ाव»).
+- Art: art_src/gm_padav1_src.png, gm_padav2_src.png (the user's files) -> art_src/make_gm_padav.py -> assets_ref/Images/gm_padav1.webp, gm_padav2.webp (specks removed, trimmed, both at the same scale so «पड़ाव» is the same size, 600 px tall; shown 280 px tall on the 1333x750 page).
+- layer/game_swiftee_v9.js `V9SW.stage(n, title, speak, sync)`: the white pill is gone; the logo sits over Swiftee. As she rides in and her line starts, the logo drops in from above and lands on the word «पहला» / «दूसरा», gives a small bounce on «पड़ाव», bobs while she speaks; after her flip it goes back up as she rides out. Look: layer/game_swiftee_v9.css (.v9sw-pd, v9swDrop / v9swFloat / v9swUp).
+- Timing: the words' times are the game's own CUES (vo_words.json, measured), read against the clip's own clock: sme3_patches._game_swiftee passes `{ words: CUES[id], t: () => ms into the clip }`. If the clip does not play, the wall clock stands in. If the logo image fails, the stage name shows as text. Reduced motion: the logo simply stands there.
+- Checked: stage1 logo lands ~390 ms in («पहला» 250-610 ms), bounce at 700 ms («पड़ाव» 690 ms); stage2 lands ~1540 ms («दूसरा» 1517 ms), bounce at 1828 ms («पड़ाव» 1820 ms); full playthrough in the lesson to the end card, no errors.

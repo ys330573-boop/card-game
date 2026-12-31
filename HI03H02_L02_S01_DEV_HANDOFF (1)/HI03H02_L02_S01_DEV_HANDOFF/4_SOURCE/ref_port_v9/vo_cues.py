@@ -147,11 +147,18 @@ def cues(path, text):
     return [[tk[i][0], int(round(start[i])), int(round(end[i]))] for i in range(n)]
 
 
-def build(audio_dir, script_path):
+def _clip(audio_dir, cid, over_dir):
+    """[v9-d1-sme] a clip remade for v9 (assets_ref/Audio, copied over the v8 one by port_v9.py) is the one that plays"""
+    if over_dir and os.path.exists(os.path.join(over_dir, cid + ".ogg")):
+        return os.path.join(over_dir, cid + ".ogg")
+    return os.path.join(audio_dir, cid + ".ogg")
+
+
+def build(audio_dir, script_path, over_dir=None):
     script = json.load(open(script_path, encoding="utf-8"))
     out = {}
     for cid, text in script.items():
-        p = os.path.join(audio_dir, cid + ".ogg")
+        p = _clip(audio_dir, cid, over_dir)
         if not os.path.exists(p) or not isinstance(text, str):
             continue
         c = cues(p, text)
@@ -160,14 +167,40 @@ def build(audio_dir, script_path):
     return out
 
 
-def build_spans(audio_dir, script_path):
+def measured(audio_dir, script_path, over_dir=None, words_path=None):
+    """[v9-vo-align] the lesson's timings: build()'s estimate, with every clip that vo_align.py has MEASURED (vo_words.json)
+    in its place, as long as the clip is still the one it measured (same file hash); a clip changed since keeps the
+    estimate and is named here (run vo_align.py again). Words the recording does not say are not in a measured clip."""
+    import hashlib
+    est = build(audio_dir, script_path, over_dir)
+    words_path = words_path or os.path.join(os.path.dirname(os.path.abspath(__file__)), "vo_words.json")
+    if not os.path.exists(words_path):
+        print("  vo_align: no vo_words.json, the voice timings are estimated")
+        return est, 0
+    got = json.load(open(words_path, encoding="utf-8"))
+    out, n, stale = dict(est), 0, []
+    for cid, v in got.items():
+        p = _clip(audio_dir, cid, over_dir)
+        if not os.path.exists(p):
+            continue
+        if hashlib.sha1(open(p, "rb").read()).hexdigest() != v.get("sha"):
+            stale.append(cid)
+            continue
+        out[cid] = [list(w) for w in v["words"]]
+        n += 1
+    if stale:
+        print("  vo_align: these clips changed since they were measured, estimated instead (run vo_align.py):", ", ".join(stale))
+    return out, n
+
+
+def build_spans(audio_dir, script_path, over_dir=None):
     """[v9-hl-sync] the one-word clips (a card's own word, «लकड़ी»): when the word starts and ends in its clip, {clip: [start_ms,
     end_ms]}. build() leaves them out (its timings are for lines of two words or more, and the game uses them), so the lesson
     gets these apart, as CARD.vo_word_span: a card read aloud is lit exactly while its word sounds."""
     script = json.load(open(script_path, encoding="utf-8"))
     out = {}
     for cid, text in script.items():
-        p = os.path.join(audio_dir, cid + ".ogg")
+        p = _clip(audio_dir, cid, over_dir)
         if not os.path.exists(p) or not isinstance(text, str):
             continue
         c = cues(p, text)

@@ -100,7 +100,8 @@ def main():
     shutil.copytree(SRC, DST, dirs_exist_ok=True)
     # [sme-r3] when each word is said in each clip (for the spoken-word pulse in the lesson and the game), see vo_cues.py
     import vo_cues, sme3_patches
-    cues = vo_cues.build(os.path.join(SRC, "assets", "Audio"), os.path.join(ROOT, "4_SOURCE", "_vo_script.json"))
+    cues = vo_cues.build(os.path.join(SRC, "assets", "Audio"), os.path.join(ROOT, "4_SOURCE", "_vo_script.json"),
+                         os.path.join(HERE, "assets_ref", "Audio"))   # [v9-d1-sme] a remade clip is timed from its new file
     # the reference's shell art and sounds (vendored in assets_ref/, see README)
     for base, _, files in os.walk(os.path.join(HERE, "assets_ref")):
         rel = os.path.relpath(base, os.path.join(HERE, "assets_ref"))
@@ -144,7 +145,8 @@ def main():
     old = {"tutorial": 49, "guided": 3337, "practice": 260, "independent": 1074}
     for ph, cid in (("tutorial", "vo_pt_tutorial"), ("guided", "vo_pt_guided"), ("practice", "vo_pt_practice"),
                     ("independent", "vo_pt_practice")):
-        v = speech_start_ms(os.path.join(SRC, "assets", "Audio", cid + ".ogg"))
+        ref = os.path.join(HERE, "assets_ref", "Audio", cid + ".ogg")   # [v9-gate-vo] a clip vendored in assets_ref wins (it replaces SRC's in the build)
+        v = speech_start_ms(ref if os.path.exists(ref) else os.path.join(SRC, "assets", "Audio", cid + ".ogg"))
         cue[ph] = v if v is not None else old[ph]
     h.patch("const PHASE_GATE_CUE_MS = { tutorial:49, guided:3337, practice:260, independent:1074 };",
             "const PHASE_GATE_CUE_MS = { tutorial:%d, guided:%d, practice:%d, independent:%d };   /* [v9-port] measured on this lesson's vo_pt_* */"
@@ -160,9 +162,15 @@ def main():
     ea["track"] = tr or {"bits": "0" * 8 + "1" * 120 + "0" * 12, "step_ms": 25, "ms": 3500}
     card["end_anim"] = ea
     # [sme-r3] the order, the shorter texts, Next after each guided page, the voice timings (sme3_patches.card)
-    card = sme3_patches.card(card, cues)
+    # [v9-vo-align] the lesson's own timings are MEASURED (vo_align.py -> vo_words.json); the game above keeps the estimate,
+    # so game_jodi.html is not changed
+    lcues, n_meas = vo_cues.measured(os.path.join(SRC, "assets", "Audio"), os.path.join(ROOT, "4_SOURCE", "_vo_script.json"),
+                                     os.path.join(HERE, "assets_ref", "Audio"))
+    print("  vo_align: %d clips measured, %d estimated" % (n_meas, len(lcues) - n_meas))
+    card = sme3_patches.card(card, lcues)
     # [v9-hl-sync] the one-word clips' own timings (vo_cues.build_spans), for lighting a card exactly while its word sounds
-    card["vo_word_span"] = vo_cues.build_spans(os.path.join(SRC, "assets", "Audio"), os.path.join(ROOT, "4_SOURCE", "_vo_script.json"))
+    card["vo_word_span"] = vo_cues.build_spans(os.path.join(SRC, "assets", "Audio"), os.path.join(ROOT, "4_SOURCE", "_vo_script.json"),
+                                               os.path.join(HERE, "assets_ref", "Audio"))
     body = json.dumps(card, ensure_ascii=False, indent=2).replace("</", "<\\/")
     h.t = h.t[:m.start(2)] + "\n" + body + "\n" + h.t[m.end(2):]
     json.dump(card, open(os.path.join(DST, "card.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)

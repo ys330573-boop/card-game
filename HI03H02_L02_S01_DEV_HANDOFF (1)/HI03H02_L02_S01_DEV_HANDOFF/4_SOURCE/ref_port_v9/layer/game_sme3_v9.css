@@ -18,9 +18,9 @@
 
 /* no header: the cards have the whole table again, at the game's own sizes and word size */
 
-/* a found pair stays readable: no fading of its words */
-.card.gone{ opacity:.8 !important; filter:none !important; }
-.card.gone .front b{ color:#1E7A3C; }
+/* a found pair fades a little and stays where it is (the user 2026-12-31: «ग्रीन टाइप की हाईलाइट ना हो, थोड़ा फेड हो जाए»,
+   [v9-gm-pairs]); its word keeps the card's own colour */
+.card.gone{ opacity:.5 !important; filter:saturate(.7) !important; transition:opacity .6s ease, filter .6s ease, scale .6s ease; }
 .card b.v9-say{ color:#F57C00 !important; -webkit-text-fill-color:#F57C00 !important; }   /* orange only, no pulse (the user 2026-12-29) */
 
 /* the wrong-pair message */

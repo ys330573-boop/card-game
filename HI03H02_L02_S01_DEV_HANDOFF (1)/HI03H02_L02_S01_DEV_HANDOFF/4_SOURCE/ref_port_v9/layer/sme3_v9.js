@@ -654,4 +654,61 @@
   /* ------------------------------------------------------------------ 5. (removed, [v9-ready] the user 2026-12-30 «जब तक वो
      क्लिकेबल नहीं है तब तक वो ऐसे बिहेव ना करे कि वो क्लिकेबल है … माउस ओवर या क्लिक करूँ … तब तक वो कुछ ना हो»): a tap on a card
      while it could not be answered used to make that card dip («wait»). Now nothing at all happens - see swr_qa_v9.js [v9-ready]. */
+
+  /* ------------------------------------------------------------------ 6. [v9-tap-only] the user 2026-12-31: «G3 और G8 में ड्रैग
+     केवल रहे … बाकी सारी स्लाइड … टैपेबल वाला हो, ड्रैगेबल वाला ना हो» (data.tap_only; the engine side is sme3_patches.lesson).
+     A right card that a TAP sends to its place looks as a dropped one did (dragfx_v9.js 2.): the card itself is hidden at
+     once and the engine's flying copy, card-sized, carries it in - so no second card is left behind for the flight.
+     A wrong tap is dragfx's (it hides that flight and wiggles the card): left alone here. V9TAP.fly: the same, for the
+     demos' tap (D1, T3). */
+  const tapOnly = ()=>{ const s = slideNow(); return !!(s.data && s.data.tap_only); };
+  function tapFly(sc, card){
+    if(!sc || !card || !document.body.classList.contains("v9-pastel")) return;
+    const fl = sc.querySelectorAll(".rp-fly:not(.df-hide)"), f = fl[fl.length - 1];
+    if(!f || f.classList.contains("df-card")) return;
+    f.classList.add("df-card");
+    f.style.width = card.offsetWidth + "px"; f.style.height = card.offsetHeight + "px";
+    card.classList.add("df-held");
+    setTimeout(()=> card.classList.remove("df-held"), 3000);
+  }
+  window.V9TAP = { fly: (sc, card)=> guard(()=> tapFly(sc, card)) };
+  let tapPre = null;
+  window.addEventListener("click", (e)=> guard(()=>{
+    tapPre = null;
+    const t = e.target && e.target.closest && e.target.closest("#stage .cb-scene.pz:not(.nb-ghost) .cb-opt");
+    if(!t || !tapOnly()) return;
+    const sc = t.closest(".cb-scene.pz");
+    tapPre = { t, sc, n: sc.querySelectorAll(".rp-fly").length };
+  }), true);
+  window.addEventListener("click", ()=> guard(()=>{
+    const p = tapPre; tapPre = null;
+    if(!p || !p.sc.isConnected || p.t.classList.contains("df-nowig")) return;   /* df-nowig: dragfx's wrong answer */
+    if(p.sc.querySelectorAll(".rp-fly").length > p.n) tapFly(p.sc, p.t);
+  }), false);
+
+  /* ------------------------------------------------------------ 7. [v9-gm-room] the card game's cover room, full screen
+     The user 2026-12-31: «i want use full screen» (the room stopped at the game's 16:9 box; the bands beside it showed
+     the table). The game page is see-through in the lesson, so the room is painted HERE, on the lesson's own page
+     (over the whole window, like the table), and shows through the game's box with no seam. game_swiftee_v9.js asks for
+     it: "on" while its cover plays, "up" when Swiftee has gone (the room slides up, as the wordmark does in the game,
+     and the table is under it), "off" at the end. The look: sme3_v9.css 7. Only the card game's own frame is heard;
+     if the page leaves the game, the room goes. */
+  (function gmRoom(){
+    const root = document.documentElement;
+    new Image().src = "assets/Images/gm_cover_room.webp";
+    let dog = 0;
+    const off = ()=>{ root.classList.remove("v9-gmroom", "v9-gmroom-up"); root.style.removeProperty("--v9gmroom-ms"); clearInterval(dog); dog = 0; };
+    const fromGame = (src)=> [...document.querySelectorAll("iframe")].some(f => { try{ return f.contentWindow === src; }catch(e){ return false; } });
+    addEventListener("message", (e)=> guard(()=>{
+      const m = e.data;
+      if(!m || m.type !== "v9-gmroom" || !fromGame(e.source)) return;
+      if(m.ev === "on" && slideNow().type === "IFRAME_GAME"){
+        root.classList.remove("v9-gmroom-up"); root.classList.add("v9-gmroom");
+        clearInterval(dog); dog = setInterval(()=>{ if(slideNow().type !== "IFRAME_GAME") off(); }, 400);
+      } else if(m.ev === "up" && root.classList.contains("v9-gmroom")){
+        root.style.setProperty("--v9gmroom-ms", Math.max(0, +m.ms || 1000) + "ms");
+        root.classList.add("v9-gmroom-up");
+      } else if(m.ev === "off") off();
+    }));
+  })();
 })();

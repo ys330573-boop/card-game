@@ -20,8 +20,8 @@ ORDER = ["T2", "T1", "T4", "D1", "G1", "G2", "G7", "G3", "G8", "G6", "T3", "G5",
 TEXT = {
     "T2": "चित्र पर टैप कीजिए।",
     "T4": "चित्र पर टैप कीजिए।",
-    "D1": "देखिए, सही शब्द कैसे चुनें।",
-    "G6": "आँख के समान अर्थ वाले दो शब्द चुनकर खींचिए।",
+    "D1": "आइए देखते हैं समान अर्थ वाला शब्द चुनना कैसे है।",   # [v9-d1-sme] the SME 2026-12-31 (was «देखिए, सही शब्द कैसे चुनें।»)
+    "G6": "आँख के समान अर्थ वाले दो शब्द चुनिए।",   # [v9-tap-only] a tap now, no drag (was «… चुनकर खींचिए।»)
     "G3": "समान अर्थ वाले शब्दों की जोड़ियाँ बनाइए।",
     "G8": "समान अर्थ वाले शब्दों की जोड़ियाँ बनाइए।",
     "T3": "सुंदर की जगह खूबसूरत रखकर देखिए।",
@@ -80,6 +80,12 @@ def card(c, cues):
     # the picture stays on the LAST frame (data.fire_sprite.end, that frame as a picture of its own), also through the
     # page turn. These three still wait for any voice before moving on (auto_next, as before)
     by["D1"]["data"]["fire_sprite"]["end"] = "assets/Images/obj_aag_fire_end.png"
+    # [v9-d1-sme] the SME 2026-12-31: «शुरुआती presentation में "लकड़ी, अग्नि, कुर्सी" जैसे options पढ़कर नहीं सुनाने हैं» -
+    # D1's demo goes from «आग» straight to the explanation line (vo_d1_ghost) and the hand. Done for every page now by
+    # [v9-no-optread] in lesson() below
+    # [v9-d1-sme] D1's first line is the new clip assets_ref/Audio/vo_d1_prompt.ogg (art_src/make_vo_d1_prompt.py, another voice
+    # for now, the user's choice: Swara, not Leda); its text, as on the screen (4_SOURCE/_vo_script.json has it too, for vo_cues)
+    c["assets"].setdefault("audio_text", {})["vo_d1_prompt"] = "आइए देखते हैं समान अर्थ वाला शब्द चुनना कैसे है।"
     by["G2"]["data"]["fire_sprite"]["end"] = "assets/Images/obj_dost_highfive_end.png"
     for sid, nm, emo, sfx in (("G5", "sonu_khush", "😄", "chime"), ("G9", "sher_gussa", "🦁", "puff"), ("G4", "chooha_dar", "🐭", "chime")):
         by[sid]["data"]["img"] = "obj_" + nm
@@ -105,6 +111,12 @@ def card(c, cues):
     # [v9-t3-nofb] the user 2026-12-30 («remove this text only»): T3's line under the board «मतलब वही रहे, तो वह समान अर्थ वाला
     # शब्द है।» is not shown any more (its voice, vo_t3_summary, is unchanged)
     by["T3"]["data"].pop("feedback", None)
+    # [v9-tap-only] the user 2026-12-31: «G3 और G8 में ड्रैग केवल रहे और जितनी बाकी सारी स्लाइड है उन सब में टैपेबल वाला हो,
+    # ड्रैगेबल वाला ना हो»: on every other answer page the option cards answer on a TAP only (no drag); the two demos (D1, T3)
+    # show the hand TAPPING the card, which then flies into its place; Hint 3 keeps the hand on the right card (no ghost
+    # carrying it). G6 (a pair board like G3/G8): a tap sends the word to its cabin, a wrong word wiggles. G3 and G8: unchanged
+    for sid in ("D1", "G1", "G2", "G7", "G6", "T3", "G5", "T5", "G4", "G9"):
+        by[sid]["data"]["tap_only"] = True
     for sid, t in TEXT.items():
         by[sid]["prompt_hi"] = t
     # the CEL screen's one line (the shell clears the CEL headline; sme3_v9.js writes this takeaway under it)
@@ -153,6 +165,130 @@ def lesson(h):
     h.patch('const sfxWrongSoft = ()=> _tone([300, 235], "triangle", 0.20, 0.08);      // gentle, never harsh',
             'const sfxWrongSoft = ()=> _s03K("sfx_fb_incorrect", .55, ()=> _tone([300, 235], "triangle", 0.20, 0.08));   /* [s03-fb-sfx] */',
             why="SWFITY-RUN wrong sound")
+    # [v9-one-buzz] the user 2026-12-31 «रोंग अटेम्प्ट करता हूँ तो … रोंग अटेम्प्ट वाला एसएफएक्स 2 बार आ रहा है। मैं चाहता हूँ वो एक ही बार आए»:
+    # on PLANK_PICK (G1 G2 G7), SWAP (T5 G5 G4 G9) and PAIR_BRIDGE (G6 G3 G8) the page plays the wrong sound itself, the moment
+    # the word fails (it tries the seat / the slot / the cabin), and then hands the miss to makeHints' wrong(), which played it
+    # AGAIN - 0.9 s later on PLANK_PICK, 2.1 s later on SWAP, at once on PAIR_BRIDGE (measured). Now every wrong sound is stamped
+    # (time + page), and wrong() plays it only when that same miss has not already sounded (no stamp from this page in the
+    # last 4 s); wrong() then clears the stamp, so the NEXT miss always sounds. Pages whose only wrong sound is wrong()'s keep it.
+    h.patch('const sfxWrongSoft = ()=> _s03K("sfx_fb_incorrect", .55, ()=> _tone([300, 235], "triangle", 0.20, 0.08));   /* [s03-fb-sfx] */',
+            'const sfxWrongSoft = ()=>{ try{ window.__v9Buzz = { at: Date.now(), idx: state.idx }; }catch(e){}   /* [v9-one-buzz] */\n'
+            '  _s03K("sfx_fb_incorrect", .55, ()=> _tone([300, 235], "triangle", 0.20, 0.08)); };   /* [s03-fb-sfx] */',
+            why="one wrong sound: stamp")
+    h.patch('      stopIdle();\n'
+            '      if(typeof sfxWrongSoft === "function") sfxWrongSoft();\n'
+            '      if(typeof setSwMood === "function") setSwMood("tryagain");',
+            '      stopIdle();\n'
+            '      { const b = window.__v9Buzz;   /* [v9-one-buzz] this miss already sounded on its page: not twice */\n'
+            '        const heard = !!(b && b.idx === state.idx && Date.now() - b.at < 4000);\n'
+            '        if(!heard && typeof sfxWrongSoft === "function") sfxWrongSoft();\n'
+            '        window.__v9Buzz = null; }\n'
+            '      if(typeof setSwMood === "function") setSwMood("tryagain");',
+            why="one wrong sound: hints")
+    # [v9-no-optread] the user 2026-12-31: «जब भी मैं किसी स्क्रीन पे जाता हूँ उसका इंट्रो होता है … पहले क्वेश्चन बोलता है, फिर
+    # उसके बाद ऑप्शन का एक एक करके व्यू आता है … मैं चाहता हूँ ऑप्शन का व्यू ना आए, वो हिंट स्क्रीन … इनकरेक्ट वाले पे, वो उस पे ठीक है»
+    # - a page's opening no longer reads its options out. readOpts() is the opening read-out of every SWAP (T3, G5, T5, G4,
+    #   G9) and PLANK_PICK (D1, G1, G2, G7) page and nothing else calls it, so it now goes straight on;
+    # - PAIR_BRIDGE (G3, G8, G6) opens with its cabins' words and then its word tiles: the tiles are no longer read.
+    # Kept: the question, the page's own word(s) (PLANK_PICK's «पेड़», the PAIR_BRIDGE cabins), the hints' read-out
+    # (Hint 2 walks the options, pzWalk), and a tap on a word.
+    h.patch('  const readOpts = (opts, d, done)=> liveSeq(d.options.map((o, i) => ({ clip: clip(o.audio), el: opts[i] })),\n'
+            '    (it)=> it.el.classList.add("is-reading"), done);',
+            '  const readOpts = (opts, d, done)=> done();   /* [v9-no-optread] the options are not read out when a page opens */',
+            why="no option read-out on a page's opening")
+    h.patch('liveSeq(rowItems.concat(tkItems), (it)=> it.el.classList.add("is-reading"), open)',
+            'liveSeq(rowItems, (it)=> it.el.classList.add("is-reading"), open)   /* [v9-no-optread] not the word tiles */',
+            why="PAIR_BRIDGE: no tile read-out on the opening")
+    # [v9-tap-only] the user 2026-12-31: «G3 और G8 में ड्रैग केवल रहे … बाकी सारी स्लाइड … टैपेबल वाला हो, ड्रैगेबल वाला ना हो»
+    # (data.tap_only, card() above: D1 G1 G2 G7 G6 T3 G5 T5 G4 G9). The cards of SWAP (T3 G5 T5 G4 G9) and PLANK_PICK (D1 G1 G2
+    # G7) already answered on a tap (p.onclick); on a tap-only page they are no longer made draggable. G6 (PAIR_BRIDGE) was drag
+    # only: on a tap-only page a tap does what a drop on the word's cabin did (onDrop: its seat, voice, hints, the end), a word
+    # that belongs to no cabin is refused as a wrong drop was, and wiggles (dragfx's look). G3 and G8 keep their drag.
+    h.patch('opts.forEach((p, i) => { p.onclick = ()=> answer(i); makeDraggable(p, (zone)=>{ if(zone === board) answer(i); }, {}); });',
+            'opts.forEach((p, i) => { p.onclick = ()=> answer(i); if(!d.tap_only) makeDraggable(p, (zone)=>{ if(zone === board) answer(i); }, {}); });   /* [v9-tap-only] */',
+            count=2, why="SWAP: tap only")
+    h.patch('opts.forEach((p, i) => { p.onclick = ()=> answer(i); makeDraggable(p, (zone)=>{ if(zone === cab) answer(i); }, {}); });',
+            'opts.forEach((p, i) => { p.onclick = ()=> answer(i); if(!d.tap_only) makeDraggable(p, (zone)=>{ if(zone === cab) answer(i); }, {}); });   /* [v9-tap-only] */',
+            why="PLANK_PICK: tap only")
+    h.patch('      tiles.forEach((t, i) => {\n'
+            '        makeDraggable(t, onDrop, {\n'
+            '          onTap: ()=>{ if(armed && !state.locked && !isPlaying && !state.revealing && !placed.has(i)) sayLocked(sc, clip(d.planks[i].audio), ()=>{}); }',
+            '      tiles.forEach((t, i) => {\n'
+            '        if(d.tap_only){   /* [v9-tap-only] a tap = a drop on the word\'s own cabin (no cabin: refused, like a wrong drop) */\n'
+            '          t.onclick = ()=>{\n'
+            '            if(!armed || state.locked || isPlaying || state.revealing || placed.has(i)) return;\n'
+            '            const c = d.planks[i];\n'
+            '            onDrop((c.bin && cabFor(c.bin)) || cabs[0], t);\n'
+            '            if(!placed.has(i)){   /* the wiggle of a wrong answer (dragfx_v9.css df-wig), in place of the engine\'s shake */\n'
+            '              t.classList.remove("df-wig"); void t.offsetWidth; t.classList.add("df-wig", "df-nowig");\n'
+            '              setTimeout(()=> t.classList.remove("df-wig", "df-nowig"), 650);\n'
+            '            }\n'
+            '          };\n'
+            '          return;\n'
+            '        }\n'
+            '        makeDraggable(t, onDrop, {\n'
+            '          onTap: ()=>{ if(armed && !state.locked && !isPlaying && !state.revealing && !placed.has(i)) sayLocked(sc, clip(d.planks[i].audio), ()=>{}); }',
+            why="PAIR_BRIDGE: tap only on a tap-only page")
+    # the demos: the hand taps the right card (dragfx_v9.js makes the engine's GHOST svg the user's hand, which taps), presses
+    # (sme3_v9.css .v9-tapped), and the card flies into its place the way a child's tap sends it (flyTo, card-sized:
+    # V9TAP.fly in sme3_v9.js); then the page goes on exactly as after the drag demo (same landing, sounds and callback)
+    h.patch('        const ghostDrag = (then)=>{\n'
+            '          const p = opts[ci];',
+            '        const ghostTap = (then)=>{   /* [v9-tap-only] */\n'
+            '          const p = opts[ci];\n'
+            '          p.insertAdjacentHTML("beforeend", GHOST); p.classList.add("is-ghost");\n'
+            '          setTimeout(()=>{ if(!live()) return;\n'
+            '            p.classList.add("v9-tapped"); if(typeof sfxTap === "function") sfxTap();\n'
+            '            setTimeout(()=>{ if(!live()) return;\n'
+            '              const g = p.querySelector(".cb-ghost"); if(g) g.remove();\n'
+            '              p.classList.remove("is-ghost", "v9-tapped");\n'
+            '              seat.classList.add("is-nudge");\n'
+            '              flyTo(sc, p, seat, d.options[ci].w, ()=>{ if(!live()) return;\n'
+            '                seat.classList.remove("is-nudge");\n'
+            '                p.classList.add("cb-out");\n'
+            '                fillSeat(seat, d.options[ci].w, "is-good"); cab.__top.classList.add("is-good"); cab.classList.add("is-done");\n'
+            '                opts.forEach((x, n) => { if(n !== ci) x.classList.add("is-done-other"); });\n'
+            '                sparkle(); if(typeof sfxCorrect === "function") sfxCorrect();\n'
+            '                then();\n'
+            '              });\n'
+            '              if(window.V9TAP) V9TAP.fly(sc, p);\n'
+            '            }, cbReduced() ? 100 : 380);\n'
+            '          }, cbReduced() ? 200 : 1500);\n'
+            '        };\n'
+            '        const ghostDrag = (then)=>{\n'
+            '          const p = opts[ci];',
+            why="PLANK_PICK demo: the hand taps")
+    h.patch('              ghostDrag(()=>{ moved = true; both(); });',
+            '              (d.tap_only ? ghostTap : ghostDrag)(()=>{ moved = true; both(); });   /* [v9-tap-only] */',
+            why="PLANK_PICK demo: tap on a tap-only page")
+    h.patch('        const ghostDrag = (i, then)=>{\n'
+            '          const p = opts[i];',
+            '        const ghostTap = (i, then)=>{   /* [v9-tap-only] */\n'
+            '          const p = opts[i];\n'
+            '          p.insertAdjacentHTML("beforeend", GHOST); p.classList.add("is-ghost");\n'
+            '          setTimeout(()=>{ if(!live()) return;\n'
+            '            p.classList.add("v9-tapped"); if(typeof sfxTap === "function") sfxTap();\n'
+            '            setTimeout(()=>{ if(!live()) return;\n'
+            '              const g = p.querySelector(".cb-ghost"); if(g) g.remove();\n'
+            '              p.classList.remove("is-ghost", "v9-tapped");\n'
+            '              slot.classList.add("is-hover");\n'
+            '              flyTo(sc, p, slot, d.options[i].w, ()=>{ if(!live()) return;\n'
+            '                slot.classList.remove("is-hover");\n'
+            '                p.classList.add("cb-out");\n'
+            '                setSlot(d.options[i].w, "is-same"); showSame(); sparkle();\n'
+            '                if(typeof sfxCorrect === "function") sfxCorrect();\n'
+            '                then();\n'
+            '              });\n'
+            '              if(window.V9TAP) V9TAP.fly(sc, p);\n'
+            '            }, cbReduced() ? 100 : 380);\n'
+            '          }, cbReduced() ? 200 : 1500);\n'
+            '        };\n'
+            '        const ghostDrag = (i, then)=>{\n'
+            '          const p = opts[i];',
+            why="SWAP demo: the hand taps")
+    h.patch('              ghostDrag(st.o, ()=>{ moved = true; both(); });',
+            '              (d.tap_only ? ghostTap : ghostDrag)(st.o, ()=>{ moved = true; both(); });   /* [v9-tap-only] */',
+            why="SWAP demo: tap on a tap-only page")
 
 
 GAME_CLIPS = ("vo_gm_", "vo_ok_g3_", "vo_ok_g8_")
@@ -246,4 +382,57 @@ def game(g, cues):
     # after the game's own v9 look (bg, cards, fx), so these rules win
     k = '</style>\n<script>try{ if(window.parent === window)'
     g = _rep(g, k, "\n" + _read("game_sme3_v9.css") + k, "game css")
+    return _game_swiftee(_game_demo(g))
+
+
+def _game_demo(g):
+    """[v9-gm-pairs] / [v9-gm-demo] the card game (the user 2026-12-31):
+    - the two cards of a pair have the same colours: deal() numbers the pairs of each deal (data-pc, game_cards_v9.css);
+    - the demo «कैसे खेलें» goes on until both pairs are made: after माँ-माता the child makes धरती-पृथ्वी too, the hand on
+      each card to tap (userPair(), layer/game_demo_v9.js); its line is vo_gm_demo_hit2 (art_src/make_vo_gm_demo_hit2.py)."""
+    # [v9-gm-hand-mid] the user 2026-12-31 «hand nudge show in the center»: the ghost hand of the miss demo sits in the middle
+    # of the card too (handMid(), layer/game_demo_v9.js)
+    g = _rep(g, '  const x = (r.left - sr.left + r.width * .6) / z, y = (r.top - sr.top + r.height * .55) / z;\n'
+                '  hand.style.opacity = "1"; hand.style.left = (x - 30) + "px"; hand.style.top = (y - 6) + "px";',
+             '  const [x, y] = handMid(c);   /* [v9-gm-hand-mid] */\n'
+             '  hand.style.opacity = "1"; hand.style.left = x + "px"; hand.style.top = y + "px";', "hand in the middle")
+    g = _rep(g, 'c.className = "card deal"; c.dataset.s = s;',
+             'c.className = "card deal"; c.dataset.s = s;\n'
+             '    { const h = head(s); if(hs.indexOf(h) < 0) hs.push(h); c.dataset.pc = hs.indexOf(h) % 4; }   /* [v9-gm-pairs] */',
+             "deal pair colour")
+    g = _rep(g, '  return slugs.map((s, i) => {\n    const c = document.createElement("div");',
+             '  const hs = [];\n  return slugs.map((s, i) => {\n    const c = document.createElement("div");', "deal pair list")
+    g = _rep(g, '  await line("vo_gm_demo_hit"); maa.classList.add("gone"); maata.classList.add("gone"); await wait(700);\n',
+             '  await line("vo_gm_demo_hit"); maa.classList.add("gone"); maata.classList.add("gone"); await wait(700);\n'
+             '  /* [v9-gm-demo] the demo stays until both pairs are made: the child makes धरती-पृथ्वी too, the hand on each card */\n'
+             '  { const prithvi = cards[3]; await userPair(cards, dharti, prithvi);\n'
+             '    dharti.classList.add("done"); prithvi.classList.add("done"); sfx.ok(); hand.style.opacity = "0";\n'
+             '    await line("vo_gm_demo_hit2"); dharti.classList.add("gone"); prithvi.classList.add("gone"); await wait(700); }\n',
+             "demo second pair")
+    return g
+
+
+def _game_swiftee(g):
+    """[v9-gm-swiftee] the user 2026-12-31: a cover before the card game (the wordmark «आइए, खेलना सीखें!», Swiftee rides in on her
+    skateboard, stops, says it, rides out) and Swiftee riding across, saying the stage's line, in place of the «पहला / दूसरा
+    पड़ाव» card. layer/game_swiftee_v9.js|css (V9SW), art_src/make_gm_swiftee.py, art_src/make_vo_gm_cover.py. The script goes in
+    the head: run() asks for V9SW the moment the game's own script starts it.
+    [v9-gm-padav] the stage's name is the user's logo, in time with the line: stage() gets the words' times and the clip's clock
+    (art_src/make_gm_padav.py)."""
+    g = _rep(g, "</head>", '<style id="v9-swiftee">\n' + _read("game_swiftee_v9.css") + "</style>\n"
+             '<script id="v9-swiftee-js">\n' + _read("game_swiftee_v9.js") + "</script>\n</head>", "swiftee head")
+    g = _rep(g, "async function run(){\n  await howTo();",
+             'async function run(){\n  if(window.V9SW) await window.V9SW.cover(() => line("vo_gm_cover"));   /* [v9-gm-swiftee] the cover */\n'
+             "  await howTo();", "swiftee cover")
+    g = _rep(g, '    overlay(n === 0 ? "पहला पड़ाव" : "दूसरा पड़ाव", "");\n'
+                '    await line(n === 0 ? "vo_gm_stage1" : "vo_gm_stage2"); await wait(300);\n'
+                '    ov.classList.remove("show"); await wait(350);\n',
+             '    if(window.V9SW) await window.V9SW.stage(n, n === 0 ? "पहला पड़ाव" : "दूसरा पड़ाव",\n'
+             '      () => line(n === 0 ? "vo_gm_stage1" : "vo_gm_stage2"),   /* [v9-gm-swiftee] Swiftee rides across */\n'
+             '      /* [v9-gm-padav] her logo lands on her words: their times (CUES) and the clip\'s own clock */\n'
+             '      { words: CUES[n === 0 ? "vo_gm_stage1" : "vo_gm_stage2"], t: () => { const a = cache[n === 0 ? "vo_gm_stage1" : "vo_gm_stage2"];\n'
+             '        return a && cur === a ? a.currentTime * 1000 : -1; } });\n'
+             '    else { overlay(n === 0 ? "पहला पड़ाव" : "दूसरा पड़ाव", "");\n'
+             '      await line(n === 0 ? "vo_gm_stage1" : "vo_gm_stage2"); await wait(300);\n'
+             '      ov.classList.remove("show"); await wait(350); }\n', "swiftee stages")
     return g

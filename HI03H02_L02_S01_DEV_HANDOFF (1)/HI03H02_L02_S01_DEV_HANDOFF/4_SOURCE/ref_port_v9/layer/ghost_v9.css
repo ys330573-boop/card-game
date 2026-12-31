@@ -6,6 +6,11 @@
   rotate:none !important; scale:none !important; transform-origin:50% 50%; will-change:transform, opacity;
   box-shadow:0 0 0 3px rgba(255,255,255,.65), 0 18px 30px rgba(90,50,150,.30) !important; }
 #stage .cb-scene.pz .gh-copy *{ pointer-events:none !important; }
+/* [v9-hl-orange] (the user 2026-12-31, «केवल ऑरेंज ही दिखे हाइलाइट पे … पर्पल ना दिखे»): the ghost is the highlighted card on its way,
+   so it is orange like the highlight (sme3_v9.css), not the card's purple - over the orange card it read as pink / purple */
+body.v9-pastel #stage .cb-scene.pz .pz-piece.gh-copy.gh-copy{ border-color:#FF8A00 !important; background:#FFF1E0 !important;
+  background-image:none !important; box-shadow:inset 0 -7px 0 rgba(255,138,0,.10), 0 5px 0 #F3C99A, 0 0 0 6px rgba(255,138,0,.24),
+  0 18px 30px rgba(200,110,20,.22) !important; }
 /* the hand: fingertip on the card under the word (as the demo hand, dragfx_v9.css) */
 #stage .cb-scene.pz .gh-copy img.gh-hand{ position:absolute; left:50%; top:calc(77% - 7px); width:96px; height:auto;
   margin-left:-42px; z-index:8; transform-origin:44% 8%; filter:drop-shadow(0 7px 8px rgba(40,20,80,.30)); }
@@ -15,8 +20,10 @@ body.v9-pastel:not(.lk) #stage .cb-scene.pz .cb-opt.gh-src.gh-src{ transform:non
   opacity:.5; box-shadow:none !important; transition:opacity .25s ease !important; }
 body.v9-pastel:not(.lk) #stage .cb-scene.pz .cb-opt.gh-src img.df-hand{ display:none !important; }
 
-/* the place the ghost goes: a soft gold ring while it travels */
-#stage .cb-scene.pz .gh-target:not(.cb-opt){ box-shadow:0 0 0 6px rgba(255,200,40,.45), 0 0 20px rgba(255,200,40,.45) !important; }
+/* the place the ghost goes: a soft ring while it travels - orange, the highlight's own ring ([v9-hl-orange], was gold) */
+#stage .cb-scene.pz .gh-target:not(.cb-opt){ box-shadow:0 0 0 6px rgba(255,138,0,.24) !important; }
+body.v9-pastel #stage .cb-scene.pz .pz-piece.gh-target:not(.cb-opt){
+  box-shadow:inset 0 -7px 0 rgba(255,138,0,.10), 0 5px 0 #F3C99A, 0 0 0 6px rgba(255,138,0,.24) !important; }
 
 /* hint 3: while the hand travels with the ghost, the engine's own still hand is hidden (it is still "up", for its logic) */
 body.gh-loop #nudgeHand.show{ visibility:hidden !important; }

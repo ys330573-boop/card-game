@@ -73,8 +73,54 @@ html body .cb-scene.pz .cb-opt.is-reading.is-reading.is-reading, html body .cb-s
 /* 2nd round (the user, 2026-12-29: «केवल हाईलाइट … ऑरेंज में … ग्लो वगैरह कुछ नहीं»): no yellow ring or glow around a card being
    read or nudged, and no grow on a nudged slot: the card keeps its own shadow and only its rim turns orange */
 html body .cb-scene.pz .cb-opt:is(.is-reading, .is-nudge), html body .cb-scene.pz .pz-piece:is(.is-reading, .is-nudge){ outline:0 !important; }
-html body.v9-pastel .cb-scene.pz .pz-piece.pz-opt:is(.is-reading, .is-nudge).pz-opt{ border-color:#F57C00 !important;
-  box-shadow:inset 0 -7px 0 rgba(205,175,245,.45), 0 0 0 1.5px #C597EC, 0 5px 0 #AC66D2, 0 12px 20px rgba(140,90,200,.16) !important; }
-html body.v9-pastel .cb-scene.pz .pz-piece.pz-piece:is(.pz-word, .pz-slot, .pz-sent, .pz-pic):is(.is-reading, .is-nudge){ border-color:#F57C00 !important;
-  box-shadow:inset 0 -7px 0 rgba(205,175,245,.35), 0 0 0 1.5px #B886E8, 0 5px 0 #AC69DC, 0 12px 20px rgba(140,90,200,.16) !important; }
+/* [v9-hl-orange] the user 2026-12-31: «हाइलाइट होने पे वो रेड की थीम आ रही है, मतलब पर्पल होकर … केवल ऑरेंज ही दिखे हाइलाइट पे, जैसे
+   मेरी रेपो में … सारे ऑप्शंस पे यही करो». The orange rim over the card's own purple edge and shadow read as red / purple, and
+   Hint 2's read-out (.pz-say, pzWalk) only grew the card. Now every highlighted card (being read .is-reading, Hint 2 .pz-say,
+   Hint 3 .is-nudge; options, the page's words, the empty seat) is orange the way SWFITY-RUN (HI03H11_L01_S03) highlights:
+   rim #FF8A00, fill #FFF1E0, its 3D edge #F3C99A and a soft ring rgba(255,138,0,.24) - no purple left; Hint 2 no longer grows */
+html body.v9-pastel .cb-scene.pz .pz-piece.pz-piece:is(.pz-opt, .pz-word, .pz-slot, .pz-sent, .pz-pic):is(.is-reading, .is-nudge, .pz-say){
+  border-color:#FF8A00 !important; background:#FFF1E0 !important; background-image:none !important;
+  box-shadow:inset 0 -7px 0 rgba(255,138,0,.10), 0 5px 0 #F3C99A, 0 0 0 6px rgba(255,138,0,.24) !important; }
+html body.v9-pastel .cb-scene.pz .pz-piece.pz-piece:is(.is-reading, .is-nudge, .pz-say) .pz-fill{ stroke:#FF8A00 !important; }
+html body .cb-scene.pz .pz-piece.pz-say.pz-say{ scale:none !important; transform:none !important; outline:0 !important; }
+html body .cb-scene.pz .pz-piece.pz-say, html body .cb-scene.pz .pz-piece.pz-say *{ color:#F57C00 !important; -webkit-text-fill-color:#F57C00 !important; }
+/* straight to orange: the pieces' .25s colour fade (notebook_v9.css) showed purple for a moment as a highlight came on */
+html body.v9-pastel .cb-scene.pz .pz-piece.pz-piece:is(.is-reading, .is-nudge, .pz-say){ transition:none !important; }
+/* the swap pages' empty «?» in the sentence (T3, G5, T5, G4, G9): when Hint 3 points at it (or it is read) it is orange too, not
+   its lavender dashed box */
+html body.v9-pastel .cb-scene.pz.cb-swap .cb-slot.cb-slot:is(.is-nudge, .is-reading, .gh-target):not(.is-same):not(.is-diff){
+  border-color:#FF8A00 !important; background:#FFF1E0 !important; box-shadow:0 0 0 6px rgba(255,138,0,.24) !important; transition:none !important; }
+html body.v9-pastel .cb-scene.pz.cb-swap .nb-line2 .cb-slot.cb-slot:is(.is-nudge, .is-reading, .gh-target):not(.is-same):not(.is-diff)::after{ color:#FF8A00 !important; }
 html body.v9-pastel .cb-scene.pz .pz-slot.is-nudge.is-empty.is-empty{ scale:none !important; }
+
+/* [v9-tap-only] the demos' tap (D1, T3; sme3_patches.lesson ghostTap): the hand taps on the card (dragfx_v9.css), then presses
+   once, and the card flies to its place */
+html body.v9-pastel:not(.lk) .cb-scene.pz .cb-opt.v9-tapped img.df-hand{ animation:dfHandPress .22s ease-out forwards !important; }
+html body.v9-pastel:not(.lk) .cb-scene.pz .cb-opt.v9-tapped{ scale:.96; transition:scale .18s ease-out; }
+
+/* [v9-nudge-green] the user 2026-12-31: «जब मेरा हैंड नज वाला ऑप्शन आ जाए किसी कार्ड पे, तो आंसर जब मैं शो कर दूँ मेरी पूरी फाइल में
+   किसी में भी, तो वो ग्रीन कलर का हाईलाइटेड दिखे, जैसा मेरी रेपो में दिखता है». The card the hand is on is green the way SWFITY-RUN
+   (HI03H11_L01_S03, its .sc-opt / .tr-card .is-nudge) shows it: rim #00B132, the card's white face, its grey edge #D9D9D9 and a
+   soft green ring rgba(0,177,50,.28). That card is: Hint 3's right card (.is-nudge, every page D1 ... G9, G3 G8 G6 too), the
+   demos' card while the hand is on it (.is-ghost: D1, T3), and the ghost copy the hand carries on G3 / G8 (.gh-copy, ghost_v9).
+   Was orange ([v9-hl-orange]); a card being READ (.is-reading, Hint 2's .pz-say) and the empty «?» / seat stay orange, as in
+   the repo (its blank's nudge is orange). */
+html body.v9-pastel #stage .cb-scene.pz .cb-opt.pz-piece:is(.is-nudge, .is-ghost):not(.cb-out),
+html body.v9-pastel #stage .cb-scene.pz .pz-piece.gh-copy.gh-copy{
+  border-color:#00B132 !important; background:#FFFFFF !important; background-image:none !important;
+  box-shadow:0 5px 0 #D9D9D9, 0 0 0 6px rgba(0,177,50,.28) !important; transition:none !important; }
+html body.v9-pastel #stage .cb-scene.pz .pz-piece.gh-copy.gh-copy{ box-shadow:0 5px 0 #D9D9D9, 0 0 0 6px rgba(0,177,50,.28), 0 18px 30px rgba(0,120,40,.18) !important; }
+html body.v9-pastel #stage .cb-scene.pz .cb-opt.pz-piece:is(.is-nudge, .is-ghost) .pz-fill{ stroke:#00B132 !important; }
+
+/* ------------------------------------------------------------ 7. [v9-gm-room] the card game's cover room, full screen
+   (sme3_v9.js 7): the user's room over the table, on the whole window (the page carries it, like the table); at "up" it
+   slides up by the window's height and the table is under it */
+html.look-cable.v9-gmroom:has(body.v9-pastel), html.look-cable.v9-gmroom body.v9-pastel{
+  background:url("assets/Images/gm_cover_room.webp") 50% 100% / cover no-repeat fixed,
+    #FEDABD url("assets/Images/bg_peach_table.webp") center / cover no-repeat fixed !important; }
+html.look-cable.v9-gmroom.v9-gmroom-up:has(body.v9-pastel), html.look-cable.v9-gmroom.v9-gmroom-up body.v9-pastel{
+  background-position:50% calc(100% - 100vh), 50% 50% !important;
+  transition:background-position var(--v9gmroom-ms, 1000ms) cubic-bezier(.6,0,.3,1) !important; }
+@media (prefers-reduced-motion:reduce){
+  html.look-cable.v9-gmroom.v9-gmroom-up:has(body.v9-pastel), html.look-cable.v9-gmroom.v9-gmroom-up body.v9-pastel{ transition:none !important; }
+}

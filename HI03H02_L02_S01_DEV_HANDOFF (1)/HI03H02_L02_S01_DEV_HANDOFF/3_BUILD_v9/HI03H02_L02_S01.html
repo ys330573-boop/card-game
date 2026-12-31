@@ -4526,6 +4526,11 @@ body.v9-pastel:not(.lk) .cb-scene.pz .cb-opt.pz-opt.df-wig{ animation:dfWig .6s 
   rotate:none !important; scale:none !important; transform-origin:50% 50%; will-change:transform, opacity;
   box-shadow:0 0 0 3px rgba(255,255,255,.65), 0 18px 30px rgba(90,50,150,.30) !important; }
 #stage .cb-scene.pz .gh-copy *{ pointer-events:none !important; }
+/* [v9-hl-orange] (the user 2026-12-31, «केवल ऑरेंज ही दिखे हाइलाइट पे … पर्पल ना दिखे»): the ghost is the highlighted card on its way,
+   so it is orange like the highlight (sme3_v9.css), not the card's purple - over the orange card it read as pink / purple */
+body.v9-pastel #stage .cb-scene.pz .pz-piece.gh-copy.gh-copy{ border-color:#FF8A00 !important; background:#FFF1E0 !important;
+  background-image:none !important; box-shadow:inset 0 -7px 0 rgba(255,138,0,.10), 0 5px 0 #F3C99A, 0 0 0 6px rgba(255,138,0,.24),
+  0 18px 30px rgba(200,110,20,.22) !important; }
 /* the hand: fingertip on the card under the word (as the demo hand, dragfx_v9.css) */
 #stage .cb-scene.pz .gh-copy img.gh-hand{ position:absolute; left:50%; top:calc(77% - 7px); width:96px; height:auto;
   margin-left:-42px; z-index:8; transform-origin:44% 8%; filter:drop-shadow(0 7px 8px rgba(40,20,80,.30)); }
@@ -4535,8 +4540,10 @@ body.v9-pastel:not(.lk) #stage .cb-scene.pz .cb-opt.gh-src.gh-src{ transform:non
   opacity:.5; box-shadow:none !important; transition:opacity .25s ease !important; }
 body.v9-pastel:not(.lk) #stage .cb-scene.pz .cb-opt.gh-src img.df-hand{ display:none !important; }
 
-/* the place the ghost goes: a soft gold ring while it travels */
-#stage .cb-scene.pz .gh-target:not(.cb-opt){ box-shadow:0 0 0 6px rgba(255,200,40,.45), 0 0 20px rgba(255,200,40,.45) !important; }
+/* the place the ghost goes: a soft ring while it travels - orange, the highlight's own ring ([v9-hl-orange], was gold) */
+#stage .cb-scene.pz .gh-target:not(.cb-opt){ box-shadow:0 0 0 6px rgba(255,138,0,.24) !important; }
+body.v9-pastel #stage .cb-scene.pz .pz-piece.gh-target:not(.cb-opt){
+  box-shadow:inset 0 -7px 0 rgba(255,138,0,.10), 0 5px 0 #F3C99A, 0 0 0 6px rgba(255,138,0,.24) !important; }
 
 /* hint 3: while the hand travels with the ghost, the engine's own still hand is hidden (it is still "up", for its logic) */
 body.gh-loop #nudgeHand.show{ visibility:hidden !important; }
@@ -4651,11 +4658,57 @@ html body .cb-scene.pz .cb-opt.is-reading.is-reading.is-reading, html body .cb-s
 /* 2nd round (the user, 2026-12-29: «केवल हाईलाइट … ऑरेंज में … ग्लो वगैरह कुछ नहीं»): no yellow ring or glow around a card being
    read or nudged, and no grow on a nudged slot: the card keeps its own shadow and only its rim turns orange */
 html body .cb-scene.pz .cb-opt:is(.is-reading, .is-nudge), html body .cb-scene.pz .pz-piece:is(.is-reading, .is-nudge){ outline:0 !important; }
-html body.v9-pastel .cb-scene.pz .pz-piece.pz-opt:is(.is-reading, .is-nudge).pz-opt{ border-color:#F57C00 !important;
-  box-shadow:inset 0 -7px 0 rgba(205,175,245,.45), 0 0 0 1.5px #C597EC, 0 5px 0 #AC66D2, 0 12px 20px rgba(140,90,200,.16) !important; }
-html body.v9-pastel .cb-scene.pz .pz-piece.pz-piece:is(.pz-word, .pz-slot, .pz-sent, .pz-pic):is(.is-reading, .is-nudge){ border-color:#F57C00 !important;
-  box-shadow:inset 0 -7px 0 rgba(205,175,245,.35), 0 0 0 1.5px #B886E8, 0 5px 0 #AC69DC, 0 12px 20px rgba(140,90,200,.16) !important; }
+/* [v9-hl-orange] the user 2026-12-31: «हाइलाइट होने पे वो रेड की थीम आ रही है, मतलब पर्पल होकर … केवल ऑरेंज ही दिखे हाइलाइट पे, जैसे
+   मेरी रेपो में … सारे ऑप्शंस पे यही करो». The orange rim over the card's own purple edge and shadow read as red / purple, and
+   Hint 2's read-out (.pz-say, pzWalk) only grew the card. Now every highlighted card (being read .is-reading, Hint 2 .pz-say,
+   Hint 3 .is-nudge; options, the page's words, the empty seat) is orange the way SWFITY-RUN (HI03H11_L01_S03) highlights:
+   rim #FF8A00, fill #FFF1E0, its 3D edge #F3C99A and a soft ring rgba(255,138,0,.24) - no purple left; Hint 2 no longer grows */
+html body.v9-pastel .cb-scene.pz .pz-piece.pz-piece:is(.pz-opt, .pz-word, .pz-slot, .pz-sent, .pz-pic):is(.is-reading, .is-nudge, .pz-say){
+  border-color:#FF8A00 !important; background:#FFF1E0 !important; background-image:none !important;
+  box-shadow:inset 0 -7px 0 rgba(255,138,0,.10), 0 5px 0 #F3C99A, 0 0 0 6px rgba(255,138,0,.24) !important; }
+html body.v9-pastel .cb-scene.pz .pz-piece.pz-piece:is(.is-reading, .is-nudge, .pz-say) .pz-fill{ stroke:#FF8A00 !important; }
+html body .cb-scene.pz .pz-piece.pz-say.pz-say{ scale:none !important; transform:none !important; outline:0 !important; }
+html body .cb-scene.pz .pz-piece.pz-say, html body .cb-scene.pz .pz-piece.pz-say *{ color:#F57C00 !important; -webkit-text-fill-color:#F57C00 !important; }
+/* straight to orange: the pieces' .25s colour fade (notebook_v9.css) showed purple for a moment as a highlight came on */
+html body.v9-pastel .cb-scene.pz .pz-piece.pz-piece:is(.is-reading, .is-nudge, .pz-say){ transition:none !important; }
+/* the swap pages' empty «?» in the sentence (T3, G5, T5, G4, G9): when Hint 3 points at it (or it is read) it is orange too, not
+   its lavender dashed box */
+html body.v9-pastel .cb-scene.pz.cb-swap .cb-slot.cb-slot:is(.is-nudge, .is-reading, .gh-target):not(.is-same):not(.is-diff){
+  border-color:#FF8A00 !important; background:#FFF1E0 !important; box-shadow:0 0 0 6px rgba(255,138,0,.24) !important; transition:none !important; }
+html body.v9-pastel .cb-scene.pz.cb-swap .nb-line2 .cb-slot.cb-slot:is(.is-nudge, .is-reading, .gh-target):not(.is-same):not(.is-diff)::after{ color:#FF8A00 !important; }
 html body.v9-pastel .cb-scene.pz .pz-slot.is-nudge.is-empty.is-empty{ scale:none !important; }
+
+/* [v9-tap-only] the demos' tap (D1, T3; sme3_patches.lesson ghostTap): the hand taps on the card (dragfx_v9.css), then presses
+   once, and the card flies to its place */
+html body.v9-pastel:not(.lk) .cb-scene.pz .cb-opt.v9-tapped img.df-hand{ animation:dfHandPress .22s ease-out forwards !important; }
+html body.v9-pastel:not(.lk) .cb-scene.pz .cb-opt.v9-tapped{ scale:.96; transition:scale .18s ease-out; }
+
+/* [v9-nudge-green] the user 2026-12-31: «जब मेरा हैंड नज वाला ऑप्शन आ जाए किसी कार्ड पे, तो आंसर जब मैं शो कर दूँ मेरी पूरी फाइल में
+   किसी में भी, तो वो ग्रीन कलर का हाईलाइटेड दिखे, जैसा मेरी रेपो में दिखता है». The card the hand is on is green the way SWFITY-RUN
+   (HI03H11_L01_S03, its .sc-opt / .tr-card .is-nudge) shows it: rim #00B132, the card's white face, its grey edge #D9D9D9 and a
+   soft green ring rgba(0,177,50,.28). That card is: Hint 3's right card (.is-nudge, every page D1 ... G9, G3 G8 G6 too), the
+   demos' card while the hand is on it (.is-ghost: D1, T3), and the ghost copy the hand carries on G3 / G8 (.gh-copy, ghost_v9).
+   Was orange ([v9-hl-orange]); a card being READ (.is-reading, Hint 2's .pz-say) and the empty «?» / seat stay orange, as in
+   the repo (its blank's nudge is orange). */
+html body.v9-pastel #stage .cb-scene.pz .cb-opt.pz-piece:is(.is-nudge, .is-ghost):not(.cb-out),
+html body.v9-pastel #stage .cb-scene.pz .pz-piece.gh-copy.gh-copy{
+  border-color:#00B132 !important; background:#FFFFFF !important; background-image:none !important;
+  box-shadow:0 5px 0 #D9D9D9, 0 0 0 6px rgba(0,177,50,.28) !important; transition:none !important; }
+html body.v9-pastel #stage .cb-scene.pz .pz-piece.gh-copy.gh-copy{ box-shadow:0 5px 0 #D9D9D9, 0 0 0 6px rgba(0,177,50,.28), 0 18px 30px rgba(0,120,40,.18) !important; }
+html body.v9-pastel #stage .cb-scene.pz .cb-opt.pz-piece:is(.is-nudge, .is-ghost) .pz-fill{ stroke:#00B132 !important; }
+
+/* ------------------------------------------------------------ 7. [v9-gm-room] the card game's cover room, full screen
+   (sme3_v9.js 7): the user's room over the table, on the whole window (the page carries it, like the table); at "up" it
+   slides up by the window's height and the table is under it */
+html.look-cable.v9-gmroom:has(body.v9-pastel), html.look-cable.v9-gmroom body.v9-pastel{
+  background:url("assets/Images/gm_cover_room.webp") 50% 100% / cover no-repeat fixed,
+    #FEDABD url("assets/Images/bg_peach_table.webp") center / cover no-repeat fixed !important; }
+html.look-cable.v9-gmroom.v9-gmroom-up:has(body.v9-pastel), html.look-cable.v9-gmroom.v9-gmroom-up body.v9-pastel{
+  background-position:50% calc(100% - 100vh), 50% 50% !important;
+  transition:background-position var(--v9gmroom-ms, 1000ms) cubic-bezier(.6,0,.3,1) !important; }
+@media (prefers-reduced-motion:reduce){
+  html.look-cable.v9-gmroom.v9-gmroom-up:has(body.v9-pastel), html.look-cable.v9-gmroom.v9-gmroom-up body.v9-pastel{ transition:none !important; }
+}
 
 /* ============================================================== [v9-swr] SWFITY-RUN's QA-passed speaker / cover looks (the user, 2026-12-29)
    Copied as they are from github.com/ys330573-boop/SWFITY-RUN @cfdef63, _build/ref_s01/ref_layer.css lines 599-602, 656-659,
@@ -5247,7 +5300,7 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
       "vo_pt_practice": "assets/Audio/vo_pt_practice.ogg"
     },
     "audio_text": {
-      "vo_d1_prompt": "पहले देखिए, यह कैसे करते हैं।",
+      "vo_d1_prompt": "आइए देखते हैं समान अर्थ वाला शब्द चुनना कैसे है।",
       "vo_d1_ghost": "आग का समान अर्थ वाला शब्द खींचकर आग के साथ ऐसे जोड़ते हैं।",
       "vo_d1_summary": "आग और अग्नि का मतलब एक ही है। अब आपकी बारी!",
       "vo_w_aag": "आग",
@@ -5568,7 +5621,7 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
       "phase": "guided",
       "eis": "iconic",
       "type": "PLANK_PICK",
-      "prompt_hi": "देखिए, सही शब्द कैसे चुनें।",
+      "prompt_hi": "आइए देखते हैं समान अर्थ वाला शब्द चुनना कैसे है।",
       "audio": {
         "prompt": "vo_d1_prompt",
         "ghost": "vo_d1_ghost",
@@ -5604,7 +5657,8 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
           "step": 140,
           "fade": 0.3,
           "end": "assets/Images/obj_aag_fire_end.png"
-        }
+        },
+        "tap_only": true
       },
       "_banner": true,
       "_unguarded": true
@@ -5648,7 +5702,8 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
             "why": "vo_why_g1_topi"
           }
         ],
-        "auto_next": true
+        "auto_next": true,
+        "tap_only": true
       },
       "_banner": true
     },
@@ -5720,7 +5775,8 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
           "ms": 4200,
           "sfx": "chime",
           "end": "assets/Images/obj_dost_highfive_end.png"
-        }
+        },
+        "tap_only": true
       },
       "_banner": true
     },
@@ -5763,7 +5819,8 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
             "audio": "vo_w_van"
           }
         ],
-        "auto_next": true
+        "auto_next": true,
+        "tap_only": true
       },
       "_banner": true
     },
@@ -5907,7 +5964,7 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
       "phase": "guided",
       "eis": "enactive",
       "type": "PAIR_BRIDGE",
-      "prompt_hi": "आँख के समान अर्थ वाले दो शब्द चुनकर खींचिए।",
+      "prompt_hi": "आँख के समान अर्थ वाले दो शब्द चुनिए।",
       "audio": {
         "prompt": "vo_g6_prompt",
         "hint1": "vo_g6_hint1",
@@ -5949,7 +6006,8 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
         ],
         "no_heading": false,
         "hint3_hand": true,
-        "auto_next": true
+        "auto_next": true,
+        "tap_only": true
       },
       "_banner": true
     },
@@ -5985,7 +6043,8 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
           }
         ],
         "ghost": "vo_t3_ghost",
-        "auto_next": true
+        "auto_next": true,
+        "tap_only": true
       },
       "_banner": true
     },
@@ -6050,7 +6109,8 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
           "sfx": "chime",
           "end": "assets/Images/obj_sonu_khush_end.png"
         },
-        "auto_next": true
+        "auto_next": true,
+        "tap_only": true
       },
       "_banner": true
     },
@@ -6095,7 +6155,8 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
             "why": "vo_why_t5_chammach"
           }
         ],
-        "auto_next": true
+        "auto_next": true,
+        "tap_only": true
       },
       "_banner": true
     },
@@ -6160,7 +6221,8 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
           "sfx": "chime",
           "end": "assets/Images/obj_chooha_dar_end.png"
         },
-        "auto_next": true
+        "auto_next": true,
+        "tap_only": true
       },
       "_banner": true
     },
@@ -6225,7 +6287,8 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
           "sfx": "puff",
           "end": "assets/Images/obj_sher_gussa_end.png"
         },
-        "auto_next": true
+        "auto_next": true,
+        "tap_only": true
       },
       "_banner": true
     },
@@ -6409,34 +6472,54 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
   "vo_cues": {
     "vo_d1_prompt": [
       [
-        "पहले",
+        "आइए",
         240,
-        710
+        561
       ],
       [
-        "देखिए",
-        870,
-        1050
-      ],
-      [
-        "यह",
-        1340,
-        1611
-      ],
-      [
-        "कैसे",
-        1611,
-        1750
-      ],
-      [
-        "करते",
-        1830,
-        2273
+        "देखते",
+        730,
+        970
       ],
       [
         "हैं",
-        2273,
-        2430
+        1040,
+        1380
+      ],
+      [
+        "समान",
+        1670,
+        2124
+      ],
+      [
+        "अर्थ",
+        2140,
+        2360
+      ],
+      [
+        "वाला",
+        2400,
+        2845
+      ],
+      [
+        "शब्द",
+        2880,
+        3240
+      ],
+      [
+        "चुनना",
+        3380,
+        3780
+      ],
+      [
+        "कैसे",
+        3880,
+        4140
+      ],
+      [
+        "है",
+        4140,
+        4530
       ]
     ],
     "vo_d1_ghost": [
@@ -6452,115 +6535,115 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
       ],
       [
         "समान",
-        760,
-        1290
+        650,
+        1130
       ],
       [
         "अर्थ",
-        1410,
-        1587
+        1170,
+        1290
       ],
       [
         "वाला",
-        1587,
-        1763
+        1340,
+        1640
       ],
       [
         "शब्द",
-        1763,
-        1920
+        1640,
+        1970
       ],
       [
         "खींचकर",
         2200,
-        2750
+        2760
       ],
       [
         "आग",
-        3020,
-        3170
+        3010,
+        3180
       ],
       [
         "के",
         3270,
-        3370
+        3348
       ],
       [
         "साथ",
-        3470,
-        3610
+        3360,
+        3620
       ],
       [
         "ऐसे",
-        3790,
-        4051
+        3660,
+        4009
       ],
       [
         "जोड़ते",
-        4051,
-        4429
+        4080,
+        4280
       ],
       [
         "हैं",
-        4429,
-        4580
+        4330,
+        4600
       ]
     ],
     "vo_d1_summary": [
       [
         "आग",
         130,
-        431
+        550
       ],
       [
         "और",
-        431,
-        750
+        580,
+        742
       ],
       [
         "अग्नि",
-        830,
-        1033
+        820,
+        1180
       ],
       [
         "का",
-        1033,
-        1200
+        1210,
+        1324
       ],
       [
         "मतलब",
-        1200,
-        1710
+        1380,
+        1720
       ],
       [
         "एक",
         1810,
-        1950
+        1980
       ],
       [
         "ही",
-        2020,
-        2236
+        2010,
+        2170
       ],
       [
         "है",
-        2236,
-        2370
+        2170,
+        2380
       ],
       [
         "अब",
         2710,
-        2813
+        2828
       ],
       [
         "आपकी",
-        2813,
-        2950
+        2830,
+        3050
       ],
       [
         "बारी",
-        3090,
-        3490
+        3050,
+        3500
       ]
     ],
     "vo_gm_howto": [
@@ -6572,242 +6655,299 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
       [
         "यह",
         1030,
-        1307
+        1202
       ],
       [
         "जोड़ी",
-        1307,
-        1584
+        1280,
+        1500
       ],
       [
         "वाला",
-        1584,
-        1840
+        1500,
+        1850
       ],
       [
         "खेल",
-        1910,
-        2137
+        1880,
+        2104
       ],
       [
         "है",
-        2137,
+        2110,
         2260
       ],
       [
         "एक",
         2690,
-        2754
+        2820
       ],
       [
         "कार्ड",
-        2754,
-        2810
+        2940,
+        3120
       ],
       [
         "खोलिए",
-        2940,
+        3120,
         3570
       ],
       [
         "फिर",
-        3890,
-        4006
+        3880,
+        4027
       ],
       [
         "उसका",
-        4006,
-        4120
+        4100,
+        4220
       ],
       [
         "समान",
-        4180,
-        4330
+        4220,
+        4760
       ],
       [
         "अर्थ",
-        4460,
-        4782
+        4760,
+        4930
       ],
       [
         "वाला",
-        4782,
-        5105
+        4930,
+        5240
       ],
       [
         "कार्ड",
-        5105,
-        5427
+        5290,
+        5530
       ],
       [
         "ढूँढिए",
-        5427,
-        5900
+        5530,
+        5910
       ]
     ],
     "vo_gm_demo_miss": [
       [
         "माँ",
         170,
-        353
+        600
       ],
       [
         "और",
-        353,
-        590
+        700,
+        842
       ],
       [
         "धरती",
-        700,
-        1100
+        920,
+        1290
       ],
       [
         "का",
-        1190,
-        1288
+        1320,
+        1443
       ],
       [
         "मतलब",
-        1288,
-        1840
+        1480,
+        1850
       ],
       [
         "एक",
         1930,
-        2070
+        2080
       ],
       [
         "नहीं",
         2130,
-        2469
+        2446
       ],
       [
         "है",
-        2469,
-        2600
+        2500,
+        2610
       ],
       [
         "इसलिए",
         2950,
-        3030
-      ],
-      [
-        "कार्ड",
-        3150,
         3380
       ],
       [
-        "फिर",
+        "कार्ड",
         3450,
-        3740
+        3750
+      ],
+      [
+        "फिर",
+        3820,
+        3980
       ],
       [
         "से",
-        3820,
-        4000
+        3980,
+        4149
       ],
       [
         "बंद",
-        4110,
-        4383
+        4220,
+        4380
       ],
       [
         "हो",
-        4383,
-        4516
+        4380,
+        4490
       ],
       [
         "गए",
-        4516,
-        4730
+        4550,
+        4740
       ]
     ],
     "vo_gm_demo_hit": [
       [
         "माँ",
-        130,
-        322
+        120,
+        441
       ],
       [
         "और",
-        322,
-        601
+        530,
+        622
       ],
       [
         "माता",
-        601,
-        880
+        700,
+        980
       ],
       [
         "का",
-        880,
-        1034
+        1030,
+        1144
       ],
       [
         "मतलब",
-        1034,
-        1530
+        1180,
+        1540
       ],
       [
         "एक",
-        1690,
-        1800
+        1680,
+        1810
       ],
       [
         "ही",
         1860,
-        2079
+        2026
       ],
       [
         "है",
-        2079,
-        2190
+        2060,
+        2200
       ],
       [
         "जोड़ी",
         2520,
-        2800
+        2909
       ],
       [
         "बन",
-        2800,
-        3081
+        2930,
+        3070
       ],
       [
         "गई",
-        3081,
-        3330
+        3140,
+        3350
+      ]
+    ],
+    "vo_gm_demo_hit2": [
+      [
+        "धरती",
+        240,
+        1030
+      ],
+      [
+        "और",
+        1140,
+        1240
+      ],
+      [
+        "पृथ्वी",
+        1420,
+        1970
+      ],
+      [
+        "का",
+        2060,
+        2220
+      ],
+      [
+        "मतलब",
+        2360,
+        2490
+      ],
+      [
+        "एक",
+        2640,
+        2848
+      ],
+      [
+        "ही",
+        2848,
+        2940
+      ],
+      [
+        "है",
+        4120,
+        4289
+      ],
+      [
+        "जोड़ी",
+        4289,
+        4594
+      ],
+      [
+        "बन",
+        4594,
+        4899
+      ],
+      [
+        "गई",
+        4899,
+        5170
       ]
     ],
     "vo_gm_guided": [
       [
         "चलिए",
-        270,
+        250,
         610
       ],
       [
         "साथ",
-        880,
-        1138
+        770,
+        1020
       ],
       [
         "में",
-        1138,
-        1316
+        1130,
+        1240
       ],
       [
         "खेलें",
-        1316,
+        1270,
         1580
       ],
       [
         "किसी",
         1920,
-        2010
+        2060
       ],
       [
         "एक",
-        2100,
+        2060,
         2300
       ],
       [
@@ -6818,1023 +6958,1023 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
       [
         "पर",
         2740,
-        2835
+        2830
       ],
       [
         "टैप",
-        2835,
+        2880,
         3020
       ],
       [
         "कीजिए",
         3130,
-        3500
+        3490
       ]
     ],
     "vo_gm_find": [
       [
         "अब",
         270,
-        520
+        422
       ],
       [
         "इसका",
-        660,
-        790
+        430,
+        620
       ],
       [
         "समान",
-        930,
-        1264
+        660,
+        1285
       ],
       [
         "अर्थ",
-        1264,
-        1470
+        1290,
+        1480
       ],
       [
         "वाला",
-        1630,
-        1918
+        1540,
+        1920
       ],
       [
         "कार्ड",
-        1918,
-        2207
+        1960,
+        2209
       ],
       [
         "ढूँढिए",
-        2207,
-        2630
+        2210,
+        2640
       ]
     ],
     "vo_gm_miss": [
       [
         "इन",
-        270,
-        510
+        0,
+        401
       ],
       [
         "दोनों",
-        510,
-        783
+        480,
+        742
       ],
       [
         "का",
-        783,
-        1000
+        760,
+        883
       ],
       [
         "मतलब",
-        1060,
-        1240
+        930,
+        1260
       ],
       [
         "एक",
-        1310,
-        1611
+        1300,
+        1470
       ],
       [
         "नहीं",
-        1611,
-        1883
+        1520,
+        1846
       ],
       [
         "है",
-        1883,
-        1990
+        1900,
+        2030
       ],
       [
         "फिर",
-        2380,
-        2500
+        2330,
+        2460
       ],
       [
         "से",
-        2580,
-        2739
+        2460,
+        2660
       ],
       [
         "कोशिश",
-        2739,
+        2700,
         3010
       ],
       [
         "कीजिए",
-        3080,
-        3380
+        3060,
+        3400
       ]
     ],
     "vo_gm_hint": [
       [
         "चमकता",
-        50,
-        280
+        30,
+        290
       ],
       [
         "हुआ",
-        410,
-        750
+        400,
+        760
       ],
       [
         "कार्ड",
         820,
-        1110
+        1120
       ],
       [
         "खोलकर",
-        1180,
-        1740
+        1170,
+        1568
       ],
       [
         "देखिए",
-        1890,
-        2020
+        1620,
+        2040
       ]
     ],
     "vo_gm_stage1": [
       [
         "पहला",
-        250,
-        610
+        240,
+        620
       ],
       [
         "पड़ाव",
-        690,
-        1040
+        670,
+        1110
       ],
       [
         "इन",
         1420,
-        1675
+        1610
       ],
       [
         "कार्डों",
-        1675,
-        1963
+        1650,
+        1964
       ],
       [
         "में",
-        1963,
+        2000,
         2110
       ],
       [
         "तीन",
-        2230,
-        2485
+        2220,
+        2405
       ],
       [
         "जोड़ियाँ",
-        2485,
-        2960
+        2470,
+        2826
       ],
       [
         "छिपी",
-        3030,
-        3143
+        2830,
+        2980
       ],
       [
         "हैं",
-        3143,
-        3290
+        3030,
+        3300
       ],
       [
         "सारी",
-        3690,
-        3940
+        3580,
+        3969
       ],
       [
         "जोड़ियाँ",
-        3940,
-        4334
+        3970,
+        4310
       ],
       [
         "ढूँढिए",
-        4334,
-        4700
+        4310,
+        4720
       ]
     ],
     "vo_gm_stage2": [
       [
         "शाबाश",
-        450,
-        1050
+        270,
+        1220
       ],
       [
         "अब",
         1380,
-        1517
+        1484
       ],
       [
         "दूसरा",
-        1517,
-        1700
+        1560,
+        1920
       ],
       [
         "पड़ाव",
-        1820,
-        2240
+        1970,
+        2280
       ],
       [
         "इस",
         2610,
-        2730
+        2767
       ],
       [
         "बार",
-        2800,
-        3040
+        2850,
+        3050
       ],
       [
         "चार",
-        3220,
-        3467
+        3190,
+        3428
       ],
       [
         "जोड़ियाँ",
-        3467,
-        3857
+        3470,
+        3829
       ],
       [
         "ढूँढिए",
-        3857,
-        4220
+        3860,
+        4230
       ]
     ],
     "vo_gm_final": [
       [
         "वाह",
         260,
-        730
+        750
       ],
       [
         "आपने",
         1030,
-        1160
+        1325
       ],
       [
         "सारी",
-        1230,
-        1350
+        1340,
+        1727
       ],
       [
         "जोड़ियाँ",
-        1460,
-        1978
+        1730,
+        2088
       ],
       [
         "ढूँढ",
-        1978,
-        2350
+        2090,
+        2330
       ],
       [
         "लीं",
-        2350,
-        2540
+        2330,
+        2560
       ]
     ],
     "vo_gm_ok_pahaad": [
       [
         "शाबाश",
-        220,
-        890
+        210,
+        910
       ],
       [
         "पहाड़",
-        1310,
-        1628
+        1300,
+        1650
       ],
       [
         "और",
-        1628,
-        1800
+        1650,
+        1810
       ],
       [
         "पर्वत",
-        1890,
-        2140
+        1880,
+        2160
       ],
       [
         "का",
         2240,
-        2289
+        2347
       ],
       [
         "मतलब",
-        2289,
-        2680
+        2390,
+        2700
       ],
       [
         "एक",
         2910,
-        3150
+        3070
       ],
       [
         "ही",
-        3210,
-        3322
+        3110,
+        3290
       ],
       [
         "है",
-        3322,
-        3440
+        3310,
+        3470
       ]
     ],
     "vo_gm_ok_khaana": [
       [
         "शाबाश",
-        270,
-        890
+        260,
+        990
       ],
       [
         "खाना",
         1350,
-        1604
+        1600
       ],
       [
         "और",
-        1604,
-        1858
+        1600,
+        1906
       ],
       [
         "भोजन",
-        1858,
-        2224
+        1950,
+        2287
       ],
       [
         "का",
-        2224,
-        2365
+        2340,
+        2467
       ],
       [
         "मतलब",
-        2365,
-        2830
+        2490,
+        2840
       ],
       [
         "एक",
-        2930,
-        3070
+        2920,
+        3080
       ],
       [
         "ही",
-        3220,
-        3353
+        3130,
+        3300
       ],
       [
         "है",
-        3353,
-        3460
+        3300,
+        3470
       ]
     ],
     "vo_gm_ok_subah": [
       [
         "शाबाश",
-        200,
-        980
+        140,
+        1000
       ],
       [
         "सुबह",
-        1370,
-        1574
+        1220,
+        1720
       ],
       [
         "और",
-        1574,
-        1700
+        1850,
+        1970
       ],
       [
         "सवेरा",
-        1850,
-        1980
+        1970,
+        2530
       ],
       [
         "का",
-        2100,
-        2520
+        2740,
+        2868
       ],
       [
         "मतलब",
-        2750,
+        2920,
         3250
       ],
       [
         "एक",
-        3340,
-        3470
+        3330,
+        3480
       ],
       [
         "ही",
-        3620,
-        3781
+        3530,
+        3730
       ],
       [
         "है",
-        3781,
-        3910
+        3740,
+        3920
       ]
     ],
     "vo_gm_ok_samudra": [
       [
         "शाबाश",
-        380,
-        1000
+        230,
+        1070
       ],
       [
         "समुद्र",
-        1500,
-        1756
-      ],
-      [
-        "और",
-        1756,
+        1360,
         1980
       ],
       [
+        "और",
+        2030,
+        2160
+      ],
+      [
         "सागर",
-        2040,
-        2170
+        2160,
+        2600
       ],
       [
         "का",
-        2300,
-        2495
+        2630,
+        2747
       ],
       [
         "मतलब",
-        2495,
-        3120
+        2790,
+        3130
       ],
       [
         "एक",
         3230,
-        3370
+        3380
       ],
       [
         "ही",
-        3450,
-        3650
+        3410,
+        3590
       ],
       [
         "है",
-        3650,
-        3770
+        3620,
+        3800
       ]
     ],
     "vo_gm_ok_bachcha": [
       [
         "शाबाश",
-        390,
-        1150
+        260,
+        1220
       ],
       [
         "बच्चा",
         1480,
-        1670
+        2060
       ],
       [
         "और",
-        1840,
-        2040
+        2250,
+        2386
       ],
       [
         "बालक",
-        2250,
-        2506
+        2490,
+        2790
       ],
       [
         "का",
-        2506,
-        2605
+        3120,
+        3228
       ],
       [
         "मतलब",
-        2605,
-        2920
+        3280,
+        3570
       ],
       [
         "एक",
-        3120,
-        3615
+        3570,
+        3740
       ],
       [
         "ही",
-        3615,
-        3890
+        3770,
+        3950
       ],
       [
         "है",
-        3890,
-        4110
+        3960,
+        4120
       ]
     ],
     "vo_gm_ok_chidiya": [
       [
         "शाबाश",
-        140,
-        950
+        100,
+        980
       ],
       [
         "चिड़िया",
-        1340,
-        1702
+        1310,
+        1730
       ],
       [
         "और",
-        1702,
-        1910
+        1730,
+        1920
       ],
       [
         "पक्षी",
         1990,
-        2070
+        2320
       ],
       [
         "का",
-        2150,
-        2344
+        2350,
+        2467
       ],
       [
         "मतलब",
-        2344,
-        2790
+        2510,
+        2800
       ],
       [
         "एक",
-        3040,
-        3310
+        3030,
+        3200
       ],
       [
         "ही",
-        3310,
-        3460
+        3230,
+        3400
       ],
       [
         "है",
-        3460,
-        3580
+        3400,
+        3590
       ]
     ],
     "vo_gm_ok_gaanv": [
       [
         "शाबाश",
-        170,
+        160,
         990
       ],
       [
         "गाँव",
-        1210,
-        1572
+        1360,
+        1750
       ],
       [
         "और",
-        1572,
-        1891
+        1850,
+        2026
       ],
       [
         "ग्राम",
-        1891,
-        2211
+        2140,
+        2460
       ],
       [
         "का",
-        2211,
-        2388
+        2490,
+        2607
       ],
       [
         "मतलब",
-        2388,
-        3030
+        2650,
+        2930
       ],
       [
         "एक",
         3110,
-        3311
+        3250
       ],
       [
         "ही",
-        3311,
-        3488
+        3300,
+        3470
       ],
       [
         "है",
-        3488,
-        3630
+        3490,
+        3620
       ]
     ],
     "vo_gm_ok_kapda": [
       [
         "शाबाश",
-        110,
-        950
+        60,
+        990
       ],
       [
         "कपड़ा",
         1350,
-        1641
-      ],
-      [
-        "और",
-        1641,
         1820
       ],
       [
+        "और",
+        1940,
+        2066
+      ],
+      [
         "वस्त्र",
-        1950,
-        2185
+        2180,
+        2540
       ],
       [
         "का",
-        2185,
-        2290
+        2600,
+        2728
       ],
       [
         "मतलब",
-        2450,
-        3060
+        2780,
+        3070
       ],
       [
         "एक",
-        3270,
-        3420
+        3260,
+        3430
       ],
       [
         "ही",
         3480,
-        3721
+        3670
       ],
       [
         "है",
-        3721,
-        3850
+        3730,
+        3860
       ]
     ],
     "vo_gm_ok_darwaza": [
       [
         "शाबाश",
-        50,
-        690
+        30,
+        750
       ],
       [
         "दरवाज़ा",
         1040,
-        1489
+        1490
       ],
       [
         "और",
-        1489,
-        1726
+        1490,
+        1746
       ],
       [
         "द्वार",
-        1726,
-        1964
+        1800,
+        2040
       ],
       [
         "का",
-        1964,
-        2096
+        2070,
+        2168
       ],
       [
         "मतलब",
-        2096,
-        2510
+        2210,
+        2530
       ],
       [
         "एक",
         2580,
-        2750
+        2690
       ],
       [
         "ही",
-        2810,
-        2914
+        2730,
+        2800
       ],
       [
         "है",
-        2914,
-        3020
+        2800,
+        3050
       ]
     ],
     "vo_gm_rv_pahaad": [
       [
         "पहाड़",
         200,
-        561
+        560
       ],
       [
         "और",
-        561,
-        720
+        560,
+        730
       ],
       [
         "पर्वत",
-        820,
+        810,
         1090
       ],
       [
         "का",
         1170,
-        1309
+        1286
       ],
       [
         "मतलब",
-        1309,
+        1320,
         1670
       ],
       [
         "एक",
         1740,
-        2030
+        1890
       ],
       [
         "ही",
-        2030,
-        2169
+        1930,
+        2089
       ],
       [
         "है",
-        2169,
-        2280
+        2090,
+        2310
       ]
     ],
     "vo_gm_rv_khaana": [
       [
         "खाना",
         40,
-        272
+        280
       ],
       [
         "और",
-        272,
-        504
+        280,
+        543
       ],
       [
         "भोजन",
-        504,
-        839
+        610,
+        790
       ],
       [
         "का",
-        839,
-        968
+        790,
+        1086
       ],
       [
         "मतलब",
-        968,
-        1406
+        1110,
+        1387
       ],
       [
         "एक",
-        1406,
-        1638
+        1390,
+        1520
       ],
       [
         "ही",
-        1638,
-        1767
+        1550,
+        1680
       ],
       [
         "है",
-        1767,
-        1870
+        1680,
+        1880
       ]
     ],
     "vo_t1_prompt": [
       [
         "देखिए",
         270,
-        760
+        800
       ],
       [
         "यह",
         1140,
-        1340
+        1390
       ],
       [
         "क्या",
-        1450,
-        1694
+        1420,
+        1610
       ],
       [
         "है",
-        1694,
-        1890
+        1610,
+        1900
       ],
       [
         "चित्र",
-        2420,
-        2690
+        2400,
+        2700
       ],
       [
         "पर",
-        2770,
-        2880
+        2750,
+        2890
       ],
       [
         "टैप",
         2970,
-        3120
+        3130
       ],
       [
         "कीजिए",
-        3250,
-        3650
+        3240,
+        3660
       ]
     ],
     "vo_t1_rule": [
       [
         "जिन",
-        240,
-        533
+        230,
+        481
       ],
       [
         "शब्दों",
-        533,
-        866
+        540,
+        962
       ],
       [
         "का",
-        866,
-        1029
+        990,
+        1102
       ],
       [
         "मतलब",
-        1029,
-        1550
+        1170,
+        1560
       ],
       [
         "एक",
-        1670,
-        1830
+        1660,
+        1860
       ],
       [
         "जैसा",
-        1960,
-        2259
+        1930,
+        2170
       ],
       [
         "होता",
-        2259,
-        2557
+        2170,
+        2380
       ],
       [
         "है",
-        2557,
-        2690
+        2440,
+        2700
       ],
       [
         "उन्हें",
         3000,
-        3270
+        3260
       ],
       [
         "समान",
-        3390,
-        3740
+        3260,
+        3750
       ],
       [
         "अर्थ",
         3810,
-        3930
+        3950
       ],
       [
         "वाले",
-        4070,
-        4292
+        3990,
+        4249
       ],
       [
         "शब्द",
-        4292,
-        4490
+        4280,
+        4600
       ],
       [
         "कहते",
         4650,
-        4971
+        4810
       ],
       [
         "हैं",
-        4971,
-        5100
+        4870,
+        5120
       ]
     ],
     "vo_t1_a": [
       [
         "यह",
         200,
-        470
+        443
       ],
       [
         "सूरज",
-        650,
-        1078
+        470,
+        960
       ],
       [
         "है",
-        1078,
-        1210
+        960,
+        1230
       ]
     ],
     "vo_t1_b1": [
       [
         "सूरज",
-        330,
-        670
+        160,
+        690
       ],
       [
         "को",
-        750,
-        890
+        740,
+        804
       ],
       [
         "सूर्य",
-        1030,
-        1293
+        890,
+        1226
       ],
       [
         "भी",
-        1293,
-        1439
+        1330,
+        1460
       ],
       [
         "कहते",
-        1439,
-        1818
+        1500,
+        1650
       ],
       [
         "हैं",
-        1818,
+        1720,
         1970
       ]
     ],
     "vo_t1_line": [
       [
         "सूरज",
-        360,
-        770
+        190,
+        780
       ],
       [
         "और",
         830,
-        970
+        940
       ],
       [
         "सूर्य",
-        1110,
-        1460
+        940,
+        1470
       ],
       [
         "दोनों",
         1690,
-        1983
+        2087
       ],
       [
         "का",
-        1983,
-        2126
+        2110,
+        2227
       ],
       [
         "मतलब",
-        2126,
-        2614
+        2280,
+        2590
       ],
       [
         "एक",
-        2614,
-        2730
+        2590,
+        2750
       ],
       [
         "ही",
         2790,
-        3015
+        2960
       ],
       [
         "है",
-        3015,
-        3130
+        2960,
+        3140
       ]
     ],
     "vo_t2_prompt": [
       [
         "अब",
         250,
-        580
+        590
       ],
       [
         "इस",
         730,
-        850
+        960
       ],
       [
         "चित्र",
-        1060,
-        1170
+        1030,
+        1390
       ],
       [
         "पर",
-        1280,
-        1680
+        1470,
+        1690
       ],
       [
         "टैप",
@@ -7844,24 +7984,24 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
       [
         "कीजिए",
         2180,
-        2610
+        2620
       ]
     ],
     "vo_t2_a": [
       [
         "यह",
-        260,
-        620
+        240,
+        444
       ],
       [
         "घर",
-        620,
-        980
+        570,
+        820
       ],
       [
         "है",
-        980,
-        1140
+        820,
+        1160
       ]
     ],
     "vo_t2_b1": [
@@ -7873,22 +8013,22 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
       [
         "को",
         700,
-        798
+        763
       ],
       [
         "मकान",
-        798,
-        1298
+        940,
+        1346
       ],
       [
         "भी",
-        1298,
-        1490
+        1450,
+        1630
       ],
       [
         "कहते",
-        1490,
-        1840
+        1670,
+        1850
       ],
       [
         "हैं",
@@ -7899,42 +8039,42 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
     "vo_t2_line": [
       [
         "घर",
-        220,
-        437
+        210,
+        640
       ],
       [
         "और",
-        437,
-        630
+        910,
+        1044
       ],
       [
         "मकान",
-        910,
-        1200
+        1120,
+        1486
       ],
       [
         "का",
-        1270,
-        1442
+        1560,
+        1667
       ],
       [
         "मतलब",
-        1442,
-        1800
+        1720,
+        2040
       ],
       [
         "एक",
-        1880,
-        2180
+        2040,
+        2190
       ],
       [
         "ही",
-        2330,
-        2463
+        2240,
+        2380
       ],
       [
         "है",
-        2463,
+        2380,
         2570
       ]
     ],
@@ -7942,1170 +8082,1170 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
       [
         "एक",
         230,
-        574
+        420
       ],
       [
         "शब्द",
-        574,
-        830
+        450,
+        770
       ],
       [
         "के",
-        900,
-        1070
+        770,
+        1100
       ],
       [
         "एक",
         1180,
-        1340
+        1350
       ],
       [
         "से",
-        1400,
-        1440
+        1390,
+        1583
       ],
       [
         "ज़्यादा",
-        1540,
-        1700
+        1640,
+        1960
       ],
       [
         "समान",
-        1760,
-        2090
+        1960,
+        2485
       ],
       [
         "अर्थ",
-        2200,
-        2620
+        2500,
+        2630
       ],
       [
         "वाले",
-        2780,
-        2972
+        2680,
+        2986
       ],
       [
         "शब्द",
-        2972,
-        3165
+        3010,
+        3340
       ],
       [
         "भी",
-        3165,
-        3250
+        3370,
+        3480
       ],
       [
         "हो",
-        3380,
-        3512
+        3480,
+        3647
       ],
       [
         "सकते",
-        3512,
+        3680,
         3830
       ],
       [
         "हैं",
         3940,
-        4190
+        4200
       ],
       [
         "चित्र",
-        4640,
-        4900
+        4620,
+        4869
       ],
       [
         "पर",
-        4960,
-        5090
+        4950,
+        5100
       ],
       [
         "टैप",
         5150,
-        5340
+        5290
       ],
       [
         "कीजिए",
-        5430,
-        5740
+        5390,
+        5750
       ]
     ],
     "vo_t4_a": [
       [
         "यह",
-        270,
-        570
+        260,
+        580
       ],
       [
         "पानी",
-        720,
-        1059
+        710,
+        1010
       ],
       [
         "है",
-        1059,
+        1010,
         1210
       ]
     ],
     "vo_t4_b1": [
       [
         "पानी",
-        340,
-        648
+        330,
+        550
       ],
       [
         "को",
-        648,
-        819
+        550,
+        784
       ],
       [
         "जल",
-        819,
-        1127
+        920,
+        1126
       ],
       [
         "भी",
-        1127,
+        1220,
         1370
       ],
       [
         "कहते",
-        1430,
-        1742
+        1420,
+        1580
       ],
       [
         "हैं",
-        1742,
-        1920
+        1640,
+        1930
       ]
     ],
     "vo_t4_b2": [
       [
         "और",
-        280,
+        260,
         460
       ],
       [
         "पानी",
         580,
-        930
+        950
       ],
       [
         "को",
         990,
-        1071
+        1065
       ],
       [
         "नीर",
-        1071,
-        1386
+        1090,
+        1466
       ],
       [
         "भी",
-        1386,
-        1562
+        1540,
+        1680
       ],
       [
         "कहते",
-        1562,
-        1860
+        1720,
+        1870
       ],
       [
         "हैं",
-        1940,
-        2200
+        1930,
+        2210
       ]
     ],
     "vo_t4_line": [
       [
         "पानी",
-        260,
-        660
+        250,
+        670
       ],
       [
         "जल",
         940,
-        1141
+        1330
       ],
       [
         "और",
-        1141,
-        1320
+        1620,
+        1765
       ],
       [
         "नीर",
-        1620,
-        1833
+        1860,
+        2060
       ],
       [
         "तीनों",
-        1833,
-        2050
+        2500,
+        2770
       ],
       [
         "का",
-        2500,
-        2661
+        2810,
+        2928
       ],
       [
         "मतलब",
-        2661,
-        3210
+        2950,
+        3280
       ],
       [
         "एक",
-        3210,
-        3440
+        3310,
+        3450
       ],
       [
         "ही",
-        3530,
-        3661
+        3500,
+        3670
       ],
       [
         "है",
-        3661,
-        3790
+        3680,
+        3810
       ]
     ],
     "vo_g1_prompt": [
       [
         "पेड़",
-        270,
-        530
+        260,
+        550
       ],
       [
         "का",
         600,
-        760
+        743
       ],
       [
         "समान",
-        850,
-        1215
+        750,
+        1165
       ],
       [
         "अर्थ",
-        1215,
-        1530
+        1170,
+        1310
       ],
       [
         "वाला",
-        1530,
-        1845
+        1370,
+        1747
       ],
       [
         "शब्द",
-        1845,
-        2150
+        1750,
+        2160
       ],
       [
         "चुनिए",
-        2210,
+        2200,
         2580
       ]
     ],
     "vo_g1_hint1": [
       [
         "फिर",
-        410,
-        580
+        310,
+        521
       ],
       [
         "से",
-        700,
-        790
+        560,
+        742
       ],
       [
         "सोचिए",
-        920,
-        1370
+        780,
+        1380
       ],
       [
         "वह",
         1780,
-        2050
+        1964
       ],
       [
         "शब्द",
-        2050,
-        2290
+        2010,
+        2300
       ],
       [
         "चुनिए",
-        2470,
-        2668
-      ],
-      [
-        "जिसका",
-        2668,
+        2340,
         2850
       ],
       [
+        "जिसका",
+        2990,
+        3170
+      ],
+      [
         "मतलब",
-        3020,
-        3620
+        3210,
+        3630
       ],
       [
         "पेड़",
-        3840,
-        4153
+        3830,
+        4049
       ],
       [
         "जैसा",
-        4153,
-        4480
+        4120,
+        4380
       ],
       [
         "ही",
-        4540,
+        4380,
         4620
       ],
       [
         "हो",
-        4700,
-        4780
+        4620,
+        4790
       ]
     ],
     "vo_g1_hint2": [
       [
         "इस",
         200,
-        518
+        361
       ],
       [
         "शब्द",
-        518,
-        850
+        370,
+        860
       ],
       [
         "की",
         910,
-        1014
+        1030
       ],
       [
         "शुरुआत",
-        1014,
-        1580
+        1030,
+        1590
       ],
       [
         "वृ",
         1830,
-        2052
+        1990
       ],
       [
         "से",
-        2052,
-        2180
+        1990,
+        2300
       ],
       [
         "होती",
-        2280,
+        2300,
         2520
       ],
       [
         "है",
         2600,
-        2850
+        2870
       ]
     ],
     "vo_g1_hint3": [
       [
         "यह",
-        280,
-        494
+        260,
+        441
       ],
       [
         "देखिए",
-        494,
-        780
+        480,
+        790
       ],
       [
         "वृक्ष",
         1140,
-        1510
+        1530
       ],
       [
         "पेड़",
         1900,
-        2093
+        2090
       ],
       [
         "और",
-        2093,
-        2285
+        2090,
+        2265
       ],
       [
         "वृक्ष",
-        2285,
-        2430
+        2320,
+        2566
       ],
       [
         "का",
-        2490,
-        2560
+        2600,
+        2706
       ],
       [
         "मतलब",
-        2620,
-        2949
+        2730,
+        2980
       ],
       [
         "एक",
-        2949,
-        3120
+        2980,
+        3130
       ],
       [
         "ही",
-        3250,
-        3333
+        3180,
+        3300
       ],
       [
         "है",
-        3333,
-        3400
+        3300,
+        3410
       ],
       [
         "वृक्ष",
         3780,
-        4002
+        4129
       ],
       [
         "पर",
-        4002,
-        4223
+        4130,
+        4220
       ],
       [
         "टैप",
-        4223,
+        4220,
         4420
       ],
       [
         "कीजिए",
-        4570,
-        4820
+        4530,
+        4830
       ]
     ],
     "vo_g1_correct": [
       [
         "शाबाश",
-        290,
-        850
+        240,
+        920
       ],
       [
         "पेड़",
-        1270,
+        1260,
         1600
       ],
       [
         "और",
         1670,
-        1816
+        1740
       ],
       [
         "वृक्ष",
-        1816,
-        2089
+        1740,
+        2180
       ],
       [
         "का",
-        2089,
-        2241
+        2220,
+        2347
       ],
       [
         "मतलब",
-        2241,
-        2730
+        2390,
+        2680
       ],
       [
         "एक",
         2810,
-        3000
+        2940
       ],
       [
         "ही",
-        3110,
-        3266
+        2990,
+        3190
       ],
       [
         "है",
-        3266,
-        3390
+        3250,
+        3400
       ]
     ],
     "vo_why_g1_patta": [
       [
         "पत्ता",
         140,
-        220
+        250
       ],
       [
         "पेड़",
-        390,
-        510
+        380,
+        870
       ],
       [
         "पर",
-        630,
-        849
+        900,
+        990
       ],
       [
         "लगता",
-        849,
-        1140
+        990,
+        1190
       ],
       [
         "है",
         1260,
-        1530
+        1540
       ],
       [
         "पर",
         1750,
-        1850
+        1880
       ],
       [
         "पत्ता",
         1980,
-        2060
+        2080
       ],
       [
         "का",
         2200,
-        2321
+        2340
       ],
       [
         "मतलब",
-        2321,
-        2710
+        2340,
+        2740
       ],
       [
         "पेड़",
         2830,
-        3059
+        3029
       ],
       [
         "नहीं",
-        3059,
-        3318
+        3080,
+        3310
       ],
       [
         "है",
-        3318,
-        3420
+        3320,
+        3430
       ]
     ],
     "vo_why_g1_topi": [
       [
         "टोपी",
-        190,
-        330
+        180,
+        390
       ],
       [
         "का",
         390,
-        568
+        643
       ],
       [
         "मतलब",
-        568,
-        1000
+        700,
+        1010
       ],
       [
         "पेड़",
         1170,
-        1469
+        1387
       ],
       [
         "नहीं",
-        1469,
-        1807
+        1460,
+        1710
       ],
       [
         "है",
-        1807,
-        1940
+        1710,
+        1950
       ]
     ],
     "vo_g2_prompt": [
       [
         "अब",
         270,
-        529
+        422
       ],
       [
         "दोस्त",
-        529,
-        760
+        540,
+        810
       ],
       [
         "का",
         940,
-        1070
+        1060
       ],
       [
         "समान",
-        1180,
-        1459
+        1060,
+        1485
       ],
       [
         "अर्थ",
-        1459,
+        1500,
         1630
       ],
       [
         "वाला",
-        1770,
-        2067
+        1680,
+        1990
       ],
       [
         "शब्द",
-        2067,
+        1990,
         2340
       ],
       [
         "चुनिए",
-        2420,
+        2410,
         2760
       ]
     ],
     "vo_g2_hint1": [
       [
         "फिर",
-        240,
-        400
+        230,
+        380
       ],
       [
         "से",
-        480,
-        560
+        380,
+        521
       ],
       [
         "सोचिए",
-        640,
+        540,
         990
       ],
       [
         "वह",
-        1460,
-        1669
+        1420,
+        1584
       ],
       [
         "शब्द",
-        1669,
-        1850
+        1610,
+        1860
       ],
       [
         "चुनिए",
-        1950,
-        2181
+        1940,
+        2266
       ],
       [
         "जिसका",
-        2181,
-        2460
+        2360,
+        2570
       ],
       [
         "मतलब",
-        2580,
-        2970
+        2570,
+        2980
       ],
       [
         "दोस्त",
         3180,
-        3340
+        3410
       ],
       [
         "जैसा",
-        3470,
-        3610
+        3460,
+        3660
       ],
       [
         "ही",
-        3680,
-        3921
+        3660,
+        3930
       ],
       [
         "हो",
-        3921,
-        4050
+        3970,
+        4060
       ]
     ],
     "vo_g2_hint2": [
       [
         "इस",
-        280,
-        400
+        270,
+        442
       ],
       [
         "शब्द",
-        530,
-        850
+        470,
+        790
       ],
       [
         "की",
-        920,
-        1001
+        820,
+        1010
       ],
       [
         "शुरुआत",
-        1001,
-        1540
+        1010,
+        1660
       ],
       [
         "मि",
-        1850,
-        2150
+        1830,
+        2047
       ],
       [
         "से",
-        2260,
-        2443
+        2130,
+        2290
       ],
       [
         "होती",
-        2443,
-        2773
+        2290,
+        2580
       ],
       [
         "है",
-        2773,
-        2920
+        2620,
+        2940
       ]
     ],
     "vo_g2_hint3": [
       [
         "यह",
         140,
-        480
+        341
       ],
       [
         "देखिए",
-        610,
-        950
+        390,
+        662
       ],
       [
         "मित्र",
-        1280,
-        1439
+        710,
+        980
       ],
       [
         "दोस्त",
-        1439,
-        1580
+        1270,
+        1650
       ],
       [
         "और",
-        1850,
-        2140
+        1730,
+        1985
       ],
       [
         "मित्र",
-        2220,
-        2303
+        2070,
+        2265
       ],
       [
         "का",
-        2303,
-        2429
+        2350,
+        2466
       ],
       [
         "मतलब",
-        2429,
-        2810
+        2490,
+        2820
       ],
       [
         "एक",
         2880,
-        3083
+        3030
       ],
       [
         "ही",
-        3083,
-        3209
+        3030,
+        3207
       ],
       [
         "है",
-        3209,
-        3310
+        3230,
+        3340
       ],
       [
         "मित्र",
-        3710,
-        3850
+        3700,
+        4020
       ],
       [
         "पर",
-        3910,
-        4172
+        4050,
+        4110
       ],
       [
         "टैप",
-        4172,
+        4110,
         4330
       ],
       [
         "कीजिए",
-        4420,
-        4710
+        4410,
+        4720
       ]
     ],
     "vo_g2_correct": [
       [
         "शाबाश",
-        280,
-        1030
+        270,
+        1050
       ],
       [
         "दोस्त",
         1250,
-        1425
+        1650
       ],
       [
         "और",
-        1425,
-        1580
+        1710,
+        1810
       ],
       [
         "मित्र",
-        1720,
-        2030
+        1810,
+        2200
       ],
       [
         "का",
-        2100,
-        2182
+        2230,
+        2347
       ],
       [
         "मतलब",
-        2182,
-        2710
+        2380,
+        2660
       ],
       [
         "एक",
         2820,
-        3075
+        2950
       ],
       [
         "ही",
-        3075,
-        3217
+        2980,
+        3150
       ],
       [
         "है",
-        3217,
-        3330
+        3160,
+        3350
       ]
     ],
     "vo_why_g2_khel": [
       [
         "दोस्त",
         170,
-        420
+        480
       ],
       [
         "के",
         570,
-        670
+        622
       ],
       [
         "साथ",
-        740,
-        870
+        650,
+        930
       ],
       [
         "खेलते",
-        980,
-        1366
+        970,
+        1250
       ],
       [
         "हैं",
-        1366,
-        1520
+        1290,
+        1540
       ],
       [
         "पर",
         1790,
-        1920
+        1940
       ],
       [
         "खेल",
-        1980,
-        2244
+        1970,
+        2260
       ],
       [
         "का",
-        2244,
-        2370
+        2290,
+        2407
       ],
       [
         "मतलब",
-        2370,
-        2798
+        2450,
+        2748
       ],
       [
         "दोस्त",
-        2798,
-        3000
+        2840,
+        3060
       ],
       [
         "नहीं",
-        3130,
-        3403
+        3100,
+        3390
       ],
       [
         "है",
-        3403,
-        3510
+        3430,
+        3520
       ]
     ],
     "vo_why_g2_bas": [
       [
         "बस",
-        230,
-        490
+        360,
+        600
       ],
       [
         "का",
         640,
-        762
+        744
       ],
       [
         "मतलब",
-        762,
-        1175
+        790,
+        1086
       ],
       [
         "दोस्त",
-        1175,
-        1370
+        1180,
+        1450
       ],
       [
         "नहीं",
-        1510,
-        1833
+        1490,
+        1789
       ],
       [
         "है",
-        1833,
-        1960
+        1790,
+        1970
       ]
     ],
     "vo_g7_prompt": [
       [
         "जंगल",
         220,
-        640
+        623
       ],
       [
         "का",
-        640,
-        800
+        680,
+        790
       ],
       [
         "समान",
-        890,
-        1172
+        790,
+        1165
       ],
       [
         "अर्थ",
-        1172,
-        1300
+        1180,
+        1310
       ],
       [
         "वाला",
-        1360,
-        1704
+        1350,
+        1670
       ],
       [
         "शब्द",
-        1704,
-        1940
+        1670,
+        1990
       ],
       [
         "चुनिए",
-        2050,
-        2430
+        2040,
+        2450
       ]
     ],
     "vo_g7_hint1": [
       [
         "फिर",
-        240,
-        420
+        230,
+        380
       ],
       [
         "से",
-        520,
-        590
+        380,
+        561
       ],
       [
         "सोचिए",
-        660,
-        970
+        580,
+        980
       ],
       [
         "वह",
-        1390,
-        1607
+        1380,
+        1584
       ],
       [
         "शब्द",
-        1607,
-        1800
+        1620,
+        1820
       ],
       [
         "चुनिए",
-        1920,
-        2280
+        1900,
+        2206
       ],
       [
         "जिसका",
-        2370,
-        2618
+        2320,
+        2500
       ],
       [
         "मतलब",
-        2618,
-        3075
+        2530,
+        2960
       ],
       [
         "जंगल",
-        3075,
-        3456
+        3000,
+        3389
       ],
       [
         "जैसा",
-        3456,
-        3540
+        3410,
+        3620
       ],
       [
         "ही",
-        3630,
-        3833
+        3620,
+        3760
       ],
       [
         "हो",
-        3833,
-        3940
+        3760,
+        3950
       ]
     ],
     "vo_g7_hint2": [
       [
         "इस",
         500,
-        620
+        682
       ],
       [
         "शब्द",
-        870,
-        1050
+        860,
+        1080
       ],
       [
         "की",
-        1230,
-        1394
+        1130,
+        1340
       ],
       [
         "शुरुआत",
-        1394,
-        1920
+        1340,
+        1930
       ],
       [
         "व",
         2270,
-        2442
+        2468
       ],
       [
         "से",
-        2442,
-        2580
+        2570,
+        2730
       ],
       [
         "होती",
-        2690,
-        3133
+        2730,
+        2950
       ],
       [
         "है",
-        3133,
-        3330
+        3040,
+        3340
       ]
     ],
     "vo_g7_hint3": [
       [
         "यह",
-        240,
-        514
+        220,
+        421
       ],
       [
         "देखिए",
-        514,
+        480,
         880
       ],
       [
         "वन",
         1320,
-        1750
+        1760
       ],
       [
         "जंगल",
-        2100,
-        2396
-      ],
-      [
-        "और",
-        2396,
-        2583
-      ],
-      [
-        "वन",
-        2583,
+        2050,
         2750
       ],
       [
-        "का",
+        "और",
         3080,
-        3247
+        3246
+      ],
+      [
+        "वन",
+        3310,
+        3446
+      ],
+      [
+        "का",
+        3530,
+        3646
       ],
       [
         "मतलब",
-        3247,
-        3770
-      ],
-      [
-        "एक",
-        3830,
+        3690,
         4040
       ],
       [
-        "ही",
+        "एक",
         4130,
-        4250
+        4260
+      ],
+      [
+        "ही",
+        4310,
+        4488
       ],
       [
         "है",
-        4390,
-        4650
+        4500,
+        4660
       ],
       [
         "वन",
         5160,
-        5385
+        5389
       ],
       [
         "पर",
-        5385,
+        5470,
         5610
       ],
       [
         "टैप",
         5680,
-        5810
+        5850
       ],
       [
         "कीजिए",
-        5930,
+        5910,
         6290
       ]
     ],
@@ -9113,158 +9253,158 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
       [
         "शाबाश",
         260,
-        950
+        990
       ],
       [
         "जंगल",
         1280,
-        1680
+        1860
       ],
       [
         "और",
-        1680,
-        1934
+        1910,
+        2020
       ],
       [
         "वन",
-        1934,
-        2188
+        2020,
+        2267
       ],
       [
         "का",
-        2188,
-        2329
+        2340,
+        2447
       ],
       [
         "मतलब",
-        2329,
+        2500,
         2780
       ],
       [
         "एक",
-        2990,
-        3140
+        2980,
+        3180
       ],
       [
         "ही",
-        3220,
-        3363
+        3180,
+        3350
       ],
       [
         "है",
-        3363,
+        3370,
         3470
       ]
     ],
     "vo_why_g7_haathi": [
       [
         "हाथी",
-        220,
-        440
+        170,
+        662
       ],
       [
         "जंगल",
-        520,
-        975
+        770,
+        1020
       ],
       [
         "में",
-        975,
-        1177
+        1020,
+        1220
       ],
       [
         "रहता",
-        1177,
-        1600
+        1220,
+        1440
       ],
       [
         "है",
-        1600,
-        1730
+        1500,
+        1740
       ],
       [
         "पर",
         2120,
-        2371
+        2246
       ],
       [
         "हाथी",
-        2371,
-        2623
+        2260,
+        2520
       ],
       [
         "का",
-        2623,
-        2762
+        2560,
+        2847
       ],
       [
         "मतलब",
-        2762,
-        3237
+        2900,
+        3228
       ],
       [
         "जंगल",
-        3237,
-        3633
+        3300,
+        3629
       ],
       [
         "नहीं",
-        3633,
-        3918
+        3680,
+        3930
       ],
       [
         "है",
-        3918,
-        4030
+        3990,
+        4070
       ]
     ],
     "vo_why_g7_ghadi": [
       [
         "घड़ी",
         270,
-        553
+        670
       ],
       [
         "का",
-        553,
-        711
+        700,
+        804
       ],
       [
         "मतलब",
-        711,
-        1246
+        860,
+        1165
       ],
       [
         "जंगल",
-        1246,
-        1693
+        1220,
+        1567
       ],
       [
         "नहीं",
-        1693,
-        2014
+        1640,
+        1909
       ],
       [
         "है",
-        2014,
-        2140
+        1940,
+        2160
       ]
     ],
     "vo_ok_g6_netra": [
       [
         "आँख",
         100,
-        550
+        620
       ],
       [
         "और",
-        700,
-        1080
+        690,
+        843
       ],
       [
         "नेत्र",
-        1190,
-        1320
+        930,
+        1340
       ],
       [
         "मतलब",
@@ -9273,405 +9413,405 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
       ],
       [
         "एक",
-        2120,
-        2411
+        2110,
+        2270
       ],
       [
         "ही",
-        2411,
-        2540
+        2320,
+        2550
       ]
     ],
     "vo_rev_g6_netra": [
       [
         "नेत्र",
         260,
-        500
+        690
       ],
       [
         "का",
-        590,
-        806
+        740,
+        862
       ],
       [
         "मतलब",
-        806,
-        1430
+        900,
+        1203
       ],
       [
         "है",
-        1800,
-        2020
+        1210,
+        1430
       ],
       [
         "आँख",
-        2130,
+        1800,
         2180
       ],
       [
         "नेत्र",
         2770,
-        2980
+        3180
       ],
       [
         "को",
-        3060,
-        3170
-      ],
-      [
-        "आँख",
         3230,
         3420
       ],
       [
+        "आँख",
+        3640,
+        3830
+      ],
+      [
         "के",
-        3650,
-        3910
+        3880,
+        4089
       ],
       [
         "साथ",
-        4020,
-        4550
+        4130,
+        4360
       ],
       [
         "रखिए",
-        4720,
+        4420,
         4860
       ]
     ],
     "vo_keep_g6_chashma": [
       [
         "चश्मा",
-        270,
-        544
+        250,
+        670
       ],
       [
         "आँखों",
-        544,
-        891
+        720,
+        1042
       ],
       [
         "पर",
-        891,
-        1166
+        1070,
+        1182
       ],
       [
         "लगाते",
-        1166,
-        1440
+        1230,
+        1450
       ],
       [
         "हैं",
         1510,
-        1720
+        1730
       ],
       [
         "पर",
-        2050,
-        2140
+        2040,
+        2150
       ],
       [
         "चश्मा",
-        2220,
-        2525
+        2180,
+        2545
       ],
       [
         "का",
-        2525,
-        2657
+        2550,
+        2665
       ],
       [
         "मतलब",
-        2657,
+        2690,
         3000
       ],
       [
         "आँख",
         3090,
-        3375
+        3310
       ],
       [
         "नहीं",
-        3375,
-        3644
+        3310,
+        3610
       ],
       [
         "है",
-        3644,
-        3750
+        3610,
+        3770
       ],
       [
         "इसे",
         4080,
-        4270
+        4280
       ],
       [
         "किसी",
         4330,
-        4430
+        4569
       ],
       [
         "के",
-        4490,
-        4680
+        4580,
+        4649
       ],
       [
         "साथ",
-        4750,
-        4860
+        4670,
+        4909
       ],
       [
         "मत",
-        4920,
-        5148
+        4980,
+        5060
       ],
       [
         "रखिए",
-        5148,
-        5460
+        5100,
+        5470
       ]
     ],
     "vo_ok_g6_nayan": [
       [
         "आँख",
         180,
-        570
+        480
       ],
       [
         "और",
-        720,
-        947
+        540,
+        830
       ],
       [
         "नयन",
-        947,
-        1250
+        830,
+        1260
       ],
       [
         "मतलब",
         1550,
-        1880
+        1900
       ],
       [
         "एक",
-        2070,
-        2180
+        2060,
+        2200
       ],
       [
         "ही",
-        2350,
-        2460
+        2260,
+        2480
       ]
     ],
     "vo_rev_g6_nayan": [
       [
         "नयन",
-        310,
-        750
+        300,
+        702
       ],
       [
         "का",
-        750,
-        919
+        770,
+        882
       ],
       [
         "मतलब",
-        919,
-        1495
+        930,
+        1223
       ],
       [
         "भी",
-        1495,
-        1630
+        1270,
+        1420
       ],
       [
         "है",
-        1750,
-        1870
+        1420,
+        1640
       ],
       [
         "आँख",
-        1870,
-        2090
+        1750,
+        2140
       ],
       [
         "नयन",
-        2720,
-        3051
+        2700,
+        3067
       ],
       [
         "को",
-        3051,
-        3178
+        3130,
+        3280
       ],
       [
         "आँख",
-        3178,
-        3438
-      ],
-      [
-        "के",
-        3438,
+        3360,
         3540
       ],
       [
-        "साथ",
+        "के",
         3680,
-        3989
+        3749
+      ],
+      [
+        "साथ",
+        3750,
+        3990
       ],
       [
         "रखिए",
-        3989,
-        4400
+        3990,
+        4410
       ]
     ],
     "vo_g6_prompt": [
       [
         "आँख",
-        120,
-        430
+        110,
+        450
       ],
       [
         "के",
-        540,
-        784
+        530,
+        621
       ],
       [
         "दो",
-        784,
-        980
+        800,
+        882
       ],
       [
         "समान",
-        1090,
-        1362
+        970,
+        1363
       ],
       [
         "अर्थ",
-        1362,
-        1530
+        1380,
+        1540
       ],
       [
         "वाले",
-        1670,
-        1914
+        1580,
+        1884
       ],
       [
         "शब्द",
-        1914,
-        2130
+        1890,
+        2140
       ],
       [
         "हैं",
-        2240,
-        2350
+        2180,
+        2380
       ],
       [
         "दोनों",
-        2720,
-        3044
+        2710,
+        3066
       ],
       [
         "को",
-        3044,
-        3200
+        3090,
+        3210
       ],
       [
         "खींचकर",
         3260,
-        3750
+        3770
       ],
       [
         "आँख",
         4020,
-        4470
+        4220
       ],
       [
         "के",
-        4550,
-        4660
+        4220,
+        4429
       ],
       [
         "साथ",
-        4790,
-        4850
+        4460,
+        4660
       ],
       [
         "रखिए",
-        5010,
+        4700,
         5100
       ]
     ],
     "vo_g6_hint1": [
       [
         "फिर",
-        300,
-        639
+        290,
+        420
       ],
       [
         "से",
-        639,
-        790
+        420,
+        601
       ],
       [
         "देखिए",
-        940,
-        1080
+        680,
+        1090
       ],
       [
         "शब्द",
-        1550,
-        1787
+        1540,
+        1830
       ],
       [
         "को",
-        1787,
-        1860
-      ],
-      [
-        "उस",
-        1940,
+        1830,
         2130
       ],
       [
-        "शब्द",
+        "उस",
         2280,
-        2380
+        2370
+      ],
+      [
+        "शब्द",
+        2370,
+        2730
       ],
       [
         "के",
-        2510,
-        2670
+        2770,
+        2826
       ],
       [
         "साथ",
-        2770,
-        2860
+        2850,
+        3080
       ],
       [
         "रखिए",
-        2940,
-        3250
+        3120,
+        3540
       ],
       [
         "जिसका",
-        3390,
-        3530
+        3740,
+        3950
       ],
       [
         "मतलब",
-        3750,
-        4402
+        3980,
+        4449
       ],
       [
         "वही",
-        4402,
-        4747
+        4490,
+        4740
       ],
       [
         "हो",
-        4747,
-        4900
+        4740,
+        4920
       ]
     ],
     "vo_g6_hint2": [
@@ -9682,832 +9822,832 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
       ],
       [
         "सोचिए",
-        510,
+        400,
         920
       ],
       [
         "किस",
-        1220,
-        1300
+        1190,
+        1345
       ],
       [
         "शब्द",
-        1410,
-        1562
+        1380,
+        1720
       ],
       [
         "का",
-        1562,
-        1630
+        1770,
+        1867
       ],
       [
         "मतलब",
-        1770,
-        2286
+        1920,
+        2220
       ],
       [
         "यही",
-        2286,
-        2559
+        2220,
+        2450
       ],
       [
         "है",
-        2559,
-        2680
+        2450,
+        2700
       ]
     ],
     "vo_ok_g3_megh": [
       [
         "बादल",
-        280,
-        713
+        270,
+        743
       ],
       [
         "और",
-        713,
-        1013
+        760,
+        850
       ],
       [
         "मेघ",
-        1013,
-        1280
+        850,
+        1310
       ],
       [
         "मतलब",
         1550,
-        1981
+        1870
       ],
       [
         "एक",
-        1981,
-        2209
+        1870,
+        2030
       ],
       [
         "ही",
-        2209,
-        2310
+        2080,
+        2320
       ]
     ],
     "vo_rev_g3_megh": [
       [
         "मेघ",
-        250,
-        569
+        240,
+        700
       ],
       [
         "का",
-        569,
-        690
+        750,
+        862
       ],
       [
         "मतलब",
-        750,
-        1348
+        920,
+        1220
       ],
       [
         "है",
-        1348,
-        1525
+        1220,
+        1384
       ],
       [
         "बादल",
-        1525,
-        1950
+        1560,
+        1980
       ],
       [
         "मेघ",
         2390,
-        2591
+        2660
       ],
       [
         "को",
-        2591,
-        2680
+        2660,
+        2867
       ],
       [
         "बादल",
-        2790,
-        3295
+        3020,
+        3308
       ],
       [
         "के",
-        3295,
-        3450
+        3350,
+        3429
       ],
       [
         "साथ",
-        3520,
-        3800
+        3440,
+        3640
       ],
       [
         "रखिए",
-        3950,
-        4070
+        3670,
+        4080
       ]
     ],
     "vo_ok_g3_chandrama": [
       [
         "चाँद",
-        300,
-        636
+        270,
+        703
       ],
       [
         "और",
-        636,
-        900
+        710,
+        910
       ],
       [
         "चंद्रमा",
-        1020,
-        1500
+        960,
+        1550
       ],
       [
         "मतलब",
-        1920,
-        2334
+        1910,
+        2230
       ],
       [
         "एक",
-        2334,
-        2440
+        2230,
+        2380
       ],
       [
         "ही",
-        2510,
-        2650
+        2430,
+        2660
       ]
     ],
     "vo_rev_g3_chandrama": [
       [
         "चंद्रमा",
-        250,
-        720
+        230,
+        730
       ],
       [
         "का",
         780,
-        899
+        882
       ],
       [
         "मतलब",
-        899,
-        1440
+        940,
+        1250
       ],
       [
         "है",
-        1620,
-        1754
+        1250,
+        1460
       ],
       [
         "चाँद",
-        1754,
-        2000
+        1590,
+        2010
       ],
       [
         "चंद्रमा",
-        2500,
-        2820
+        2480,
+        2970
       ],
       [
         "को",
-        2820,
-        2960
+        3030,
+        3150
       ],
       [
         "चाँद",
-        3030,
-        3140
+        3230,
+        3530
       ],
       [
         "के",
-        3260,
-        3880
+        3580,
+        3649
       ],
       [
         "साथ",
-        3990,
-        4070
+        3670,
+        3890
       ],
       [
         "रखिए",
-        4230,
-        4330
+        3920,
+        4340
       ]
     ],
     "vo_ok_g3_pawan": [
       [
         "हवा",
-        210,
-        486
+        180,
+        563
       ],
       [
         "और",
-        486,
+        630,
         760
       ],
       [
         "पवन",
         830,
-        1130
+        1160
       ],
       [
         "मतलब",
-        1460,
-        1874
+        1450,
+        1790
       ],
       [
         "एक",
-        1874,
-        2093
+        1790,
+        1960
       ],
       [
         "ही",
-        2093,
+        1990,
         2190
       ]
     ],
     "vo_rev_g3_pawan": [
       [
         "पवन",
-        210,
-        608
+        200,
+        481
       ],
       [
         "का",
-        608,
-        810
+        560,
+        682
       ],
       [
         "मतलब",
-        880,
-        1250
+        730,
+        1030
       ],
       [
         "है",
-        1430,
-        1565
+        1030,
+        1280
       ],
       [
         "हवा",
-        1565,
-        1780
+        1410,
+        1790
       ],
       [
         "पवन",
-        2260,
-        2662
+        2250,
+        2507
       ],
       [
         "को",
-        2662,
-        2750
+        2600,
+        2687
       ],
       [
         "हवा",
-        2830,
-        3095
+        2850,
+        3128
       ],
       [
         "के",
-        3095,
-        3280
+        3170,
+        3249
       ],
       [
         "साथ",
-        3340,
-        3460
+        3260,
+        3470
       ],
       [
         "रखिए",
         3520,
-        3900
+        3920
       ]
     ],
     "vo_g3_prompt": [
       [
         "हर",
-        290,
-        634
+        260,
+        481
       ],
       [
         "शब्द",
-        634,
-        920
+        500,
+        870
       ],
       [
         "को",
-        1000,
-        1130
+        870,
+        1140
       ],
       [
         "खींचकर",
-        1320,
-        1540
+        1200,
+        1800
       ],
       [
         "उसी",
-        1600,
-        1780
+        2080,
+        2346
       ],
       [
         "मतलब",
-        2080,
-        2753
+        2410,
+        2727
       ],
       [
         "वाले",
-        2753,
-        3109
+        2760,
+        2987
       ],
       [
         "शब्द",
-        3109,
-        3510
+        3010,
+        3350
       ],
       [
         "के",
-        3590,
-        3663
+        3390,
+        3468
       ],
       [
         "साथ",
-        3663,
-        3980
+        3500,
+        3750
       ],
       [
         "रखिए",
-        4150,
-        4290
+        3790,
+        4310
       ]
     ],
     "vo_g3_hint1": [
       [
         "फिर",
         250,
-        450
+        430
       ],
       [
         "से",
-        550,
-        780
+        430,
+        601
       ],
       [
         "देखिए",
-        930,
-        1020
+        660,
+        1070
       ],
       [
         "शब्द",
-        1440,
-        1613
+        1430,
+        1800
       ],
       [
         "को",
-        1613,
-        1690
+        1840,
+        2020
       ],
       [
         "उस",
-        1840,
-        2010
-      ],
-      [
-        "शब्द",
         2220,
         2340
       ],
       [
+        "शब्द",
+        2340,
+        2650
+      ],
+      [
         "के",
-        2430,
-        2610
+        2740,
+        2806
       ],
       [
         "साथ",
-        2740,
-        2840
+        2830,
+        3040
       ],
       [
         "रखिए",
-        2920,
-        3230
+        3080,
+        3510
       ],
       [
         "जिसका",
-        3370,
-        3490
+        3590,
+        3800
       ],
       [
         "मतलब",
-        3660,
-        4240
+        3800,
+        4250
       ],
       [
         "वही",
-        4330,
-        4561
+        4310,
+        4540
       ],
       [
         "हो",
-        4561,
-        4700
+        4540,
+        4710
       ]
     ],
     "vo_g3_hint2": [
       [
         "अब",
         260,
-        350
+        360
       ],
       [
         "सोचिए",
-        510,
-        860
+        390,
+        880
       ],
       [
         "किस",
         1240,
-        1360
+        1406
       ],
       [
         "शब्द",
-        1450,
-        1584
+        1410,
+        1740
       ],
       [
         "का",
-        1584,
-        1660
+        1770,
+        1887
       ],
       [
         "मतलब",
-        1780,
-        2239
+        1920,
+        2170
       ],
       [
         "यही",
-        2239,
-        2482
+        2170,
+        2450
       ],
       [
         "है",
-        2482,
-        2590
+        2450,
+        2600
       ]
     ],
     "vo_ok_g8_pustak": [
       [
         "किताब",
         130,
-        625
+        590
       ],
       [
         "और",
-        625,
-        930
+        590,
+        770
       ],
       [
         "पुस्तक",
-        1050,
+        830,
         1160
       ],
       [
         "मतलब",
-        1470,
-        1861
+        1460,
+        1768
       ],
       [
         "एक",
-        1861,
-        2068
+        1790,
+        1940
       ],
       [
         "ही",
-        2068,
-        2160
+        1980,
+        2170
       ]
     ],
     "vo_rev_g8_pustak": [
       [
         "पुस्तक",
-        270,
-        370
-      ],
-      [
-        "का",
-        510,
+        260,
         590
       ],
       [
-        "मतलब",
+        "का",
         680,
-        1187
+        782
+      ],
+      [
+        "मतलब",
+        820,
+        1120
       ],
       [
         "है",
-        1187,
-        1270
+        1120,
+        1280
       ],
       [
         "किताब",
         1350,
-        1710
+        1750
       ],
       [
         "पुस्तक",
-        2190,
-        2280
+        2180,
+        2530
       ],
       [
         "को",
-        2420,
-        2490
+        2600,
+        2740
       ],
       [
         "किताब",
-        2600,
-        3050
+        2770,
+        3110
       ],
       [
         "के",
         3150,
-        3182
+        3208
       ],
       [
         "साथ",
-        3182,
-        3472
+        3220,
+        3440
       ],
       [
         "रखिए",
-        3472,
-        3860
+        3440,
+        3870
       ]
     ],
     "vo_ok_g8_maarg": [
       [
         "रास्ता",
         260,
-        520
+        860
       ],
       [
         "और",
-        700,
-        1055
+        900,
+        1025
       ],
       [
         "मार्ग",
-        1055,
-        1370
+        1100,
+        1380
       ],
       [
         "मतलब",
         1600,
-        1980
+        1860
       ],
       [
         "एक",
-        1980,
-        2181
+        1860,
+        1970
       ],
       [
         "ही",
-        2181,
-        2270
+        1970,
+        2280
       ]
     ],
     "vo_rev_g8_maarg": [
       [
         "मार्ग",
-        220,
-        540
+        210,
+        550
       ],
       [
         "का",
         640,
-        728
+        742
       ],
       [
         "मतलब",
-        728,
-        1345
+        790,
+        1060
       ],
       [
         "है",
-        1345,
-        1490
+        1060,
+        1223
       ],
       [
         "रास्ता",
-        1630,
-        1710
+        1260,
+        1740
       ],
       [
         "मार्ग",
         2340,
-        2520
+        2610
       ],
       [
         "को",
-        2520,
-        2600
+        2700,
+        2767
       ],
       [
         "रास्ता",
-        2710,
-        3000
+        2810,
+        3190
       ],
       [
         "के",
-        3100,
-        3182
+        3230,
+        3289
       ],
       [
         "साथ",
-        3182,
-        3485
+        3300,
+        3500
       ],
       [
         "रखिए",
-        3485,
-        3890
+        3540,
+        3920
       ]
     ],
     "vo_ok_g8_pushp": [
       [
         "फूल",
-        230,
-        530
+        170,
+        550
       ],
       [
         "और",
         590,
-        740
+        750
       ],
       [
         "पुष्प",
-        840,
-        1060
+        820,
+        1080
       ],
       [
         "मतलब",
-        1500,
-        1948
+        1490,
+        1860
       ],
       [
         "एक",
-        1948,
-        2090
+        1860,
+        2030
       ],
       [
         "ही",
-        2190,
+        2080,
         2290
       ]
     ],
     "vo_rev_g8_pushp": [
       [
         "पुष्प",
-        230,
-        390
+        220,
+        461
       ],
       [
         "का",
-        460,
-        688
+        540,
+        682
       ],
       [
         "मतलब",
-        688,
-        1240
+        740,
+        1040
       ],
       [
         "है",
-        1340,
-        1408
+        1040,
+        1250
       ],
       [
         "फूल",
-        1408,
-        1670
+        1330,
+        1680
       ],
       [
         "पुष्प",
         2050,
-        2240
+        2306
       ],
       [
         "को",
-        2300,
-        2540
+        2390,
+        2550
       ],
       [
         "फूल",
         2630,
-        2810
+        2848
       ],
       [
         "के",
-        2810,
-        3020
+        2920,
+        2988
       ],
       [
         "साथ",
-        3100,
-        3230
+        3010,
+        3270
       ],
       [
         "रखिए",
-        3290,
-        3670
+        3270,
+        3680
       ]
     ],
     "vo_g8_prompt": [
       [
         "इन",
         150,
-        330
+        340
       ],
       [
         "तीनों",
         390,
-        750
+        680
       ],
       [
         "शब्दों",
-        750,
-        1068
+        680,
+        1103
       ],
       [
         "के",
-        1068,
-        1270
+        1140,
+        1223
       ],
       [
         "समान",
-        1360,
-        1630
+        1250,
+        1684
       ],
       [
         "अर्थ",
-        1630,
+        1700,
         1880
       ],
       [
         "वाले",
-        2010,
-        2280
+        1930,
+        2245
       ],
       [
         "शब्द",
-        2280,
-        2520
+        2270,
+        2550
       ],
       [
         "खींचकर",
-        2670,
-        3260
+        2580,
+        3227
       ],
       [
         "सही",
-        3370,
-        3632
+        3260,
+        3570
       ],
       [
         "शब्द",
-        3632,
-        3894
+        3570,
+        3850
       ],
       [
         "के",
-        3894,
-        4000
+        3890,
+        3969
       ],
       [
         "साथ",
-        4070,
-        4200
+        3980,
+        4230
       ],
       [
         "रखिए",
-        4290,
+        4230,
         4650
       ]
     ],
     "vo_g8_hint1": [
       [
         "फिर",
-        120,
-        432
+        190,
+        310
       ],
       [
         "से",
-        432,
-        605
+        310,
+        501
       ],
       [
         "देखिए",
-        605,
-        1020
+        570,
+        990
       ],
       [
         "शब्द",
@@ -10516,506 +10656,506 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
       ],
       [
         "को",
-        1800,
-        1861
+        1890,
+        2080
       ],
       [
         "उस",
-        1861,
-        2090
+        2300,
+        2410
       ],
       [
         "शब्द",
-        2300,
-        2544
+        2410,
+        2690
       ],
       [
         "के",
-        2544,
-        2679
+        2830,
+        2866
       ],
       [
         "साथ",
-        2679,
-        2910
+        2890,
+        3100
       ],
       [
         "रखिए",
-        2970,
-        3290
+        3180,
+        3580
       ],
       [
         "जिसका",
-        3380,
-        3600
+        3770,
+        3930
       ],
       [
         "मतलब",
-        3780,
-        4454
+        3970,
+        4429
       ],
       [
         "वही",
-        4454,
-        4811
+        4490,
+        4770
       ],
       [
         "हो",
-        4811,
-        4970
+        4820,
+        4950
       ]
     ],
     "vo_g8_hint2": [
       [
         "अब",
         240,
-        320
+        340
       ],
       [
         "सोचिए",
-        530,
-        930
+        370,
+        950
       ],
       [
         "किस",
         1380,
-        1626
+        1480
       ],
       [
         "शब्द",
-        1626,
-        1730
+        1480,
+        1740
       ],
       [
         "का",
-        1830,
-        2009
+        1890,
+        2007
       ],
       [
         "मतलब",
-        2009,
-        2474
+        2040,
+        2320
       ],
       [
         "यही",
-        2474,
-        2721
+        2350,
+        2690
       ],
       [
         "है",
-        2721,
+        2740,
         2830
       ]
     ],
     "vo_t3_prompt": [
       [
         "यह",
-        250,
-        574
+        260,
+        461
       ],
       [
         "वाक्य",
-        574,
-        898
+        560,
+        710
       ],
       [
         "सुनिए",
-        898,
-        1330
+        850,
+        1320
       ],
       [
         "बगीचा",
-        1900,
-        2195
+        1910,
+        2464
       ],
       [
         "बहुत",
-        2195,
-        2490
+        2540,
+        2780
       ],
       [
         "सुंदर",
-        2490,
-        2790
+        2840,
+        3120
       ],
       [
         "है",
-        2920,
-        3061
+        3120,
+        3370
       ],
       [
         "आइए",
-        3061,
-        3400
+        3920,
+        4240
       ],
       [
         "सुंदर",
-        3910,
-        4360
+        4620,
+        4940
       ],
       [
         "की",
-        4690,
-        4860
+        5070,
+        5148
       ],
       [
         "जगह",
-        4860,
-        5302
+        5160,
+        5468
       ],
       [
         "दूसरा",
-        5302,
-        5710
+        5570,
+        5910
       ],
       [
         "शब्द",
-        5770,
-        6050
+        5910,
+        6120
       ],
       [
         "रखकर",
-        6050,
-        6627
+        6160,
+        6500
       ],
       [
         "देखें",
-        6627,
-        6940
+        6560,
+        6870
       ]
     ],
     "vo_t3_summary": [
       [
         "शब्द",
-        210,
-        467
+        180,
+        520
       ],
       [
         "को",
-        467,
-        590
+        520,
+        741
       ],
       [
         "वाक्य",
-        670,
-        866
+        810,
+        1040
       ],
       [
         "में",
-        866,
-        1030
+        1120,
+        1382
       ],
       [
         "रखकर",
-        1130,
-        1500
+        1410,
+        1723
       ],
       [
         "देखिए",
-        1610,
-        2130
+        1780,
+        2140
       ],
       [
         "मतलब",
-        2700,
-        3155
+        2690,
+        3066
       ],
       [
         "वही",
-        3155,
-        3396
+        3120,
+        3366
       ],
       [
         "रहे",
-        3396,
-        3610
+        3390,
+        3620
       ],
       [
         "तो",
         4290,
-        4359
+        4368
       ],
       [
         "वह",
-        4359,
-        4484
+        4460,
+        4588
       ],
       [
         "समान",
-        4484,
-        4650
+        4650,
+        5080
       ],
       [
         "अर्थ",
-        4790,
-        5133
+        5080,
+        5260
       ],
       [
         "वाला",
-        5133,
-        5475
+        5260,
+        5560
       ],
       [
         "शब्द",
-        5475,
-        5818
+        5560,
+        5780
       ],
       [
         "है",
-        5818,
-        5970
+        5820,
+        5980
       ]
     ],
     "vo_t3_d1": [
       [
         "बगीचा",
-        220,
-        510
+        210,
+        540
       ],
       [
         "बहुत",
-        580,
-        881
+        540,
+        1150
       ],
       [
         "खूबसूरत",
-        881,
-        1390
+        1180,
+        1740
       ],
       [
         "है",
-        1520,
-        1890
+        1770,
+        1910
       ],
       [
         "मतलब",
         2220,
-        2630
+        2585
       ],
       [
         "वही",
-        2630,
-        2847
+        2620,
+        2826
       ],
       [
         "रहा",
-        2847,
-        3040
+        2840,
+        3050
       ],
       [
         "सुंदर",
-        3520,
-        3737
+        3420,
+        3820
       ],
       [
         "और",
-        3737,
-        3874
+        3820,
+        3990
       ],
       [
         "खूबसूरत",
-        3874,
-        4180
+        4030,
+        4500
       ],
       [
         "का",
-        4310,
-        4490
+        4530,
+        4669
       ],
       [
         "मतलब",
-        4560,
-        4932
+        4700,
+        4950
       ],
       [
         "एक",
-        4932,
-        5186
+        4950,
+        5100
       ],
       [
         "ही",
-        5186,
-        5327
+        5140,
+        5290
       ],
       [
         "है",
-        5327,
-        5440
+        5290,
+        5450
       ]
     ],
     "vo_t3_ghost": [
       [
         "देखिए",
         270,
-        700
+        710
       ],
       [
         "शब्द",
-        1260,
-        1405
+        1220,
+        1490
       ],
       [
         "को",
-        1405,
-        1470
+        1610,
+        1870
       ],
       [
         "खींचकर",
-        1710,
-        2380
+        1950,
+        2680
       ],
       [
         "वाक्य",
-        2440,
-        2670
+        2890,
+        3110
       ],
       [
         "में",
-        2890,
-        3100
+        3200,
+        3520
       ],
       [
         "ऐसे",
-        3200,
-        3510
+        3580,
+        3829
       ],
       [
         "रखते",
-        3580,
-        3950
+        3880,
+        4080
       ],
       [
         "हैं",
         4120,
-        4340
+        4380
       ]
     ],
     "vo_t5_prompt": [
       [
         "यह",
-        230,
-        680
+        220,
+        400
       ],
       [
         "वाक्य",
-        790,
-        900
+        400,
+        690
       ],
       [
         "सुनिए",
-        1010,
-        1340
+        790,
+        1350
       ],
       [
         "आसमान",
-        1980,
-        2150
+        1970,
+        2583
       ],
       [
         "में",
-        2300,
-        2518
+        2680,
+        2820
       ],
       [
         "पतंग",
-        2518,
-        2970
+        2900,
+        3260
       ],
       [
         "उड़",
-        3050,
-        3300
+        3260,
+        3544
       ],
       [
         "रही",
-        3420,
-        3842
+        3570,
+        3885
       ],
       [
         "है",
-        3842,
-        4030
+        3900,
+        4040
       ],
       [
         "आसमान",
         4730,
-        4884
+        5360
       ],
       [
         "की",
-        4884,
-        4920
+        5390,
+        5527
       ],
       [
         "जगह",
-        5070,
-        5507
-      ],
-      [
-        "कौन-सा",
-        5507,
+        5550,
         5910
       ],
       [
-        "शब्द",
+        "कौन-सा",
         6170,
-        6704
+        6550
+      ],
+      [
+        "शब्द",
+        6550,
+        6830
       ],
       [
         "रखें",
-        6704,
+        6830,
         7250
       ],
       [
         "कि",
         7570,
-        7706
+        7649
       ],
       [
         "मतलब",
-        7706,
-        8168
+        7760,
+        8110
       ],
       [
         "न",
-        8168,
-        8304
+        8180,
+        8230
       ],
       [
         "बदले",
-        8304,
-        8630
+        8310,
+        8640
       ]
     ],
     "vo_t5_hint1": [
       [
         "मतलब",
         220,
-        676
+        642
       ],
       [
         "बदल",
-        676,
-        1025
+        690,
+        964
       ],
       [
         "गया",
-        1025,
-        1240
+        1020,
+        1270
       ],
       [
         "फिर",
-        1780,
-        1930
+        1760,
+        1900
       ],
       [
         "से",
-        2020,
-        2110
+        1900,
+        2068
       ],
       [
         "सोचिए",
-        2190,
+        2100,
         2590
       ]
     ],
@@ -11023,46 +11163,46 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
       [
         "वह",
         250,
-        604
+        481
       ],
       [
         "शब्द",
-        604,
-        930
+        540,
+        940
       ],
       [
         "चुनिए",
-        1020,
-        1430
+        990,
+        1450
       ],
       [
         "जिसका",
         1600,
-        1740
+        1800
       ],
       [
         "मतलब",
         1860,
-        2300
+        2310
       ],
       [
         "आसमान",
-        2460,
-        2620
+        2450,
+        2988
       ],
       [
         "जैसा",
-        2750,
-        3220
+        3060,
+        3300
       ],
       [
         "ही",
-        3290,
-        3497
+        3300,
+        3530
       ],
       [
         "हो",
-        3497,
+        3530,
         3710
       ]
     ],
@@ -11070,94 +11210,94 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
       [
         "यह",
         220,
-        560
+        401
       ],
       [
         "देखिए",
-        710,
+        460,
         840
       ],
       [
         "आकाश",
         1180,
-        1680
+        1710
       ],
       [
         "आसमान",
         2130,
-        2239
-      ],
-      [
-        "और",
-        2239,
-        2290
-      ],
-      [
-        "आकाश",
-        2430,
         2700
       ],
       [
+        "और",
+        2770,
+        2880
+      ],
+      [
+        "आकाश",
+        2880,
+        3320
+      ],
+      [
         "का",
-        2780,
-        2978
+        3350,
+        3466
       ],
       [
         "मतलब",
-        2978,
-        3550
+        3490,
+        3760
       ],
       [
         "एक",
-        3650,
-        3768
+        3760,
+        3900
       ],
       [
         "ही",
-        3768,
-        3890
+        3940,
+        4040
       ],
       [
         "है",
         4040,
-        4220
+        4230
       ],
       [
         "आकाश",
         4660,
-        4977
+        5010
       ],
       [
         "पर",
-        4977,
-        5197
+        5060,
+        5130
       ],
       [
         "टैप",
-        5197,
+        5130,
         5310
       ],
       [
         "कीजिए",
         5410,
-        5710
+        5720
       ]
     ],
     "vo_t5_correct": [
       [
         "शाबाश",
-        250,
-        920
+        240,
+        1010
       ],
       [
         "आकाश",
         1410,
-        1842
+        1800
       ],
       [
         "में",
-        1842,
-        2070
+        1800,
+        2090
       ],
       [
         "पतंग",
@@ -11167,308 +11307,293 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
       [
         "उड़",
         2630,
-        2818
+        2766
       ],
       [
         "रही",
-        2818,
-        3117
+        2810,
+        3067
       ],
       [
         "है",
-        3117,
-        3250
+        3120,
+        3260
       ],
       [
         "मतलब",
-        3750,
-        4140
+        3740,
+        4160
       ],
       [
         "वही",
         4270,
-        4556
+        4550
       ],
       [
         "रहा",
-        4556,
-        4810
+        4580,
+        4830
       ]
     ],
     "vo_why_t5_taare": [
       [
         "आसमान",
-        240,
-        440
+        230,
+        822
       ],
       [
         "में",
-        550,
-        839
+        920,
+        1010
       ],
       [
         "तारे",
-        839,
-        1258
+        1100,
+        1290
       ],
       [
         "होते",
-        1258,
-        1570
+        1290,
+        1580
       ],
       [
         "हैं",
         1640,
-        1920
+        1930
       ],
       [
         "पर",
         2210,
-        2340
+        2350
       ],
       [
         "तारे",
         2440,
-        2634
+        2707
       ],
       [
         "का",
-        2634,
-        2752
+        2760,
+        2887
       ],
       [
         "मतलब",
-        2752,
-        3153
+        2920,
+        3280
       ],
       [
         "आसमान",
-        3153,
-        3530
+        3360,
+        3849
       ],
       [
         "नहीं",
-        3640,
-        4093
+        3900,
+        4130
       ],
       [
         "है",
-        4093,
-        4270
+        4190,
+        4290
       ]
     ],
     "vo_why_t5_chammach": [
       [
         "चम्मच",
-        270,
+        240,
         710
       ],
       [
         "का",
         770,
-        1020
+        884
       ],
       [
         "मतलब",
-        1090,
-        1540
+        940,
+        1330
       ],
       [
         "आसमान",
-        1660,
-        2069
+        1370,
+        1908
       ],
       [
         "नहीं",
-        2069,
-        2314
+        1980,
+        2269
       ],
       [
         "है",
-        2314,
-        2410
+        2320,
+        2440
       ]
     ],
     "vo_g5_prompt": [
       [
-        "यह",
+        "आज",
         260,
         480
       ],
       [
-        "वाक्य",
-        670,
-        844
-      ],
-      [
-        "सुनिए",
-        844,
-        1096
-      ],
-      [
-        "आज",
-        1096,
-        1320
-      ],
-      [
         "सोनू",
-        1400,
-        1444
+        530,
+        942
       ],
       [
         "बहुत",
-        1444,
-        1630
+        1020,
+        1250
       ],
       [
         "खुश",
-        1710,
-        1850
+        1290,
+        1540
       ],
       [
         "है",
-        2290,
-        2429
+        1540,
+        1860
       ],
       [
         "खुश",
-        2429,
-        2540
+        2270,
+        2525
       ],
       [
         "की",
-        2600,
-        2819
+        2590,
+        2706
       ],
       [
         "जगह",
-        2819,
-        3181
+        2720,
+        3030
       ],
       [
         "कौन-सा",
-        3181,
-        3543
+        3100,
+        3470
       ],
       [
         "शब्द",
-        3543,
-        3794
+        3470,
+        3710
       ],
       [
         "रखें",
-        3794,
-        4050
+        3710,
+        4060
       ],
       [
         "कि",
         4240,
-        4359
+        4309
       ],
       [
         "मतलब",
-        4359,
-        4765
+        4410,
+        4710
       ],
       [
         "न",
-        4765,
-        4884
+        4770,
+        4830
       ],
       [
         "बदले",
-        4884,
-        5170
+        4880,
+        5180
       ]
     ],
     "vo_g5_hint1": [
       [
         "मतलब",
-        150,
-        539
+        140,
+        543
       ],
       [
         "बदल",
-        539,
-        837
+        570,
+        804
       ],
       [
         "गया",
-        837,
-        1020
+        860,
+        1030
       ],
       [
         "फिर",
-        1370,
-        1600
+        1330,
+        1420
       ],
       [
         "से",
-        1690,
-        1731
+        1420,
+        1568
       ],
       [
         "सोचिए",
-        1731,
-        2040
+        1580,
+        2050
       ]
     ],
     "vo_g5_hint2": [
       [
         "वह",
         220,
-        495
+        441
       ],
       [
         "शब्द",
-        495,
-        740
+        500,
+        750
       ],
       [
         "चुनिए",
-        890,
-        1310
+        780,
+        1320
       ],
       [
         "जो",
-        1530,
-        1576
-      ],
-      [
-        "खुश",
-        1576,
+        1520,
         1650
       ],
       [
+        "खुश",
+        1770,
+        2060
+      ],
+      [
         "जैसा",
-        1780,
-        2030
+        2090,
+        2320
       ],
       [
         "ही",
-        2110,
-        2230
+        2320,
+        2548
       ],
       [
         "मन",
-        2310,
-        2667
+        2600,
+        2729
       ],
       [
         "बताए",
-        2667,
-        3130
+        2800,
+        3160
       ]
     ],
     "vo_g5_hint3": [
       [
         "यह",
         200,
-        570
+        381
       ],
       [
         "देखिए",
-        710,
+        460,
         870
       ],
       [
@@ -11489,31 +11614,31 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
       [
         "प्रसन्न",
         2580,
-        2901
+        2950
       ],
       [
         "का",
-        2901,
-        3039
+        2980,
+        3086
       ],
       [
         "मतलब",
-        3039,
-        3440
+        3120,
+        3390
       ],
       [
         "एक",
         3520,
-        3710
+        3640
       ],
       [
         "ही",
-        3770,
-        3890
+        3680,
+        3847
       ],
       [
         "है",
-        3890,
+        3900,
         4000
       ],
       [
@@ -11524,11 +11649,11 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
       [
         "पर",
         4790,
-        4900
+        4840
       ],
       [
         "टैप",
-        4960,
+        4840,
         5080
       ],
       [
@@ -11540,47 +11665,47 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
     "vo_g5_correct": [
       [
         "शाबाश",
-        320,
-        720
+        220,
+        870
       ],
       [
         "आज",
         1120,
-        1280
+        1300
       ],
       [
         "सोनू",
-        1470,
-        1714
+        1340,
+        1745
       ],
       [
         "बहुत",
-        1714,
-        2040
+        1820,
+        2050
       ],
       [
         "प्रसन्न",
         2150,
-        2509
+        2480
       ],
       [
         "है",
-        2509,
-        2620
+        2480,
+        2630
       ],
       [
         "मतलब",
         3010,
-        3490
+        3429
       ],
       [
         "वही",
-        3490,
-        3744
+        3480,
+        3710
       ],
       [
         "रहा",
-        3744,
+        3730,
         3970
       ]
     ],
@@ -11588,1104 +11713,1079 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
       [
         "तोहफ़ा",
         190,
-        570
+        580
       ],
       [
         "पाकर",
-        650,
-        1010
+        640,
+        1002
       ],
       [
         "सोनू",
-        1180,
-        1491
+        1010,
+        1464
       ],
       [
         "खुश",
-        1491,
-        1802
+        1530,
+        1690
       ],
       [
         "है",
-        1802,
-        1940
+        1690,
+        1950
       ],
       [
         "पर",
         2290,
-        2341
+        2420
       ],
       [
         "तोहफ़ा",
-        2341,
-        2410
+        2570,
+        2940
       ],
       [
         "का",
-        2570,
-        2740
+        3000,
+        3108
       ],
       [
         "मतलब",
-        2830,
-        3250
+        3170,
+        3450
       ],
       [
         "खुश",
-        3340,
-        3674
+        3530,
+        3769
       ],
       [
         "नहीं",
-        3674,
-        4038
+        3820,
+        4000
       ],
       [
         "है",
-        4038,
-        4180
+        4000,
+        4190
       ]
     ],
     "vo_why_g5_pencil": [
       [
         "पेंसिल",
-        240,
-        470
+        230,
+        730
       ],
       [
         "का",
-        580,
-        735
+        780,
+        884
       ],
       [
         "मतलब",
-        735,
-        1230
+        940,
+        1240
       ],
       [
         "खुश",
-        1440,
-        1743
+        1300,
+        1667
       ],
       [
         "नहीं",
-        1743,
-        2086
+        1750,
+        2020
       ],
       [
         "है",
-        2086,
-        2220
+        2020,
+        2230
       ]
     ],
     "vo_g4_prompt": [
       [
-        "यह",
-        180,
-        456
-      ],
-      [
-        "वाक्य",
-        456,
-        680
-      ],
-      [
-        "सुनिए",
-        750,
-        1100
-      ],
-      [
         "बिल्ली",
-        1290,
-        1428
+        160,
+        690
       ],
       [
         "को",
-        1428,
-        1490
+        750,
+        801
       ],
       [
         "देखकर",
-        1640,
-        2000
+        940,
+        1510
       ],
       [
         "चूहे",
-        2070,
-        2247
+        1630,
+        2000
       ],
       [
         "को",
-        2247,
-        2363
+        2070,
+        2123
       ],
       [
         "डर",
-        2363,
-        2573
+        2150,
+        2444
       ],
       [
         "लगा",
-        2573,
-        2760
+        2520,
+        2790
       ],
       [
         "डर",
-        3270,
-        3570
+        3260,
+        3580
       ],
       [
         "की",
         3640,
-        3728
+        3766
       ],
       [
         "जगह",
-        3728,
-        4120
+        3790,
+        4130
       ],
       [
         "कौन-सा",
         4240,
-        4673
+        4620
       ],
       [
         "शब्द",
-        4673,
-        4990
+        4620,
+        4830
       ],
       [
         "रखें",
-        5070,
-        5280
+        4830,
+        5290
       ],
       [
         "कि",
-        5530,
-        5653
+        5490,
+        5569
       ],
       [
         "मतलब",
-        5653,
-        6072
+        5700,
+        6030
       ],
       [
         "न",
-        6072,
-        6195
+        6080,
+        6150
       ],
       [
         "बदले",
-        6195,
-        6490
+        6220,
+        6500
       ]
     ],
     "vo_g4_hint1": [
       [
         "मतलब",
-        260,
-        604
+        250,
+        583
       ],
       [
         "बदल",
-        604,
-        868
+        600,
+        700
       ],
       [
         "गया",
-        868,
-        1030
+        700,
+        1040
       ],
       [
         "फिर",
-        1430,
-        1520
+        1380,
+        1500
       ],
       [
         "से",
-        1590,
-        1810
+        1500,
+        1628
       ],
       [
         "सोचिए",
-        1870,
-        2020
+        1650,
+        2040
       ]
     ],
     "vo_g4_hint2": [
       [
         "वह",
         260,
-        541
+        501
       ],
       [
         "शब्द",
-        541,
-        790
+        560,
+        810
       ],
       [
         "चुनिए",
-        900,
-        1328
-      ],
-      [
-        "जो",
-        1328,
+        880,
         1460
       ],
       [
-        "डर",
+        "जो",
         1700,
-        2020
+        1865
+      ],
+      [
+        "डर",
+        1920,
+        2266
       ],
       [
         "जैसा",
-        2080,
-        2330
+        2350,
+        2620
       ],
       [
         "ही",
-        2400,
-        2530
+        2620,
+        2868
       ],
       [
         "एहसास",
-        2620,
-        3260
+        2880,
+        3350
       ],
       [
         "बताए",
-        3410,
-        3730
+        3400,
+        3770
       ]
     ],
     "vo_g4_hint3": [
       [
         "यह",
         150,
-        450
+        281
       ],
       [
         "देखिए",
-        600,
-        700
+        340,
+        720
       ],
       [
         "भय",
         1140,
-        1400
+        1420
       ],
       [
         "डर",
         1950,
-        2178
+        2310
       ],
       [
         "और",
-        2178,
-        2300
+        2380,
+        2525
       ],
       [
         "भय",
-        2380,
-        2634
+        2590,
+        2800
       ],
       [
         "का",
-        2634,
-        2760
+        2840,
+        2946
       ],
       [
         "मतलब",
-        2760,
-        3070
+        3000,
+        3260
       ],
       [
         "एक",
-        3170,
-        3310
+        3390,
+        3540
       ],
       [
         "ही",
-        3390,
-        3520
+        3540,
+        3660
       ],
       [
         "है",
-        3650,
-        3860
+        3660,
+        3890
       ],
       [
         "भय",
-        4320,
-        4540
+        4310,
+        4550
       ],
       [
         "पर",
-        4600,
-        4768
+        4590,
+        4689
       ],
       [
         "टैप",
-        4768,
+        4690,
         4890
       ],
       [
         "कीजिए",
         4990,
-        5290
+        5300
       ]
     ],
     "vo_g4_correct": [
       [
         "शाबाश",
-        260,
-        880
+        250,
+        1010
       ],
       [
         "बिल्ली",
         1240,
-        1530
+        1640
       ],
       [
         "को",
-        1530,
-        1692
+        1670,
+        1724
       ],
       [
         "देखकर",
-        1692,
-        2210
+        1810,
+        2220
       ],
       [
         "चूहे",
-        2310,
-        2530
+        2290,
+        2546
       ],
       [
         "को",
-        2530,
-        2692
+        2610,
+        2686
       ],
       [
         "भय",
-        2692,
-        2982
+        2750,
+        2907
       ],
       [
         "लगा",
-        2982,
-        3240
+        3010,
+        3270
       ],
       [
         "मतलब",
         3590,
-        4040
+        3949
       ],
       [
         "वही",
-        4040,
-        4278
+        3990,
+        4230
       ],
       [
         "रहा",
-        4278,
-        4490
+        4240,
+        4530
       ]
     ],
     "vo_why_g4_billi": [
       [
         "बिल्ली",
-        290,
-        639
+        90,
+        640
       ],
       [
         "से",
-        639,
-        770
+        640,
+        950
       ],
       [
         "चूहा",
-        850,
-        1181
+        1010,
+        1210
       ],
       [
         "डरता",
-        1181,
-        1685
+        1210,
+        1590
       ],
       [
         "है",
-        1685,
-        1840
+        1590,
+        1870
       ],
       [
         "पर",
         2250,
-        2509
+        2366
       ],
       [
         "बिल्ली",
-        2509,
-        2768
+        2460,
+        2780
       ],
       [
         "का",
-        2768,
-        2912
+        2820,
+        2947
       ],
       [
         "मतलब",
-        2912,
-        3402
+        2990,
+        3320
       ],
       [
         "डर",
-        3402,
-        3661
+        3350,
+        3570
       ],
       [
         "नहीं",
-        3661,
-        3955
+        3570,
+        3930
       ],
       [
         "है",
-        3955,
-        4070
+        3960,
+        4090
       ]
     ],
     "vo_why_g4_doodh": [
       [
         "दूध",
-        160,
-        474
+        290,
+        520
       ],
       [
         "का",
-        474,
-        600
+        550,
+        784
       ],
       [
         "मतलब",
-        660,
-        1241
+        820,
+        1290
       ],
       [
         "डर",
-        1241,
-        1555
+        1320,
+        1490
       ],
       [
         "नहीं",
-        1555,
-        1911
+        1490,
+        1850
       ],
       [
         "है",
-        1911,
-        2050
+        1850,
+        2060
       ]
     ],
     "vo_g9_prompt": [
       [
         "यह",
         150,
-        486
+        381
       ],
       [
         "वाक्य",
-        486,
-        840
+        480,
+        630
       ],
       [
         "सुनिए",
-        930,
-        1270
+        710,
+        1280
       ],
       [
         "शेर",
-        1640,
-        1896
-      ],
-      [
-        "को",
-        1896,
+        1630,
         2040
       ],
       [
-        "बहुत",
+        "को",
         2130,
-        2360
+        2370
+      ],
+      [
+        "बहुत",
+        2450,
+        2700
       ],
       [
         "गुस्सा",
-        2450,
-        2690
+        2790,
+        3020
       ],
       [
         "आया",
-        2790,
-        2890
-      ],
-      [
-        "गुस्सा",
-        3010,
-        3245
-      ],
-      [
-        "की",
-        3245,
+        3020,
         3350
       ],
       [
-        "जगह",
+        "गुस्सा",
         3830,
-        4010
+        4230
       ],
       [
-        "कौन-सा",
-        4120,
+        "की",
+        4260,
+        4367
+      ],
+      [
+        "जगह",
+        4390,
         4710
       ],
       [
-        "शब्द",
+        "कौन-सा",
         4810,
-        5347
+        5190
+      ],
+      [
+        "शब्द",
+        5190,
+        5440
       ],
       [
         "रखें",
-        5347,
-        5860
+        5440,
+        5880
       ],
       [
         "कि",
         6010,
-        6136
+        6089
       ],
       [
         "मतलब",
-        6136,
-        6563
+        6180,
+        6510
       ],
       [
         "न",
-        6563,
-        6688
+        6570,
+        6630
       ],
       [
         "बदले",
-        6688,
+        6700,
         6990
       ]
     ],
     "vo_g9_hint1": [
       [
         "मतलब",
-        290,
-        688
+        280,
+        623
       ],
       [
         "बदल",
-        688,
-        993
+        670,
+        904
       ],
       [
         "गया",
-        993,
-        1180
+        970,
+        1210
       ],
       [
         "फिर",
         1480,
-        1640
+        1610
       ],
       [
         "से",
-        1730,
-        1820
+        1610,
+        1788
       ],
       [
         "सोचिए",
-        1900,
+        1790,
         2220
       ]
     ],
     "vo_g9_hint2": [
       [
         "वह",
-        260,
-        566
+        250,
+        441
       ],
       [
         "शब्द",
-        566,
-        872
+        530,
+        790
       ],
       [
         "चुनिए",
-        872,
-        1280
+        790,
+        1290
       ],
       [
         "जो",
-        1530,
-        1668
+        1520,
+        1665
       ],
       [
         "गुस्से",
-        1668,
-        1890
+        1790,
+        2106
       ],
       [
         "जैसा",
-        2050,
-        2340
+        2210,
+        2440
       ],
       [
         "ही",
-        2430,
-        2542
+        2440,
+        2688
       ],
       [
         "मन",
-        2542,
-        2858
+        2750,
+        2869
       ],
       [
         "बताए",
-        2858,
-        3280
+        2940,
+        3320
       ]
     ],
     "vo_g9_hint3": [
       [
         "यह",
-        150,
-        403
+        140,
+        321
       ],
       [
         "देखिए",
-        403,
-        740
+        360,
+        760
       ],
       [
         "क्रोध",
         1250,
-        1462
+        1690
       ],
       [
         "गुस्सा",
-        1462,
-        1650
+        2080,
+        2545
       ],
       [
         "और",
-        2080,
-        2270
-      ],
-      [
-        "क्रोध",
-        2410,
+        2630,
         2780
       ],
       [
-        "का",
+        "क्रोध",
         2840,
-        2876
+        3110
+      ],
+      [
+        "का",
+        3140,
+        3246
       ],
       [
         "मतलब",
-        2876,
-        3441
+        3280,
+        3560
       ],
       [
         "एक",
-        3441,
-        3680
+        3560,
+        3710
       ],
       [
         "ही",
         3740,
-        3907
+        3900
       ],
       [
         "है",
-        3907,
-        4040
+        3900,
+        4060
       ],
       [
         "क्रोध",
         4410,
-        4700
+        4670
       ],
       [
         "पर",
-        4770,
-        4839
+        4670,
+        4880
       ],
       [
         "टैप",
-        4839,
+        4910,
         5030
       ],
       [
         "कीजिए",
-        5150,
-        5460
+        5140,
+        5480
       ]
     ],
     "vo_g9_correct": [
       [
         "शाबाश",
-        380,
-        1050
+        210,
+        1200
       ],
       [
         "शेर",
-        1560,
-        1770
+        1430,
+        1780
       ],
       [
         "को",
         1860,
-        1980
+        1924
       ],
       [
         "बहुत",
-        1980,
-        2340
+        2120,
+        2350
       ],
       [
         "क्रोध",
-        2480,
-        2755
+        2470,
+        2700
       ],
       [
         "आया",
-        2755,
-        3000
+        2700,
+        3010
       ],
       [
         "मतलब",
         3500,
-        3900
+        3910
       ],
       [
         "वही",
-        4060,
-        4367
+        4050,
+        4350
       ],
       [
         "रहा",
-        4367,
+        4390,
         4640
       ]
     ],
     "vo_why_g9_dahaad": [
       [
-        "गुस्से",
-        280,
-        487
-      ],
-      [
-        "में",
-        487,
-        630
-      ],
-      [
         "शेर",
-        630,
-        837
+        260,
+        602
       ],
       [
         "दहाड़ता",
-        837,
-        1228
+        660,
+        980
       ],
       [
         "है",
-        1228,
-        1320
+        1040,
+        1330
       ],
       [
         "पर",
         1750,
-        1988
+        1865
       ],
       [
         "दहाड़",
-        1988,
-        2333
+        1920,
+        2230
       ],
       [
         "का",
-        2333,
-        2500
+        2270,
+        2387
       ],
       [
         "मतलब",
-        2570,
-        2960
+        2440,
+        2810
       ],
       [
         "गुस्सा",
-        3040,
-        3154
+        2850,
+        3040
       ],
       [
         "नहीं",
-        3154,
-        3424
+        3040,
+        3410
       ],
       [
         "है",
-        3424,
-        3530
+        3420,
+        3540
       ]
     ],
     "vo_why_g9_katori": [
       [
         "कटोरी",
         300,
-        636
+        744
       ],
       [
         "का",
-        636,
-        765
+        750,
+        884
       ],
       [
         "मतलब",
-        765,
-        1203
+        920,
+        1226
       ],
       [
         "गुस्सा",
-        1203,
-        1410
+        1300,
+        1648
       ],
       [
         "नहीं",
-        1540,
-        1856
+        1660,
+        1850
       ],
       [
         "है",
-        1856,
-        1980
+        1850,
+        1990
       ]
     ],
     "vo_cel_prompt": [
       [
         "वाह",
         200,
-        540
+        560
       ],
       [
         "आपने",
         820,
-        1180
+        1080
       ],
       [
         "समान",
-        1290,
-        1730
+        1080,
+        1605
       ],
       [
         "अर्थ",
-        1790,
-        1902
+        1610,
+        1780
       ],
       [
         "वाले",
-        1902,
-        2153
+        1780,
+        2066
       ],
       [
         "शब्द",
-        2153,
-        2403
+        2080,
+        2350
       ],
       [
         "पहचानना",
-        2403,
+        2350,
         2960
       ],
       [
         "सीख",
-        3100,
-        3190
+        2960,
+        3210
       ],
       [
         "लिया",
-        3250,
-        3540
+        3240,
+        3560
       ]
     ],
     "vo_tap_again": [
       [
         "फिर",
         130,
-        310
+        290
       ],
       [
         "से",
-        400,
-        518
+        290,
+        444
       ],
       [
         "टैप",
-        518,
-        640
+        500,
+        700
       ],
       [
         "कीजिए",
         740,
-        1100
+        1110
       ]
     ],
     "vo_landing": [
       [
         "नमस्ते",
-        280,
-        510
+        260,
+        701
       ],
       [
         "दोस्त",
-        640,
-        970
+        780,
+        1130
       ],
       [
         "मैं",
         1390,
-        1484
+        1500
       ],
       [
         "हूँ",
-        1484,
-        1578
+        1500,
+        1690
       ],
       [
         "स्विफ्टी",
-        1578,
-        1700
+        1690,
+        2190
       ],
       [
         "आज",
-        1840,
-        2180
-      ],
-      [
-        "हम",
-        2630,
+        2620,
         2810
       ],
       [
+        "हम",
+        2840,
+        3025
+      ],
+      [
         "ऐसे",
-        2870,
-        3160
+        3030,
+        3286
       ],
       [
         "शब्द",
-        3240,
+        3300,
         3520
       ],
       [
         "सीखेंगे",
-        3670,
+        3560,
         4150
       ],
       [
         "जिनका",
-        4400,
-        4711
+        4390,
+        4600
       ],
       [
         "मतलब",
-        4711,
-        5100
+        4600,
+        5110
       ],
       [
         "एक",
-        5180,
-        5310
+        5170,
+        5320
       ],
       [
         "ही",
-        5430,
-        5650
+        5350,
+        5440
       ],
       [
         "होता",
-        5710,
-        5842
+        5440,
+        5660
       ],
       [
         "है",
-        5842,
-        5960
+        5710,
+        5980
       ]
     ],
     "vo_try_again": [
       [
         "एक",
         260,
-        488
+        423
       ],
       [
         "बार",
-        488,
+        500,
         650
       ],
       [
         "फिर",
         730,
-        920
+        906
       ],
       [
         "सुनिए",
-        1050,
+        1020,
         1350
       ]
     ],
     "vo_pt_tutorial": [
       [
         "चलिए",
-        310,
-        630
+        270,
+        650
       ],
       [
         "शुरू",
-        860,
-        1073
+        770,
+        1080
       ],
       [
         "करें",
-        1073,
-        1290
+        1080,
+        1300
       ]
     ],
     "vo_pt_guided": [
       [
         "चलिए",
-        220,
-        530
+        200,
+        550
       ],
       [
         "साथ",
-        740,
+        630,
         850
       ],
       [
         "में",
-        950,
-        1070
+        880,
+        1048
       ],
       [
         "करें",
         1070,
-        1270
+        1280
       ]
     ]
   },
@@ -13665,7 +13765,8 @@ const sfxCorrect   = ()=> _s03K("sfx_fb_correct", .55, ()=> _tone([660, 880, 118
 /* [v9-fb-warm] both files fetched and decoded early, so the first right / wrong answer sounds at once (after load: no timer
    may start while the engine is still being read - SWFITY-RUN's [s03-stale-page] timers look at state) */
 window.addEventListener("load", ()=> setTimeout(()=>{ ["sfx_fb_correct", "sfx_fb_incorrect"].forEach(n => { try{ _loadVoiceBuffer("assets/Audio/" + n + "." + AUDIO_EXT).catch(()=>{}); }catch(e){} }); }, 1500));
-const sfxWrongSoft = ()=> _s03K("sfx_fb_incorrect", .55, ()=> _tone([300, 235], "triangle", 0.20, 0.08));   /* [s03-fb-sfx] */
+const sfxWrongSoft = ()=>{ try{ window.__v9Buzz = { at: Date.now(), idx: state.idx }; }catch(e){}   /* [v9-one-buzz] */
+  _s03K("sfx_fb_incorrect", .55, ()=> _tone([300, 235], "triangle", 0.20, 0.08)); };   /* [s03-fb-sfx] */
 /* a joyful star/confetti pop, centred on the play stage (upper-middle) */
 function burstStars(){ const stage = document.querySelector(".slide-stage") || document.body;
   const cx = stage.offsetWidth/2, cy = stage.offsetHeight*0.38, emo = ["⭐","✨","🌟","💫","🎉"];
@@ -19141,7 +19242,10 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
       misses.set(k, n); seen++;
       state.attempts = seen;
       stopIdle();
-      if(typeof sfxWrongSoft === "function") sfxWrongSoft();
+      { const b = window.__v9Buzz;   /* [v9-one-buzz] this miss already sounded on its page: not twice */
+        const heard = !!(b && b.idx === state.idx && Date.now() - b.at < 4000);
+        if(!heard && typeof sfxWrongSoft === "function") sfxWrongSoft();
+        window.__v9Buzz = null; }
       if(typeof setSwMood === "function") setSwMood("tryagain");
       if(hooks.shake) hooks.shake(key, target);
       SwiftPAL.emit("answer_wrong",
@@ -22150,8 +22254,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
   function flyTo(sc, from, to, w, done){ sfxBoard(); flyCopy(sc, from, to, w, done); }
   /* one press = one answer: a drag ends in a drop AND a click on the same ticket — keep the first */
   function once(fn){ let last = 0; return function(){ const n = Date.now(); if(n - last < 450) return; last = n; return fn.apply(this, arguments); }; }
-  const readOpts = (opts, d, done)=> liveSeq(d.options.map((o, i) => ({ clip: clip(o.audio), el: opts[i] })),
-    (it)=> it.el.classList.add("is-reading"), done);
+  const readOpts = (opts, d, done)=> done();   /* [v9-no-optread] the options are not read out when a page opens */
 
   /* ================================================================ SETU_MEET — tutorial (v4, the user's ruling 2026-12-14)
      NO theme while teaching: the engine's own grid box (.tut-card) with स्विफ्टी standing bottom-left, like
@@ -22301,6 +22404,26 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
             if(d.feedback){ fb.classList.remove("cb-fb-seq-hidden"); fb.classList.add("cb-pop"); }
             setTimeout(finish, 300); });
         };
+        const ghostTap = (i, then)=>{   /* [v9-tap-only] */
+          const p = opts[i];
+          p.insertAdjacentHTML("beforeend", GHOST); p.classList.add("is-ghost");
+          setTimeout(()=>{ if(!live()) return;
+            p.classList.add("v9-tapped"); if(typeof sfxTap === "function") sfxTap();
+            setTimeout(()=>{ if(!live()) return;
+              const g = p.querySelector(".cb-ghost"); if(g) g.remove();
+              p.classList.remove("is-ghost", "v9-tapped");
+              slot.classList.add("is-hover");
+              flyTo(sc, p, slot, d.options[i].w, ()=>{ if(!live()) return;
+                slot.classList.remove("is-hover");
+                p.classList.add("cb-out");
+                setSlot(d.options[i].w, "is-same"); showSame(); sparkle();
+                if(typeof sfxCorrect === "function") sfxCorrect();
+                then();
+              });
+              if(window.V9TAP) V9TAP.fly(sc, p);
+            }, cbReduced() ? 100 : 380);
+          }, cbReduced() ? 200 : 1500);
+        };
         const ghostDrag = (i, then)=>{
           const p = opts[i];
           p.insertAdjacentHTML("beforeend", GHOST);
@@ -22330,7 +22453,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
               let said = false, moved = false;
               const both = ()=>{ if(said && moved) cbSay(clip(st.line), end); };
               cbSay(clip(d.ghost), ()=>{ said = true; both(); });
-              ghostDrag(st.o, ()=>{ moved = true; both(); });
+              (d.tap_only ? ghostTap : ghostDrag)(st.o, ()=>{ moved = true; both(); });   /* [v9-tap-only] */
             });
           });
         } else {
@@ -22369,7 +22492,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
             cbSay(clip(d.explain), ()=>{ if(!live()) return; setNavActive(true); $("navBtn").onclick = goOn(sc, true); });
           });
         });
-        opts.forEach((p, i) => { p.onclick = ()=> answer(i); makeDraggable(p, (zone)=>{ if(zone === board) answer(i); }, {}); });
+        opts.forEach((p, i) => { p.onclick = ()=> answer(i); if(!d.tap_only) makeDraggable(p, (zone)=>{ if(zone === board) answer(i); }, {}); });   /* [v9-tap-only] */
         cbSay(A(slide, "prompt"), ()=>{ if(!live()) return;
           readOpts(opts, d, ()=>{ if(!live()) return;
             opts.forEach((p, i) => { if(i !== ci) p.classList.add("is-frozen"); });
@@ -22426,7 +22549,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
           });
         }
       });
-      opts.forEach((p, i) => { p.onclick = ()=> answer(i); makeDraggable(p, (zone)=>{ if(zone === board) answer(i); }, {}); });
+      opts.forEach((p, i) => { p.onclick = ()=> answer(i); if(!d.tap_only) makeDraggable(p, (zone)=>{ if(zone === board) answer(i); }, {}); });   /* [v9-tap-only] */
       cbSay(A(slide, "prompt"), ()=>{ if(!live()) return; readOpts(opts, d, ()=>{ if(!live()) return; armed = true; hints.arm(); }); });
     }
   };
@@ -22455,6 +22578,27 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
           state.demoRunning = false;
           state.replayAudio = ()=> say(A(slide, "prompt"), ()=>{});
           $("navBtn").onclick = goOn(sc, true); setNavActive(true); };
+        const ghostTap = (then)=>{   /* [v9-tap-only] */
+          const p = opts[ci];
+          p.insertAdjacentHTML("beforeend", GHOST); p.classList.add("is-ghost");
+          setTimeout(()=>{ if(!live()) return;
+            p.classList.add("v9-tapped"); if(typeof sfxTap === "function") sfxTap();
+            setTimeout(()=>{ if(!live()) return;
+              const g = p.querySelector(".cb-ghost"); if(g) g.remove();
+              p.classList.remove("is-ghost", "v9-tapped");
+              seat.classList.add("is-nudge");
+              flyTo(sc, p, seat, d.options[ci].w, ()=>{ if(!live()) return;
+                seat.classList.remove("is-nudge");
+                p.classList.add("cb-out");
+                fillSeat(seat, d.options[ci].w, "is-good"); cab.__top.classList.add("is-good"); cab.classList.add("is-done");
+                opts.forEach((x, n) => { if(n !== ci) x.classList.add("is-done-other"); });
+                sparkle(); if(typeof sfxCorrect === "function") sfxCorrect();
+                then();
+              });
+              if(window.V9TAP) V9TAP.fly(sc, p);
+            }, cbReduced() ? 100 : 380);
+          }, cbReduced() ? 200 : 1500);
+        };
         const ghostDrag = (then)=>{
           const p = opts[ci];
           p.insertAdjacentHTML("beforeend", GHOST); p.classList.add("is-ghost");
@@ -22482,7 +22626,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
               let said = false, moved = false;
               const both = ()=>{ if(said && moved) cbSay(A(slide, "summary"), ()=> setTimeout(finish, 300)); };
               cbSay(A(slide, "ghost"), ()=>{ said = true; both(); });
-              ghostDrag(()=>{ moved = true; both(); });
+              (d.tap_only ? ghostTap : ghostDrag)(()=>{ moved = true; both(); });   /* [v9-tap-only] */
             });
           });
         });
@@ -22545,7 +22689,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
           });
         }
       });
-      opts.forEach((p, i) => { p.onclick = ()=> answer(i); makeDraggable(p, (zone)=>{ if(zone === cab) answer(i); }, {}); });
+      opts.forEach((p, i) => { p.onclick = ()=> answer(i); if(!d.tap_only) makeDraggable(p, (zone)=>{ if(zone === cab) answer(i); }, {}); });   /* [v9-tap-only] */
       cbSay(A(slide, "prompt"), ()=>{ if(!live()) return;
         cab.__top.classList.add("is-reading");
         cbSay(clip(d.audio_word), ()=>{ if(!live()) return; cab.__top.classList.remove("is-reading");
@@ -22654,6 +22798,18 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
         }
       }
       tiles.forEach((t, i) => {
+        if(d.tap_only){   /* [v9-tap-only] a tap = a drop on the word's own cabin (no cabin: refused, like a wrong drop) */
+          t.onclick = ()=>{
+            if(!armed || state.locked || isPlaying || state.revealing || placed.has(i)) return;
+            const c = d.planks[i];
+            onDrop((c.bin && cabFor(c.bin)) || cabs[0], t);
+            if(!placed.has(i)){   /* the wiggle of a wrong answer (dragfx_v9.css df-wig), in place of the engine's shake */
+              t.classList.remove("df-wig"); void t.offsetWidth; t.classList.add("df-wig", "df-nowig");
+              setTimeout(()=> t.classList.remove("df-wig", "df-nowig"), 650);
+            }
+          };
+          return;
+        }
         makeDraggable(t, onDrop, {
           onTap: ()=>{ if(armed && !state.locked && !isPlaying && !state.revealing && !placed.has(i)) sayLocked(sc, clip(d.planks[i].audio), ()=>{}); }
         });
@@ -22662,7 +22818,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
       const rowItems = d.rows.map((r, k) => ({ clip: clip(r.audio), el: cabs[k].__top }));
       const tkItems = d.planks.map((c, i) => ({ clip: clip(c.audio), el: tiles[i] }));
       const open = ()=>{ if(!live()) return; lockInput(sc, false); armed = true; hints.arm(); };
-      say(A(slide, "prompt"), ()=> live() && liveSeq(rowItems.concat(tkItems), (it)=> it.el.classList.add("is-reading"), open));
+      say(A(slide, "prompt"), ()=> live() && liveSeq(rowItems, (it)=> it.el.classList.add("is-reading"), open)   /* [v9-no-optread] not the word tiles */);
       setTimeout(()=>{ if(live() && !armed) open(); }, 40000);
     }
   };
@@ -25036,6 +25192,9 @@ boot();
     const sc = scene(), nh = document.getElementById("nudgeHand");
     if(!sc || !nh || !nh.classList.contains("show")) return null;
     if(typeof state !== "undefined" && state.demoRunning) return null;
+    /* [v9-tap-only] a tap-only page (all but G3 G8): no ghost carrying the card; the engine's hand stays on it, tapping */
+    if(typeof CARD !== "undefined" && typeof state !== "undefined"){
+      const s = CARD.slides[state.idx]; if(s && s.data && s.data.tap_only) return null; }
     if(sc.querySelector(".cb-opt.dragging")) return null;
     const src = sc.querySelector(".cb-opts .cb-opt.is-nudge:not(.cb-out)");
     if(!src || !shownEl(src)) return null;
@@ -25896,6 +26055,63 @@ boot();
   /* ------------------------------------------------------------------ 5. (removed, [v9-ready] the user 2026-12-30 «जब तक वो
      क्लिकेबल नहीं है तब तक वो ऐसे बिहेव ना करे कि वो क्लिकेबल है … माउस ओवर या क्लिक करूँ … तब तक वो कुछ ना हो»): a tap on a card
      while it could not be answered used to make that card dip («wait»). Now nothing at all happens - see swr_qa_v9.js [v9-ready]. */
+
+  /* ------------------------------------------------------------------ 6. [v9-tap-only] the user 2026-12-31: «G3 और G8 में ड्रैग
+     केवल रहे … बाकी सारी स्लाइड … टैपेबल वाला हो, ड्रैगेबल वाला ना हो» (data.tap_only; the engine side is sme3_patches.lesson).
+     A right card that a TAP sends to its place looks as a dropped one did (dragfx_v9.js 2.): the card itself is hidden at
+     once and the engine's flying copy, card-sized, carries it in - so no second card is left behind for the flight.
+     A wrong tap is dragfx's (it hides that flight and wiggles the card): left alone here. V9TAP.fly: the same, for the
+     demos' tap (D1, T3). */
+  const tapOnly = ()=>{ const s = slideNow(); return !!(s.data && s.data.tap_only); };
+  function tapFly(sc, card){
+    if(!sc || !card || !document.body.classList.contains("v9-pastel")) return;
+    const fl = sc.querySelectorAll(".rp-fly:not(.df-hide)"), f = fl[fl.length - 1];
+    if(!f || f.classList.contains("df-card")) return;
+    f.classList.add("df-card");
+    f.style.width = card.offsetWidth + "px"; f.style.height = card.offsetHeight + "px";
+    card.classList.add("df-held");
+    setTimeout(()=> card.classList.remove("df-held"), 3000);
+  }
+  window.V9TAP = { fly: (sc, card)=> guard(()=> tapFly(sc, card)) };
+  let tapPre = null;
+  window.addEventListener("click", (e)=> guard(()=>{
+    tapPre = null;
+    const t = e.target && e.target.closest && e.target.closest("#stage .cb-scene.pz:not(.nb-ghost) .cb-opt");
+    if(!t || !tapOnly()) return;
+    const sc = t.closest(".cb-scene.pz");
+    tapPre = { t, sc, n: sc.querySelectorAll(".rp-fly").length };
+  }), true);
+  window.addEventListener("click", ()=> guard(()=>{
+    const p = tapPre; tapPre = null;
+    if(!p || !p.sc.isConnected || p.t.classList.contains("df-nowig")) return;   /* df-nowig: dragfx's wrong answer */
+    if(p.sc.querySelectorAll(".rp-fly").length > p.n) tapFly(p.sc, p.t);
+  }), false);
+
+  /* ------------------------------------------------------------ 7. [v9-gm-room] the card game's cover room, full screen
+     The user 2026-12-31: «i want use full screen» (the room stopped at the game's 16:9 box; the bands beside it showed
+     the table). The game page is see-through in the lesson, so the room is painted HERE, on the lesson's own page
+     (over the whole window, like the table), and shows through the game's box with no seam. game_swiftee_v9.js asks for
+     it: "on" while its cover plays, "up" when Swiftee has gone (the room slides up, as the wordmark does in the game,
+     and the table is under it), "off" at the end. The look: sme3_v9.css 7. Only the card game's own frame is heard;
+     if the page leaves the game, the room goes. */
+  (function gmRoom(){
+    const root = document.documentElement;
+    new Image().src = "assets/Images/gm_cover_room.webp";
+    let dog = 0;
+    const off = ()=>{ root.classList.remove("v9-gmroom", "v9-gmroom-up"); root.style.removeProperty("--v9gmroom-ms"); clearInterval(dog); dog = 0; };
+    const fromGame = (src)=> [...document.querySelectorAll("iframe")].some(f => { try{ return f.contentWindow === src; }catch(e){ return false; } });
+    addEventListener("message", (e)=> guard(()=>{
+      const m = e.data;
+      if(!m || m.type !== "v9-gmroom" || !fromGame(e.source)) return;
+      if(m.ev === "on" && slideNow().type === "IFRAME_GAME"){
+        root.classList.remove("v9-gmroom-up"); root.classList.add("v9-gmroom");
+        clearInterval(dog); dog = setInterval(()=>{ if(slideNow().type !== "IFRAME_GAME") off(); }, 400);
+      } else if(m.ev === "up" && root.classList.contains("v9-gmroom")){
+        root.style.setProperty("--v9gmroom-ms", Math.max(0, +m.ms || 1000) + "ms");
+        root.classList.add("v9-gmroom-up");
+      } else if(m.ev === "off") off();
+    }));
+  })();
 })();
 
 /* ============================================================== [v9-swr] SWFITY-RUN's QA-passed speaker triggers, for this lesson

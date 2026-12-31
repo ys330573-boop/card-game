@@ -14,6 +14,12 @@
 .card:nth-child(4n+2){ --c:#EE90D4; --cd:#B2449A; --cl:#FCE3F4; }
 .card:nth-child(4n+3){ --c:#86CC68; --cd:#3A8834; --cl:#E3F5D7; }
 .card:nth-child(4n+4){ --c:#FBAA48; --cd:#C2640F; --cl:#FFEACD; }
+/* [v9-gm-pairs] the two cards of a pair look the same (the user 2026-12-31: «कार्ड … उनका जो टेक्स्ट और जो पीछे का कलर
+   … वो दोनों सेम ही रहे»): the colour goes by pair, not by place. deal() numbers the pairs of each deal 0-3 (data-pc). */
+#board .card[data-pc="0"]{ --c:#64B4EE; --cd:#2B78C4; --cl:#D9EEFD; }
+#board .card[data-pc="1"]{ --c:#EE90D4; --cd:#B2449A; --cl:#FCE3F4; }
+#board .card[data-pc="2"]{ --c:#86CC68; --cd:#3A8834; --cl:#E3F5D7; }
+#board .card[data-pc="3"]{ --c:#FBAA48; --cd:#C2640F; --cl:#FFEACD; }
 
 /* ---- the card itself: white, soft warm shadow (it lies on the peach table) */
 .face.front, .face.back{ background:#FFFFFF !important; border:0 !important; border-radius:24px !important;
@@ -40,10 +46,11 @@
   box-shadow:inset 0 -6px 0 rgba(0,0,0,.10); }
 .face.back::before{ position:relative; z-index:2; }
 
-/* ---- states: a found pair = a green edge and glow (no ✓ badge); a miss = an orange edge */
+/* ---- states: a found pair keeps its own colours, no green (the user 2026-12-31, [v9-gm-pairs]), and fades once its line is
+   said (.gone, game_sme3_v9.css); a miss = an orange edge */
 .card.done::after{ display:none !important; content:none !important; }
-.card.done .front{ background:#FFFFFF !important; border-color:#3DBE62 !important;
-  box-shadow:0 6px 0 #2E9A4E, 0 0 26px rgba(61,190,98,.50), 0 14px 26px rgba(120,70,30,.18) !important; }
+.card.done .front{ background:#FFFFFF !important; border-color:var(--c) !important;
+  box-shadow:0 6px 0 var(--cd), 0 14px 26px rgba(120,70,30,.22) !important; }
 .card.miss .front{ background:#FFFFFF !important; border-color:#F0A04B !important;
   box-shadow:0 6px 0 #C97A22, 0 14px 26px rgba(120,70,30,.18) !important; }
 .card.glow .back{ animation:v9glow 1s ease-in-out infinite !important; }

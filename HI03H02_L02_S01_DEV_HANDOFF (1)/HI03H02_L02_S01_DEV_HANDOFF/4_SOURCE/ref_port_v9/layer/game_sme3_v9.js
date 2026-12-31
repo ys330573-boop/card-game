@@ -24,8 +24,12 @@ function prog(label, f, t){
     pr.innerHTML = s + "</span>";
   }
 }
-/* the wrong-pair line, in writing, while the voice says it */
+/* the wrong-pair line, in writing, while the voice says it.
+   [v9-no-toast] the user 2026-12-31 «ये वाला जो टेक्स्ट आ रहा है इसको रिमूव कर दो, इसकी नीड नहीं है टेक्स्ट की»: the line is no
+   longer written on screen; the voice (vo_gm_miss) still says it, and the cards still close after it. */
+const V9_TOAST = false;
 function toast(on){
+  if(!V9_TOAST) return;
   let t = document.getElementById("v9toast");
   if(!t){ t = document.createElement("div"); t.id = "v9toast"; t.setAttribute("role", "status"); stage.appendChild(t); }
   if(on){ t.textContent = "इनका अर्थ अलग है। फिर कोशिश करें।"; t.classList.add("show"); }

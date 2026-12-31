@@ -131,6 +131,9 @@
     const sc = scene(), nh = document.getElementById("nudgeHand");
     if(!sc || !nh || !nh.classList.contains("show")) return null;
     if(typeof state !== "undefined" && state.demoRunning) return null;
+    /* [v9-tap-only] a tap-only page (all but G3 G8): no ghost carrying the card; the engine's hand stays on it, tapping */
+    if(typeof CARD !== "undefined" && typeof state !== "undefined"){
+      const s = CARD.slides[state.idx]; if(s && s.data && s.data.tap_only) return null; }
     if(sc.querySelector(".cb-opt.dragging")) return null;
     const src = sc.querySelector(".cb-opts .cb-opt.is-nudge:not(.cb-out)");
     if(!src || !shownEl(src)) return null;
