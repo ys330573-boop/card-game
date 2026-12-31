@@ -525,12 +525,54 @@
       }, AUTO_BEAT);
     })();
   }
+  /* [v9-next-1s] the user 2026-12-31 («करेक्ट ऑप्शन कर दूँ उसके बाद 1 सेकंड के बाद … पेज दूसरी स्लाइड की तरफ मूव हो जाए। अभी काफ़ी
+     देर तक रुकता है»; asked, they chose: the «शाबाश …» voice in full, the sprite WITH the voice, then 1 s): on the ten answer
+     pages (G1 G2 G3 G8 G6 G7 G5 T5 G4 G9; not the demos D1 / T3) the reward or sprite now starts the moment the answer is
+     right (sfxCorrect calls window.__v9Right, a patch in sme3_patches.py), together with the voice, not after it. When the
+     voice ends (setNavActive(true)), goSoon waits for the voice and the reward / sprite to be over, then 1 s, and the page
+     turns: goOn's departure (depart(): 420 ms, 150 reduced) is counted inside that second. If the → could not move it on,
+     the → comes after all (2.5 s), so a child is never stuck. Any page where the hook did not run keeps the old way. */
+  const NEXT_GAP = 1000, early = {};
+  const rightPage = (s)=> !!(s && s.data && s.data.mode !== "demo" && (s.data.auto_next || s.data.fire_sprite)
+    && /^(PLANK_PICK|SWAP|PAIR_BRIDGE)$/.test(s.type || ""));
+  window.__v9Right = function(){
+    const s = slideNow(), key = state.slideStart + ":" + state.mountSeq;
+    if(!rightPage(s) || !state.locked || early[key]) return;
+    const e = early[key] = { done:false }, fin = ()=>{ e.done = true; };
+    if(s.data.fire_sprite) guard(()=> fireThenGo(s, key, fin));
+    else if(REWARD[s.id]) runReward(s, fin);
+    else fin();
+  };
+  function goSoon(key, e, showNext){
+    const live = ()=> state.slideStart + ":" + state.mountSeq === key;
+    const speaking = ()=> typeof isPlaying !== "undefined" && isPlaying;
+    const lead = reduce() ? 150 : 420, t0 = performance.now();
+    let quiet = null;
+    (function wait(){
+      if(!live()) return;
+      const now = performance.now();
+      if(now - t0 < 8000 && (speaking() || !e.done)){ quiet = null; setTimeout(wait, 40); return; }
+      if(quiet === null) quiet = now;
+      if(now - quiet < NEXT_GAP - lead){ setTimeout(wait, 40); return; }
+      const b = document.getElementById("navBtn");
+      if(b && typeof b.onclick === "function") guard(()=> b.onclick());
+      setTimeout(()=>{ if(live()) showNext(); }, 2500);
+    })();
+  }
   guard(function(){
     if(typeof setNavActive !== "function" || setNavActive.__sme3) return;
     const _sna = setNavActive;
     let shownKey = null, holdKey = null, autoKey = null, autoNext = null;
     setNavActive = function(on){
       const s = slideNow(), key = state.slideStart + ":" + state.mountSeq;
+      if(on && early[key] && autoNext !== key){          /* [v9-next-1s] reward already playing: 1 s after the voice, on */
+        if(shownKey !== key){
+          shownKey = key; autoKey = key;
+          const args = arguments, self = this;
+          goSoon(key, early[key], ()=>{ autoNext = key; _sna.apply(self, args); });
+        }
+        return;
+      }
       if(on && s && s.data && s.data.fire_sprite){       /* D1, G2: never a Next; the sprite plays, then on by itself */
         if(shownKey !== key){
           shownKey = key;

@@ -236,6 +236,7 @@ def main():
             + read("layer", "t4_paani_v9.js") + "\n" + read("layer", "boards_bg_v9.js") + "\n"
             + read("layer", "notebook_v9.js") + "\n" + read("layer", "dragfx_v9.js") + "\n" + read("layer", "ghost_v9.js") + "\n" + read("layer", "answers_v9.js") + "\n" + read("layer", "sme3_v9.js") + "\n" + read("layer", "swr_qa_v9.js") + "\n"
             + read("layer", "cover_panda_v9.js") + "\n"
+            + read("layer", "idle_pulse_v9.js") + "\n"   # [v9-idle-pulse] the answer pages' options pulse after 14 s idle
             + read("layer", "bgm_v9.js") + "\n", why="js")   # [v9-bgm2] the cover's and the card game's music
     # the board look switch (?look=1..5) must be on <body> before the first board is drawn
     h.patch('<body class="is-start">', '<body class="is-start">\n<script>\n' + read("layer", "looks_v9.js") + '\n</script>', why="looks")

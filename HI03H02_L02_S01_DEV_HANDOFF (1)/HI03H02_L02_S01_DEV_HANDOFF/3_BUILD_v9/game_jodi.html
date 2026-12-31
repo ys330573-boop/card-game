@@ -803,6 +803,41 @@ function hintPlay(cards, first){
   a.classList.add("glow"); if(b) b.classList.add("glow");
 }
 
+/* [v9-idle-pulse] the user 2026-12-31: «इनएक्टिविटी पे जो मेरे गेम में कार्ड हैं वो पल्सेट होते रहें थोड़े बहुत, हर 7 सेकंड में» -
+   when the child has not touched the game for 7 s, the closed cards the child can still open give one soft pulse
+   (1 → 1.04 → 1, one after the other), and again every 7 s while the child stays idle. Any touch starts the 7 s again.
+   - 7 s of quiet: the clock stands still while a line plays, and starts again from 0 on a touch, while the board is locked
+     (a pair or a line playing out), while the result panel is up, while Swiftee rides the stage (v9sw-busy), while the
+     demo's hand is on screen (it already shows the card), and while the tab is hidden.
+   - Open, found and faded cards do not pulse. The game's own 15 s hint (two cards glow) is not changed.
+   - Animates the `scale` property (Web Animations) over whatever the card does; prefers-reduced-motion: no pulse.
+   The lesson's answer pages have their own 14 s pulse (layer/idle_pulse_v9.js). */
+(function(){
+  const EVERY = 7000, TICK = 200;
+  let quiet = 0;
+  ["pointerdown", "touchstart", "keydown"].forEach(ev => document.addEventListener(ev, () => { quiet = 0; }, { capture: true, passive: true }));
+  setInterval(() => {
+    if(REDUCED) return;
+    try{
+      const st = document.getElementById("stage"), bd = document.getElementById("board"), o = document.getElementById("ov"),
+            hd = document.getElementById("hand");
+      const held = busy || !bd || bd.classList.contains("lock") || (o && o.classList.contains("show"))
+        || (st && st.classList.contains("v9sw-busy")) || document.hidden
+        || (hd && +getComputedStyle(hd).opacity > .1);
+      if(held){ quiet = 0; return; }
+      if(cur && !cur.paused && !cur.ended) return;                  /* a line: the clock stands still */
+      if((quiet += TICK) < EVERY) return;
+      quiet = 0;
+      const cards = [...bd.querySelectorAll(".card")].filter(c => !c.classList.contains("open") && !c.classList.contains("done")
+        && !c.classList.contains("gone") && c.getBoundingClientRect().width > 4
+        && !c.getAnimations().some(a => a.playState === "running" && !(window.CSSTransition && a instanceof CSSTransition)));
+      cards.forEach((c, i) => {
+        try{ c.animate([{ scale: "1" }, { scale: "1.04", offset: .45 }, { scale: "1" }], { duration: 720, delay: i * 70, easing: "ease-in-out" }); }catch(e){}
+      });
+    }catch(e){}
+  }, TICK);
+})();
+
 async function howTo(){
   $("#dots").style.visibility = "hidden"; bub.textContent = HDR; prog("कैसे खेलें", 0, 0);
   const cards = deal(DEMO); board.classList.add("lock");

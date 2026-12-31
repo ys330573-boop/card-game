@@ -5781,50 +5781,6 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
       "_banner": true
     },
     {
-      "id": "G7",
-      "phase": "guided",
-      "eis": "symbolic",
-      "type": "PLANK_PICK",
-      "prompt_hi": "जंगल का समान अर्थ वाला शब्द चुनिए।",
-      "audio": {
-        "prompt": "vo_g7_prompt",
-        "hint1": "vo_g7_hint1",
-        "hint2": "vo_g7_hint2",
-        "hint3": "vo_g7_hint3",
-        "correct": "vo_g7_correct"
-      },
-      "data": {
-        "word": "जंगल",
-        "img": "scn_jangal",
-        "emoji": "🌲",
-        "audio_word": "vo_w_jangal",
-        "no_heading": false,
-        "hint3_hand": true,
-        "options": [
-          {
-            "w": "हाथी",
-            "ok": false,
-            "audio": "vo_w_haathi",
-            "why": "vo_why_g7_haathi"
-          },
-          {
-            "w": "घड़ी",
-            "ok": false,
-            "audio": "vo_w_ghadi",
-            "why": "vo_why_g7_ghadi"
-          },
-          {
-            "w": "वन",
-            "ok": true,
-            "audio": "vo_w_van"
-          }
-        ],
-        "auto_next": true,
-        "tap_only": true
-      },
-      "_banner": true
-    },
-    {
       "id": "G3",
       "phase": "guided",
       "eis": "enactive",
@@ -6006,6 +5962,50 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
         ],
         "no_heading": false,
         "hint3_hand": true,
+        "auto_next": true,
+        "tap_only": true
+      },
+      "_banner": true
+    },
+    {
+      "id": "G7",
+      "phase": "guided",
+      "eis": "symbolic",
+      "type": "PLANK_PICK",
+      "prompt_hi": "जंगल का समान अर्थ वाला शब्द चुनिए।",
+      "audio": {
+        "prompt": "vo_g7_prompt",
+        "hint1": "vo_g7_hint1",
+        "hint2": "vo_g7_hint2",
+        "hint3": "vo_g7_hint3",
+        "correct": "vo_g7_correct"
+      },
+      "data": {
+        "word": "जंगल",
+        "img": "scn_jangal",
+        "emoji": "🌲",
+        "audio_word": "vo_w_jangal",
+        "no_heading": false,
+        "hint3_hand": true,
+        "options": [
+          {
+            "w": "हाथी",
+            "ok": false,
+            "audio": "vo_w_haathi",
+            "why": "vo_why_g7_haathi"
+          },
+          {
+            "w": "घड़ी",
+            "ok": false,
+            "audio": "vo_w_ghadi",
+            "why": "vo_why_g7_ghadi"
+          },
+          {
+            "w": "वन",
+            "ok": true,
+            "audio": "vo_w_van"
+          }
+        ],
         "auto_next": true,
         "tap_only": true
       },
@@ -6353,9 +6353,7 @@ body.v9-busy #stage .cb-scene.pz .cb-opt:not(.dragging){ pointer-events:none !im
       "audio": {
         "prompt": "vo_cel_prompt"
       },
-      "data": {
-        "takeaway_hi": "आपने समान अर्थ वाले शब्दों की जोड़ियाँ बनाईं!"
-      }
+      "data": {}
     }
   ],
   "end_anim": {
@@ -13761,7 +13759,8 @@ const sfxTap       = ()=> _tone([520], "sine", 0.09, 0.09);
 function _s03K(n, vol, fb){ try{ if(typeof isMuted !== "undefined" && isMuted) return; const c = _resumeVoiceAudio(); if(!c){ fb(); return; }
   _loadVoiceBuffer("assets/Audio/" + n + "." + AUDIO_EXT).then(buf => { const s = c.createBufferSource(), g = c.createGain();
     s.buffer = buf; g.gain.value = vol; s.connect(g).connect(c.destination); s.start(0); }).catch(fb); }catch(e){ try{ fb(); }catch(_){} } }   /* [s03-fb-sfx] */
-const sfxCorrect   = ()=> _s03K("sfx_fb_correct", .55, ()=> _tone([660, 880, 1180], "sine", 0.42, 0.13));   /* [s03-fb-sfx] */
+const sfxCorrect   = ()=>{ try{ if(typeof window.__v9Right === "function") window.__v9Right(); }catch(e){}   /* [v9-next-1s] */
+  _s03K("sfx_fb_correct", .55, ()=> _tone([660, 880, 1180], "sine", 0.42, 0.13)); };   /* [s03-fb-sfx] */
 /* [v9-fb-warm] both files fetched and decoded early, so the first right / wrong answer sounds at once (after load: no timer
    may start while the engine is still being read - SWFITY-RUN's [s03-stale-page] timers look at state) */
 window.addEventListener("load", ()=> setTimeout(()=>{ ["sfx_fb_correct", "sfx_fb_incorrect"].forEach(n => { try{ _loadVoiceBuffer("assets/Audio/" + n + "." + AUDIO_EXT).catch(()=>{}); }catch(e){} }); }, 1500));
@@ -25926,12 +25925,54 @@ boot();
       }, AUTO_BEAT);
     })();
   }
+  /* [v9-next-1s] the user 2026-12-31 («करेक्ट ऑप्शन कर दूँ उसके बाद 1 सेकंड के बाद … पेज दूसरी स्लाइड की तरफ मूव हो जाए। अभी काफ़ी
+     देर तक रुकता है»; asked, they chose: the «शाबाश …» voice in full, the sprite WITH the voice, then 1 s): on the ten answer
+     pages (G1 G2 G3 G8 G6 G7 G5 T5 G4 G9; not the demos D1 / T3) the reward or sprite now starts the moment the answer is
+     right (sfxCorrect calls window.__v9Right, a patch in sme3_patches.py), together with the voice, not after it. When the
+     voice ends (setNavActive(true)), goSoon waits for the voice and the reward / sprite to be over, then 1 s, and the page
+     turns: goOn's departure (depart(): 420 ms, 150 reduced) is counted inside that second. If the → could not move it on,
+     the → comes after all (2.5 s), so a child is never stuck. Any page where the hook did not run keeps the old way. */
+  const NEXT_GAP = 1000, early = {};
+  const rightPage = (s)=> !!(s && s.data && s.data.mode !== "demo" && (s.data.auto_next || s.data.fire_sprite)
+    && /^(PLANK_PICK|SWAP|PAIR_BRIDGE)$/.test(s.type || ""));
+  window.__v9Right = function(){
+    const s = slideNow(), key = state.slideStart + ":" + state.mountSeq;
+    if(!rightPage(s) || !state.locked || early[key]) return;
+    const e = early[key] = { done:false }, fin = ()=>{ e.done = true; };
+    if(s.data.fire_sprite) guard(()=> fireThenGo(s, key, fin));
+    else if(REWARD[s.id]) runReward(s, fin);
+    else fin();
+  };
+  function goSoon(key, e, showNext){
+    const live = ()=> state.slideStart + ":" + state.mountSeq === key;
+    const speaking = ()=> typeof isPlaying !== "undefined" && isPlaying;
+    const lead = reduce() ? 150 : 420, t0 = performance.now();
+    let quiet = null;
+    (function wait(){
+      if(!live()) return;
+      const now = performance.now();
+      if(now - t0 < 8000 && (speaking() || !e.done)){ quiet = null; setTimeout(wait, 40); return; }
+      if(quiet === null) quiet = now;
+      if(now - quiet < NEXT_GAP - lead){ setTimeout(wait, 40); return; }
+      const b = document.getElementById("navBtn");
+      if(b && typeof b.onclick === "function") guard(()=> b.onclick());
+      setTimeout(()=>{ if(live()) showNext(); }, 2500);
+    })();
+  }
   guard(function(){
     if(typeof setNavActive !== "function" || setNavActive.__sme3) return;
     const _sna = setNavActive;
     let shownKey = null, holdKey = null, autoKey = null, autoNext = null;
     setNavActive = function(on){
       const s = slideNow(), key = state.slideStart + ":" + state.mountSeq;
+      if(on && early[key] && autoNext !== key){          /* [v9-next-1s] reward already playing: 1 s after the voice, on */
+        if(shownKey !== key){
+          shownKey = key; autoKey = key;
+          const args = arguments, self = this;
+          goSoon(key, early[key], ()=>{ autoNext = key; _sna.apply(self, args); });
+        }
+        return;
+      }
       if(on && s && s.data && s.data.fire_sprite){       /* D1, G2: never a Next; the sprite plays, then on by itself */
         if(shownKey !== key){
           shownKey = key;
@@ -26387,6 +26428,35 @@ window.__s03Inherit = function(w, old){ try{ Object.keys(old).forEach(k => { try
   setInterval(tick, 60);
 })();
 
+/* ==== [v9-sw-normal] the user 2026-12-31 «टेक्स्ट बॉक्स में जो मेरी स्विफ्टी है वो नॉर्मल स्टेट में ही रहे»: Swiftee in the
+   text box always shows her normal face (sw_head_talking.webp) - never the hint, sad (try-again) or celebrate face, on any
+   page. swMood still changes as before (the QA rules above read it); only the picture stays normal. A direct write to the
+   picture is put back at once (before it is painted). ==== */
+(function(){
+  "use strict";
+  const NORMAL = "assets/UI/sw_head_talking.webp", FALLBACK = "assets/UI/mascot.webp";
+  const ok = s => s === NORMAL || s === FALLBACK;
+  function keep(){
+    const img = document.getElementById("swBuddyImg"), w = document.getElementById("swBuddy");
+    if(img && !ok(img.getAttribute("src"))){
+      img.onerror = () => { img.onerror = null; img.src = FALLBACK; };
+      img.src = NORMAL;
+    }
+    if(w && w.dataset.expr !== "talking") w.dataset.expr = "talking";
+  }
+  function hook(){
+    if(typeof setSwMood !== "function" || setSwMood.__v9Normal) return;
+    const w = function(m){ try{ swMood = m; }catch(e){} keep(); };
+    w.__v9Normal = true;
+    window.setSwMood = w;
+  }
+  hook(); setTimeout(hook, 0); setTimeout(hook, 1500);
+  keep();
+  const img = document.getElementById("swBuddyImg");
+  if(img && typeof MutationObserver === "function")
+    new MutationObserver(keep).observe(img, { attributes: true, attributeFilter: ["src"] });
+})();
+
 /* ============================================================== [v9-cover-panda] the cover's panda (see cover_panda_v9.css).
    One timeline like cover mockup 1 «झाँककर उठाना» (5.3 s), then an idle loop: left, middle, right, middle, each held 1.5 s,
    a blink every 3.3 s, the word looked at a little bigger. It runs only while the cover shows (body.is-start), and with
@@ -26527,6 +26597,71 @@ window.__s03Inherit = function(w, old){ try{ Object.keys(old).forEach(k => { try
     shown.then(() => Promise.race([pics, new Promise(r => setTimeout(r, 4000))]))
       .then(() => { if(!started && frozen == null && onCover()) run(); });
   }catch(e){ try{ console.warn("[v9-cover-panda]", e && e.message); }catch(_){} }
+})();
+
+/* [v9-idle-pulse] the user 2026-12-31: «मेरी जो पूरी फाइल है उसमें भी जो ऑप्शन है वो थोड़े थोड़े पल्सेट होते रहें इनएक्टिविटी पे
+   14 सेकंड पर» - on every answer page (PLANK_PICK, SWAP, PAIR_BRIDGE; not the zero-input demos D1 / T3), when the child has
+   not touched the screen for 14 s, the options the child can still tap give one soft pulse (1 → 1.05 → 1), one after the
+   other; and again every 14 s for as long as the child stays idle. Any touch, key or drag starts the 14 s again.
+   - The 14 s are 14 s of quiet: the clock starts when the page's opening voice has played (or 20 s with none), stands
+     still while any voice plays (the replayed question, a hint) and goes on after it; it starts again from 0 on a touch, on a new page, while a hint / answer plays out
+     (state.locked / revealing / hintActive / demoRunning), while the tab is hidden or the lesson paused, and while dragging.
+   - The engine's own idle reminders (the question replayed once, scaffold_rules.idle_vo_replay_ms) are not changed.
+   - Only options that can still be tapped pulse (not the used, frozen or placed ones).
+   - The pulse animates the CSS `scale` property (Web Animations), so it never fights an option's own transform,
+     its glow or its hand; prefers-reduced-motion: no pulse.
+   The card game (page 16) has its own 7 s pulse: layer/game_sme3_v9.js. */
+(function(){
+  const EVERY = 14000, TICK = 200;
+  const TYPES = new Set(["PLANK_PICK", "SWAP", "PAIR_BRIDGE"]);
+  const OUT = ["is-frozen", "is-frozen-demo", "is-done-other", "is-done", "done", "used", "tile-disabled", "cb-out", "su-out",
+               "crossed", "nope", "is-boarded", "is-ghost"];
+  const REDUCED = (()=>{ try{ return matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; } })();
+  let quiet = 0, lastIdx = -1, mountAt = 0, heard = false;
+  const touched = ()=>{ quiet = 0; };
+  /* on window (capture): it runs before swr_qa_v9.js, which swallows a tap on the page while a voice plays - that tap
+     still means the child is there */
+  ["pointerdown", "touchstart", "keydown", "wheel"].forEach(ev => window.addEventListener(ev, touched, { capture: true, passive: true }));
+
+  function slide(){ try{ return CARD.slides[state.idx]; }catch(e){ return null; } }
+  function live(){
+    return [...document.querySelectorAll(".cb-opt")].filter(el => {
+      if(OUT.some(k => el.classList.contains(k))) return false;
+      const r = el.getBoundingClientRect(); if(r.width < 4 || r.height < 4) return false;
+      const cs = getComputedStyle(el);
+      if(cs.visibility !== "visible" || cs.pointerEvents === "none" || +cs.opacity < .5) return false;
+      if(el.closest(".hint-locked")) return false;
+      /* already moving (a flight, a shake, the ghost): leave it */
+      return !el.getAnimations().some(a => a.playState === "running" && !(window.CSSAnimation && a instanceof CSSAnimation) && !(window.CSSTransition && a instanceof CSSTransition));
+    });
+  }
+  function pulse(els){
+    els.forEach((el, i) => {
+      try{ el.animate([{ scale: "1" }, { scale: "1.05", offset: .45 }, { scale: "1" }],
+                      { duration: 760, delay: i * 90, easing: "ease-in-out" }); }catch(e){}
+    });
+  }
+  setInterval(()=>{
+    if(REDUCED) return;
+    const s = slide();
+    let idx = -1; try{ idx = state.idx; }catch(e){}
+    if(idx !== lastIdx){ lastIdx = idx; quiet = 0; mountAt = Date.now(); heard = false; }
+    const busy = !s || !TYPES.has(s.type) || (s.data && s.data.mode === "demo")
+      || state.locked || state.revealing || state.hintActive || state.demoRunning
+      || document.hidden || window.__lessonPaused || document.querySelector(".dragging")
+      || document.body.classList.contains("is-start");
+    if(busy){ quiet = 0; return; }
+    const talking = typeof isPlaying !== "undefined" && isPlaying;
+    if(talking) heard = true;
+    /* the page's opening voice first: until it has played (or 20 s with none), nothing counts - a slow first download
+       must not pass for an idle child */
+    if(!heard && Date.now() - mountAt < 20000){ quiet = 0; return; }
+    if(talking) return;                                              /* a voice: the clock stands still */
+    if((quiet += TICK) < EVERY) return;
+    const els = live();
+    quiet = 0;                           /* the next pulse 14 s after this one, unless the child touches first */
+    if(els.length) pulse(els);
+  }, TICK);
 })();
 
 /* ============================================================== [v9-bgm2] which music plays where (the user 2026-12-30).

@@ -139,8 +139,8 @@ Files: `sme3_patches.py` (card, engine and game edits), `vo_cues.py` (word timin
     progress chip.
   - Hint: a pair glows after 2 misses or 15 s idle. No timer is shown.
   - The finale has more confetti.
-- **CEL.** The takeaway «आपने समान अर्थ वाले शब्दों की जोड़ियाँ बनाईं!» shows at the top. Note: the shell's rule is
-  "no text on the last page"; the SME asked for this line.
+- **CEL.** No text line on the end screen (removed 2026-12-31 at the user's request; it now follows the shell's
+  "no text on the last page" rule). The voice line still plays.
 
 **P3 rewards.** Each takes about 1–2 s and plays once, after the correct line and before Next appears. A replay does
 not trigger it again. The soft sound is skipped when muted; with reduced motion, only the chime plays.
@@ -683,3 +683,57 @@ The user: «hand nudge show in the center».
 - layer/game_swiftee_v9.js `V9SW.stage(n, title, speak, sync)`: the white pill is gone; the logo sits over Swiftee. As she rides in and her line starts, the logo drops in from above and lands on the word «पहला» / «दूसरा», gives a small bounce on «पड़ाव», bobs while she speaks; after her flip it goes back up as she rides out. Look: layer/game_swiftee_v9.css (.v9sw-pd, v9swDrop / v9swFloat / v9swUp).
 - Timing: the words' times are the game's own CUES (vo_words.json, measured), read against the clip's own clock: sme3_patches._game_swiftee passes `{ words: CUES[id], t: () => ms into the clip }`. If the clip does not play, the wall clock stands in. If the logo image fails, the stage name shows as text. Reduced motion: the logo simply stands there.
 - Checked: stage1 logo lands ~390 ms in («पहला» 250-610 ms), bounce at 700 ms («पड़ाव» 690 ms); stage2 lands ~1540 ms («दूसरा» 1517 ms), bounce at 1828 ms («पड़ाव» 1820 ms); full playthrough in the lesson to the end card, no errors.
+
+## [v9-g7-after-g6] G7 now comes after G6 (2026-12-31)
+
+- The user: «मैं चाहता हूँ जो मेरी G7 है वो G6 स्क्रीन के बाद आए।»
+- sme3_patches.py `ORDER`: T2 → T1 → T4 → D1 → G1 → G2 → G3 → G8 → G6 → **G7** → T3 → G5 → T5 → G4 → G9 → GM → CEL (was … G2 → G7 → G3 → G8 → G6 → T3 …). Nothing else changed: every page rule is keyed by its id, not its place.
+- Checked in the browser: G2 solved -> G3; G6 solved -> G7; G7 solved -> T3; no errors.
+
+## [v9-idle-pulse] options and cards pulse when the child is idle (2026-12-31)
+
+The user: «इनएक्टिविटी पे जो मेरे गेम में कार्ड हैं वो पल्सेट होते रहें थोड़े बहुत, हर 7 सेकंड में … पूरी फाइल … जो ऑप्शन है वो थोड़े थोड़े पल्सेट होते रहें इनएक्टिविटी पे 14 सेकंड पर».
+
+- **Answer pages** (PLANK_PICK, SWAP, PAIR_BRIDGE; not the demos D1 / T3), in new layer/idle_pulse_v9.js, added to port_v9.py:
+  - after 14 s with no touch, the options the child can still tap give one soft pulse (scale 1 → 1.05 → 1, one after the other);
+  - this repeats every 14 s while the child stays idle;
+  - the clock starts after the page's opening voice (or 20 s with none), stands still while any voice plays, and starts again from 0 on a touch, on a new page, or while an answer or hint plays out;
+  - touches are heard on `window` (capture), before swr_qa_v9.js swallows a tap made during a voice.
+- **Card game** (page 16), in layer/game_sme3_v9.js:
+  - after 7 s with no touch, the closed cards pulse (1 → 1.04 → 1), repeating every 7 s;
+  - nothing pulses while the board is locked, a line plays, the result panel is up, Swiftee rides the stage, or the demo's hand is showing.
+- Both animate the CSS `scale` property (Web Animations), so they never fight a card's or option's own transform, glow or hand. With prefers-reduced-motion there is no pulse.
+- The engine's own idle reminders (the replayed question) and the game's 15 s hint glow are unchanged.
+- Checked in the browser, timed on the page's own clock:
+  - G5 and G6: each pulse came after 14.2–14.5 s of quiet, none before the opening question, and a tap made during the voice restarted the clock;
+  - G1: 3 options per pulse;
+  - the game's guided round: all 4 cards pulsed at 6.9, 13.9 and 20.9 s, and 6.9 s after a touch;
+  - no page errors.
+
+## [v9-next-1s] Right answer → next page 1 s after the voice (2026-12-31)
+
+The user: «करेक्ट ऑप्शन कर दूँ उसके बाद 1 सेकंड के बाद मेरे जो है पेज दूसरी स्लाइड की तरफ मूव हो जाए। अभी काफ़ी देर तक रुकता है।»
+They were asked whether the voice could be cut off, and chose: the «शाबाश …» voice plays in full, the sprite plays with it, and the page turns 1 s after.
+
+- **Before:** after a right answer, the voice played first (2.4–5 s), then the reward or sprite (1.5–3.3 s), then a beat, so the page changed 6–9.5 s after the tap.
+- **Now:** on the ten answer pages (G1 G2 G3 G8 G6 G7 G5 T5 G4 G9):
+  - the reward or sprite starts the moment the answer is right, together with the voice;
+  - the page turns 1 s after the voice ends.
+- **No voice** (the answer was shown by the hint): the page turns 1 s after the reward or sprite ends.
+- **How it works:**
+  - sme3_patches.py: `sfxCorrect` calls `window.__v9Right`;
+  - layer/sme3_v9.js: `__v9Right` starts the reward or sprite once per page;
+  - `goSoon` waits for the voice and the animation to end, then 1 s, and then presses the → itself. goOn's 420 ms departure is counted inside that second.
+- **Unchanged:**
+  - the demos D1 and T3;
+  - the teaching pages with their → (T2 T1 T4);
+  - the card game and the end screen;
+  - the phase screen before the game: after G9 it starts 1 s after the voice.
+- **Fallbacks:** if the hook ever does not run, the page moves on the old way. If the page has not moved 2.5 s later, the → appears, so a child is never stuck.
+- **Checked in the browser**, timed on the page's own clock:
+  - voice end → page change: G1 1.05 s, G2 1.02, G3 1.02, G8 1.02, G6 1.05, G7 1.05, G5 1.05, T5 1.02, G4 1.03; G9 → phase screen 1.05;
+  - tap → page change is now 4.3–6.6 s (was 6–9.5 s);
+  - with the answer shown by the hint: G1 3.4 s; G5 and G4 1.06–1.08 s after their sprite ends;
+  - D1 and T3: as before;
+  - sprites and rewards play on the picture while the voice speaks (screenshots: G2 high-five, G5 jump while its board grows, G1 leaves);
+  - no page errors.

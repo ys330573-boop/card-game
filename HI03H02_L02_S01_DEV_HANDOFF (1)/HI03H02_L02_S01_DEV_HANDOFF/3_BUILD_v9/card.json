@@ -827,50 +827,6 @@
       "_banner": true
     },
     {
-      "id": "G7",
-      "phase": "guided",
-      "eis": "symbolic",
-      "type": "PLANK_PICK",
-      "prompt_hi": "जंगल का समान अर्थ वाला शब्द चुनिए।",
-      "audio": {
-        "prompt": "vo_g7_prompt",
-        "hint1": "vo_g7_hint1",
-        "hint2": "vo_g7_hint2",
-        "hint3": "vo_g7_hint3",
-        "correct": "vo_g7_correct"
-      },
-      "data": {
-        "word": "जंगल",
-        "img": "scn_jangal",
-        "emoji": "🌲",
-        "audio_word": "vo_w_jangal",
-        "no_heading": false,
-        "hint3_hand": true,
-        "options": [
-          {
-            "w": "हाथी",
-            "ok": false,
-            "audio": "vo_w_haathi",
-            "why": "vo_why_g7_haathi"
-          },
-          {
-            "w": "घड़ी",
-            "ok": false,
-            "audio": "vo_w_ghadi",
-            "why": "vo_why_g7_ghadi"
-          },
-          {
-            "w": "वन",
-            "ok": true,
-            "audio": "vo_w_van"
-          }
-        ],
-        "auto_next": true,
-        "tap_only": true
-      },
-      "_banner": true
-    },
-    {
       "id": "G3",
       "phase": "guided",
       "eis": "enactive",
@@ -1052,6 +1008,50 @@
         ],
         "no_heading": false,
         "hint3_hand": true,
+        "auto_next": true,
+        "tap_only": true
+      },
+      "_banner": true
+    },
+    {
+      "id": "G7",
+      "phase": "guided",
+      "eis": "symbolic",
+      "type": "PLANK_PICK",
+      "prompt_hi": "जंगल का समान अर्थ वाला शब्द चुनिए।",
+      "audio": {
+        "prompt": "vo_g7_prompt",
+        "hint1": "vo_g7_hint1",
+        "hint2": "vo_g7_hint2",
+        "hint3": "vo_g7_hint3",
+        "correct": "vo_g7_correct"
+      },
+      "data": {
+        "word": "जंगल",
+        "img": "scn_jangal",
+        "emoji": "🌲",
+        "audio_word": "vo_w_jangal",
+        "no_heading": false,
+        "hint3_hand": true,
+        "options": [
+          {
+            "w": "हाथी",
+            "ok": false,
+            "audio": "vo_w_haathi",
+            "why": "vo_why_g7_haathi"
+          },
+          {
+            "w": "घड़ी",
+            "ok": false,
+            "audio": "vo_w_ghadi",
+            "why": "vo_why_g7_ghadi"
+          },
+          {
+            "w": "वन",
+            "ok": true,
+            "audio": "vo_w_van"
+          }
+        ],
         "auto_next": true,
         "tap_only": true
       },
@@ -1399,9 +1399,7 @@
       "audio": {
         "prompt": "vo_cel_prompt"
       },
-      "data": {
-        "takeaway_hi": "आपने समान अर्थ वाले शब्दों की जोड़ियाँ बनाईं!"
-      }
+      "data": {}
     }
   ],
   "end_anim": {

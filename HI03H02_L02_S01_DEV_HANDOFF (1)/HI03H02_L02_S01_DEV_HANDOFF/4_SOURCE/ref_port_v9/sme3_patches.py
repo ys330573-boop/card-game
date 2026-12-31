@@ -12,10 +12,11 @@ import json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# T2 → T1 → T4 → D1 → G1 → G2 → G7 → G3 → G8 → G6 → T3 → G5 → T5 → G4 → G9 → GM → CEL
+# T2 → T1 → T4 → D1 → G1 → G2 → G3 → G8 → G6 → G7 → T3 → G5 → T5 → G4 → G9 → GM → CEL
 # [v9-t2-first] the SME (via the user, 2026-12-30): «जो मेरी T1 है वो T2 में चले जाए और जो मेरी T2 है वो T1 में आ जाए» — the
 # house page («घर / मकान») is now the first teaching page and the sun page («सूरज / सूर्य») the second (ids unchanged)
-ORDER = ["T2", "T1", "T4", "D1", "G1", "G2", "G7", "G3", "G8", "G6", "T3", "G5", "T5", "G4", "G9", "GM", "CEL"]
+# [v9-g7-after-g6] the user 2026-12-31: «मैं चाहता हूँ जो मेरी G7 है वो G6 स्क्रीन के बाद आए।» (was … G2 → G7 → G3 → G8 → G6 → T3 …)
+ORDER = ["T2", "T1", "T4", "D1", "G1", "G2", "G3", "G8", "G6", "G7", "T3", "G5", "T5", "G4", "G9", "GM", "CEL"]
 
 TEXT = {
     "T2": "चित्र पर टैप कीजिए।",
@@ -119,8 +120,9 @@ def card(c, cues):
         by[sid]["data"]["tap_only"] = True
     for sid, t in TEXT.items():
         by[sid]["prompt_hi"] = t
-    # the CEL screen's one line (the shell clears the CEL headline; sme3_v9.js writes this takeaway under it)
-    by["CEL"].setdefault("data", {})["takeaway_hi"] = TEXT["CEL"]
+    # the CEL screen shows no text line: the user 2026-12-31 asked to remove the takeaway («ऊपर टेक्स्ट … रिमूव कर दो»),
+    # so no data.takeaway_hi is written and sme3_v9.js puts nothing on the end screen
+    by["CEL"].setdefault("data", {}).pop("takeaway_hi", None)
     if isinstance(c.get("landing_hero"), dict):
         c["landing_hero"]["end_msg"] = TEXT["CEL"]
     # G3 is now the first matching page: a ghost hand shows one drag while the prompt is read
@@ -185,6 +187,14 @@ def lesson(h):
             '        window.__v9Buzz = null; }\n'
             '      if(typeof setSwMood === "function") setSwMood("tryagain");',
             why="one wrong sound: hints")
+    # [v9-next-1s] the user 2026-12-31 «करेक्ट ऑप्शन कर दूँ उसके बाद 1 सेकंड के बाद … पेज दूसरी स्लाइड की तरफ मूव हो जाए» (their
+    # choice: the «शाबाश …» voice in full, the sprite with it, then 1 s): the right sound now also tells sme3_v9.js the answer is
+    # right (window.__v9Right), so the page's reward / sprite starts with the voice and the page turns 1 s after the voice ends.
+    # __v9Right itself does nothing except on the ten answer pages (not the demos), once per page
+    h.patch('const sfxCorrect   = ()=> _s03K("sfx_fb_correct", .55, ()=> _tone([660, 880, 1180], "sine", 0.42, 0.13));   /* [s03-fb-sfx] */',
+            'const sfxCorrect   = ()=>{ try{ if(typeof window.__v9Right === "function") window.__v9Right(); }catch(e){}   /* [v9-next-1s] */\n'
+            '  _s03K("sfx_fb_correct", .55, ()=> _tone([660, 880, 1180], "sine", 0.42, 0.13)); };   /* [s03-fb-sfx] */',
+            why="right answer: reward with the voice")
     # [v9-no-optread] the user 2026-12-31: «जब भी मैं किसी स्क्रीन पे जाता हूँ उसका इंट्रो होता है … पहले क्वेश्चन बोलता है, फिर
     # उसके बाद ऑप्शन का एक एक करके व्यू आता है … मैं चाहता हूँ ऑप्शन का व्यू ना आए, वो हिंट स्क्रीन … इनकरेक्ट वाले पे, वो उस पे ठीक है»
     # - a page's opening no longer reads its options out. readOpts() is the opening read-out of every SWAP (T3, G5, T5, G4,

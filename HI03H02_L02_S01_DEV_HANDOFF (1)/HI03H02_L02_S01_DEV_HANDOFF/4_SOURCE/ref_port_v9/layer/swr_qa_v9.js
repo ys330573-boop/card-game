@@ -270,3 +270,32 @@ window.__s03Inherit = function(w, old){ try{ Object.keys(old).forEach(k => { try
   }
   setInterval(tick, 60);
 })();
+
+/* ==== [v9-sw-normal] the user 2026-12-31 «टेक्स्ट बॉक्स में जो मेरी स्विफ्टी है वो नॉर्मल स्टेट में ही रहे»: Swiftee in the
+   text box always shows her normal face (sw_head_talking.webp) - never the hint, sad (try-again) or celebrate face, on any
+   page. swMood still changes as before (the QA rules above read it); only the picture stays normal. A direct write to the
+   picture is put back at once (before it is painted). ==== */
+(function(){
+  "use strict";
+  const NORMAL = "assets/UI/sw_head_talking.webp", FALLBACK = "assets/UI/mascot.webp";
+  const ok = s => s === NORMAL || s === FALLBACK;
+  function keep(){
+    const img = document.getElementById("swBuddyImg"), w = document.getElementById("swBuddy");
+    if(img && !ok(img.getAttribute("src"))){
+      img.onerror = () => { img.onerror = null; img.src = FALLBACK; };
+      img.src = NORMAL;
+    }
+    if(w && w.dataset.expr !== "talking") w.dataset.expr = "talking";
+  }
+  function hook(){
+    if(typeof setSwMood !== "function" || setSwMood.__v9Normal) return;
+    const w = function(m){ try{ swMood = m; }catch(e){} keep(); };
+    w.__v9Normal = true;
+    window.setSwMood = w;
+  }
+  hook(); setTimeout(hook, 0); setTimeout(hook, 1500);
+  keep();
+  const img = document.getElementById("swBuddyImg");
+  if(img && typeof MutationObserver === "function")
+    new MutationObserver(keep).observe(img, { attributes: true, attributeFilter: ["src"] });
+})();
